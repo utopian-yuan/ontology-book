@@ -38,6 +38,19 @@ def main() -> None:
         raise SystemExit("OWL-RL entailments differ from expected")
     print("OWL-RL entailments: 2/2")
 
+    imports = json.loads(run(HERE / "import_demo" / "verify_imports.py"))
+    if (
+        imports["loaded_documents"] != ["application", "extension", "core"]
+        or imports["EQ-17_is_Asset"] != {
+            "entry_only_after_owlrl": False,
+            "closure_before_owlrl": False,
+            "closure_after_owlrl": True,
+        }
+        or imports["missing_import_rejected"] is not True
+    ):
+        raise SystemExit("Local OWL import-closure experiment differs from expected")
+    print("Local OWL import closure: 3 documents; missing import rejected")
+
     validation = json.loads(run(HERE / "validate_shapes.py"))
     if {key: item["conforms"] for key, item in validation.items()} != {
         "valid-base": True,

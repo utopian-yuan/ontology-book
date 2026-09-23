@@ -28,7 +28,7 @@
 | S20 | [OWL-RL 7.6.2](https://pypi.org/project/owlrl/) | 前向展开实验库 | 推理输出可能随图、公理和库版本变化；不将输出当作事实真实性证明 |
 | S21 | [pySHACL 0.40.1](https://pypi.org/project/pyshacl/) | SHACL Core 数据校验和验证报告的实验库 | 明确 `inference=none`；报告只覆盖所给数据图与形状 |
 | S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09-23 对新规范进展的核查 | RDF 1.2 Concepts 为候选推荐快照；后两者为工作草案。当前实验只依赖已发布的 RDF/Turtle/SPARQL 1.1 构造 |
-| S23 | [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/) | 核对本体 IRI、版本 IRI 与 `owl:imports` 的直接和传递导入语义 | 第 8 章只是本地文件拆分，没有实施 OWL 导入；示例 IRI 也无远端分发 |
+| S23 | [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/#Imports) | 核对本体 IRI、版本 IRI、`owl:imports` 的直接和传递导入语义，以及离线重定向的许可 | 第 8 章保留五文件源码拆分，另用三份原创本地文档和显式目录映射演示导入闭包；示例 IRI 无远端分发，未导入第三方本体 |
 | S24 | [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 用例与能力问题追踪、定义、模块和发布元数据的工程参考 | FIBO 对外部本体的取舍是其项目标准，不泛化为所有本体项目的要求 |
 | S25 | [Ontology Development Kit](https://github.com/INCATools/ontology-development-kit) | 查看本体生命周期中的质量检查、发布和动态导入组织 | 仅作工程参考；本书没有安装或运行 ODK |
 | S26 | [ROBOT extract](https://robot.obolibrary.org/extract) | 区分外部本体模块抽取方式和简单的本地文件拆分 | 没有在本案例运行 ROBOT，也没有宣称保留外部本体的全部蕴含 |
@@ -77,4 +77,4 @@
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形及本地模块等价检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查；第 10 章在固定九段合成文本上运行了检索片段选择对照；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。外部本体导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查；第 10 章在固定九段合成文本上运行了检索片段选择对照；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。

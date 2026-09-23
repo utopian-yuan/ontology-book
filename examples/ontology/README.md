@@ -1,4 +1,4 @@
-# 第 6—8 章：RDF、SPARQL、OWL-RL、SHACL 与本地模块实验
+# 第 6—8 章：RDF、SPARQL、OWL-RL、SHACL、模块与离线导入实验
 
 > 已于 2026-09-23 在 macOS、Python 3.12.14、[固定依赖](../../requirements-ontology.txt)下运行。使用[合成案例](../case/README.md)，不连接真实企业系统。
 
@@ -22,6 +22,7 @@ Five local modules match ontology.ttl: 109 triples
 RDF mapping matches JSON: 64 triples
 SPARQL queries: 5/5
 OWL-RL entailments: 2/2
+Local OWL import closure: 3 documents; missing import rejected
 SHACL scenarios: 4/4
 ```
 
@@ -32,6 +33,7 @@ SHACL scenarios: 4/4
 .venv/bin/python examples/ontology/assemble_modules.py --check
 .venv/bin/python examples/ontology/run_queries.py --check
 .venv/bin/python examples/ontology/show_inference.py
+.venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/validate_shapes.py
 ```
 
@@ -43,13 +45,14 @@ SHACL scenarios: 4/4
 - [expected-answers.json](../case/expected-answers.json)：人工确定的五题预期答案，不由 SPARQL 查询自动生成。
 - [ontology.ttl](ontology.ttl)：本书最小领域本体，含类、关系、类层级、一对逆属性和 26 条原创中文术语定义。
 - [modules/](modules/) 与 [assemble_modules.py](assemble_modules.py)：第 8 章的五个本地源码模块，检查它们的三元组并集与 `ontology.ttl` 相同；经人工审查后可用 `--write` 重建合并文件。这里没有使用 OWL 的 `owl:imports`。
+- [import_demo/](import_demo/) 与 [verify_imports.py](import_demo/verify_imports.py)：独立的三份原创教学本体，以 `owl:imports` 声明两级依赖；脚本通过固定本地目录取得版本 IRI 对应文档，验证传递闭包、缺失依赖报错和闭包推理。
 - [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍；尚未实际导入或映射。
 - [build_graph.py](build_graph.py) 与 [data.ttl](data.ttl)：把 JSON 映射为 RDF 个体数据；生成图有 64 条显式三元组。映射反映本书的建模选择。
 - [queries/](queries/)：五条 SPARQL 查询，与 CQ-01 至 CQ-05 对应；[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行。
 - [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 
-所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个文件的本地拆分只检验显式三元组是否保留，不证明远端 IRI 可访问或 OWL 导入闭包已工作。
+所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个源码文件的本地拆分只检验显式三元组是否保留；独立的 `import_demo/` 检验的是**本书原创文档经离线目录映射形成的导入闭包**，不证明远端 IRI 可访问，也不表示已经导入第三方本体。
 
 ## 应看到什么，以及不能推出什么
 
@@ -59,4 +62,4 @@ OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 
-实验没有真实来源可信度验证、文档内容核对、权限判断、Agent 动作，也没有覆盖全部 OWL 2 或 SHACL 特性。若读者换库版本或打开推理预处理，结果可能变化；请先按上面的固定环境重现，再比较配置差异。
+导入实验只解析入口文件时有 4 条显式三元组，沿 `application → extension → core` 加载后有 17 条；`EQ-17 rdf:type Asset` 在入口文件单独推理和闭包未推理时都不存在，仅在闭包经过 OWL-RL 展开后出现。移除本地目录中的 `core` 映射会得到明确错误。实验没有真实来源可信度验证、文档内容核对、权限判断、Agent 动作，也没有覆盖全部 OWL 2 或 SHACL 特性。若读者换库版本或打开推理预处理，结果可能变化；请先按上面的固定环境重现，再比较配置差异。

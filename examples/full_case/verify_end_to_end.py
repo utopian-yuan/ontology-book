@@ -87,6 +87,7 @@ def report() -> dict:
         "RDF mapping matches JSON: 64 triples",
         "SPARQL queries: 5/5",
         "OWL-RL entailments: 2/2",
+        "Local OWL import closure: 3 documents; missing import rejected",
         "SHACL scenarios: 4/4",
     )
     if any(line not in ontology for line in required):

@@ -1,0 +1,11 @@
+@prefix demo: <https://example.org/ontology-book/import-demo/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/ontology-book/import-demo/extension> a owl:Ontology ;
+    owl:versionIRI <https://example.org/ontology-book/import-demo/extension/2026-09-23> ;
+    owl:imports <https://example.org/ontology-book/import-demo/core/2026-09-23> .
+
+demo:MaintainedEquipment a owl:Class ;
+    rdfs:label "受检修设备"@zh ;
+    rdfs:subClassOf demo:Equipment .
