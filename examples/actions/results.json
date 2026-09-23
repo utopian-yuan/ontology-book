@@ -1,9 +1,19 @@
 {
   "synthetic": true,
   "simulated_now": "2026-03-05T10:00:00+00:00",
+  "source_retraction_counterfactual": {
+    "claim_id": "CL-003",
+    "approval_issued_at": "2026-03-05T09:30:00Z",
+    "retracted_before_action_at": "2026-03-05T09:45:00Z",
+    "retracted_after_action_at": "2026-03-05T10:15:00Z",
+    "current_revision_in_unchanged_case_records": [
+      "PROC-07@r2"
+    ]
+  },
   "audit": [
     {
       "scenario": "no_approval",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "missing_approval",
       "version_before": 1,
       "version_after": 1,
@@ -14,6 +24,7 @@
     },
     {
       "scenario": "wrong_role",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "role_denied",
       "version_before": 1,
       "version_after": 1,
@@ -24,6 +35,7 @@
     },
     {
       "scenario": "stale_version",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "stale_state",
       "version_before": 1,
       "version_after": 1,
@@ -34,6 +46,7 @@
     },
     {
       "scenario": "missing_evidence",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "insufficient_evidence",
       "version_before": 1,
       "version_after": 1,
@@ -44,6 +57,7 @@
     },
     {
       "scenario": "changed_parameters",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "approval_mismatch",
       "version_before": 1,
       "version_after": 1,
@@ -54,6 +68,7 @@
     },
     {
       "scenario": "expired_approval",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "approval_expired",
       "version_before": 1,
       "version_after": 1,
@@ -63,7 +78,19 @@
       "approval_id": "APP-001"
     },
     {
+      "scenario": "source_retracted_before_action",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
+      "outcome": "insufficient_evidence",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
+      "approval_id": "APP-001"
+    },
+    {
       "scenario": "overlapping_current_revisions",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "ambiguous_revision",
       "version_before": 1,
       "version_after": 1,
@@ -74,6 +101,7 @@
     },
     {
       "scenario": "approved_action",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
       "outcome": "applied",
       "version_before": 1,
       "version_after": 2,
@@ -84,6 +112,18 @@
     },
     {
       "scenario": "retry_same_request",
+      "simulated_at": "2026-03-05T10:00:00+00:00",
+      "outcome": "idempotent_replay",
+      "version_before": 2,
+      "version_after": 2,
+      "tasks_before": 1,
+      "tasks_after": 1,
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "retry_after_source_retraction",
+      "simulated_at": "2026-03-05T10:30:00+00:00",
       "outcome": "idempotent_replay",
       "version_before": 2,
       "version_after": 2,
@@ -94,6 +134,7 @@
     },
     {
       "scenario": "retry_changed_request",
+      "simulated_at": "2026-03-05T10:30:00+00:00",
       "outcome": "idempotency_conflict",
       "version_before": 2,
       "version_after": 2,

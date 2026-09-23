@@ -248,14 +248,31 @@ def report() -> dict:
         (entry for entry in actions["audit"] if entry["scenario"] == "approved_action"),
         None,
     )
+    retracted_before_action = next(
+        (entry for entry in actions["audit"] if entry["scenario"] == "source_retracted_before_action"),
+        None,
+    )
+    retry_after_retraction = next(
+        (entry for entry in actions["audit"] if entry["scenario"] == "retry_after_source_retraction"),
+        None,
+    )
     if (
-        len(actions["audit"]) != 10
+        len(actions["audit"]) != 12
         or len(actions["final_state"]["review_tasks"]) != 1
         or overlap_action is None
         or approved_action is None
+        or retracted_before_action is None
+        or retry_after_retraction is None
         or overlap_action["outcome"] != "ambiguous_revision"
         or overlap_action["tasks_after"] != 0
         or overlap_action["proposal_digest"] != approved_action["proposal_digest"]
+        or retracted_before_action["outcome"] != "insufficient_evidence"
+        or retracted_before_action["tasks_after"] != 0
+        or retracted_before_action["proposal_digest"] != approved_action["proposal_digest"]
+        or retry_after_retraction["outcome"] != "idempotent_replay"
+        or retry_after_retraction["tasks_after"] != 1
+        or retry_after_retraction["proposal_digest"] != approved_action["proposal_digest"]
+        or actions["source_retraction_counterfactual"]["current_revision_in_unchanged_case_records"] != ["PROC-07@r2"]
     ):
         raise ValueError("Action simulation differs")
     pipeline = json.loads(run("examples/full_case/run_pipeline.py", "--check"))
@@ -348,6 +365,8 @@ def report() -> dict:
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
         "overlapping_revision_action_outcome": overlap_action["outcome"],
+        "retracted_source_before_action_outcome": retracted_before_action["outcome"],
+        "retry_after_source_retraction_outcome": retry_after_retraction["outcome"],
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
         "reviewed_claim_pipeline": {
             "applicability_claim": pipeline["cq02_applicability_source"]["claim_id"],

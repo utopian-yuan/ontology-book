@@ -28,7 +28,7 @@ python3.12 -m venv .venv
 | 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/identity_reconciliation.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明；同名候选有两条，只有审核设定的链接使正确别名出现，错误链接污染工单与另一项目查询；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
 | 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check`、`.venv/bin/python examples/retrieval/check_link_errors.py --check`、`.venv/bin/python examples/retrieval/check_access_scope.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；漏标后空结果、错标后选 `K09`；A 先取 top-1 再过滤为空，先限定可见范围则得 `K03`，B 的图答案需单独受控；六个引用样例中三条仅指针有效 |
 | 第 10 章可选生成准备 | `.venv/bin/python examples/retrieval/generation_trial.py --check` | 五题两路共十条提示计划通过检查；**没有调用模型，也没有生成答案质量分数** |
-| 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 十个场景；重叠规程使原提案返回 `ambiguous_revision` 且无任务，正常路径生成一张待人工复核任务 |
+| 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 十二个场景；规程重叠或执行前来源撤回阻止新任务，正常路径生成一张待人工复核任务，执行后来源撤回只留下历史重试结果 |
 | 第 12 章 | `.venv/bin/python examples/architecture/dataset_scope.py --check` | 当前图只返回 `EQ-17`；扫描所有命名图还会看到旧图的 `EQ-18`；没有测试身份权限 |
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
 | 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03`，八条声明支撑内存任务提案；排除状态或事件类型会使对应答案消失 |

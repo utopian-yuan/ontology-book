@@ -183,8 +183,10 @@
     "real_permissions_tested": false
   },
   "citation_pointer_scenarios": 6,
-  "action_scenarios": 10,
+  "action_scenarios": 12,
   "overlapping_revision_action_outcome": "ambiguous_revision",
+  "retracted_source_before_action_outcome": "insufficient_evidence",
+  "retry_after_source_retraction_outcome": "idempotent_replay",
   "simulated_review_tasks": 1,
   "reviewed_claim_pipeline": {
     "applicability_claim": "CL-003",

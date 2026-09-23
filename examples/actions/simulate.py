@@ -31,7 +31,11 @@ def digest(proposal: dict) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def synthetic_evidence_ok(proposal: dict, records: dict) -> bool:
+def synthetic_evidence_ok(
+    proposal: dict, records: dict, *,
+    source_fixture: tuple[list[dict], list[dict]] | None = None,
+    as_of: datetime = NOW,
+) -> bool:
     if records.get("synthetic") is not True:
         return False
     target = proposal["target_asset_id"]
@@ -54,9 +58,9 @@ def synthetic_evidence_ok(proposal: dict, records: dict) -> bool:
     ):
         return False
 
-    sources, claims = read_fixture()
+    sources, claims = source_fixture if source_fixture is not None else read_fixture()
     verify_sources(sources, claims)
-    active = {item["id"]: item for item in approved_claims(claims, NOW)}
+    active = {item["id"]: item for item in approved_claims(claims, as_of)}
     ids = proposal.get("evidence_claim_ids", [])
     if not ids or len(ids) != len(set(ids)) or any(claim_id not in active for claim_id in ids):
         return False
@@ -74,7 +78,12 @@ def synthetic_evidence_ok(proposal: dict, records: dict) -> bool:
     return required.issubset(evidence)
 
 
-def apply(state: dict, proposal: dict, approval: dict | None, *, case_records: dict | None = None) -> str:
+def apply(
+    state: dict, proposal: dict, approval: dict | None, *,
+    case_records: dict | None = None,
+    source_fixture: tuple[list[dict], list[dict]] | None = None,
+    as_of: datetime = NOW,
+) -> str:
     """Return a reason code and mutate only the passed in synthetic state."""
     if state.get("synthetic") is not True or proposal.get("action") != ACTION:
         return "unsupported_action"
@@ -97,7 +106,7 @@ def apply(state: dict, proposal: dict, approval: dict | None, *, case_records: d
     if proposal["policy_version"] != state["policy_version"]:
         return "policy_mismatch"
     records = case_records if case_records is not None else json.loads(CASE.read_text(encoding="utf-8"))
-    if not synthetic_evidence_ok(proposal, records):
+    if not synthetic_evidence_ok(proposal, records, source_fixture=source_fixture, as_of=as_of):
         return "insufficient_evidence"
     # The proposal's selected revision is valid on its own, but the current
     # answer must still be unambiguous before this particular action proceeds.
@@ -111,7 +120,7 @@ def apply(state: dict, proposal: dict, approval: dict | None, *, case_records: d
     if approval["approval_id"] in state["consumed_approvals"]:
         return "approval_reused"
     issued, expires = parse_time(approval["issued_at"]), parse_time(approval["expires_at"])
-    if not (issued <= NOW < expires):
+    if not (issued <= as_of < expires):
         return "approval_expired"
 
     task_id = f"TASK-REV-{len(state['review_tasks']) + 1:03d}"
@@ -134,13 +143,20 @@ def apply(state: dict, proposal: dict, approval: dict | None, *, case_records: d
 
 
 def result(
-    name: str, state: dict, proposal: dict, approval: dict | None, *, case_records: dict | None = None
+    name: str, state: dict, proposal: dict, approval: dict | None, *,
+    case_records: dict | None = None,
+    source_fixture: tuple[list[dict], list[dict]] | None = None,
+    as_of: datetime = NOW,
 ) -> dict:
     before_version = state["version"]
     before_count = len(state["review_tasks"])
-    outcome = apply(state, proposal, approval, case_records=case_records)
+    outcome = apply(
+        state, proposal, approval,
+        case_records=case_records, source_fixture=source_fixture, as_of=as_of,
+    )
     return {
         "scenario": name,
+        "simulated_at": as_of.isoformat(),
         "outcome": outcome,
         "version_before": before_version,
         "version_after": state["version"],
@@ -155,6 +171,7 @@ def scenarios() -> dict:
     initial = json.loads((HERE / "state.json").read_text(encoding="utf-8"))
     proposal = json.loads((HERE / "proposal.json").read_text(encoding="utf-8"))
     approval = json.loads((HERE / "approval.json").read_text(encoding="utf-8"))
+    case_records = json.loads(CASE.read_text(encoding="utf-8"))
     output = []
 
     def independent(name: str, proposal_change: dict | None = None, approval_change: dict | None = None) -> None:
@@ -173,7 +190,42 @@ def scenarios() -> dict:
     independent("changed_parameters", proposal_change={"reason": "参数已经改变"})
     independent("expired_approval", approval_change={"expires_at": "2026-03-05T09:00:00Z"})
 
-    overlap_case = json.loads(CASE.read_text(encoding="utf-8"))
+    sources, claims = read_fixture()
+    pre_action_retraction_at = "2026-03-05T09:45:00Z"
+    post_action_retraction_at = "2026-03-05T10:15:00Z"
+    retry_at = parse_time("2026-03-05T10:30:00Z")
+    if not (
+        parse_time(approval["issued_at"]) < parse_time(pre_action_retraction_at) < NOW
+        < parse_time(post_action_retraction_at) < retry_at < parse_time(approval["expires_at"])
+    ):
+        raise ValueError("The teaching retractions must bracket the first action and precede the retry")
+
+    def retracted_fixture(at: str) -> tuple[list[dict], list[dict]]:
+        changed = copy.deepcopy(claims)
+        applicability = next(item for item in changed if item["id"] == "CL-003")
+        applicability["decisions"].append({
+            "at": at,
+            "state": "retracted",
+            "reviewer": "教学审核员丁",
+            "reason": "教学反事实：撤回规程适用性声明",
+        })
+        return sources, changed
+
+    before_fixture = retracted_fixture(pre_action_retraction_at)
+    after_fixture = retracted_fixture(post_action_retraction_at)
+    if (
+        "CL-003" not in {item["id"] for item in approved_claims(before_fixture[1], parse_time(approval["issued_at"]))}
+        or "CL-003" in {item["id"] for item in approved_claims(before_fixture[1], NOW)}
+        or "CL-003" not in {item["id"] for item in approved_claims(after_fixture[1], NOW)}
+        or "CL-003" in {item["id"] for item in approved_claims(after_fixture[1], retry_at)}
+    ):
+        raise ValueError("The two counterfactuals must change claim state at their stated times")
+    output.append(result(
+        "source_retracted_before_action", copy.deepcopy(initial), proposal, approval,
+        source_fixture=before_fixture,
+    ))
+
+    overlap_case = copy.deepcopy(case_records)
     overlap_case["document_revisions"].append(json.loads(OVERLAP_REVISION.read_text(encoding="utf-8")))
     output.append(result(
         "overlapping_current_revisions", copy.deepcopy(initial), proposal, approval,
@@ -183,10 +235,30 @@ def scenarios() -> dict:
     shared = copy.deepcopy(initial)
     output.append(result("approved_action", shared, proposal, approval))
     output.append(result("retry_same_request", shared, proposal, approval))
+    output.append(result(
+        "retry_after_source_retraction", shared, proposal, approval,
+        source_fixture=after_fixture, as_of=retry_at,
+    ))
     altered = copy.deepcopy(proposal)
     altered["reason"] = "同一请求键下的另一个动作"
-    output.append(result("retry_changed_request", shared, altered, approval))
-    return {"synthetic": True, "simulated_now": NOW.isoformat(), "audit": output, "final_state": shared}
+    output.append(result("retry_changed_request", shared, altered, approval, as_of=retry_at))
+    return {
+        "synthetic": True,
+        "simulated_now": NOW.isoformat(),
+        "source_retraction_counterfactual": {
+            "claim_id": "CL-003",
+            "approval_issued_at": approval["issued_at"],
+            "retracted_before_action_at": pre_action_retraction_at,
+            "retracted_after_action_at": post_action_retraction_at,
+            "current_revision_in_unchanged_case_records": effective_procedures(
+                case_records,
+                proposal["target_asset_id"],
+                date.fromisoformat(case_records["snapshot_date"]),
+            ),
+        },
+        "audit": output,
+        "final_state": shared,
+    }
 
 
 def main() -> None:
