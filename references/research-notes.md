@@ -57,6 +57,9 @@
 | S49 | [ALCE, Enabling Large Language Models to Generate Text with Citations](https://aclanthology.org/2023.emnlp-main.398/) | 将回答正确性与引用质量作为不同评估维度 | 论文任务与语料不是本书案例；第 10 章仅做原创引用指针检查，没有复现 ALCE 或生成结果 |
 | S50 | [Correctness is not Faithfulness in RAG Attributions](https://arxiv.org/abs/2412.18004) | 区分引用内容能否支持声明与模型是否真正依赖该内容 | 本书没有运行生成模型或因果归因实验，不采用该研究的效果比例作为本书结论 |
 | S51 | [ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems](https://aclanthology.org/2024.naacl-long.20/) | 对照上下文相关、答案忠于上下文、答案相关三种评估问题，以及人工标注校正的重要性 | 本书未运行 ARES；六个引用样例的人工判断没有独立标注者复核 |
+| S52 | [Jena 推理支持](https://jena.apache.org/documentation/inference/) 与 [Jena SHACL](https://jena.apache.org/documentation/shacl/) | 2026-09-23 核对推理器需要选择和配置、Fuseki 的 SHACL 端点需显式配置 | 不能从部署 Fuseki/TDB2 推出本书 `owlrl` 与 `pyshacl` 的结果自动复现；写入是否受校验阻挡须查实际管线 |
+| S53 | [OpenSPG 中文 README](https://github.com/OpenSPG/openspg/blob/master/README_cn.md) | 2026-09-23 核对其属性图语义增强定位，以及 Schema、构建与规则推理组件的项目说明 | README 是项目声明；未运行该框架，不能宣称 OWL-RL、SHACL、撤回或权限契约已经等价实现 |
+| S54 | [Fuseki Main 数据访问控制](https://jena.apache.org/documentation/fuseki2/fuseki-data-access-control) | 2026-09-23 核对服务器、数据集、端点和图级 ACL 的官方说明；文档限定图级控制目前只适用于只读数据集 | 不从图端点权限推断文档库的访问权；真实用户、更新接口和来源可见性仍需端到端测试 |
 
 ## 中文实践讨论
 
@@ -76,6 +79,7 @@
 | C12 | [知乎：企业本体大模型——什么是本体推理](https://zhuanlan.zhihu.com/p/2050618010667325350) | 文章把检索、工具调用、候选核查和动态路径规划放在一个“推理强度”叙事里；促使第 2、10 章明确区分机制 | 已读到原文；其案例、专用模型必要性及优越性属于作者主张，未见可供本书复核的同条件对照，不作为实测结论 |
 | C13 | [知乎：Zilliz 的 RAG 引用评估讨论](https://zhuanlan.zhihu.com/p/2052398287517438329) | 以引用 ID、文本版本和声明支持三个层次组织第 10 章的原创反例 | 已读到原文；其中的工程建议不是本书已实现的语义校验，技术判断再以 S49—S51 与本地实验核对 |
 | C14 | 微信公众号“本体/GraphRAG/引用评测”定向检索；[腾讯云开发者社区所载公众号文章](https://developer.cloud.tencent.com/article/2394236) | 继续找中文项目中可复核的来源与版本失效案例 | 找到标注“分享自微信公众号”的转载页，但未核到可稳定打开的原始公众号全文和独立实验；不以转载摘要作技术结论 |
+| C15 | [知乎：本体论与语义层的渐进建设讨论](https://zhuanlan.zhihu.com/p/2036086756450227587)；微信公众号“TextQL：本体 vs 语义层”定向检索 | 提醒第 12 章先问业务目标和验证周期，再缩小技术候选集 | 知乎文章是作者观点；公众号原页本轮打开失败，仅见转载摘要，均不作为产品性能或准确率证据 |
 
 ## 本阶段的可核查判断
 
