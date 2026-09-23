@@ -76,6 +76,7 @@
 | S68 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)与[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) | 2026-09-23 复核：前者为候选推荐快照，明确三元组项和 `rdf:reifies` 可描述未断言命题；后者 2026-09-14 仍是工作草案 | 第 9 章仅解释与 RDF 1.1 重述的关系，没有运行 1.2 语法；未来迁移需实测解析、查询与旧数据 |
 | S69 | [Palantir Object Permissioning Overview](https://www.palantir.com/docs/foundry/object-permissioning/overview) | 对照产品文档中本体模式资源与实际对象、链接的权限层次 | 它是产品机制，不等于 W3C RDF/OWL 自带权限；本书没有接入或验收产品 |
 | S70 | [W3C rdf-concepts GitHub 仓库](https://github.com/w3c/rdf-concepts) | 查阅 RDF 1.2 草案维护与公开议题的来源，提醒标准细节仍在讨论 | GitHub 讨论是修订线索；技术断言以 S68 的最新已发布规范文本为准 |
+| S71 | [Microsoft GraphRAG：Bring Your Own Graph](https://github.com/microsoft/graphrag/blob/main/docs/index/byog.md) 与 [Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 2026-09-23 核查现有图接入所需的实体、关系、可选文本单元、社区报告工作流，以及 Local／DRIFT／Basic 查询所需的文本单元和嵌入 | 第 10 章的 RDF/OWL 到索引表映射只是本书设计草案；未生成 Parquet、运行 GraphRAG 或验证权限、撤回及效果，`main` 文档发布前需复核 |
 
 ## 中文实践讨论
 
@@ -103,6 +104,7 @@
 | C20 | 知乎、微信公众号“PROV-O／来源溯源／本体复用”定向检索 | 寻找中文实践中将候选、审核和当前发布事实混为一谈的反例 | 本轮未取得可稳定核验、且细节足以支持该投影设计的原文；术语方向和重述语义改以 S63—S65 的原始资料核对 |
 | C21 | [知乎：企业级语义层构建指南](https://zhuanlan.zhihu.com/p/2043707208085590467)与[本体论 vs 语义层](https://zhuanlan.zhihu.com/p/2043381232004814555) | 中文产业讨论提醒第 12 章把指标口径统一与对象、关系、动作的目标拆开，而非只按“语义层”一词选产品 | 两文均由相关厂商账号发布，包含产品主张；只作为选题与提问线索，不采用“更快、效果更好”等未经本书实测的比较结论 |
 | C22 | 微信公众号“企业本体／命名图权限／语义层架构”定向检索 | 寻找可核对的中文工程实践和权限反例 | 截至 2026-09-23 未取得稳定可打开、细节足以支撑本章实现断言的原文；命名图与访问控制结论回到 S66—S67 核对 |
+| C23 | [知乎：知识库分层编排与 GraphRAG 讨论](https://zhuanlan.zhihu.com/p/2050613582593779556)；微信公众号“BYOG／GraphRAG／本体”定向检索 | 该文把 GraphRAG 的图与社区摘要作为检索组织方式讨论，促使第 10 章追问“有本体图”到“可用检索索引”之间还缺哪些输入 | 知乎文章是作者的架构观点，不能证明某系统性能或导入兼容性；本轮公众号定向搜索无结果，具体接入条件只依 S71 官方文档 |
 
 ## 本阶段的可核查判断
 
