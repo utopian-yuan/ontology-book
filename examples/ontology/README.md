@@ -49,7 +49,7 @@ SHACL scenarios: 4/4
 - [import_demo/](import_demo/) 与 [verify_imports.py](import_demo/verify_imports.py)：独立的三份原创教学本体，以 `owl:imports` 声明两级依赖；脚本通过固定本地目录取得版本 IRI 对应文档，验证传递闭包、缺失依赖报错和闭包推理。
 - [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍。第 9 章[来源图](../ingest/provenance.ttl)直接引用部分 PROV-O 术语 IRI；这里的主案例领域本体没有导入或映射外部公理。
 - [build_graph.py](build_graph.py) 与 [data.ttl](data.ttl)：把 JSON 映射为 RDF 个体数据；生成图有 64 条显式三元组。映射反映本书的建模选择。
-- [queries/](queries/)：五条 SPARQL 查询，与 CQ-01 至 CQ-05 对应；[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行。
+- [queries/](queries/)：五条 SPARQL 能力问题查询，与 CQ-01 至 CQ-05 对应；另有一条[已批准修订版区间重叠审计查询](queries/overlapping-approved-revisions.rq)。[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行五题，重叠审计由 `check_revision_conflict.py` 单独运行。
 - [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 
@@ -63,6 +63,6 @@ OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 
-[修订版重叠反事实](check_revision_conflict.py)还在内存中增加一条没有独立来源的已批准 `r4`，其生效区间与 `r2` 重叠。[保存结果](revision-conflict-results.json)显示 CQ-02 同时返回两项，而当前 SHACL 形状对原始图及反事实图都通过。形状只检查已批准版本有生效起日，没有跨版本唯一性条件；应用把两项标为冲突待审核，不按排序擅选。
+[修订版重叠反事实](check_revision_conflict.py)还在内存中增加一条没有独立来源的已批准 `r4`，其生效区间与 `r2` 重叠。[保存结果](revision-conflict-results.json)显示 CQ-02 同时返回两项，而当前 SHACL 形状对原始图及反事实图都通过。单独的 SELECT 查询检出 `r2`/`r4` 区间交叠，结果与 Python 对源 JSON 的日期计算一致；相邻不重叠的 `r1`/`r2`、不同文件、不同设备和草稿三个范围对照均不报冲突。它是审计线索，尚未成为 SHACL 形状或经业务批准的“禁止并行”规则；应用把两候选标为冲突待审核，不按排序擅选。日期比较已在锁定的 RDFLib 上验证，迁往别的查询引擎需要重新测试。
 
 导入实验只解析入口文件时有 4 条显式三元组，沿 `application → extension → core` 加载后有 17 条；`EQ-17 rdf:type Asset` 在入口文件单独推理和闭包未推理时都不存在，仅在闭包经过 OWL-RL 展开后出现。移除本地目录中的 `core` 映射会得到明确错误。实验没有真实来源可信度验证、文档内容核对、权限判断、Agent 动作，也没有覆盖全部 OWL 2 或 SHACL 特性。若读者换库版本或打开推理预处理，结果可能变化；请先按上面的固定环境重现，再比较配置差异。

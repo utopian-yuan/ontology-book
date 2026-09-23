@@ -63,6 +63,19 @@
       "PROC-07@r4"
     ],
     "shacl_conforms": true,
+    "interval_overlap_pairs": [
+      {
+        "document_id": "PROC-07",
+        "asset_id": "EQ-17",
+        "first_id": "PROC-07@r2",
+        "second_id": "PROC-07@r4"
+      }
+    ],
+    "scope_controls": {
+      "different_document_overlap_pairs": [],
+      "different_asset_overlap_pairs": [],
+      "draft_overlap_pairs": []
+    },
     "answer_status": "conflict_requires_review"
   },
   "retrieval_positive_questions": 4,

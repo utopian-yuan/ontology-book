@@ -6,6 +6,7 @@
       "PROC-07@r2"
     ],
     "shacl_conforms": true,
+    "interval_overlap_pairs": [],
     "answer_policy": {
       "status": "one_candidate",
       "selected": "PROC-07@r2"
@@ -27,10 +28,24 @@
       "PROC-07@r4"
     ],
     "shacl_conforms": true,
+    "interval_overlap_pairs": [
+      {
+        "document_id": "PROC-07",
+        "asset_id": "EQ-17",
+        "first_id": "PROC-07@r2",
+        "second_id": "PROC-07@r4"
+      }
+    ],
     "answer_policy": {
       "status": "conflict_requires_review",
       "selected": null
     }
   },
+  "scope_controls": {
+    "different_document_overlap_pairs": [],
+    "different_asset_overlap_pairs": [],
+    "draft_overlap_pairs": []
+  },
+  "interval_policy": "same document and asset; approved only; [effective_from, effective_until); missing end means open in this teaching case",
   "boundary": "The added record exists only in memory and has no independently reviewed source."
 }

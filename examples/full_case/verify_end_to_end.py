@@ -130,6 +130,14 @@ def report() -> dict:
         or revision_conflict["overlap_counterfactual"]["candidates"] != ["PROC-07@r2", "PROC-07@r4"]
         or revision_conflict["baseline"]["shacl_conforms"] is not True
         or revision_conflict["overlap_counterfactual"]["shacl_conforms"] is not True
+        or revision_conflict["baseline"]["interval_overlap_pairs"] != []
+        or revision_conflict["overlap_counterfactual"]["interval_overlap_pairs"] != [{
+            "document_id": "PROC-07",
+            "asset_id": "EQ-17",
+            "first_id": "PROC-07@r2",
+            "second_id": "PROC-07@r4",
+        }]
+        or any(revision_conflict["scope_controls"].values())
         or revision_conflict["overlap_counterfactual"]["answer_policy"] != {
             "status": "conflict_requires_review",
             "selected": None,
@@ -206,6 +214,8 @@ def report() -> dict:
         "revision_overlap_counterfactual": {
             "candidates": revision_conflict["overlap_counterfactual"]["candidates"],
             "shacl_conforms": revision_conflict["overlap_counterfactual"]["shacl_conforms"],
+            "interval_overlap_pairs": revision_conflict["overlap_counterfactual"]["interval_overlap_pairs"],
+            "scope_controls": revision_conflict["scope_controls"],
             "answer_status": revision_conflict["overlap_counterfactual"]["answer_policy"]["status"],
         },
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],

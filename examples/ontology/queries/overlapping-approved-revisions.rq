@@ -1,0 +1,26 @@
+PREFIX ob: <https://example.org/ontology-book/>
+
+# 教学规则：同一文件、同一设备上，两条已批准修订版的半开区间重叠。
+# 缺 effectiveUntil 表示本样本中的开放终点；日期比较已在锁定的 RDFLib 上验证。
+SELECT ?documentId ?assetId ?firstId ?secondId WHERE {
+  ?first a ob:ProcedureRevision ;
+         ob:revisionOf ?document ;
+         ob:appliesToAsset ?asset ;
+         ob:status "approved" ;
+         ob:effectiveFrom ?firstStart ;
+         ob:recordId ?firstId .
+  ?second a ob:ProcedureRevision ;
+          ob:revisionOf ?document ;
+          ob:appliesToAsset ?asset ;
+          ob:status "approved" ;
+          ob:effectiveFrom ?secondStart ;
+          ob:recordId ?secondId .
+  ?document ob:recordId ?documentId .
+  ?asset ob:recordId ?assetId .
+  OPTIONAL { ?first ob:effectiveUntil ?firstEnd . }
+  OPTIONAL { ?second ob:effectiveUntil ?secondEnd . }
+  FILTER (STR(?firstId) < STR(?secondId))
+  FILTER (!BOUND(?firstEnd) || ?secondStart < ?firstEnd)
+  FILTER (!BOUND(?secondEnd) || ?firstStart < ?secondEnd)
+}
+ORDER BY ?documentId ?assetId ?firstId ?secondId
