@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "main_ontology_changed": false,
+  "external_prov_ontology_loaded": false,
+  "mapping_published": false,
+  "author_intended_review_is_maintenance": false,
+  "cases": {
+    "none": {
+      "mapping_axiom": "none",
+      "before_owlrl": {
+        "maintenance_is_prov_activity": false,
+        "review_is_maintenance_event": false
+      },
+      "after_owlrl": {
+        "maintenance_is_prov_activity": false,
+        "review_is_maintenance_event": false
+      }
+    },
+    "subclass": {
+      "mapping_axiom": "subclass",
+      "before_owlrl": {
+        "maintenance_is_prov_activity": false,
+        "review_is_maintenance_event": false
+      },
+      "after_owlrl": {
+        "maintenance_is_prov_activity": true,
+        "review_is_maintenance_event": false
+      }
+    },
+    "equivalent": {
+      "mapping_axiom": "equivalent",
+      "before_owlrl": {
+        "maintenance_is_prov_activity": false,
+        "review_is_maintenance_event": false
+      },
+      "after_owlrl": {
+        "maintenance_is_prov_activity": true,
+        "review_is_maintenance_event": true
+      }
+    }
+  },
+  "boundary": "Only two synthetic individuals and one optional class axiom are used. The review activity is not a maintenance event by this example's author-defined meaning; no OWL disjointness or negative type is asserted. The result shows logical direction, not whether any mapping is semantically approved for a real domain."
+}

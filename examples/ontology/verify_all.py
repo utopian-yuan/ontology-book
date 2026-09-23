@@ -78,6 +78,31 @@ def main() -> None:
         raise SystemExit("Applicability date-pairing counterexample differs")
     print("Qualified applicability: direct dates mispair; relation records select correctly")
 
+    mapping = json.loads(run(HERE / "check_mapping_strength.py", "--check"))
+    mapping_cases = mapping["cases"]
+    if (
+        mapping["main_ontology_changed"] is not False
+        or mapping["external_prov_ontology_loaded"] is not False
+        or mapping["mapping_published"] is not False
+        or mapping["author_intended_review_is_maintenance"] is not False
+        or list(mapping_cases) != ["none", "subclass", "equivalent"]
+        or any(name != case["mapping_axiom"] for name, case in mapping_cases.items())
+        or any(
+            any(case["before_owlrl"].values())
+            for case in mapping_cases.values()
+        )
+        or [
+            mapping_cases[name]["after_owlrl"]
+            for name in ("none", "subclass", "equivalent")
+        ] != [
+            {"maintenance_is_prov_activity": False, "review_is_maintenance_event": False},
+            {"maintenance_is_prov_activity": True, "review_is_maintenance_event": False},
+            {"maintenance_is_prov_activity": True, "review_is_maintenance_event": True},
+        ]
+    ):
+        raise SystemExit("Class-mapping strength counterexample differs")
+    print("Class mapping strength: subclass is one-way; equivalence also types review as maintenance")
+
     imports = json.loads(run(HERE / "import_demo" / "verify_imports.py"))
     if (
         imports["loaded_documents"] != ["application", "extension", "core"]

@@ -11,7 +11,7 @@
 | 候选 | 当前可能对应的需求 | 语义与粒度检查 | 当前决定 | 重新评估的触发条件 |
 | --- | --- | --- | --- | --- |
 | [W3C OWL-Time](https://www.w3.org/TR/owl-time/) | 表示规程有效区间、事件发生时间 | 当前只有日级日期和半开区间比较；没有复杂时间单位、区间关系或跨系统时间推理需求 | 暂不导入；保留案例的 `effectiveFrom`、`effectiveUntil` 和 `occurredOn` | 出现时区、精度、区间关系、跨系统时间互操作的明确能力问题 |
-| [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 描述文档来源、审核活动和发布声明 | `MaintenanceEvent` 是业务检修事件，不等同于审核资料的 `prov:Activity`；当前只有虚构审核员，没有真实身份认证 | 第 9 章的[来源图](../ingest/provenance.ttl)直接使用选定的实体、活动、代理人和衍生/失效词汇；不导入 PROV-O 公理，也不声明业务事件等价 | 跨系统交换来源、需要更完整的活动与代理关系，或要验证 PROV 约束 |
+| [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 描述文档来源、审核活动和发布声明 | `prov:Activity` 的正式定义比本地 `MaintenanceEvent` 更宽；第 9 章用它描述审核资料的活动，不能据此断言所有 PROV 活动都是检修；当前只有虚构审核员，没有真实身份认证 | 第 9 章的[来源图](../ingest/provenance.ttl)直接使用选定的实体、活动、代理人和衍生/失效词汇；不导入 PROV-O 公理，也不声明业务事件等价或子类关系 | 跨系统交换来源、需要更完整的活动与代理关系，或要验证 PROV 约束 |
 | [OBO Relations Ontology](https://github.com/oborel/obo-relations) | 关系词汇，如部分关系 | 项目以生物医学本体中的关系标准化为主要目的；`installedOn` 指案例中的安装记录，不可直接等同于一般 `part of` | 不导入；保持专有的 `installedOn` 语义 | 发现确切定义匹配的关系及跨领域使用者，核清相关公理 |
 | [FIBO](https://github.com/edmcouncil/fibo) | 参考大型本体的模块、元数据和治理做法 | 金融业务概念不是本案例的设备检修概念；它的工程组织比术语本身更有参考价值 | 借鉴用例追踪、模块与发布检查的方法；不导入金融术语 | 案例涉及金融业务对象且能逐项证明定义吻合 |
 
@@ -25,5 +25,7 @@
 4. **独立保留**：匹配不成立或收益不足时保持现状，注明重新评估条件。
 
 当前主案例领域本体主要采用方式 3 和 4；来源旁路图对 PROV-O 选定术语采用方式 1，但**没有导入外部本体文件，也没有把主案例类与 PROV-O 声明为等价**。五个本地 Turtle 文件是组织源码的模块；[assemble_modules.py](assemble_modules.py)检查其三元组并集与 `ontology.ttl` 相同，但没有 `owl:imports`，也不解决远端依赖、版本锁定或导入闭包问题。
+
+[映射强度实验](check_mapping_strength.py)用两个合成个体对照无映射、单向子类和双向等价：一旦写等价，原本只标为 `prov:Activity` 的审核活动也被推为 `MaintenanceEvent`。该结果在本例按作者设定属于错误归类，但没有互斥公理，所以不是 OWL 一致性冲突。单向子类只改变检修个体的广义活动类型，也**不构成真实领域映射已获批准的证据**。实验没有加载 PROV-O 本体公理，所有映射只存在于临时内存图。
 
 可参考 [FIBO 的本体编写指南](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md)对用例、能力问题、定义、元数据及模块的约束，以及 [ODK](https://github.com/INCATools/ontology-development-kit)对构建、质量检查和导入管理的工程做法。它们是方法参考；本书的实验未安装或运行 ODK/ROBOT。

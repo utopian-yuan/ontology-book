@@ -115,6 +115,9 @@
 | S107 | [RDFLib/OWL-RL 项目源码](https://github.com/RDFLib/OWL-RL/blob/master/owlrl/OWLRL.py)与[错误消息处理源码](https://github.com/RDFLib/OWL-RL/blob/master/owlrl/Closure.py) | 对照本地固定的 OWL-RL 7.6.2 安装源码：`cax-dw` 调用 `add_error`，闭包把诊断写成图中的实现特定错误节点；本地四组实验只在“错误目标＋临时互斥公理”得到一条指向 `CMP-17` 的诊断 | GitHub `master` 会变；本书的具体输出以锁定依赖和本地运行记录为准。诊断数为零不等于完成全部一致性检查，脚本退出码也不是业务验收 |
 | S108 | [W3C Organization Ontology](https://www.w3.org/TR/vocab-org/) | 2026-09-23 核对其组织关系中直接 `org:memberOf` 与可附任期等限定信息的 `org:Membership`，以及独立于任职者存在的 `org:Post` 和角色 `org:Role`；第 4 章据此校对人员、岗位、任职关系的概念区别 | 该推荐规范处理组织结构和成员关系，不定义本书的工单分配、改派事件或企业审批权限；本书未导入 ORG 词汇或运行其公理 |
 | S109 | [Guarino 与 Welty：《An Overview of OntoClean》](https://www.loa.istc.cnr.it/wp-content/uploads/2020/03/OverviewOntoClean-compresso.pdf) | 2026-09-23 核对其反刚性角色与身份标准的分析；第 4 章借“人可能不再承担某职责而身份不变”检查错误分类 | 论文的元属性分析不是“所有角色必须建独立节点”的 RDF/OWL 语法规则；本书没有对全套类层级执行 OntoClean 审计 |
+| S110 | [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/)与[RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) | 2026-09-23 核对：`owl:equivalentClass` 要求两类实例相同，相当于双向子类；`rdfs:subClassOf` 只把子类实例推为父类实例。第 8 章据此比较无映射、单向子类与等价的固定反例 | 规范给出逻辑语义，不判断 `MaintenanceEvent` 与 PROV 词汇在真实领域是否匹配；本书的结果来自独立内存图与固定 OWL-RL 实现 |
+| S111 | [W3C PROV-O：`prov:Activity`](https://www.w3.org/TR/prov-o/) | 2026-09-23 核对其正式定义：在一段时间内作用于实体或与实体一起发生的活动，可包含使用、处理、变更、生成等；第 8 章据此修正原来过窄的信息处理解释 | `prov:Activity` 不只指来源审核；物理检修也可能符合其广义定义。但此点不自动批准本地类的子类或等价映射，第 9 章只在来源旁路图直接使用少量 PROV-O IRI |
+| S112 | [PROV-to-BFO 开源映射项目](https://github.com/BFO-Mappings/PROV-to-BFO)与[Mee Foundation 的 PROV-O 对齐说明](https://github.com/MeeFoundation/tpod-ontologies) | 2026-09-23 查看项目原文：前者区分 subsumption 与 equivalence，使用独立映射文件和理由注释；后者明确选较窄的 `rdfs:subClassOf` 对齐 `prov:Agent`，而非等价声明。第 8 章将其作为映射强度的工程对照 | 两个仓库各有自己的领域和假设，`main` 内容会变；没有复制其图或公理，也不能由它们推出本书检修类应如何映射 |
 
 ## 中文实践讨论
 
@@ -163,6 +166,7 @@
 | C41 | 知乎、微信公众号“OWL／SHACL／推理／一致性／校验”定向检索 | 检查中文行业叙述是否把 OWL 互斥推理与 SHACL 输入校验混为同一质量关口，形成第 7 章的读者问题 | 本轮未取得可稳定打开且足以支持具体技术断言的切题原文；互斥规则依据 S106、库的报告方式依据 S107、四组结果依据本地实验，不用搜索摘要证明其效果 |
 | C42 | 知乎、微信公众号“本体／人员／岗位／角色／任职”及 GitHub 组织本体定向检索 | 复查“岗位”“业务角色”“工单负责人”是否常被混称，形成第 4 章的三层比较与改派练习 | 中文平台未取得可稳定核验且切题的原始建模案例；GitHub 实践仓库可作问题线索，但本章技术判断仅依据 S108—S109 与本书明确标出的合成反例，不从搜索摘要推定行业做法 |
 | C43 | 知乎、微信公众号“本体学习路线／RDF／OWL／SPARQL／SHACL”及 GitHub 开源教材定向检索 | 检查新读者会否需要从一组业务问题逐步走向形式化工具，形成独立导读的选题 | 中文平台检索未取得可稳定核验、又能证明某种路线有效的原始学习实验；导读只记录本书已写章节与已运行的合成命令，不把搜索摘要或别的教程当成教学效果证明 |
+| C44 | 知乎、微信公众号“本体等价类／子类／PROV-O 映射”及 GitHub 映射项目定向检索 | 检查中文材料是否能给第 8 章映射方向反例提供可回查的原始案例，并比较开源项目如何区分两种公理 | 本轮未取得稳定可读且直接切题的知乎或公众号原始案例；第 8 章的技术判断取自 S110—S111 的 W3C 文本和本书的固定实验，GitHub 项目只作 S112 所述实践对照，不把搜索摘要当证据 |
 
 ## 本阶段的可核查判断
 
