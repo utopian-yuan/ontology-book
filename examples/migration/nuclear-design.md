@@ -1,6 +1,6 @@
 # 核电知识工程迁移设计卡（未实施）
 
-本卡只讨论受控资料导航与变更影响的**人工审查准备**。没有真实设施数据、核设施权限、专家评审、运行实验或上线许可。不能据此给出操作步骤或安全判断。方法参考[第 15 章](../../book/15-行业迁移核电知识工程与智能办公.md)；行业背景核对 [IAEA 2006 指南](https://www.iaea.org/publications/7515/knowledge-management-for-nuclear-industry-operating-organizations)和 [IAEA 2022 指南](https://www.iaea.org/publications/14698/guide-to-knowledge-management-strategies-and-approaches-in-nuclear-energy-organizations-and-facilities)。
+本卡只讨论受控资料导航与变更影响的**人工审查准备**。没有真实设施数据、核设施权限、专家评审、运行实验或上线许可。不能据此给出操作步骤或安全判断。方法参考[第 15 章](../../book/15-行业迁移核电知识工程与智能办公.md)；行业背景核对 [IAEA 2006 知识管理指南](https://www.iaea.org/publications/7515/knowledge-management-for-nuclear-industry-operating-organizations)、[IAEA 2022 战略指南](https://www.iaea.org/publications/14698/guide-to-knowledge-management-strategies-and-approaches-in-nuclear-energy-organizations-and-facilities)及 [IAEA 2010 配置管理资料](https://www.iaea.org/publications/8438/information-technology-for-nuclear-power-plant-configuration-management)。
 
 | 项目 | 设计草案 | 需要谁确认 |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 资料范围 | 允许使用的受控文件元数据、修订记录、配置基线、审查记录 | 数据所有者、权限负责人 |
 | 身份 | 设施范围、对象、文件、修订版、适用性声明分别标识 | 领域专家和源系统负责人 |
 | 时间 | 文件生效、配置有效、记录入库、审核与撤回分别记录 | 领域专家与档案负责人 |
-| 模型复用 | 稳定身份、版本、来源、事件、审查状态模式 | 本体维护人逐一定义 |
+| 模型复用 | 稳定身份、版本、来源、事件、审查状态模式；文献词表与退役分类中的同名术语先比较定义和范围 | 本体维护人与领域专家逐一定义、审查映射 |
 | 不直接复用 | `MaintenanceWorkOrder`、`targetsAsset`、R-01 等教学词汇和策略 | 不适用，另立新模型 |
 | 输出 | 可打开的受控来源位置、条件说明、冲突和缺失；人工复核候选 | 文件责任人确认措辞 |
 | 行动边界 | 只读与提议复核；不批准文件、不改变设备或运行状态 | 授权责任人定义流程 |
@@ -20,6 +20,8 @@
 3. 原文件撤回或替代后，哪批回答和复核候选曾使用它？应可定位并标记受影响结果。
 
 反例 A：修订号较大但尚未生效。反例 B：文件提到设备名称，却不属于当前设施或配置。反例 C：用户无权看原文，不能用摘要或图关系绕过源权限。反例 D：两个来源互相冲突，不能按抽取置信度单独裁定。
+
+[IAEA 退役领域分类报告的 INIS 案例](https://www-pub.iaea.org/MTCD/Publications/PDF/TE-2029web.pdf)发现，同名或近名术语可能代表不同概念。因此还要准备反例 E：文献词表中的术语与本地设备或流程词同名，但定义、用途和适用范围不同；不能仅凭字符串相同声明本体等价，更不能推出文件适用性。该报告的退役分类仅作术语映射方法参考，不是本卡的设施模型。
 
 ## 试点前的资料与验收门槛
 

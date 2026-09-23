@@ -60,6 +60,11 @@
 | S52 | [Jena 推理支持](https://jena.apache.org/documentation/inference/) 与 [Jena SHACL](https://jena.apache.org/documentation/shacl/) | 2026-09-23 核对推理器需要选择和配置、Fuseki 的 SHACL 端点需显式配置 | 不能从部署 Fuseki/TDB2 推出本书 `owlrl` 与 `pyshacl` 的结果自动复现；写入是否受校验阻挡须查实际管线 |
 | S53 | [OpenSPG 中文 README](https://github.com/OpenSPG/openspg/blob/master/README_cn.md) | 2026-09-23 核对其属性图语义增强定位，以及 Schema、构建与规则推理组件的项目说明 | README 是项目声明；未运行该框架，不能宣称 OWL-RL、SHACL、撤回或权限契约已经等价实现 |
 | S54 | [Fuseki Main 数据访问控制](https://jena.apache.org/documentation/fuseki2/fuseki-data-access-control) | 2026-09-23 核对服务器、数据集、端点和图级 ACL 的官方说明；文档限定图级控制目前只适用于只读数据集 | 不从图端点权限推断文档库的访问权；真实用户、更新接口和来源可见性仍需端到端测试 |
+| S55 | [IAEA，Information Technology for Nuclear Power Plant Configuration Management](https://www.iaea.org/publications/8438/information-technology-for-nuclear-power-plant-configuration-management)，IAEA-TECDOC-1651（2010） | 区分组织知识管理与配置管理；核对其资料保存、检索和软件支持范围 | 第 15 章据此提出记录资料修订版与配置基线的设计问题；本书没有验证任何设施的配置或文件适用性 |
+| S56 | [IAEA，A Taxonomy for the Decommissioning of Nuclear Facilities](https://www.iaea.org/publications/15456/a-taxonomy-for-the-decommissioning-of-nuclear-facilities)，[附录案例原文](https://www-pub.iaea.org/MTCD/Publications/PDF/TE-2029web.pdf)，IAEA-TECDOC-2029（2023） | INIS 文献与退役分类的术语匹配案例明确记录了“词面相同、概念不同”和专家复核的必要性；报告也区分分类体系与按具体需要建立的本体 | 研究对象是退役知识组织，不是具体在役设施适用性或操作授权；本书只借其术语映射反例 |
+| S57 | [Microsoft Graph 权限概览](https://learn.microsoft.com/en-us/graph/permissions-overview) | 2026-09-23 再核对委托权限受用户可见范围约束，而应用权限以应用身份运行，且某些资源/API有额外范围或角色条件 | 不能把后台应用读到的数据直接展示给当前提问者；未测试任何租户，也不推断其他办公平台的权限机制 |
+| S58 | [腾讯会议：智能录制全新升级](https://meeting.tencent.com/news/lzgb20260315.html)（2026-03-16） | 官方产品说明举例：纪要时间戳可返回录制片段，启发本书把候选决定与可回看的上下文关联 | 是产品说明，未独立实测；时间戳不证明发言归属、决定确认或任务授权，功能也可能变化 |
+| S59 | [4Minitz GitHub 仓库](https://github.com/4minitz/4minitz) | 开源会议纪要工具 README 把议程、纪要、行动项和未完成事项分开列出，可作为第 15 章对象划分的工程对照 | 仅检查项目说明，未运行或审计其身份、权限、数据模型和同步行为；不作为本书迁移效果证据 |
 
 ## 中文实践讨论
 
@@ -80,6 +85,7 @@
 | C13 | [知乎：Zilliz 的 RAG 引用评估讨论](https://zhuanlan.zhihu.com/p/2052398287517438329) | 以引用 ID、文本版本和声明支持三个层次组织第 10 章的原创反例 | 已读到原文；其中的工程建议不是本书已实现的语义校验，技术判断再以 S49—S51 与本地实验核对 |
 | C14 | 微信公众号“本体/GraphRAG/引用评测”定向检索；[腾讯云开发者社区所载公众号文章](https://developer.cloud.tencent.com/article/2394236) | 继续找中文项目中可复核的来源与版本失效案例 | 找到标注“分享自微信公众号”的转载页，但未核到可稳定打开的原始公众号全文和独立实验；不以转载摘要作技术结论 |
 | C15 | [知乎：本体论与语义层的渐进建设讨论](https://zhuanlan.zhihu.com/p/2036086756450227587)；微信公众号“TextQL：本体 vs 语义层”定向检索 | 提醒第 12 章先问业务目标和验证周期，再缩小技术候选集 | 知乎文章是作者观点；公众号原页本轮打开失败，仅见转载摘要，均不作为产品性能或准确率证据 |
+| C16 | 知乎、微信公众号“核电本体术语映射／会议纪要任务确认与权限”定向检索 | 继续寻找跨语境同名异义、会议候选误写入和来源回看场景 | 本轮仍未取得可稳定核验的切题公众号原文；领域术语、权限和时间戳机制分别以 S55—S58 的原始出版物与官方说明为依据，中文作者讨论仅作选题线索 |
 
 ## 本阶段的可核查判断
 
