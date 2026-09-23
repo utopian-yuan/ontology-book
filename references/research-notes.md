@@ -104,6 +104,7 @@
 | S96 | [AWS Builders' Library：Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 2026-09-23 核对同一请求标识符的语义等价重试、迟到请求和“同键不同意图”问题；第 11 章据此更明确地区分历史回执与当前业务依据 | AWS 文章讲分布式 API 设计，不证明本书内存字典具有持久化、外部副作用去重或端到端恰好一次语义 |
 | S97 | [IAEA-TECDOC-1651 原文第 2 节](https://www-pub.iaea.org/MTCD/Publications/PDF/te_1651_web.pdf) | 2026-09-23 核对其配置管理说明分别讨论设计要求、物理设施与设施配置文件信息，以及这些要素需要相互一致；第 15 章据此拆开三类来源与声明 | 报告没有发布本书的本体类、字段或迁移验收表；三列表是作者面向只读教学试点的设计转译，尚无目标设施核验 |
 | S98 | [4Minitz 开源用户手册](https://github.com/4minitz/4minitz/blob/develop/doc/user/usermanual.md) | 2026-09-23 核对其信息项与行动项、定稿后向填写的责任人发送行动项邮件、版本历史和会议系列角色说明；第 15 章借此把“纪要定稿”也列为可能有外部影响的动作 | 仅读到项目手册，未部署或测试邮件发送、权限和失败路径；不能推断收件人接受任务，更不能把其机制套到其他办公平台 |
+| S99 | [Microsoft Agent Governance Toolkit 的动作绑定审批 ADR](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md) | 2026-09-23 再核对其 `ActionBinding` 由操作、目标、参数等构成，并要求执行点重算摘要；据此反查本书 `proposal.json`、`simulate.py` 与 `run_pipeline.py`，确认 `K03` 只用于可读片段选择，不在本书动作摘要内 | ADR 是外部项目的协议设计，不能为本书补出未实现的文本版本绑定；“片段变化不会触发本模拟器重新审批”是对本书代码字段与调用路径的判断，不是该 ADR 对所有系统的结论 |
 
 ## 中文实践讨论
 
