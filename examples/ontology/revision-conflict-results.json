@@ -47,5 +47,5 @@
     "draft_overlap_pairs": []
   },
   "interval_policy": "same document and asset; approved only; [effective_from, effective_until); missing end means open in this teaching case",
-  "boundary": "The added record exists only in memory and has no independently reviewed source."
+  "boundary": "The added revision comes from an author-written fixture and enters only the in-memory graph; it has no independently reviewed source."
 }

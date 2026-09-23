@@ -176,7 +176,23 @@ def report() -> dict:
         "marked_not_current": 1,
     }:
         raise ValueError("Citation pointer scenarios differ")
-    if len(actions["audit"]) != 9 or len(actions["final_state"]["review_tasks"]) != 1:
+    overlap_action = next(
+        (entry for entry in actions["audit"] if entry["scenario"] == "overlapping_current_revisions"),
+        None,
+    )
+    approved_action = next(
+        (entry for entry in actions["audit"] if entry["scenario"] == "approved_action"),
+        None,
+    )
+    if (
+        len(actions["audit"]) != 10
+        or len(actions["final_state"]["review_tasks"]) != 1
+        or overlap_action is None
+        or approved_action is None
+        or overlap_action["outcome"] != "ambiguous_revision"
+        or overlap_action["tasks_after"] != 0
+        or overlap_action["proposal_digest"] != approved_action["proposal_digest"]
+    ):
         raise ValueError("Action simulation differs")
     pipeline = json.loads(run("examples/full_case/run_pipeline.py", "--check"))
     if (
@@ -232,6 +248,7 @@ def report() -> dict:
         },
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
+        "overlapping_revision_action_outcome": overlap_action["outcome"],
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
         "reviewed_claim_pipeline": {
             "applicability_claim": pipeline["cq02_applicability_source"]["claim_id"],

@@ -17,6 +17,7 @@ from build_graph import build_graph
 
 HERE = Path(__file__).resolve().parent
 RECORDS = HERE.parent / "case" / "records.json"
+OVERLAP_REVISION = HERE.parent / "case" / "overlap-revision.json"
 QUERY = HERE / "queries" / "cq02.rq"
 OVERLAP_QUERY = HERE / "queries" / "overlapping-approved-revisions.rq"
 SHAPES = HERE / "shapes.ttl"
@@ -104,16 +105,7 @@ def report() -> dict:
     if records.get("synthetic") is not True:
         raise ValueError("This counterfactual requires the book's synthetic records")
     changed = copy.deepcopy(records)
-    added = {
-        "id": "PROC-07@r4",
-        "document_id": "PROC-07",
-        "title": "主泵 A 检修规程",
-        "applies_to_asset_id": "EQ-17",
-        "status": "approved",
-        "approved_at": "2026-03-03",
-        "effective_from": "2026-03-04",
-        "effective_until": None,
-    }
+    added = json.loads(OVERLAP_REVISION.read_text(encoding="utf-8"))
     changed["document_revisions"].append(added)
 
     different_document = copy.deepcopy(records)
@@ -171,7 +163,7 @@ def report() -> dict:
             "draft_overlap_pairs": checked_overlap_pairs(draft_overlap, draft_graph),
         },
         "interval_policy": "same document and asset; approved only; [effective_from, effective_until); missing end means open in this teaching case",
-        "boundary": "The added record exists only in memory and has no independently reviewed source.",
+        "boundary": "The added revision comes from an author-written fixture and enters only the in-memory graph; it has no independently reviewed source.",
     }
 
 

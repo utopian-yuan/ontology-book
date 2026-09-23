@@ -95,7 +95,8 @@
     ]
   },
   "citation_pointer_scenarios": 6,
-  "action_scenarios": 9,
+  "action_scenarios": 10,
+  "overlapping_revision_action_outcome": "ambiguous_revision",
   "simulated_review_tasks": 1,
   "reviewed_claim_pipeline": {
     "applicability_claim": "CL-003",

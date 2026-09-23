@@ -63,6 +63,16 @@
       "approval_id": "APP-001"
     },
     {
+      "scenario": "overlapping_current_revisions",
+      "outcome": "ambiguous_revision",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
+      "approval_id": "APP-001"
+    },
+    {
       "scenario": "approved_action",
       "outcome": "applied",
       "version_before": 1,

@@ -15,8 +15,11 @@ from rdflib import Literal, RDF, XSD
 
 HERE = Path(__file__).resolve().parent
 CASE = HERE.parent / "case" / "records.json"
+OVERLAP_REVISION = HERE.parent / "case" / "overlap-revision.json"
 INGEST = HERE.parent / "ingest"
 sys.path.insert(0, str(INGEST))
+sys.path.insert(0, str(HERE.parent / "case"))
+from answer_baseline import effective_procedures  # noqa: E402
 from verify_ingest import OB, approved_claims, claim_graph, parse_time, read_fixture, verify_sources  # noqa: E402
 
 NOW = parse_time("2026-03-05T10:00:00Z")
@@ -28,8 +31,7 @@ def digest(proposal: dict) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def synthetic_evidence_ok(proposal: dict) -> bool:
-    records = json.loads(CASE.read_text(encoding="utf-8"))
+def synthetic_evidence_ok(proposal: dict, records: dict) -> bool:
     if records.get("synthetic") is not True:
         return False
     target = proposal["target_asset_id"]
@@ -72,7 +74,7 @@ def synthetic_evidence_ok(proposal: dict) -> bool:
     return required.issubset(evidence)
 
 
-def apply(state: dict, proposal: dict, approval: dict | None) -> str:
+def apply(state: dict, proposal: dict, approval: dict | None, *, case_records: dict | None = None) -> str:
     """Return a reason code and mutate only the passed in synthetic state."""
     if state.get("synthetic") is not True or proposal.get("action") != ACTION:
         return "unsupported_action"
@@ -94,8 +96,16 @@ def apply(state: dict, proposal: dict, approval: dict | None) -> str:
         return "stale_state"
     if proposal["policy_version"] != state["policy_version"]:
         return "policy_mismatch"
-    if not synthetic_evidence_ok(proposal):
+    records = case_records if case_records is not None else json.loads(CASE.read_text(encoding="utf-8"))
+    if not synthetic_evidence_ok(proposal, records):
         return "insufficient_evidence"
+    # The proposal's selected revision is valid on its own, but the current
+    # answer must still be unambiguous before this particular action proceeds.
+    current_revisions = effective_procedures(
+        records, proposal["target_asset_id"], date.fromisoformat(records["snapshot_date"])
+    )
+    if current_revisions != [proposal["procedure_revision_id"]]:
+        return "ambiguous_revision"
     if approval.get("proposal_digest") != fingerprint:
         return "approval_mismatch"
     if approval["approval_id"] in state["consumed_approvals"]:
@@ -123,10 +133,12 @@ def apply(state: dict, proposal: dict, approval: dict | None) -> str:
     return "applied"
 
 
-def result(name: str, state: dict, proposal: dict, approval: dict | None) -> dict:
+def result(
+    name: str, state: dict, proposal: dict, approval: dict | None, *, case_records: dict | None = None
+) -> dict:
     before_version = state["version"]
     before_count = len(state["review_tasks"])
-    outcome = apply(state, proposal, approval)
+    outcome = apply(state, proposal, approval, case_records=case_records)
     return {
         "scenario": name,
         "outcome": outcome,
@@ -160,6 +172,13 @@ def scenarios() -> dict:
     independent("missing_evidence", proposal_change={"evidence_claim_ids": ["CL-NOT-FOUND"]})
     independent("changed_parameters", proposal_change={"reason": "参数已经改变"})
     independent("expired_approval", approval_change={"expires_at": "2026-03-05T09:00:00Z"})
+
+    overlap_case = json.loads(CASE.read_text(encoding="utf-8"))
+    overlap_case["document_revisions"].append(json.loads(OVERLAP_REVISION.read_text(encoding="utf-8")))
+    output.append(result(
+        "overlapping_current_revisions", copy.deepcopy(initial), proposal, approval,
+        case_records=overlap_case,
+    ))
 
     shared = copy.deepcopy(initial)
     output.append(result("approved_action", shared, proposal, approval))
