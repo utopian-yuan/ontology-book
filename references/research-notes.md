@@ -15,7 +15,7 @@
 | S07 | [CQ4OE GitHub benchmark](https://github.com/oeg-upm/cq4oe-benchmark) | 研究者把能力问题映射到术语和公理，并保留标注与评审记录 | 作为较新的研究线索；本书不直接沿用其指标或宣称模型效果 |
 | S08 | [W3C RDF 1.1 Concepts and Abstract Syntax](https://www.w3.org/TR/rdf-concepts/) | RDF 图、三元组和节点类型的规范定义 | RDF 图存在不等于图中每条关系都已有本体语义 |
 | S09 | [W3C OWL 2 Document Overview](https://www.w3.org/TR/owl-overview/) | OWL 2 文档组成、语义和 RDF 映射入口 | 不把某种 OWL 表示方式说成所有知识图谱的唯一实现 |
-| S10 | [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) | 开源章节、目录导航和章节实验相互对应的组织方式 | 只借鉴出版与教学组织；本书正文、图和案例重新创作，且只维护中文 |
+| S10 | [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)及其[学习建议](https://github.com/bojieli/ai-agent-book/blob/main/docs/zh-CN/LEARNING.md) | 2026-09-23 再核对开源正文、章级实验入口，以及把正文与实验分开、按读者目标给出路径的组织方式；本书据此补一份独立的中文阅读与动手指南 | 只借鉴出版与教学组织；本书的能力问题、阅读路径、命令、输出和解释自行编写，不复制其正文、图或案例，且只维护中文 |
 | S11 | [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) | `rdf:type`、`rdfs:subClassOf`、`rdfs:domain` 与 `rdfs:range` 的语义 | `domain/range` 的蕴含效果不等于表单或数据库式拒收校验 |
 | S12 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | RDF 图模式匹配；查询可有零、一或多个解，`ORDER BY` 只排序不消除候选 | 第 7 章的修订版重叠反事实是本书自造数据；查询结果的真实性还受数据、来源和推理配置影响 |
 | S13 | [OBO Relations Ontology](https://github.com/oborel/obo-relations) | 展示关系本体有明确领域、定义和维护边界 | 其关系主要服务生物医学；本书不把“部件安装于设备”直接断言为它的某个关系 |
@@ -162,6 +162,7 @@
 | C40 | 知乎、微信公众号“本体工程／大模型生成能力问题／人工审核”定向检索 | 检查中文工程叙述是否提供可复查的 CQ 起草、修订和业务确认实例 | 本轮结果多为泛化的 Agent 或产品叙事，未取得稳定可读且直接切题的原始公众号或知乎案例；第 3 章的新判断只依 S101—S102 与本书构造的反例，不借搜索摘要证明模型效果 |
 | C41 | 知乎、微信公众号“OWL／SHACL／推理／一致性／校验”定向检索 | 检查中文行业叙述是否把 OWL 互斥推理与 SHACL 输入校验混为同一质量关口，形成第 7 章的读者问题 | 本轮未取得可稳定打开且足以支持具体技术断言的切题原文；互斥规则依据 S106、库的报告方式依据 S107、四组结果依据本地实验，不用搜索摘要证明其效果 |
 | C42 | 知乎、微信公众号“本体／人员／岗位／角色／任职”及 GitHub 组织本体定向检索 | 复查“岗位”“业务角色”“工单负责人”是否常被混称，形成第 4 章的三层比较与改派练习 | 中文平台未取得可稳定核验且切题的原始建模案例；GitHub 实践仓库可作问题线索，但本章技术判断仅依据 S108—S109 与本书明确标出的合成反例，不从搜索摘要推定行业做法 |
+| C43 | 知乎、微信公众号“本体学习路线／RDF／OWL／SPARQL／SHACL”及 GitHub 开源教材定向检索 | 检查新读者会否需要从一组业务问题逐步走向形式化工具，形成独立导读的选题 | 中文平台检索未取得可稳定核验、又能证明某种路线有效的原始学习实验；导读只记录本书已写章节与已运行的合成命令，不把搜索摘要或别的教程当成教学效果证明 |
 
 ## 本阶段的可核查判断
 
