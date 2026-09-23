@@ -170,6 +170,17 @@
       "K09"
     ]
   },
+  "retrieval_visibility_counterfactual": {
+    "A_filter_after_top1": [],
+    "A_filter_before_top1": [
+      "K03"
+    ],
+    "B_unscoped_graph_answer": [
+      "PROC-07@r2"
+    ],
+    "B_authorized_graph_answer": [],
+    "real_permissions_tested": false
+  },
   "citation_pointer_scenarios": 6,
   "action_scenarios": 10,
   "overlapping_revision_action_outcome": "ambiguous_revision",

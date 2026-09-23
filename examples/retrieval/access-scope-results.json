@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "question_key": "CQ-02_effective_procedures",
+  "A": {
+    "unfiltered_text_top1": [
+      "K09"
+    ],
+    "filter_after_top1": [],
+    "filter_before_top1": [
+      "K03"
+    ],
+    "authorized_graph_answer": [
+      "PROC-07@r2"
+    ],
+    "authorized_structured_top1": [
+      "K03"
+    ]
+  },
+  "B": {
+    "visible_text_top1": [
+      "K09"
+    ],
+    "unsafe_unscoped_graph_answer_for_internal_comparison": [
+      "PROC-07@r2"
+    ],
+    "authorized_graph_answer": [],
+    "authorized_structured_top1": [],
+    "answer_status": "insufficient_visible_evidence"
+  },
+  "authentication_tested": false,
+  "source_acl_sync_tested": false,
+  "real_graph_permission_tested": false
+}

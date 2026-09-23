@@ -198,6 +198,7 @@ def report() -> dict:
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
     generation_plan = json.loads(run("examples/retrieval/generation_trial.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
+    access_scope = json.loads(run("examples/retrieval/check_access_scope.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
@@ -220,6 +221,16 @@ def report() -> dict:
         or link_errors["false_link"]["structured_top1"] != ["K09"]
     ):
         raise ValueError("Chunk-entity link counterfactual differs")
+    if (
+        access_scope["A"]["filter_after_top1"] != []
+        or access_scope["A"]["filter_before_top1"] != ["K03"]
+        or access_scope["A"]["authorized_structured_top1"] != ["K03"]
+        or access_scope["B"]["unsafe_unscoped_graph_answer_for_internal_comparison"] != ["PROC-07@r2"]
+        or access_scope["B"]["authorized_graph_answer"] != []
+        or access_scope["B"]["authorized_structured_top1"] != []
+        or any(access_scope[key] for key in ("authentication_tested", "source_acl_sync_tested", "real_graph_permission_tested"))
+    ):
+        raise ValueError("Teaching visibility-scope comparison differs")
     if citations["counts"] != {
         "valid_pointer_only": 3,
         "missing_id": 1,
@@ -316,6 +327,13 @@ def report() -> dict:
             "baseline_structured_top1": link_errors["baseline"]["structured_top1"],
             "missing_link_top1": link_errors["missing_link"]["structured_top1"],
             "false_link_top1": link_errors["false_link"]["structured_top1"],
+        },
+        "retrieval_visibility_counterfactual": {
+            "A_filter_after_top1": access_scope["A"]["filter_after_top1"],
+            "A_filter_before_top1": access_scope["A"]["filter_before_top1"],
+            "B_unscoped_graph_answer": access_scope["B"]["unsafe_unscoped_graph_answer_for_internal_comparison"],
+            "B_authorized_graph_answer": access_scope["B"]["authorized_graph_answer"],
+            "real_permissions_tested": False,
         },
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),

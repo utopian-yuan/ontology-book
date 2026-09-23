@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "fixed_snapshot": "2026-03-05",
+  "question_key": "CQ-02_effective_procedures",
+  "note": "教学用的两份预置可见范围，不来自身份系统或真实文档 ACL。A 可查看 K03 与当前规程查询结果，却不可查看 K09；B 可查看 K09，却不可查看 K03 或当前规程查询结果。",
+  "profiles": {
+    "A": {
+      "visible_chunk_ids": ["K01", "K02", "K03", "K04", "K05", "K06", "K07", "K08"],
+      "current_fact_query_allowed": true
+    },
+    "B": {
+      "visible_chunk_ids": ["K01", "K09"],
+      "current_fact_query_allowed": false
+    }
+  }
+}
