@@ -194,6 +194,12 @@ def report() -> dict:
             {"graph": "graph/accepted-early", "asset": "EQ-18"},
         ]
         or dataset_scope["old_business_triple_in_provenance"] is not False
+        or dataset_scope["validation_scopes"] != {
+            "empty_default": {"conforms": True, "focus_nodes": [], "violation_count": 0},
+            "accepted_current": {"conforms": True, "focus_nodes": ["WO-04"], "violation_count": 0},
+            "all_named_union": {"conforms": False, "focus_nodes": ["WO-04"], "violation_count": 1},
+        }
+        or dataset_scope["shacl_server_tested"] is not False
         or dataset_scope["permissions_tested"] is not False
     ):
         raise ValueError("Named-graph query scope differs from the reviewed snapshots")
@@ -414,6 +420,8 @@ def report() -> dict:
             "default_targets": dataset_scope["default_targets"],
             "current_targets": dataset_scope["current_targets"],
             "all_graph_matches": dataset_scope["all_graph_matches"],
+            "validation_scopes": dataset_scope["validation_scopes"],
+            "shacl_server_tested": dataset_scope["shacl_server_tested"],
             "permissions_tested": dataset_scope["permissions_tested"],
         },
         "validation_gate": {

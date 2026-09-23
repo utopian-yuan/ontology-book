@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+from pyshacl import validate
 from rdflib import Dataset, Graph, Namespace, RDF, URIRef
 
 
@@ -18,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 INGEST = ROOT / "examples" / "ingest"
 OUTPUT = HERE / "dataset-scope-results.json"
+SHAPES = HERE / "validation-scope-shapes.ttl"
 OB = Namespace("https://example.org/ontology-book/")
+SH = Namespace("http://www.w3.org/ns/shacl#")
 EARLY = URIRef("https://example.org/ontology-book/graph/accepted-early")
 CURRENT = URIRef("https://example.org/ontology-book/graph/accepted-current")
 PROVENANCE = URIRef("https://example.org/ontology-book/graph/provenance")
@@ -70,6 +73,23 @@ def build_dataset() -> Dataset:
     return dataset
 
 
+def validation_scope(graph: Graph, shapes: Graph) -> dict:
+    conforms, report, _ = validate(
+        graph,
+        shacl_graph=shapes,
+        inference="none",
+        advanced=False,
+        abort_on_first=False,
+    )
+    focus_nodes = sorted({local_id(subject) for subject in graph.subjects(OB.targetsAsset, None)})
+    results = list(report.subjects(RDF.type, SH.ValidationResult))
+    return {
+        "conforms": bool(conforms),
+        "focus_nodes": focus_nodes,
+        "violation_count": len(results),
+    }
+
+
 def report() -> dict:
     dataset = build_dataset()
     current_query = f"""
@@ -117,6 +137,23 @@ def report() -> dict:
     if (OB["WO-04"], OB.targetsAsset, OB["EQ-18"]) in dataset.graph(CURRENT):
         raise AssertionError("The old target leaked into the current graph")
 
+    shapes = Graph().parse(SHAPES, format="turtle")
+    union_graph = Graph()
+    for named_graph in (dataset.graph(EARLY), dataset.graph(CURRENT), dataset.graph(PROVENANCE)):
+        union_graph += named_graph
+    validation_scopes = {
+        "empty_default": validation_scope(dataset.default_graph, shapes),
+        "accepted_current": validation_scope(dataset.graph(CURRENT), shapes),
+        "all_named_union": validation_scope(union_graph, shapes),
+    }
+    expected_validation_scopes = {
+        "empty_default": {"conforms": True, "focus_nodes": [], "violation_count": 0},
+        "accepted_current": {"conforms": True, "focus_nodes": ["WO-04"], "violation_count": 0},
+        "all_named_union": {"conforms": False, "focus_nodes": ["WO-04"], "violation_count": 1},
+    }
+    if validation_scopes != expected_validation_scopes:
+        raise AssertionError("SHACL graph-scope results differ from the expected case")
+
     return {
         "synthetic": True,
         "named_graphs": [local_id(CURRENT), local_id(EARLY), local_id(PROVENANCE)],
@@ -125,6 +162,8 @@ def report() -> dict:
         "all_graph_matches": all_matches,
         "old_candidate_described_in_provenance": True,
         "old_business_triple_in_provenance": False,
+        "validation_scopes": validation_scopes,
+        "shacl_server_tested": False,
         "permissions_tested": False,
     }
 
