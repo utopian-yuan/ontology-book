@@ -40,7 +40,7 @@
 - [全书贯穿案例总入口](examples/full_case/README.md)：本地链接与示例脚本的总复核，以及一条有来源排除反例的局部贯通流水线。
 - [核电知识工程迁移卡](examples/migration/nuclear-design.md)与[智能办公迁移卡](examples/migration/office-design.md)：只描述可复核的试点前提。
 - [资料核查记录](references/research-notes.md)：列出本阶段查阅的规范、项目及中文讨论，并标明证据边界。
-- [开源发布前核查记录](references/publication-readiness.md)：列出本地路径、历史和站点检查结果，以及尚待决定的署名与许可范围。
+- [开源发布前核查记录](references/publication-readiness.md)与[许可范围及素材权利核查方案](references/license-scope-proposal.md)：列出本地路径、历史和站点检查结果，以及拟议的双许可边界与尚待确认的权利事实。
 
 在 Python 3.12 环境中运行全书合成实验：
 
