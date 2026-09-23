@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -17,6 +18,20 @@ OUT = ROOT / "site"
 FILTER = ROOT / "scripts" / "rewrite_links.lua"
 BOOK = ROOT / "book"
 BOOK_TITLE = "本体驱动智能"
+
+
+def tracked_files() -> list[Path]:
+    """Build only from versioned files, never from local drafts or run output."""
+    raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
+    paths = []
+    for item in raw.split(b"\0"):
+        if not item:
+            continue
+        path = ROOT / os.fsdecode(item)
+        if path.is_symlink() or not path.resolve().is_relative_to(ROOT) or not path.is_file():
+            raise ValueError(f"Tracked site input needs review: {path.relative_to(ROOT)}")
+        paths.append(path)
+    return paths
 
 
 class Links(HTMLParser):
@@ -131,18 +146,26 @@ def validate_links(html_files: list[Path]) -> None:
 def main() -> None:
     if shutil.which("pandoc") is None:
         raise SystemExit("pandoc is required to build the reading site")
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_publication_files.py")],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    tracked = tracked_files()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    chapters = sorted(BOOK.glob("[0-9][0-9]-*.md"))
+    chapters = sorted(path for path in tracked if path.parent == BOOK and re.fullmatch(r"[0-9]{2}-.*\.md", path.name))
     if len(chapters) != 15:
         raise ValueError("Expected exactly 15 chapter Markdown files")
     sources = [ROOT / "README.md", ROOT / "BOOK_PLAN.md", ROOT / "CONTRIBUTING.md"]
-    sources += sorted(BOOK.glob("*.md"))
-    sources += sorted((ROOT / "references").glob("*.md"))
-    sources += sorted((ROOT / "examples").rglob("*.md"))
+    if any(source not in tracked for source in sources):
+        raise ValueError("A required site source is not tracked")
+    sources += sorted(path for path in tracked if path.suffix == ".md" and path.parent == BOOK)
+    sources += sorted(path for path in tracked if path.suffix == ".md" and path.parent == ROOT / "references")
+    sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(ROOT / "examples"))
     html_files = []
     for source in sources:
         relative = source.relative_to(ROOT)
@@ -152,13 +175,8 @@ def main() -> None:
     shutil.copy2(OUT / "README.html", OUT / "index.html")
     html_files.append(OUT / "index.html")
     shutil.copy2(ROOT / "requirements-ontology.txt", OUT / "requirements-ontology.txt")
-    for path in (ROOT / "examples").rglob("*"):
-        if (
-            path.is_file()
-            and not path.is_symlink()
-            and path.resolve().is_relative_to(ROOT)
-            and path.suffix in {".py", ".json", ".ttl", ".rq", ".csv", ".txt"}
-        ):
+    for path in tracked:
+        if path.is_relative_to(ROOT / "examples") and path.suffix in {".py", ".json", ".ttl", ".rq", ".csv", ".txt"}:
             destination = OUT / path.relative_to(ROOT)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, destination)

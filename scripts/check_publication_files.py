@@ -14,6 +14,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE_SUFFIXES = {".doc", ".docm", ".docx", ".dotm", ".dotx", ".key", ".p12", ".pem", ".pfx"}
 GENERATED_PARTS = {".venv", "__pycache__", "dist", "site"}
+LOCAL_RUN_PREFIX = ("examples", "retrieval", "runs")
 
 
 def rejection_reason(relative_path: str) -> str | None:
@@ -24,6 +25,8 @@ def rejection_reason(relative_path: str) -> str | None:
         return "environment file"
     if any(part in GENERATED_PARTS for part in path.parts):
         return "generated or local environment directory"
+    if path.parts[:3] == LOCAL_RUN_PREFIX:
+        return "local experiment output"
     if (ROOT / path).is_symlink():
         return "symlink needs explicit publication review"
     return None
