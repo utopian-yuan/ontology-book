@@ -21,7 +21,7 @@ python3.12 -m venv .venv
 | 第 3—8 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；主案例模块 109 条；RDF 64 条；SPARQL 5/5；主案例蕴含 2/2；原创本体离线导入 3 份且缺件时报错；SHACL 4/4 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
 | 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py` | 早期 `CL-001`；当前九条合成声明 `CL-002`、`CL-003`、`CL-005`—`CL-011`；SQLite 两行映射、当前目标 `EQ-17` |
-| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；六个引用样例中三条仅指针有效 |
+| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check`、`.venv/bin/python examples/retrieval/check_link_errors.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；漏标后空结果、错标后选 `K09`；六个引用样例中三条仅指针有效 |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 九个场景，一张待人工复核任务 |
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
 | 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03`，八条声明支撑内存任务提案；排除状态或事件类型会使对应答案消失 |

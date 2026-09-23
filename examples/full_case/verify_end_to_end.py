@@ -105,12 +105,20 @@ def report() -> dict:
     ):
         raise ValueError("SQLite snapshot mapping differs")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
+    link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
+    if (
+        link_errors["graph_answer_unchanged"] != ["PROC-07@r2"]
+        or link_errors["baseline"]["structured_top1"] != ["K03"]
+        or link_errors["missing_link"]["structured_top1"] != []
+        or link_errors["false_link"]["structured_top1"] != ["K09"]
+    ):
+        raise ValueError("Chunk-entity link counterfactual differs")
     if citations["counts"] != {
         "valid_pointer_only": 3,
         "missing_id": 1,
@@ -149,6 +157,11 @@ def report() -> dict:
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
+        "retrieval_link_counterfactual": {
+            "baseline_structured_top1": link_errors["baseline"]["structured_top1"],
+            "missing_link_top1": link_errors["missing_link"]["structured_top1"],
+            "false_link_top1": link_errors["false_link"]["structured_top1"],
+        },
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),

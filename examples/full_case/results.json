@@ -32,6 +32,15 @@
   "retrieval_positive_questions": 4,
   "retrieval_text_hits": 3,
   "retrieval_structured_hits": 4,
+  "retrieval_link_counterfactual": {
+    "baseline_structured_top1": [
+      "K03"
+    ],
+    "missing_link_top1": [],
+    "false_link_top1": [
+      "K09"
+    ]
+  },
   "citation_pointer_scenarios": 6,
   "action_scenarios": 9,
   "simulated_review_tasks": 1,

@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "question_key": "CQ-02_effective_procedures",
+  "graph_answer_unchanged": [
+    "PROC-07@r2"
+  ],
+  "gold_evidence_ids": [
+    "K03"
+  ],
+  "baseline": {
+    "text_top1": [
+      "K09"
+    ],
+    "structured_top1": [
+      "K03"
+    ]
+  },
+  "missing_link": {
+    "changed_chunk": "K03",
+    "annotation_changed_from": "PROC-07@r2",
+    "annotation_changed_to": "PROC-07@r3",
+    "structured_top1": []
+  },
+  "false_link": {
+    "changed_chunk": "K09",
+    "annotation_changed_from": "PROC-07@r3",
+    "annotation_changed_to": "PROC-07@r2",
+    "structured_top1": [
+      "K09"
+    ]
+  },
+  "scope": "Only copied entity_ids change; original text, RDF graph and saved corpus stay unchanged. Gold evidence is author-labeled, not automatically judged."
+}
