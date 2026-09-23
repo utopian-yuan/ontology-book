@@ -76,6 +76,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 - [check_mapping_strength.py](check_mapping_strength.py) 与[保存结果](mapping-strength-results.json)：仅在独立内存图中比较无映射、`MaintenanceEvent rdfs:subClassOf prov:Activity` 和 `owl:equivalentClass`；等价类额外把本例的审核活动推为检修事件。没有导入 PROV-O 公理，也没有把映射写入主本体。
 - [check_skos_boundary.py](check_skos_boundary.py) 与[保存结果](skos-boundary-results.json)：以两级原创主题词链和两条资源标引演示 `dct:subject/skos:broader+` 查询扩展，再对照独立 OWL 子类公理的类型蕴含；使用 SKOS、DCMI 的 IRI，但没有加载外部词汇公理或改变主案例。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
+- [check_functional_vs_max_count.py](check_functional_vs_max_count.py) 与[保存结果](functional-vs-maxcount-results.json)：仅在内存图里给 `WO-04` 加第二个目标、临时函数属性和相异声明；对照未展开图上的 `sh:maxCount` 违规、OWL-RL 的 `sameAs` 蕴含及实现特定冲突诊断。主本体不变，不证明两个教学 ID 的现实身份。
 - [check_shacl_subclass.py](check_shacl_subclass.py) 与[保存结果](shacl-subclass-results.json)：在不做预推理、也不传额外本体图时，分别把子类边放在数据图、形状图或两者都不放，检查 `sh:class` 与 `sh:targetClass` 的结果；主案例文件不被改写。
 - [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。
 - [check_disjointness_contrast.py](check_disjointness_contrast.py) 与[保存结果](disjointness-contrast-results.json)：在内存图中比较正确／错误目标、加入／不加入临时 `Component owl:disjointWith Equipment` 的四种组合。锁定的 OWL-RL 库只在“错误目标＋互斥公理”时生成一条指向 `CMP-17` 的错误诊断；主本体不含这条待领域确认的公理。

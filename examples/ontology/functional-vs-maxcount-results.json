@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "main_ontology_changed": false,
+  "shacl_inference": "none",
+  "cases": {
+    "one_target": {
+      "asserted_targets": [
+        "EQ-17"
+      ],
+      "temporary_functional_axiom": false,
+      "temporary_differentFrom_axiom": false,
+      "shacl_unexpanded": {
+        "conforms": true,
+        "WO-04_maxCount_violations": 0
+      },
+      "owlrl": {
+        "EQ-17_sameAs_EQ-18_inferred": false,
+        "sameAs_differentFrom_diagnostic": false
+      }
+    },
+    "two_targets_no_functional": {
+      "asserted_targets": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "temporary_functional_axiom": false,
+      "temporary_differentFrom_axiom": false,
+      "shacl_unexpanded": {
+        "conforms": false,
+        "WO-04_maxCount_violations": 1
+      },
+      "owlrl": {
+        "EQ-17_sameAs_EQ-18_inferred": false,
+        "sameAs_differentFrom_diagnostic": false
+      }
+    },
+    "two_targets_functional": {
+      "asserted_targets": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "temporary_functional_axiom": true,
+      "temporary_differentFrom_axiom": false,
+      "shacl_unexpanded": {
+        "conforms": false,
+        "WO-04_maxCount_violations": 1
+      },
+      "owlrl": {
+        "EQ-17_sameAs_EQ-18_inferred": true,
+        "sameAs_differentFrom_diagnostic": false
+      }
+    },
+    "two_targets_functional_different": {
+      "asserted_targets": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "temporary_functional_axiom": true,
+      "temporary_differentFrom_axiom": true,
+      "shacl_unexpanded": {
+        "conforms": false,
+        "WO-04_maxCount_violations": 1
+      },
+      "owlrl": {
+        "EQ-17_sameAs_EQ-18_inferred": true,
+        "sameAs_differentFrom_diagnostic": true
+      }
+    }
+  },
+  "boundary": "OWL-RL equality and its error nodes are version-specific local observations. SHACL checks the unexpanded input graph. The temporary functional and differentFrom axioms are teaching hypotheses, not approved facts or a production write gate."
+}

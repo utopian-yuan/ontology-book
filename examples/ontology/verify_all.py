@@ -183,6 +183,25 @@ def main() -> None:
         raise SystemExit("SHACL scenario outcomes differ from expected")
     print("SHACL scenarios: 4/4")
 
+    functional = json.loads(run(HERE / "check_functional_vs_max_count.py", "--check"))
+    functional_cases = functional["cases"]
+    if (
+        functional["main_ontology_changed"] is not False
+        or functional["shacl_inference"] != "none"
+        or list(functional_cases) != [
+            "one_target", "two_targets_no_functional",
+            "two_targets_functional", "two_targets_functional_different",
+        ]
+        or [item["shacl_unexpanded"]["WO-04_maxCount_violations"] for item in functional_cases.values()]
+        != [0, 1, 1, 1]
+        or [item["owlrl"]["EQ-17_sameAs_EQ-18_inferred"] for item in functional_cases.values()]
+        != [False, False, True, True]
+        or [item["owlrl"]["sameAs_differentFrom_diagnostic"] for item in functional_cases.values()]
+        != [False, False, False, True]
+    ):
+        raise SystemExit("OWL functionality / SHACL maxCount contrast differs")
+    print("Functional-property contrast: OWL entails sameAs; raw SHACL flags two values")
+
     subclass = json.loads(run(HERE / "check_shacl_subclass.py", "--check"))
     if (
         subclass["inference"] != "none"

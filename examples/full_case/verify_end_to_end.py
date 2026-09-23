@@ -134,6 +134,7 @@ def report() -> dict:
         "Local OWL import closure: 3 documents; missing import rejected",
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",
+        "Functional-property contrast: OWL entails sameAs; raw SHACL flags two values",
         "SHACL subclass paths: data-graph edges apply without pre-inference",
         "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
         "Disjointness contrast: only wrong target plus temporary axiom reports a conflict",

@@ -45,6 +45,8 @@
 
 练习八的[四组保存结果](../examples/ontology/negative-assertion-results.json)依次对应：主图缺少正向关系而仍未知；`CL-004` 是来源不足而被拒绝的候选，不是正向事实，也不是显式否定；假设图新增 `owl:NegativePropertyAssertion` 才明确否定 `r2` 对 `EQ-18` 的**这一对**适用关系；同一对再加入正向关系，在 [OWL 2 Direct Semantics](https://www.w3.org/TR/owl2-direct-semantics/#Assertions) 下不能同时满足。另一版的正向关系不等于 `r2` 的正向关系，反例另用 `owl:differentFrom` 明示两版互异；只凭不同 IRI 不能作此保证。脚本仅核对 RDF 结构，不调用一致性推理器，也没有审核任何一条假设事实。若要发布实际“不适用”，还需约定时间范围、来源和撤回机制。
 
+练习九的[四组结果](../examples/ontology/functional-vs-maxcount-results.json)说明：原输入只有 `EQ-17` 时，当前形状通过；再给 `WO-04` 加 `EQ-18`，未展开图中的两个 RDF 值节点触发 `sh:maxCount 1`。临时把 `targetsAsset` 设为 `owl:FunctionalProperty` 后，OWL-RL 按函数属性规则推出两个 IRI `owl:sameAs`，并不会替输入服务拒收第二条关系；再临时声明两者 `owl:differentFrom` 才出现实现特定的同一与相异冲突诊断。相异声明是教学假设，无法证明现实资产台账已核对两台设备。若业务规则是“一张工单至多填一个目标”，应在明确的原始数据范围上运行数量校验并设置发布门禁，不能把 OWL 的同一性蕴含当作录入控制。
+
 ### 第 8 章
 
 以下答案与正文中的八道练习一一对应；涉及改文件的题目均应在副本中操作，完成后恢复。
