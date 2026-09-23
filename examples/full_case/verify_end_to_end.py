@@ -80,6 +80,30 @@ def check_book_files() -> dict:
 
 def report() -> dict:
     book = check_book_files()
+    temporal_baseline = json.loads(run("examples/case/temporal_baseline.py"))
+    if temporal_baseline != {
+        "2026-02-28": ["PROC-07@r1"],
+        "2026-03-01": ["PROC-07@r2"],
+        "2026-03-05": ["PROC-07@r2"],
+    }:
+        raise ValueError("The effective-time boundary-day exercise differs")
+    two_time = json.loads(run("examples/case/bitemporal_revisions.py", "--check"))
+    expected_two_time = [
+        ("2026-03-05", "2026-03-05", ["PROC-07@r2"]),
+        ("2026-03-05", "2026-03-06", []),
+        ("2026-03-02", "2026-03-06", ["PROC-07@r2"]),
+        ("2026-03-03", "2026-03-06", []),
+        ("2026-03-05", "2026-02-28", []),
+    ]
+    if (
+        two_time["recorded_versions"] != 2
+        or two_time["main_snapshot_date"] != "2026-03-05"
+        or [
+            (item["business_on"], item["known_on"], item["applicable_revisions"])
+            for item in two_time["answers"]
+        ] != expected_two_time
+    ):
+        raise ValueError("The two-time correction exercise differs")
     ontology = run("examples/ontology/verify_all.py")
     required = (
         "JSON baseline: 5/5",
@@ -215,6 +239,11 @@ def report() -> dict:
     return {
         "synthetic": True,
         "book": book,
+        "effective_time_boundary_days": temporal_baseline,
+        "two_time_counterfactual": {
+            "recorded_versions": two_time["recorded_versions"],
+            "answers": two_time["answers"],
+        },
         "ontology_checks": list(required),
         "current_reviewed_claims": reviewed_ids,
         "sqlite_snapshot_rows": sqlite_mapping["source_rows"],

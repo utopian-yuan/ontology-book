@@ -8,6 +8,8 @@
 
 [overlap-revision.json](overlap-revision.json) 是另存的作者编写反事实记录，不属于主快照。第 7 章只把它临时加入内存图检查区间重叠；第 11 章用同一条记录检查已获批提案在候选变为两项后会否被挡住。它标着 `approved` 也不代表有真实规程或独立审批来源。
 
+[revision-history.json](revision-history.json)是另一份独立的作者假设：`r2` 的业务适用截止日被迟录更正。它为第 5 章提供两段“系统所知版本”，通过[bitemporal_revisions.py](bitemporal_revisions.py)演示同一个业务日随知晓日期变化而得到不同答案。该脚本只判断这份记录中的 `r2`，空结果不证明别的修订版也不适用；它没有改写 `records.json`，也不是真实源系统审计日志。
+
 | 编号 | 问题 | 从当前快照可得的结果 | 边界 |
 | --- | --- | --- | --- |
 | CQ-01 | 项目 PRJ-01 包含哪些设备？ | EQ-17、EQ-18 | 只反映这份教学快照 |

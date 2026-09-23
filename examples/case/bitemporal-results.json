@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "main_snapshot_date": "2026-03-05",
+  "revision_id": "PROC-07@r2",
+  "recorded_versions": 2,
+  "answers": [
+    {
+      "business_on": "2026-03-05",
+      "known_on": "2026-03-05",
+      "applicable_revisions": [
+        "PROC-07@r2"
+      ]
+    },
+    {
+      "business_on": "2026-03-05",
+      "known_on": "2026-03-06",
+      "applicable_revisions": []
+    },
+    {
+      "business_on": "2026-03-02",
+      "known_on": "2026-03-06",
+      "applicable_revisions": [
+        "PROC-07@r2"
+      ]
+    },
+    {
+      "business_on": "2026-03-03",
+      "known_on": "2026-03-06",
+      "applicable_revisions": []
+    },
+    {
+      "business_on": "2026-03-05",
+      "known_on": "2026-02-28",
+      "applicable_revisions": []
+    }
+  ],
+  "boundary": "All record dates and the retroactive withdrawal are author-written teaching assumptions, not a source-system audit history."
+}

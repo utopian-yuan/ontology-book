@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "scenario": "作者假设：r2 的业务适用截止日后来被追溯更正，且更正晚于业务日期才录入",
+  "asset_id": "EQ-17",
+  "revision_id": "PROC-07@r2",
+  "history": [
+    {
+      "recorded_from": "2026-03-01",
+      "recorded_until": "2026-03-06",
+      "effective_from": "2026-03-01",
+      "effective_until": null,
+      "status": "approved",
+      "record_reason": "作者假设 3 月 1 日系统录入了已批准且未记截止日的 r2"
+    },
+    {
+      "recorded_from": "2026-03-06",
+      "recorded_until": null,
+      "effective_from": "2026-03-01",
+      "effective_until": "2026-03-03",
+      "status": "approved",
+      "record_reason": "作者假设 3 月 6 日录入迟到的撤回信息，将业务适用截止日追溯至 3 月 3 日"
+    }
+  ]
+}

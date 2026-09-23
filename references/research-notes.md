@@ -19,9 +19,9 @@
 | S11 | [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) | `rdf:type`、`rdfs:subClassOf`、`rdfs:domain` 与 `rdfs:range` 的语义 | `domain/range` 的蕴含效果不等于表单或数据库式拒收校验 |
 | S12 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | RDF 图模式匹配；查询可有零、一或多个解，`ORDER BY` 只排序不消除候选 | 第 7 章的修订版重叠反事实是本书自造数据；查询结果的真实性还受数据、来源和推理配置影响 |
 | S13 | [OBO Relations Ontology](https://github.com/oborel/obo-relations) | 展示关系本体有明确领域、定义和维护边界 | 其关系主要服务生物医学；本书不把“部件安装于设备”直接断言为它的某个关系 |
-| S14 | [W3C Time Ontology in OWL](https://www.w3.org/TR/owl-time/) | 时间点、区间与关系的词汇候选 | 当前第 5 章仅以日期比较演示有效期，未导入或运行 OWL-Time |
+| S14 | [W3C Time Ontology in OWL](https://www.w3.org/TR/owl-time/) | 时间点、区间与关系的词汇候选 | 第 5 章用 Python 日期区间演示两种时间提问，未导入或运行 OWL-Time，也不把本书的记录时间字段说成该本体自动提供的语义 |
 | S15 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 来源实体、活动和代理人概念 | 第 9 章只直接使用部分词汇描述合成来源和虚构审核；无真实身份、外部系统或整份公理导入 |
-| S16 | [Martin Fowler, Bitemporal History](https://martinfowler.com/articles/bitemporal-history.html) | 区分实际历史与记录历史的工程视角 | 作者文章是设计参考；当前快照没有双时间历史，不能重建当时系统所知 |
+| S16 | [Martin Fowler, Bitemporal History](https://martinfowler.com/articles/bitemporal-history.html) | 区分实际历史与记录历史的工程视角，特别是迟到更正导致“当时所知”与“今天回看”不同 | 作者文章是设计参考；主案例快照没有双时间历史，第 5 章另写的两段记录史完全是作者假设，不可作为真实审计证据 |
 | S17 | [W3C RDF 1.1 Turtle](https://www.w3.org/TR/turtle/) | 本书 `.ttl` 文件所用的稳定文本语法 | 只使用 RDF 1.1 语法；不声称采用 RDF 1.2 新构造 |
 | S18 | [W3C OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) | OWL-RL 的范围与基于规则的实现方向 | 本书只核对两个具体蕴含，不声称覆盖整个 OWL 2 语义 |
 | S19 | [RDFLib 7.6.0](https://pypi.org/project/rdflib/) | RDF 解析、序列化及 SPARQL 的实验库 | 五题仅在固定 Python 与库版本的合成数据上运行 |
@@ -84,6 +84,7 @@
 | S76 | [W3C SHACL Recommendation](https://www.w3.org/TR/shacl/) | 2026-09-23 复核 Core 约束与第 5—6 节的 SHACL-SPARQL 扩展是不同能力；本书目前的形状只作逐记录检查 | 新增的修订版重叠检查是独立 SPARQL SELECT，不是 SHACL-SPARQL 约束或已部署的发布门禁 |
 | S77 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | 2026-09-23 核对 `OPTIONAL`、`BOUND`、`FILTER` 与比较操作的查询写法，用于半开日期区间的独立审计查询 | 规范的运算符表不能被本书解读成任意引擎对 `xsd:date` 均有同样比较行为；当前结果只在锁定的 RDFLib 7.6.0 上与 Python 日期计算交叉核对 |
 | S78 | [Microsoft Agent Governance Toolkit 的动作绑定审批 ADR](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md)与[Palantir Action 权限说明](https://www.palantir.com/docs/foundry/action-types/permissions) | 2026-09-23 复核：前者把审批绑定到具体请求，并要求执行点重新检查授权；后者区分动作可见、编辑和提交条件。第 11 章据此追问“摘要没变而当前资料变了”时怎么办 | ADR 是项目设计记录，Palantir 文档只描述其产品；二者都不替本书证明跨记录规程唯一、真实身份认证或生产审批。候选重查规则由本书合成案例单独定义并测试 |
+| S79 | [XTDB 官方时间模型](https://docs.xtdb.com/about/time-in-xtdb.html)与[XTDB GitHub 仓库](https://github.com/xtdb/xtdb) | 2026-09-23 核对产品明确分开由数据库维护的系统时间和由业务确定的有效时间，并可查询两种历史；作为第 5 章“两个日期参数”的工程对照 | 本书没有安装或运行 XTDB；教学 `recorded_from` 等字段由作者手写，不能等同数据库维护的事务时间、不可变日志或权限完备的审计记录 |
 
 ## 中文实践讨论
 
@@ -116,6 +117,7 @@
 | C25 | [中文本体质量方法综述](https://www.53ai.com/news/knowledgegraph/2026011673529.html)；知乎和微信公众号“本体质量／能力问题／版本治理”定向检索 | 中文二手讨论把结构指标、陷阱扫描和应用能力问题并列，提醒第 13 章防止单项通过冒充整体质量 | 该综述的工具效果数字及项目描述未由本书逐项复现；本轮知乎与公众号定向检索未取得可核对的切题原文，技术机制回到 S73—S75 与本地反例 |
 | C26 | 知乎和微信公众号“本体／规程／时间区间重叠／SHACL”定向检索 | 寻找中文工程实践中可复核的跨修订版区间规则与反例 | 截至 2026-09-23 未取得切题且可稳定核验的原文；第 7 章的区间规则是本书合成案例约定，技术写法以 S76—S77 和本地交叉计算核对 |
 | C27 | [知乎：企业级 AI 工作台的四层架构](https://zhuanlan.zhihu.com/p/2049808103441536942)；知乎及微信公众号“Agent 工具调用／审批／版本冲突”定向检索 | 原文把本体层设想为确定性校验和身份映射边界，促使第 11 章追问提案获批后当前数据是否仍支持它 | 知乎文章是厂商账号提出的产品架构观点，不证明其运行时、身份或审批已按文实现；相关公众号检索未取得可稳定核验的切题原文。本文结论以 S78 官方材料及书中反事实运行结果为依据 |
+| C28 | [知乎：Memory 架构与双时态讨论](https://zhuanlan.zhihu.com/p/2028424572404279163)；微信公众号“时态数据库／有效时间／事务时间”定向检索 | 搜索结果把事后纠错与双时间表达联系起来，提醒第 5 章让读者实际比较“当时所知”和“事后回看” | 知乎原页本轮返回 403，只见搜索结果片段；公众号未取得可稳定核验的切题原文，均不承载技术结论。概念依据回到 S16、S79，结果以本书合成实验复核 |
 
 ## 本阶段的可核查判断
 

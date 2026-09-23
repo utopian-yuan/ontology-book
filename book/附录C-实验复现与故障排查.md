@@ -19,6 +19,7 @@ python3.12 -m venv .venv
 | 章节 | 命令 | 正常应看到什么 |
 | --- | --- | --- |
 | 第 3—8 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；主案例模块 109 条；RDF 64 条；SPARQL 5/5；主案例蕴含 2/2；原创本体离线导入 3 份且缺件时报错；SHACL 4/4 |
+| 第 5 章双时间反事实 | `python3 examples/case/bitemporal_revisions.py --check` | 同一个业务日 3 月 5 日：按 3 月 5 日所知返回 `r2`，按 3 月 6 日迟录更正后的所知返回空；其余边界与保存结果一致 |
 | 第 7 章反例 | `.venv/bin/python examples/ontology/check_revision_conflict.py --check` | 临时加入重叠 `r4` 后，CQ-02 返回 `r2`、`r4` 两项；当前形状仍通过；独立 SELECT 查询与 Python 日期计算都检出一对重叠，范围对照均为空，回答策略要求人工处理冲突 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
 | 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明 `CL-002`、`CL-003`、`CL-005`—`CL-011`；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
@@ -29,7 +30,7 @@ python3.12 -m venv .venv
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
 | 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03`，八条声明支撑内存任务提案；排除状态或事件类型会使对应答案消失 |
 
-所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../examples/case/README.md)、[本体](../examples/ontology/README.md)、[来源](../examples/ingest/README.md)、[架构](../examples/architecture/README.md)、[检索](../examples/retrieval/README.md)、[动作](../examples/actions/README.md)和[治理](../examples/governance/README.md)目录。第 15 章的[迁移卡](../examples/migration/nuclear-design.md)没有可执行行业实验。
+所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../examples/case/README.md)、[本体](../examples/ontology/README.md)、[来源](../examples/ingest/README.md)、[架构](../examples/architecture/README.md)、[检索](../examples/retrieval/README.md)、[动作](../examples/actions/README.md)和[治理](../examples/governance/README.md)目录。两时间反事实的系统所知日期全由作者设定，只能教读者区分提问，不能还原真实系统历史。第 15 章的[迁移卡](../examples/migration/nuclear-design.md)没有可执行行业实验。
 
 ## C.3　遇到失败先定位哪一层
 
