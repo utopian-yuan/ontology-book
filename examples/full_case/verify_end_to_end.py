@@ -104,6 +104,21 @@ def report() -> dict:
         ] != expected_two_time
     ):
         raise ValueError("The two-time correction exercise differs")
+    review_time = json.loads(run("examples/full_case/check_review_timeline.py", "--check"))
+    if (
+        review_time["candidate_ingestion_time_recorded"] is not False
+        or review_time["database_system_time_recorded"] is not False
+        or review_time["review_decision_time_recorded"] is not True
+        or review_time["source_reported_effective_from"] != "2026-03-01"
+        or review_time["source_reported_approved_on"] != "2026-02-27"
+        or [row["CQ-02_answer"] for row in review_time["observations"]] != [
+            [], [], [], ["PROC-07@r2"], ["PROC-07@r2"]
+        ]
+        or [row["approvedAt_claim_published"] for row in review_time["observations"]] != [
+            False, False, False, False, True
+        ]
+    ):
+        raise ValueError("Review-decision / query-eligibility timeline differs")
     ontology = run("examples/ontology/verify_all.py")
     required = (
         "JSON baseline: 5/5",
@@ -351,6 +366,13 @@ def report() -> dict:
         "two_time_counterfactual": {
             "recorded_versions": two_time["recorded_versions"],
             "answers": two_time["answers"],
+        },
+        "review_publication_timeline": {
+            "candidate_ingestion_time_recorded": review_time["candidate_ingestion_time_recorded"],
+            "database_system_time_recorded": review_time["database_system_time_recorded"],
+            "source_reported_effective_from": review_time["source_reported_effective_from"],
+            "source_reported_approved_on": review_time["source_reported_approved_on"],
+            "observations": review_time["observations"],
         },
         "ontology_checks": list(required),
         "current_reviewed_claims": reviewed_ids,

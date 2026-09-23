@@ -51,6 +51,67 @@
       }
     ]
   },
+  "review_publication_timeline": {
+    "candidate_ingestion_time_recorded": false,
+    "database_system_time_recorded": false,
+    "source_reported_effective_from": "2026-03-01",
+    "source_reported_approved_on": "2026-02-27",
+    "observations": [
+      {
+        "review_as_of": "2026-03-05T09:09:30Z",
+        "approved_revision_claim_ids": [],
+        "CL-004_review_state": "candidate",
+        "CQ-02_answer": [],
+        "approvedAt_claim_published": false
+      },
+      {
+        "review_as_of": "2026-03-05T09:10:30Z",
+        "approved_revision_claim_ids": [
+          "CL-003"
+        ],
+        "CL-004_review_state": "candidate",
+        "CQ-02_answer": [],
+        "approvedAt_claim_published": false
+      },
+      {
+        "review_as_of": "2026-03-05T09:15:30Z",
+        "approved_revision_claim_ids": [
+          "CL-003",
+          "CL-005"
+        ],
+        "CL-004_review_state": "rejected",
+        "CQ-02_answer": [],
+        "approvedAt_claim_published": false
+      },
+      {
+        "review_as_of": "2026-03-05T09:16:30Z",
+        "approved_revision_claim_ids": [
+          "CL-003",
+          "CL-005",
+          "CL-006"
+        ],
+        "CL-004_review_state": "rejected",
+        "CQ-02_answer": [
+          "PROC-07@r2"
+        ],
+        "approvedAt_claim_published": false
+      },
+      {
+        "review_as_of": "2026-03-05T09:17:30Z",
+        "approved_revision_claim_ids": [
+          "CL-003",
+          "CL-005",
+          "CL-006",
+          "CL-007"
+        ],
+        "CL-004_review_state": "rejected",
+        "CQ-02_answer": [
+          "PROC-07@r2"
+        ],
+        "approvedAt_claim_published": true
+      }
+    ]
+  },
   "ontology_checks": [
     "JSON baseline: 5/5",
     "Five local modules match ontology.ttl: 109 triples",

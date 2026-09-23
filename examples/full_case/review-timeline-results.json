@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "main_files_changed": false,
+  "candidate_ingestion_time_recorded": false,
+  "database_system_time_recorded": false,
+  "review_decision_time_recorded": true,
+  "source_reported_effective_from": "2026-03-01",
+  "source_reported_approved_on": "2026-02-27",
+  "observations": [
+    {
+      "review_as_of": "2026-03-05T09:09:30Z",
+      "approved_revision_claim_ids": [],
+      "CL-004_review_state": "candidate",
+      "CQ-02_answer": [],
+      "approvedAt_claim_published": false
+    },
+    {
+      "review_as_of": "2026-03-05T09:10:30Z",
+      "approved_revision_claim_ids": [
+        "CL-003"
+      ],
+      "CL-004_review_state": "candidate",
+      "CQ-02_answer": [],
+      "approvedAt_claim_published": false
+    },
+    {
+      "review_as_of": "2026-03-05T09:15:30Z",
+      "approved_revision_claim_ids": [
+        "CL-003",
+        "CL-005"
+      ],
+      "CL-004_review_state": "rejected",
+      "CQ-02_answer": [],
+      "approvedAt_claim_published": false
+    },
+    {
+      "review_as_of": "2026-03-05T09:16:30Z",
+      "approved_revision_claim_ids": [
+        "CL-003",
+        "CL-005",
+        "CL-006"
+      ],
+      "CL-004_review_state": "rejected",
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ],
+      "approvedAt_claim_published": false
+    },
+    {
+      "review_as_of": "2026-03-05T09:17:30Z",
+      "approved_revision_claim_ids": [
+        "CL-003",
+        "CL-005",
+        "CL-006",
+        "CL-007"
+      ],
+      "CL-004_review_state": "rejected",
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ],
+      "approvedAt_claim_published": true
+    }
+  ],
+  "boundary": "The query runs on an authored baseline with source-managed fields replaced by claims approved at each review time. This is not database transaction time, candidate ingestion time, or proof of real-world approval. CQ-02 requires reviewed applicability, status, and effectiveFrom, but does not require the separate approvedAt claim."
+}
