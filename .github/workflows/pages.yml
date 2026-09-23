@@ -18,6 +18,8 @@ jobs:
           python-version: '3.12.14'
           cache: pip
           cache-dependency-path: requirements-ontology.txt
+      - name: Reject private or generated files before publication
+        run: python scripts/check_publication_files.py
       - name: Install dependencies and Pandoc
         run: |
           python -m pip install -r requirements-ontology.txt

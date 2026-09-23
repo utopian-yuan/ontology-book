@@ -1,7 +1,16 @@
 .DS_Store
 .env
+.env.*
 .venv/
 __pycache__/
 site/
 dist/
+*.doc
+*.docm
 *.docx
+*.dotm
+*.dotx
+*.key
+*.p12
+*.pem
+*.pfx

@@ -29,18 +29,4 @@ jobs:
       - name: Build static reading site
         run: python scripts/build_site.py
       - name: Reject private or generated files in tracked files
-        run: |
-          python - <<'PY'
-          import subprocess
-          from pathlib import PurePosixPath
-          paths = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
-          forbidden = []
-          for path in paths:
-              item = PurePosixPath(path)
-              if (item.suffix.lower() in {'.docx', '.pem', '.key', '.p12'}
-                      or item.name == '.env'
-                      or any(part in {'.venv', '__pycache__', 'site'} for part in item.parts)):
-                  forbidden.append(path)
-          if forbidden:
-              raise SystemExit('Private or generated files must not be published: ' + ', '.join(forbidden))
-          PY
+        run: python scripts/check_publication_files.py
