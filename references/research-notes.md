@@ -94,6 +94,7 @@
 | S86 | [W3C SOSA/SSN 2017 推荐规范](https://www.w3.org/TR/vocab-ssn/)与[2023 Edition 工作草案](https://www.w3.org/TR/vocab-ssn-2023/) | 2026-09-23 实时核对：2017 推荐规范区分观测、被观测对象、属性、结果和时间；2023 Edition 页面当日标为 Working Draft，最新 Recommendation 仍指向 2017 版 | 第 4 章只借其观测上下文作设计对照，没有在本地导入或运行 SOSA/SSN；不把 2026 年工作草案说成已生效推荐规范 |
 | S87 | [W3C OWL 2 结构规范：本体与版本 IRI、导入](https://www.w3.org/TR/owl2-syntax/#Ontology_IRI_and_Version_IRI) | 2026-09-23 复核：同一对本体 IRI／版本 IRI 不应标识不同本体，但规范无全网强制机制；离线目录可把导入 IRI 重定向到本地文档，导入闭包不得不审查地混入同一系列的不同版本 | 第 8 章的摘要锁定是本书额外工程检查，并非 OWL 要求的签名或来源证明；反例只改本地原创文件，不说明真实发布源已漂移 |
 | S88 | [ODK 官方文档](https://incatools.github.io/ontology-development-kit/)与[GitHub 仓库](https://github.com/INCATools/ontology-development-kit) | 2026-09-23 核对项目将动态导入、质量控制和发布组织为生命周期工作流；版本与导入需要工程化管理 | 本书没有安装或运行 ODK，不把本地摘要检查说成 ODK 自带保证，也不借其发布流程证明自己的本体兼容性 |
+| S89 | [Hogan 等：《Knowledge Graphs》在线版](https://kgbook.org/) | 2026-09-23 对照其序言：全书用贯穿案例和图示帮助新读者理解复杂机制；启发本书把第 14 章长段落改为沿来源、查询、片段、提案和结果反查的表，后续绘制原创案例图 | 借鉴的是教学组织，不转用该书受版权保护的文字、图或案例；本书表格与合成故事独立创作 |
 
 ## 中文实践讨论
 
