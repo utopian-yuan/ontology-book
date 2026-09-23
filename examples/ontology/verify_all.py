@@ -50,6 +50,34 @@ def main() -> None:
         raise SystemExit("Instance-query/model-axiom counterexample differs")
     print("CQ/model contrast: instance answers stay 5/5; Asset entailment disappears")
 
+    applicability = json.loads(run(HERE / "check_applicability_pattern.py", "--check"))
+    scenarios = applicability["scenarios"]
+    if (
+        applicability["changed_main_case"] is not False
+        or [(item["asset"], item["on"]) for item in scenarios] != [
+            ("EQ-17", "2026-03-05"),
+            ("EQ-18", "2026-03-05"),
+            ("EQ-18", "2026-03-12"),
+        ]
+        or [item["direct_model_agrees"] for item in scenarios] != [True, False, True]
+        or [item["qualified_model_agrees"] for item in scenarios] != [True, True, True]
+        or [item["expected_revisions"] for item in scenarios] != [
+            ["PROC-07@r2"], [], ["PROC-07@r2"]
+        ]
+        or scenarios[1]["direct_model_matches"] != [
+            {"revision": "PROC-07@r2", "effective_from": "2026-03-01"}
+        ]
+        or scenarios[1]["qualified_model_matches"] != []
+        or [row["effective_from"] for row in scenarios[2]["direct_model_matches"]] != [
+            "2026-03-01", "2026-03-10"
+        ]
+        or [row["effective_from"] for row in scenarios[2]["qualified_model_matches"]] != [
+            "2026-03-10"
+        ]
+    ):
+        raise SystemExit("Applicability date-pairing counterexample differs")
+    print("Qualified applicability: direct dates mispair; relation records select correctly")
+
     imports = json.loads(run(HERE / "import_demo" / "verify_imports.py"))
     if (
         imports["loaded_documents"] != ["application", "extension", "core"]

@@ -23,6 +23,7 @@ RDF mapping matches JSON: 64 triples
 SPARQL queries: 5/5
 OWL-RL entailments: 2/2
 CQ/model contrast: instance answers stay 5/5; Asset entailment disappears
+Qualified applicability: direct dates mispair; relation records select correctly
 Local OWL import closure: 3 documents; missing import rejected
 Local OWL import lock: 3 documents; same-version content drift rejected
 SHACL scenarios: 4/4
@@ -37,6 +38,7 @@ SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 .venv/bin/python examples/ontology/run_queries.py --check
 .venv/bin/python examples/ontology/show_inference.py
 .venv/bin/python examples/ontology/check_cq_model_gap.py --check
+.venv/bin/python examples/ontology/check_applicability_pattern.py --check
 .venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check
 .venv/bin/python examples/ontology/validate_shapes.py
@@ -59,6 +61,7 @@ SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 - [queries/](queries/)：五条 SPARQL 能力问题查询，与 CQ-01 至 CQ-05 对应；另有一条[已批准修订版区间重叠审计查询](queries/overlapping-approved-revisions.rq)。[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行五题，重叠审计由 `check_revision_conflict.py` 单独运行。
 - [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [check_cq_model_gap.py](check_cq_model_gap.py) 与[保存结果](cq-model-gap-results.json)：只在内存副本删除 `Equipment rdfs:subClassOf Asset`，证明固定五题的实例答案仍为 5/5，但 `EQ-17 rdf:type Asset` 的指定蕴含消失；本地文件不被改写。
+- [check_applicability_pattern.py](check_applicability_pattern.py) 与[保存结果](applicability-pattern-results.json)：独立的假设需求里，同一修订版对两台设备有不同生效起日；日期直接挂在修订版上会错误配对，引入局部 `pat:` 适用记录后能保留各自日期。该模式没有进入主本体或五题查询。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 - [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。
 
@@ -71,6 +74,8 @@ SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ-17` 关联 `WO-04`”；展开后由 `Equipment` 的上位类与逆属性得到它们。错误目标 `WO-BAD-TYPE → CMP-17` 在本体的 `rdfs:range` 下还会使 `CMP-17` 被推作设备。这是蕴含的结果，不表示输入正确，更不是自动拒收。当前本体没有声明 `Component` 与 `Equipment` 互斥；该实验不声称完成一致性检查。
 
 类层级反事实把“五题答对”和“模型满足额外的资产视图承诺”分开：删除唯一一条上位类公理后，五题在原样本上的结果全都不变，因为这些查询只匹配显式实例记录；资产类型蕴含却不再成立。这说明只测实例答案会漏掉该模型改动，**不意味着所有能力问题都应改成术语层问句**，也不能凭一次蕴含确认真实设备分类合理。资产视图是否需要把全部设备归为资产，仍须领域负责人决定。
+
+关系实例反例把“修订版的起日”与“修订版对某台设备的适用起日”区分开。若同一 `r2` 对 `EQ-17` 从 3 月 1 日适用、对 `EQ-18` 从 3 月 10 日适用，把两台设备和两个日期分别挂在修订版上会失去配对：3 月 5 日对 `EQ-18` 误报 `r2`，3 月 12 日还会匹配到两个起日。独立的 `pat:Applicability` 记录保留了各自的设备与日期，三条预期在固定内存图上吻合。它只说明这项扩展需求需要更明确的表示，不证明来源审核、截止日或正式模型迁移已完成。
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 

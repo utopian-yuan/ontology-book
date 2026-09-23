@@ -112,6 +112,7 @@ def report() -> dict:
         "SPARQL queries: 5/5",
         "OWL-RL entailments: 2/2",
         "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
+        "Qualified applicability: direct dates mispair; relation records select correctly",
         "Local OWL import closure: 3 documents; missing import rejected",
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",
