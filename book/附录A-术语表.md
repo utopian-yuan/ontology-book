@@ -9,6 +9,8 @@
 | 能力问题 | competency question | 用自然语言写出模型和数据应能回答的问题；要有查询时点和可核对的预期。见[第 3 章](03-从业务需求到本体设计任务.md)。 |
 | 类 | class | 一组满足某种概念定义的个体，例如案例的 `Equipment`；不是数据库表的自动同义词。 |
 | 个体 | individual | 有自己身份的对象，例如 `EQ-17`。 |
+| 组织岗位 | organizational post | 组织结构中可独立于当前任职者存在的职位；本书主样本尚无岗位实例。参见 [W3C Organization Ontology](https://www.w3.org/TR/vocab-org/) 的 `org:Post`，本书未导入该词汇。 |
+| 任务分配 | task assignment | 在某个记录范围或时间内，将具体任务关联到承担者；`WO-04 → PER-01` 只代表主样本快照，不自动表达历史或审批权。见[第 4 章](04-对象、身份、属性与关系建模.md)。 |
 | 标识符 | identifier | 用来稳定指认对象的值或 IRI；显示名称变化不应自动改变身份。 |
 | IRI | Internationalized Resource Identifier | RDF 中指认资源的标识形式；本书 `example.org` IRI 是教学占位，并无实际发布服务。 |
 | 三元组 | RDF triple | 主语、谓语、宾语构成的一条 RDF 声明。见 [RDF 1.1 Concepts](https://www.w3.org/TR/rdf-concepts/)。 |

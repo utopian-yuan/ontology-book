@@ -113,6 +113,8 @@
 | S105 | [MovieLabs OMC 关系与 Context 技术说明](https://github.com/MovieLabs/OMC/blob/main/OMC-JSON/Docs/Tech-Notes/RelationshipContext.md) | 2026-09-23 核对该开源项目以 Context 承载关系发生的业务情境，作为第 8 章的跨领域工程对照 | 该项目服务影视生产，`main` 文档可能变；本书没有复制、导入其模式，也未用其术语确定检修规程的真实生效规则 |
 | S106 | [W3C OWL 2 Primer：Class Disjointness](https://www.w3.org/TR/owl2-primer/#Class_Disjointness)与[OWL 2 Profiles：规则 `cax-dw`](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs) | 2026-09-23 核对：互斥类需要明确声明；若同一个体属于两类，OWL 2 RL 规则给出逻辑冲突。第 7 章用本书的错误目标和临时公理做四组对照 | 规范说明逻辑条件，不证明 `Component` 与 `Equipment` 在真实业务中必须互斥；本书不将该公理写入主本体 |
 | S107 | [RDFLib/OWL-RL 项目源码](https://github.com/RDFLib/OWL-RL/blob/master/owlrl/OWLRL.py)与[错误消息处理源码](https://github.com/RDFLib/OWL-RL/blob/master/owlrl/Closure.py) | 对照本地固定的 OWL-RL 7.6.2 安装源码：`cax-dw` 调用 `add_error`，闭包把诊断写成图中的实现特定错误节点；本地四组实验只在“错误目标＋临时互斥公理”得到一条指向 `CMP-17` 的诊断 | GitHub `master` 会变；本书的具体输出以锁定依赖和本地运行记录为准。诊断数为零不等于完成全部一致性检查，脚本退出码也不是业务验收 |
+| S108 | [W3C Organization Ontology](https://www.w3.org/TR/vocab-org/) | 2026-09-23 核对其组织关系中直接 `org:memberOf` 与可附任期等限定信息的 `org:Membership`，以及独立于任职者存在的 `org:Post` 和角色 `org:Role`；第 4 章据此校对人员、岗位、任职关系的概念区别 | 该推荐规范处理组织结构和成员关系，不定义本书的工单分配、改派事件或企业审批权限；本书未导入 ORG 词汇或运行其公理 |
+| S109 | [Guarino 与 Welty：《An Overview of OntoClean》](https://www.loa.istc.cnr.it/wp-content/uploads/2020/03/OverviewOntoClean-compresso.pdf) | 2026-09-23 核对其反刚性角色与身份标准的分析；第 4 章借“人可能不再承担某职责而身份不变”检查错误分类 | 论文的元属性分析不是“所有角色必须建独立节点”的 RDF/OWL 语法规则；本书没有对全套类层级执行 OntoClean 审计 |
 
 ## 中文实践讨论
 
@@ -159,6 +161,7 @@
 | C39 | [知乎：为什么智能体单独可用、协同失效？](https://zhuanlan.zhihu.com/p/2040838480280999305)及微信公众号“本体／知识图谱／业务动作”定向检索 | 搜索摘要出现“知识图谱静态关联、本体包含流程执行”的产品叙述，提醒第 1 章解释术语范围随语境变化 | 本轮知乎原文和先前公众号链接未能稳定打开，未引用其具体论证或效果；概念比较以 S100 的书籍与产品原始文档为据 |
 | C40 | 知乎、微信公众号“本体工程／大模型生成能力问题／人工审核”定向检索 | 检查中文工程叙述是否提供可复查的 CQ 起草、修订和业务确认实例 | 本轮结果多为泛化的 Agent 或产品叙事，未取得稳定可读且直接切题的原始公众号或知乎案例；第 3 章的新判断只依 S101—S102 与本书构造的反例，不借搜索摘要证明模型效果 |
 | C41 | 知乎、微信公众号“OWL／SHACL／推理／一致性／校验”定向检索 | 检查中文行业叙述是否把 OWL 互斥推理与 SHACL 输入校验混为同一质量关口，形成第 7 章的读者问题 | 本轮未取得可稳定打开且足以支持具体技术断言的切题原文；互斥规则依据 S106、库的报告方式依据 S107、四组结果依据本地实验，不用搜索摘要证明其效果 |
+| C42 | 知乎、微信公众号“本体／人员／岗位／角色／任职”及 GitHub 组织本体定向检索 | 复查“岗位”“业务角色”“工单负责人”是否常被混称，形成第 4 章的三层比较与改派练习 | 中文平台未取得可稳定核验且切题的原始建模案例；GitHub 实践仓库可作问题线索，但本章技术判断仅依据 S108—S109 与本书明确标出的合成反例，不从搜索摘要推定行业做法 |
 
 ## 本阶段的可核查判断
 
