@@ -264,4 +264,6 @@ F1 的本地技术初查已扩大到可达 Git 历史的路径与有限正文模
 
 第 10 章本轮在[原检索对照](examples/retrieval/README.md)上加一项如实标明的**事后敏感性检查**：看到原始词面路径 3/4 后，仅把精确匹配的 ID／日期特征加倍，同一四题改为 4/4，与图辅助路径的命中数相同；无正例的 CQ-04 仍从文本返回 `K09`。这说明原 3/4 对 4/4 不是本体普遍优于文本检索的证据，新 4/4 也不是独立盲测。[Microsoft GraphRAG v3.1.2 文档](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/index/byog.md)已固定版本核查，另用 [OpenSPG KAG 原仓库](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)补一个不同的图文索引与混合求解方向；两者都未在本书运行。E3 的真实模型、独立题集及真实权限仍未完成。
 
+第 10 章又用[索引滞后反事实](examples/retrieval/index-freshness-results.json)补上审核事实与检索片段的时间差：10:15 只在内存撤回适用性声明 `CL-003`，10:30 当前图已不能确认 `r2` 适用；未变的教学片段 `K03` 仍被事后调权的词面检索排在首位，`current=true` 和文本指纹不能替代当前审核资格。作者手写的四条声明依赖将该片段从“现行适用”的回答依据中排除。Azure AI Search 官方说明和 Onyx 原仓库仅用于核对索引变更、删除是显式处理问题；两者均未在本书运行。真实系统仍须验证依赖登记、索引更新、摘要与缓存失效、权限和引用回查的同一时点一致性。
+
 第 7 章又按 [W3C SHACL 2017](https://www.w3.org/TR/shacl/) 和[pySHACL 项目说明](https://github.com/RDFLib/pySHACL)核对了“无预推理”的确切含义：SHACL Core 在数据图上仍沿 `rdfs:subClassOf` 判断 `sh:class` 和 `sh:targetClass`，而 pySHACL 传入的额外本体定义即使在 `inference="none"` 时也会混入校验图。[六组独立内存反例](examples/ontology/shacl-subclass-results.json)已接入第 7 章与总核验入口；它们纠正“形状通过就证明台账直接登记”的误读，只证明固定合成输入在锁定库版本中的行为。主案例本体和数据未改，真实来源与身份仍待审。

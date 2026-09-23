@@ -194,6 +194,19 @@
     "B_authorized_graph_answer": [],
     "real_permissions_tested": false
   },
+  "retrieval_index_freshness_counterfactual": {
+    "baseline_graph_answer": [
+      "PROC-07@r2"
+    ],
+    "after_retraction_graph_answer": [],
+    "unchanged_text_top1": [
+      "K03"
+    ],
+    "missing_k03_dependencies": [
+      "CL-003"
+    ],
+    "real_index_sync_tested": false
+  },
   "citation_pointer_scenarios": 6,
   "action_scenarios": 12,
   "overlapping_revision_action_outcome": "ambiguous_revision",
@@ -227,6 +240,7 @@
     "authenticated approvals",
     "server-side validation-before-commit gate",
     "production permissions and concurrency",
+    "production index freshness and cache invalidation",
     "domain expert review"
   ]
 }

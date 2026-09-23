@@ -225,6 +225,7 @@ def report() -> dict:
     generation_plan = json.loads(run("examples/retrieval/generation_trial.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     access_scope = json.loads(run("examples/retrieval/check_access_scope.py", "--check"))
+    index_freshness = json.loads(run("examples/retrieval/check_index_freshness.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
@@ -265,6 +266,15 @@ def report() -> dict:
         or any(access_scope[key] for key in ("authentication_tested", "source_acl_sync_tested", "real_graph_permission_tested"))
     ):
         raise ValueError("Teaching visibility-scope comparison differs")
+    if (
+        index_freshness["baseline"]["graph_answer"] != ["PROC-07@r2"]
+        or index_freshness["after_review_retraction"]["graph_answer"] != []
+        or index_freshness["after_review_retraction"]["unchanged_index_exact_weighted_text_top1"] != ["K03"]
+        or index_freshness["after_review_retraction"]["missing_k03_dependencies"] != ["CL-003"]
+        or index_freshness["after_review_retraction"]["k03_eligible_for_current_answer"] != []
+        or index_freshness["baseline"]["k03_text_sha256"] != index_freshness["after_review_retraction"]["k03_text_sha256"]
+    ):
+        raise ValueError("Retracted-review / stale-text counterfactual differs")
     if citations["counts"] != {
         "valid_pointer_only": 3,
         "missing_id": 1,
@@ -401,6 +411,13 @@ def report() -> dict:
             "B_authorized_graph_answer": access_scope["B"]["authorized_graph_answer"],
             "real_permissions_tested": False,
         },
+        "retrieval_index_freshness_counterfactual": {
+            "baseline_graph_answer": index_freshness["baseline"]["graph_answer"],
+            "after_retraction_graph_answer": index_freshness["after_review_retraction"]["graph_answer"],
+            "unchanged_text_top1": index_freshness["after_review_retraction"]["unchanged_index_exact_weighted_text_top1"],
+            "missing_k03_dependencies": index_freshness["after_review_retraction"]["missing_k03_dependencies"],
+            "real_index_sync_tested": False,
+        },
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
         "overlapping_revision_action_outcome": overlap_action["outcome"],
@@ -432,6 +449,7 @@ def report() -> dict:
             "authenticated approvals",
             "server-side validation-before-commit gate",
             "production permissions and concurrency",
+            "production index freshness and cache invalidation",
             "domain expert review",
         ],
     }

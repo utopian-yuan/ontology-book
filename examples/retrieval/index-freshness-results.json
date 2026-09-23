@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "question_key": "CQ-02_effective_procedures",
+  "business_on": "2026-03-05",
+  "k03_required_claim_ids": [
+    "CL-003",
+    "CL-005",
+    "CL-006",
+    "CL-007"
+  ],
+  "baseline": {
+    "known_at": "2026-03-05T10:00:00Z",
+    "graph_answer": [
+      "PROC-07@r2"
+    ],
+    "structured_top1": [
+      "K03"
+    ],
+    "k03_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+  },
+  "after_review_retraction": {
+    "retracted_claim_id": "CL-003",
+    "retracted_at": "2026-03-05T10:15:00Z",
+    "known_at": "2026-03-05T10:30:00Z",
+    "graph_answer": [],
+    "unchanged_index_exact_weighted_text_top1": [
+      "K03"
+    ],
+    "k03_text_current_flag": true,
+    "k03_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c",
+    "structured_top1": [],
+    "missing_k03_dependencies": [
+      "CL-003"
+    ],
+    "k03_eligible_for_current_answer": [],
+    "answer_policy": "hold_for_review"
+  },
+  "scope": "Only an in-memory CL-003 review decision changes. K03 remains an authored text chunk, not a source document; the index is represented by the unchanged corpus. The dependency mapping is handwritten. No real index refresh, cache invalidation, authorization, or LLM generation was tested."
+}
