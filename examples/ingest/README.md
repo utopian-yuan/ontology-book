@@ -46,3 +46,13 @@ SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，
 如果审核过的来源文件内容变化，`--check` 会失败；应保留旧版本、增加新版本，并重新审核关联候选。脚本将设备、部件和事件类型映射为 IRI，将日期映射为 `xsd:date` 字面量，将状态映射为字符串字面量；这些值的类型由[W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/)区分。脚本只检查文本行的逐字锚点与对象值出现，不从自然语言自动抽取，也不能辨别否定句或证明人工审核正确。`accepted-facts.ttl` 是供下游查询的九条事实；来源、审核和撤回历史保留在 `claims.json`，并投影到 `provenance.ttl`，使用时必须一起保存和展示。这里以显式记录 ID 对齐；真实数据仍需处理跨系统 ID、重名、拆并和历史变更。
 
 本例直接使用 [W3C PROV-O](https://www.w3.org/TR/prov-o/)的少量词汇 IRI，但没有导入其公理或证明完整 PROV 一致性。[RDF 1.1 Semantics](https://www.w3.org/TR/rdf11-mt/#reification)说明对三元组的重述不蕴含该三元组本身；因此来源图与领域事实图分别保存。真实系统还须设计抽取活动、源文件版本的稳定地址、真实审核身份、跨系统权限和撤回传播，并验证与领域事实图的查询契约。这里的来源文件、审核人及审核决定全是作者编写，图结构正确不等于事实真实。
+
+## 独立的跨系统身份反例
+
+[identity_records.json](identity_records.json)另设三条同名设备及两项**作者预置**的审核决定，不计入上述十一条候选声明或九条当前发布事实。先按显示名称形成两个候选，再由预置决定选中 `PUMP-A-17`；[identity_reconciliation.py](identity_reconciliation.py)分别运行“未发布同一性”“发布预置审核的 `owl:sameAs`”和“故意错连另一项目的 `PUMP-A-99`”三张内存图。运行：
+
+```bash
+.venv/bin/python examples/ingest/identity_reconciliation.py --check
+```
+
+[保存的结果](identity-results.json)显示：未连时 `WO-04` 的目标仅有 `EQ-17`；加入审核设定的链接后，还能以 `PUMP-A-17` 读到工单；若错连 `PUMP-A-99`，`WO-04` 的目标和 `PRJ-99` 的资产查询都会多出错误别名。候选产生规则只比较显示名称；相同项目和铭牌是虚构审核理由，不是本程序自动判断同一性的规则。这里没有独立的两套设备台账、真实审核人或撤回后的缓存检查，也没有声称错误链接在缺少额外公理时会导致逻辑不一致。

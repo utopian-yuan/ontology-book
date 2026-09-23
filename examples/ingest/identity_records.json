@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "local": {
+    "id": "EQ-17",
+    "label": "主泵 A",
+    "project_id": "PRJ-01",
+    "serial_number": "SN-410"
+  },
+  "external_candidates": [
+    {
+      "id": "PUMP-A-17",
+      "label": "主泵 A",
+      "project_id": "PRJ-01",
+      "serial_number": "SN-410"
+    },
+    {
+      "id": "PUMP-A-99",
+      "label": "主泵 A",
+      "project_id": "PRJ-99",
+      "serial_number": "SN-990"
+    }
+  ],
+  "authored_review_decisions": [
+    {
+      "external_id": "PUMP-A-17",
+      "decision": "approved",
+      "reason": "教学设定：经责任人核对同一项目内的设备铭牌及两套台账的编号沿革后，确认与 EQ-17 指向同一物理设备。"
+    },
+    {
+      "external_id": "PUMP-A-99",
+      "decision": "rejected",
+      "reason": "教学设定：另一项目且铭牌序列号不同；相同显示名称不足以支持同一性。"
+    }
+  ]
+}

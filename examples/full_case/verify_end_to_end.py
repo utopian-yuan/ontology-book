@@ -138,6 +138,15 @@ def report() -> dict:
         or provenance["retracted_publications"] != 1
     ):
         raise ValueError("Provenance projection differs from the review ledger")
+    identity = json.loads(run("examples/ingest/identity_reconciliation.py", "--check"))
+    if (
+        identity["same_name_candidates"] != ["PUMP-A-17", "PUMP-A-99"]
+        or identity["without_link"]["WO-04_targets_after_owlrl"] != ["EQ-17"]
+        or identity["reviewed_link"]["WO-04_targets_after_owlrl"] != ["EQ-17", "PUMP-A-17"]
+        or identity["false_link_counterfactual"]["WO-04_targets_after_owlrl"] != ["EQ-17", "PUMP-A-99"]
+        or identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"] != ["EQ-17", "PUMP-A-99"]
+    ):
+        raise ValueError("Cross-system identity counterexample differs")
     dataset_scope = json.loads(run("examples/architecture/dataset_scope.py", "--check"))
     if (
         dataset_scope["default_targets"] != []
@@ -252,6 +261,13 @@ def report() -> dict:
         "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
         "sqlite_current_published_target": sqlite_mapping["current_published_target"],
         "provenance_projection": provenance,
+        "identity_counterexample": {
+            "same_name_candidates": identity["same_name_candidates"],
+            "without_link_targets": identity["without_link"]["WO-04_targets_after_owlrl"],
+            "reviewed_link_targets": identity["reviewed_link"]["WO-04_targets_after_owlrl"],
+            "false_link_targets": identity["false_link_counterfactual"]["WO-04_targets_after_owlrl"],
+            "false_link_other_project_assets": identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"],
+        },
         "dataset_scope": {
             "default_targets": dataset_scope["default_targets"],
             "current_targets": dataset_scope["current_targets"],

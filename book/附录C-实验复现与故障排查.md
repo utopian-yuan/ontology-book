@@ -12,7 +12,7 @@ python3.12 -m venv .venv
 .venv/bin/python examples/full_case/verify_end_to_end.py --check
 ```
 
-如果系统没有名为 `python3.12` 的命令，请用实际安装的 Python 3.12 解释器路径替换第一行，并先核对 `--version`。新增推理配置对照后，作者已在同一主机新建临时 3.12.14 虚拟环境，使用本机 uv 缓存离线安装八个锁定版本并通过总入口；尚未在另一操作系统或从网络重新下载依赖验证。若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
+如果系统没有名为 `python3.12` 的命令，请用实际安装的 Python 3.12 解释器路径替换第一行，并先核对 `--version`。加入同名身份反例后，作者已在同一主机重新创建临时 3.12.14 虚拟环境，使用本机 uv 缓存离线安装八个锁定版本并通过总入口；尚未在另一操作系统或从网络重新下载依赖验证。若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
 
 ## C.2　按章节拆开检查
 
@@ -23,7 +23,7 @@ python3.12 -m venv .venv
 | 第 7 章推理配置对照 | `.venv/bin/python examples/ontology/compare_validation_modes.py --check` | 相同输入、本体和形状下：无推理时 1 条 `sh:class` 违规；RDFS 预推理后 0 条；显式类型仍不存在 |
 | 第 7 章反例 | `.venv/bin/python examples/ontology/check_revision_conflict.py --check` | 临时加入重叠 `r4` 后，CQ-02 返回 `r2`、`r4` 两项；当前形状仍通过；独立 SELECT 查询与 Python 日期计算都检出一对重叠，范围对照均为空，回答策略要求人工处理冲突 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
-| 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明 `CL-002`、`CL-003`、`CL-005`—`CL-011`；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
+| 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/identity_reconciliation.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明；同名候选有两条，只有审核设定的链接使正确别名出现，错误链接污染工单与另一项目查询；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
 | 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check`、`.venv/bin/python examples/retrieval/check_link_errors.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；漏标后空结果、错标后选 `K09`；六个引用样例中三条仅指针有效 |
 | 第 10 章可选生成准备 | `.venv/bin/python examples/retrieval/generation_trial.py --check` | 五题两路共十条提示计划通过检查；**没有调用模型，也没有生成答案质量分数** |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 十个场景；重叠规程使原提案返回 `ambiguous_revision` 且无任务，正常路径生成一张待人工复核任务 |
@@ -35,7 +35,7 @@ python3.12 -m venv .venv
 
 ## C.3　遇到失败先定位哪一层
 
-若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案；若区间审计与 Python 计算不一致，再看半开区间边界、开放终点、比较范围和查询引擎的日期比较行为。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、数据图、额外本体图和 `inference` 配置；RDFS 值域蕴含可能使当前 `sh:class` 检查放行该样本。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。若旁路来源图与账本不一致，先看源片段、决策顺序与发布/失效关系；不能为了让 `CL-004`“查得到”而把它的业务三元组直接加入图。真实资料改版不能保留旧哈希而仍声称来源未变。
+若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案；若区间审计与 Python 计算不一致，再看半开区间边界、开放终点、比较范围和查询引擎的日期比较行为。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、数据图、额外本体图和 `inference` 配置；RDFS 值域蕴含可能使当前 `sh:class` 检查放行该样本。若身份反例多出意料外的别名，先看图里是否加入了被拒绝的 `sameAs`，不要把同名候选当成审核决定。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。若旁路来源图与账本不一致，先看源片段、决策顺序与发布/失效关系；不能为了让 `CL-004`“查得到”而把它的业务三元组直接加入图。真实资料改版不能保留旧哈希而仍声称来源未变。
 
 检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。第 14 章流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 

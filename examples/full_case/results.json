@@ -2,7 +2,7 @@
   "synthetic": true,
   "book": {
     "chapters": 15,
-    "outline_headings_checked": 183,
+    "outline_headings_checked": 184,
     "markdown_files_checked": 43,
     "broken_local_links": 0
   },
@@ -85,6 +85,27 @@
     "currently_published": 9,
     "retracted_publications": 1,
     "unasserted_candidate_triples": 11
+  },
+  "identity_counterexample": {
+    "same_name_candidates": [
+      "PUMP-A-17",
+      "PUMP-A-99"
+    ],
+    "without_link_targets": [
+      "EQ-17"
+    ],
+    "reviewed_link_targets": [
+      "EQ-17",
+      "PUMP-A-17"
+    ],
+    "false_link_targets": [
+      "EQ-17",
+      "PUMP-A-99"
+    ],
+    "false_link_other_project_assets": [
+      "EQ-17",
+      "PUMP-A-99"
+    ]
   },
   "dataset_scope": {
     "default_targets": [],
