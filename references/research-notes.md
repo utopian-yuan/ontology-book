@@ -45,7 +45,7 @@
 | S37 | [Neo4j 属性图概念](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) | 2026-09-23 核查节点、定向关系、标签和属性的产品数据模型 | 不将属性图标签或边默认视为 OWL 公理或 SHACL 校验 |
 | S38 | [Palantir Ontologies Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) | 2026-09-23 核查该产品 Ontology 中对象、链接、动作等资源的官方定义 | 产品操作模型与 W3C RDF/OWL 并非同一概念集合；未接入实测 |
 | S39 | [RDFLib 文档](https://rdflib.readthedocs.io/) | 核对本书所用库的解析、图和 SPARQL 能力 | 只对本地固定依赖与小样本实验负责，不延伸成平台级保证 |
-| S40 | [W3C Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/) | 用质量维度、指标与测量条件组织第 13 章的评估思路 | DQV 不提供适用于所有业务的强制指标清单；本书未把质量表编码成 DQV 图 |
+| S40 | [W3C Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/) | 用质量维度、指标与测量条件组织第 13 章的评估思路 | 页面状态是 W3C Working Group Note，不提供适用于所有业务的强制指标清单；本书未把质量表编码成 DQV 图 |
 | S41 | [OBO Foundry 版本原则](https://obofoundry.org/principles/fp-004-versioning.html) | 核查正式版本、不可变发布物和可解析版本 IRI 的社区要求 | 这是 OBO 社区原则；本书示例 IRI 尚未发布，不能声称符合该原则 |
 | S42 | [IAEA，Knowledge Management for Nuclear Industry Operating Organizations](https://www.iaea.org/publications/7515/knowledge-management-for-nuclear-industry-operating-organizations)，IAEA-TECDOC-1510（2006） | 核电运营组织知识管理的基本要素与实施问题 | 用于界定知识保存与组织责任的重要性；不提供本书教学模型在任何核设施的适用性证明 |
 | S43 | [IAEA，Guide to Knowledge Management Strategies and Approaches in Nuclear Energy Organizations and Facilities](https://www.iaea.org/publications/14698/guide-to-knowledge-management-strategies-and-approaches-in-nuclear-energy-organizations-and-facilities)，NG-G-6.1（**2022 正式出版**） | 核查知识流失、战略知识管理和组织目标的背景 | 预印本索引标注 2021，正式出版页与建议引文标注 2022；书稿按正式出版页，且不从中推出具体系统设计 |
