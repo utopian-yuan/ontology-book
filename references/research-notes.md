@@ -19,7 +19,7 @@
 | S11 | [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) | `rdf:type`、`rdfs:subClassOf`、`rdfs:domain` 与 `rdfs:range` 的语义 | `domain/range` 的蕴含效果不等于表单或数据库式拒收校验 |
 | S12 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | RDF 图模式匹配；查询可有零、一或多个解，`ORDER BY` 只排序不消除候选 | 第 7 章的修订版重叠反事实是本书自造数据；查询结果的真实性还受数据、来源和推理配置影响 |
 | S13 | [OBO Relations Ontology](https://github.com/oborel/obo-relations) | 展示关系本体有明确领域、定义和维护边界 | 其关系主要服务生物医学；本书不把“部件安装于设备”直接断言为它的某个关系 |
-| S14 | [W3C Time Ontology in OWL](https://www.w3.org/TR/owl-time/) | 时间点、区间与关系的词汇候选 | 第 5 章用 Python 日期区间演示两种时间提问，未导入或运行 OWL-Time，也不把本书的记录时间字段说成该本体自动提供的语义 |
+| S14 | [W3C Time Ontology in OWL](https://www.w3.org/TR/owl-time/) | 2026-09-23 复核页面仍标为 2022-11-15 候选推荐草案；可参考其时间点、区间与关系词汇 | 尚非最终推荐规范；第 5 章用 Python 日期区间演示两种时间提问，未导入或运行 OWL-Time，也不把本书的记录时间字段说成该本体自动提供的语义 |
 | S15 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 来源实体、活动和代理人概念 | 第 9 章只直接使用部分词汇描述合成来源和虚构审核；无真实身份、外部系统或整份公理导入 |
 | S16 | [Martin Fowler, Bitemporal History](https://martinfowler.com/articles/bitemporal-history.html) | 区分实际历史与记录历史的工程视角，特别是迟到更正导致“当时所知”与“今天回看”不同 | 作者文章是设计参考；主案例快照没有双时间历史，第 5 章另写的两段记录史完全是作者假设，不可作为真实审计证据 |
 | S17 | [W3C RDF 1.1 Turtle](https://www.w3.org/TR/turtle/) | 本书 `.ttl` 文件所用的稳定文本语法 | 只使用 RDF 1.1 语法；不声称采用 RDF 1.2 新构造 |
