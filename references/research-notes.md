@@ -27,13 +27,13 @@
 | S19 | [RDFLib 7.6.0](https://pypi.org/project/rdflib/) | RDF 解析、序列化及 SPARQL 的实验库 | 五题仅在固定 Python 与库版本的合成数据上运行 |
 | S20 | [OWL-RL 7.6.2](https://pypi.org/project/owlrl/) | 前向展开实验库 | 推理输出可能随图、公理和库版本变化；不将输出当作事实真实性证明 |
 | S21 | [pySHACL 0.40.1](https://pypi.org/project/pyshacl/) | SHACL Core 数据校验和验证报告的实验库 | 明确 `inference=none`；报告只覆盖所给数据图与形状 |
-| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09 对新规范进展的核查 | 当时分别处于候选推荐或工作草案阶段；当前实验只依赖 1.1 已发布功能 |
+| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09-23 对新规范进展的核查 | RDF 1.2 Concepts 为候选推荐快照；后两者为工作草案。当前实验只依赖已发布的 RDF/Turtle/SPARQL 1.1 构造 |
 | S23 | [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/) | 核对本体 IRI、版本 IRI 与 `owl:imports` 的直接和传递导入语义 | 第 8 章只是本地文件拆分，没有实施 OWL 导入；示例 IRI 也无远端分发 |
 | S24 | [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 用例与能力问题追踪、定义、模块和发布元数据的工程参考 | FIBO 对外部本体的取舍是其项目标准，不泛化为所有本体项目的要求 |
 | S25 | [Ontology Development Kit](https://github.com/INCATools/ontology-development-kit) | 查看本体生命周期中的质量检查、发布和动态导入组织 | 仅作工程参考；本书没有安装或运行 ODK |
 | S26 | [ROBOT extract](https://robot.obolibrary.org/extract) | 区分外部本体模块抽取方式和简单的本地文件拆分 | 没有在本案例运行 ROBOT，也没有宣称保留外部本体的全部蕴含 |
 | S27 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 区分来源实体、生成活动和代理人，思考事实来源记录的结构 | 第 9 章使用原创 JSON 审核账本，未声明 PROV-O 兼容或完成其导入 |
-| S28 | [W3C R2RML](https://www.w3.org/TR/r2rml/) | 关系数据库到 RDF 的定制映射标准，为真实数据库接入提供对照 | 当前仅读静态 CSV，未运行 R2RML 或连接数据库 |
+| S28 | [W3C R2RML](https://www.w3.org/TR/r2rml/) | 关系数据库到 RDF 的定制映射标准；第 9 章据其逻辑表、主语映射和谓词—宾语映射概念对照代码 | 已运行从 CSV 重建的临时 SQLite 行到候选三元组的 Python 映射；未运行 R2RML 或连接外部业务数据库 |
 | S29 | [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) | 对源行位置及行级元数据的表达作规范对照 | 案例只用文件哈希与行号，未实现 CSVW 元数据格式 |
 | S30 | [Microsoft GraphRAG default dataflow](https://github.com/microsoft/graphrag/blob/main/docs/index/default_dataflow.md) | 查阅开源图谱抽取中源文本单元与抽取对象的关联方式 | 仅作工程对照；未运行 GraphRAG，也不引用其效果数字 |
 | S31 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | 核对 RAG 原始研究中检索记忆与生成模型的组合 | 第 10 章仅测检索，没有复现论文训练、模型或结论 |
@@ -52,6 +52,8 @@
 | S44 | [IAEA Nuclear Knowledge Portal](https://nkp.iaea.org/) | 核查 INIS 多语种词表用于核能文献主题描述和语义检索 | 词表不自动提供某核设施的设备、规程适用性或授权关系本体 |
 | S45 | [Microsoft Graph 权限概览](https://learn.microsoft.com/en-us/graph/permissions-overview) | 核对委托访问、仅应用访问和资源权限的差别，作为办公迁移的一个产品例子 | 产品权限随接口与租户设置变化；未接入真实租户，更不代表其他办公产品相同 |
 | S46 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09-23 核对后记中规范演化的页面状态 | RDF 1.2 Concepts 页面标示候选推荐快照；本书实验不依赖新构造，发布前需复核状态 |
+| S47 | [W3C SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/) | 2026-09-23 页面为 **2026-09-18 Working Draft**，用来区分最新草案与本书实验的基准 | 工作草案并非 Recommendation；本书形状实验依据 [2017 SHACL Recommendation](https://www.w3.org/TR/shacl/) 已有的构造，不声称支持 1.2 新特性 |
+| S48 | [Python 3.12 `sqlite3` 文档](https://docs.python.org/3.12/library/sqlite3.html) | 核对内存数据库、参数占位符和行读取的标准库用法 | 示例只有两行合成快照，无真实数据库事务或同步证明 |
 
 ## 中文实践讨论
 
@@ -61,13 +63,14 @@
 | C02 | [公众号讨论：从补知识到沉淀能力](https://mp.weixin.qq.com/s/9BHRPviU7R3Th5A7tesKIQ) | 提醒从企业实际问题和持续维护出发 | 原公众号页在本轮未稳定打开；只作讨论线索，不引用未核实的具体结论 |
 | C03 | [知乎：本体与企业 Agent 协同](https://zhuanlan.zhihu.com/p/2040838480280999305) | 反映中文讨论中把语义、规则、动作放在一起的产品叙事 | 属作者观点，不能据此断定 OWL、知识图谱、工作流和权限体系是同一机制 |
 | C04 | [知乎：详细的知识图谱构建流程](https://zhuanlan.zhihu.com/p/44123660) | 对照中文工程实践中“梳理业务、编辑本体、消歧归一”的写法，提醒第 8—9 章重视真实数据责任 | 可读的作者实践文章；只作讨论线索，技术机制以规范和实验核对 |
-| C05 | 微信公众号“本体复用/模块化”相关检索 | 继续寻找中文实践中可反驳的建模取舍，而非只看工具或营销叙事 | 本轮搜索未找到可稳定打开、可核对原文且切题的文章；不以搜索摘要承载技术结论 |
+| C05 | 微信公众号“本体复用/模块化”及“本体推理/大模型”相关检索 | 继续寻找中文实践中可反驳的建模取舍，而非只看工具或营销叙事 | 截至 2026-09-23，定向搜索仍未找到可稳定打开、可核对原文且切题的文章；不以搜索摘要承载技术结论 |
 | C06 | [知乎：详细的知识图谱构建流程](https://zhuanlan.zhihu.com/p/44123660) | 第 9 章参考其中对实体消歧和归一化困难的实践讨论 | 作者经验用于提问；具体身份判断和技术机制回到本书案例、规范与审核证据 |
 | C07 | [知乎：本体作为工业 Agent 的“语义罗盘”](https://zhuanlan.zhihu.com/p/2075285374008669029) | 第 10 章核查中文实践文章中的评测口径 | 文中若干百分比明示为 PoC 验收目标而非实测；本书不把目标改写成效果证据 |
 | C08 | [知乎：本体论 vs 语义层](https://zhuanlan.zhihu.com/p/2043381232004814555) | 提醒第 11—12 章区分标准语义模型与产品型企业操作模型 | 作者的产品比较是讨论线索；以 W3C 规范及各产品原始文档核对具体机制 |
 | C09 | [知乎：元数据治理实战](https://zhuanlan.zhihu.com/p/2052327576211927420) | 提醒第 13 章加入“陌生读者能否仅凭模型理解业务”的人工评估视角 | 作者经验不是本书已完成的用户测试；书中术语目前仍待业务专家审校 |
 | C10 | [知乎：WorkBuddy 与企业微信场景讨论](https://zhuanlan.zhihu.com/p/2075645171220403105) | 展示中文办公讨论常把纪要抽取与同步任务放在一条流程中，促使第 15 章拆开候选和真实动作 | 是产品场景叙述，不作为该产品实际权限、质量或本书迁移可行性的独立证据 |
 | C11 | 知乎、微信公众号“核电知识管理／会议纪要权限”相关检索 | 寻找中文语境里的数据责任、版本和权限反例 | 本轮没有获得切题且可稳定核验的公众号原文；核电背景改以 IAEA 正式出版物为依据 |
+| C12 | [知乎：企业本体大模型——什么是本体推理](https://zhuanlan.zhihu.com/p/2050618010667325350) | 文章把检索、工具调用、候选核查和动态路径规划放在一个“推理强度”叙事里；促使第 2、10 章明确区分机制 | 已读到原文；其案例、专用模型必要性及优越性属于作者主张，未见可供本书复核的同条件对照，不作为实测结论 |
 
 ## 本阶段的可核查判断
 

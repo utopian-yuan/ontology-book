@@ -64,6 +64,13 @@ def report() -> dict:
     ingest = run("examples/ingest/verify_ingest.py", "--check")
     if "current: CL-002, CL-003" not in ingest:
         raise ValueError("Current reviewed claims differ")
+    sqlite_mapping = json.loads(run("examples/ingest/sqlite_mapping.py"))
+    if (
+        sqlite_mapping["source_rows"] != 2
+        or len(sqlite_mapping["mapped_claims"]) != 2
+        or sqlite_mapping["current_published_target"] != "EQ-17"
+    ):
+        raise ValueError("SQLite snapshot mapping differs")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
@@ -81,6 +88,9 @@ def report() -> dict:
         "book": book,
         "ontology_checks": list(required),
         "current_reviewed_claims": ["CL-002", "CL-003"],
+        "sqlite_snapshot_rows": sqlite_mapping["source_rows"],
+        "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
+        "sqlite_current_published_target": sqlite_mapping["current_published_target"],
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
@@ -88,6 +98,7 @@ def report() -> dict:
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
         "machine_readable_chinese_definitions": terms["chinese_definitions"],
         "unverified": [
+            "external database synchronization",
             "real enterprise sources",
             "external ontology imports",
             "LLM answer generation",

@@ -23,8 +23,10 @@ class Links(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.hrefs: list[str] = []
+        self.ids: set[str] = set()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.ids.update(value for key, value in attrs if key == "id" and value)
         if tag == "a":
             self.hrefs.extend(value for key, value in attrs if key == "href" and value)
 
@@ -102,18 +104,26 @@ def render(source: Path, destination: Path, chapters: list[Path]) -> None:
 
 def validate_links(html_files: list[Path]) -> None:
     broken = []
+    parsed_pages = {}
     for page in html_files:
         parser = Links()
         parser.feed(page.read_text(encoding="utf-8"))
+        parsed_pages[page.resolve()] = parser
+    for page in html_files:
+        parser = parsed_pages[page.resolve()]
         for href in parser.hrefs:
             parsed = urlsplit(href)
-            if parsed.scheme or parsed.netloc or not parsed.path:
+            if parsed.scheme or parsed.netloc:
                 continue
-            target = (page.parent / unquote(parsed.path)).resolve()
+            target = (page.parent / unquote(parsed.path)).resolve() if parsed.path else page.resolve()
             if target.is_dir():
                 target /= "index.html"
             if not target.is_file() or not target.is_relative_to(OUT.resolve()):
                 broken.append(f"{page.relative_to(OUT)} -> {href}")
+            elif parsed.fragment and target.suffix == ".html":
+                target_parser = parsed_pages.get(target)
+                if target_parser is None or unquote(parsed.fragment) not in target_parser.ids:
+                    broken.append(f"{page.relative_to(OUT)} -> {href} (missing fragment)")
     if broken:
         raise ValueError("Broken site links: " + "; ".join(broken))
 
@@ -177,7 +187,7 @@ def main() -> None:
         )
         html_files.append(page)
     validate_links(html_files)
-    print(f"Site built: {len(html_files)} HTML pages, all local links resolve")
+    print(f"Site built: {len(html_files)} HTML pages, all local links and anchors resolve")
 
 
 if __name__ == "__main__":
