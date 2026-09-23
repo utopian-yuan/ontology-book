@@ -51,7 +51,7 @@
 | [Knowledge Graphs](https://kgbook.org/) | 模式、身份、上下文、质量与修正 | 加强事实来源、时间、身份和质量评估 |
 | [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf) | 用能力问题限定范围并检验成果 | 每个建模决定对应可检查的问题 |
 
-技术概念以 [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) 和 [W3C SHACL](https://www.w3.org/TR/shacl/) 等原始规范核对。分析 Palantir 时，以其[官方 Ontology 文档](https://www.palantir.com/docs/foundry/ontology/overview/)描述产品机制，并明确它与 RDF/OWL 本体的关系和差异。
+技术概念以 [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) 和 [W3C SHACL](https://www.w3.org/TR/shacl/) 等原始规范核对。分析 Palantir 时，以其[官方 Ontology 文档](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview)描述产品机制，并明确它与 RDF/OWL 本体的关系和差异。
 
 从原 Word 的十三章改为四篇十五章，关键取舍如下：
 
@@ -222,4 +222,8 @@ ontology-book/
 
 随后针对第 8 章的导入与版本语义，新增三份原创教学本体的本地内容锁定记录和同版本异内容反例：版本 IRI、文件长度及三元组数量未变，推理结论却会变化；额外的摘要门禁能够拒绝这次未经审查的内容替换。它只证明本地文件与已审查记录一致，不证明远端发布者可信、第三方本体已导入或新版本语义兼容。
 
-第一轮全书结构审查见[逐章清单](references/editorial-audit.md)。本轮先补第 2 章练习四的参考答案，并把第 14 章九条入查询图、八条入动作提案的路径写成五关口反查表；这属于内容统稿的一部分，不表示 E1 已完成。书内尚无配图，原创案例图和其他章节的视觉解释仍需按清单制作、核对并在站点中验证。
+第一轮全书结构审查见[逐章清单](references/editorial-audit.md)。本轮先补第 2 章练习四的参考答案，并把第 14 章九条入查询图、八条入动作提案的路径写成五关口反查表；这属于内容统稿的一部分，不表示 E1 已完成。第 12 章已有 Mermaid 责任示意代码，当前阅读站点只将其显示为代码块；独立原创插图和其他章节的视觉解释仍需按清单制作、核对并在站点中验证。
+
+随后复核第 2 章的规范状态与第 9 章的实际来源表示：W3C 页面上的 RDF 1.2 Concepts 仍是候选推荐快照，RDF 1.2 Turtle、SPARQL 1.2 Query 与 SHACL 1.2 Core 仍为工作草案。新增 `CL-004` 辨析练习，明确第 9 章运行的是 JSON 审核账本和 RDF 1.1 重述；它没有运行 RDF 1.2 三元组项，候选被描述也不等于当前事实已断言。依据与日期记入[资料核查记录](references/research-notes.md)。
+
+第 12 章的产品资料复核补了一条权限边界：公开文档中的共享本体并不自动让私有来源数据对另一组织可见。正文用这一例子追问模型资源、实例数据和原始文档各自的权限；本书没有接入商业产品或验证跨组织鉴权。

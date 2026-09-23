@@ -27,7 +27,7 @@
 | S19 | [RDFLib 7.6.0](https://pypi.org/project/rdflib/) | RDF 解析、序列化及 SPARQL 的实验库 | 五题仅在固定 Python 与库版本的合成数据上运行 |
 | S20 | [OWL-RL 7.6.2](https://pypi.org/project/owlrl/) | 前向展开实验库 | 推理输出可能随图、公理和库版本变化；不将输出当作事实真实性证明 |
 | S21 | [pySHACL 0.40.1](https://pypi.org/project/pyshacl/) | SHACL Core 数据校验和验证报告的实验库 | 四个基础情形使用 `inference=none`；配置对照另以相同输入比较 `none` 与 `rdfs`，均不证明业务事实真实 |
-| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/)、[SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) 与 [SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/) | 2026-09-23 逐份核查第 2 章版本表：RDF 1.2 Concepts 为候选推荐快照；其余三份为工作草案 | 同为 1.2 的文档成熟度不同；当前实验分别使用 RDF/Turtle/SPARQL 1.1、2017 年 SHACL 和 OWL 2 的已发布构造，不把 1.2 草案当成已实现能力 |
+| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/)、[SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) 与 [SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/) | 2026-09-23 逐份核查第 2 章版本表：RDF 1.2 Concepts 为 2026-04-07 候选推荐快照；Turtle、SPARQL Query、SHACL Core 分别是 2026-09-14、09-21、09-18 的工作草案 | 同为 1.2 的文档成熟度不同；当前实验分别使用 RDF/Turtle/SPARQL 1.1、2017 年 SHACL 和 OWL 2 的已发布构造，不把 1.2 草案当成已实现能力 |
 | S23 | [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/#Imports) | 核对本体 IRI、版本 IRI、`owl:imports` 的直接和传递导入语义，以及离线重定向的许可 | 第 8 章保留五文件源码拆分，另用三份原创本地文档和显式目录映射演示导入闭包；示例 IRI 无远端分发，未导入第三方本体 |
 | S24 | [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 用例与能力问题追踪、定义、模块和发布元数据的工程参考 | FIBO 对外部本体的取舍是其项目标准，不泛化为所有本体项目的要求 |
 | S25 | [Ontology Development Kit](https://github.com/INCATools/ontology-development-kit) | 查看本体生命周期中的质量检查、发布和动态导入组织 | 仅作工程参考；本书没有安装或运行 ODK |
@@ -43,7 +43,7 @@
 | S35 | [Microsoft Agent Governance Toolkit 的 action-bound approval 设计记录](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md) | 审批绑定具体动作参数、时效和策略版本的工程参考 | 它是项目设计文件；本书 SHA-256 模拟没有身份认证、签名或并发事务 |
 | S36 | [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/) 与 [TDB2](https://jena.apache.org/documentation/tdb2/) | 2026-09-23 对照 SPARQL 服务与持久 RDF 存储的候选能力 | 本书未部署，不能比较性能、权限配置或推理与校验行为 |
 | S37 | [Neo4j 属性图概念](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) | 2026-09-23 核查节点、定向关系、标签和属性的产品数据模型 | 不将属性图标签或边默认视为 OWL 公理或 SHACL 校验 |
-| S38 | [Palantir Ontologies Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) | 2026-09-23 核查该产品 Ontology 中对象、链接、动作等资源的官方定义 | 产品操作模型与 W3C RDF/OWL 并非同一概念集合；未接入实测 |
+| S38 | [Palantir Ontologies Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) | 2026-09-23 核查该产品 Ontology 中对象、链接、动作等资源的官方定义；其共享本体示例还说明私有项目来源数据集不会因引用到共享项目就自动对另一组织可见 | 产品操作模型与 W3C RDF/OWL 并非同一概念集合；共享模型与共享数据要分别核对，且本书未接入实测 |
 | S39 | [RDFLib 文档](https://rdflib.readthedocs.io/) | 核对本书所用库的解析、图和 SPARQL 能力 | 只对本地固定依赖与小样本实验负责，不延伸成平台级保证 |
 | S40 | [W3C Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/) | 用质量维度、指标与测量条件组织第 13 章的评估思路 | 页面状态是 W3C Working Group Note，不提供适用于所有业务的强制指标清单；本书未把质量表编码成 DQV 图 |
 | S41 | [OBO Foundry 版本原则](https://obofoundry.org/principles/fp-004-versioning.html) | 核查正式版本、不可变发布物和可解析版本 IRI 的社区要求 | 这是 OBO 社区原则；本书示例 IRI 尚未发布，不能声称符合该原则 |
@@ -132,6 +132,7 @@
 | C30 | [知乎：详细的知识图谱构建流程](https://zhuanlan.zhihu.com/p/44123660)；知乎与微信公众号“实体消歧／跨系统身份／`owl:sameAs`”定向检索 | 中文实践讨论促使本轮把第 4、9 章的“同名不合并”从原则扩展为可运行的错误链接反例 | 知乎文章只作为问题线索；本轮没有找到可稳定核验且切题的公众号原文，不以搜索摘要作技术依据。身份语义回到 S81，工作流对照 S82—S83，结果由本地脚本验证 |
 | C31 | [知乎：本体结构与语义解耦的建模实践](https://zhuanlan.zhihu.com/p/679864565)；知乎、微信公众号“单位／量纲／测量／QUDT／本体”定向检索 | 中文实践文章的属性类型表提醒检查第 4 章原先只讲属性与关系，却漏掉工程量的单位和观测上下文；因此新增独立压力反例 | 该文围绕 OpenSPG 的建模经验，不提供本书压力示例的计量或转换依据；本轮没有可稳定核验且切题的公众号原文。技术依据只取 S84—S86 与本地实验 |
 | C32 | 知乎、微信公众号“OWL 导入／本体版本 IRI／依赖锁定”定向检索 | 检查中文实践是否有可复核的同版本异内容案例 | 本轮搜索多返回软件配置版本或其他义项的“本体”，未取得稳定可读且与 OWL 版本语义切题的原文；第 8 章结论以 S87 的正式规范、S88 的项目文档和本地反例为据 |
+| C33 | 知乎、微信公众号“RDF 1.2 三元组项／重述／断言”和“SHACL／OWL 校验”定向检索 | 检查中文讨论是否容易把“候选被描述”写成“事实已断言”，据此用 `CL-004` 作为第 2 章的辨析练习 | 搜索多返回 RDF 入门或厂商方案叙事，未取得可稳定打开且直接解释新旧重述语义的公众号原文；知乎相关文章仅作问题线索。技术结论以 S22、S64、S68 的 W3C 原始文本及本地候选/发布图核对 |
 
 ## 本阶段的可核查判断
 
