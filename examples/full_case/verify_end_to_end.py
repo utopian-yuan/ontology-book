@@ -113,8 +113,10 @@ def report() -> dict:
         "OWL-RL entailments: 2/2",
         "Local OWL import closure: 3 documents; missing import rejected",
         "SHACL scenarios: 4/4",
+        "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
     )
-    if any(line not in ontology for line in required):
+    ontology_lines = set(ontology.splitlines())
+    if any(line not in ontology_lines for line in required):
         raise ValueError("Ontology integration output differs from the expected teaching case")
     ingest = run("examples/ingest/verify_ingest.py", "--check")
     reviewed_ids = ["CL-002", "CL-003", "CL-005", "CL-006", "CL-007", "CL-008", "CL-009", "CL-010", "CL-011"]

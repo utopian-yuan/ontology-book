@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "fixture": "wrong-target-type.ttl",
+  "explicit_CMP-17_is_Equipment": false,
+  "rdfs_entails_CMP-17_is_Equipment": true,
+  "without_inference": {
+    "conforms": false,
+    "violations": 1,
+    "wrong_target_class_violation": true
+  },
+  "with_rdfs_inference": {
+    "conforms": true,
+    "violations": 0,
+    "wrong_target_class_violation": false
+  },
+  "boundary": "Same authored data, ontology and shapes; only the inference setting changes. Validation success does not establish the business target's real identity."
+}

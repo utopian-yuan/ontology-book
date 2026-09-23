@@ -24,6 +24,7 @@ SPARQL queries: 5/5
 OWL-RL entailments: 2/2
 Local OWL import closure: 3 documents; missing import rejected
 SHACL scenarios: 4/4
+SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 ```
 
 `verify_all.py` 是一条集成检查，不隐藏每个步骤。可分别运行：
@@ -35,6 +36,7 @@ SHACL scenarios: 4/4
 .venv/bin/python examples/ontology/show_inference.py
 .venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/validate_shapes.py
+.venv/bin/python examples/ontology/compare_validation_modes.py --check
 .venv/bin/python examples/ontology/check_revision_conflict.py --check
 ```
 
@@ -52,6 +54,7 @@ SHACL scenarios: 4/4
 - [queries/](queries/)：五条 SPARQL 能力问题查询，与 CQ-01 至 CQ-05 对应；另有一条[已批准修订版区间重叠审计查询](queries/overlapping-approved-revisions.rq)。[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行五题，重叠审计由 `check_revision_conflict.py` 单独运行。
 - [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
+- [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。
 
 所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个源码文件的本地拆分只检验显式三元组是否保留；独立的 `import_demo/` 检验的是**本书原创文档经离线目录映射形成的导入闭包**，不证明远端 IRI 可访问，也不表示已经导入第三方本体公理。第 9 章的词汇引用则不经过这个导入解析器。
 
@@ -62,6 +65,8 @@ SHACL scenarios: 4/4
 OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ-17` 关联 `WO-04`”；展开后由 `Equipment` 的上位类与逆属性得到它们。错误目标 `WO-BAD-TYPE → CMP-17` 在本体的 `rdfs:range` 下还会使 `CMP-17` 被推作设备。这是蕴含的结果，不表示输入正确，更不是自动拒收。当前本体没有声明 `Component` 与 `Equipment` 互斥；该实验不声称完成一致性检查。
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
+
+配置对照实验给 `WO-BAD-TYPE` 同时加载 `ontology.ttl` 与形状图：不启用推理时仍有 1 条 `sh:class` 违规；启用 RDFS 后，`targetsAsset` 的 `rdfs:range` 把 `CMP-17` 推成 `Equipment`，同一个错误目标于是对**当前形状**通过。脚本另核对了显式图中没有、RDFS 展开后才有的类型三元组。这只说明本实验中验证结果依赖预推理配置，不证明 `CMP-17` 真是设备，也不代表所有校验形状都应关闭推理。
 
 [修订版重叠反事实](check_revision_conflict.py)还在内存中增加一条没有独立来源的已批准 `r4`，其生效区间与 `r2` 重叠。[保存结果](revision-conflict-results.json)显示 CQ-02 同时返回两项，而当前 SHACL 形状对原始图及反事实图都通过。单独的 SELECT 查询检出 `r2`/`r4` 区间交叠，结果与 Python 对源 JSON 的日期计算一致；相邻不重叠的 `r1`/`r2`、不同文件、不同设备和草稿三个范围对照均不报冲突。它是审计线索，尚未成为 SHACL 形状或经业务批准的“禁止并行”规则；应用把两候选标为冲突待审核，不按排序擅选。日期比较已在锁定的 RDFLib 上验证，迁往别的查询引擎需要重新测试。
 

@@ -61,6 +61,24 @@ def main() -> None:
         raise SystemExit("SHACL scenario outcomes differ from expected")
     print("SHACL scenarios: 4/4")
 
+    mode_comparison = json.loads(run(HERE / "compare_validation_modes.py", "--check"))
+    if (
+        mode_comparison["explicit_CMP-17_is_Equipment"] is not False
+        or mode_comparison["rdfs_entails_CMP-17_is_Equipment"] is not True
+        or mode_comparison["without_inference"] != {
+            "conforms": False,
+            "violations": 1,
+            "wrong_target_class_violation": True,
+        }
+        or mode_comparison["with_rdfs_inference"] != {
+            "conforms": True,
+            "violations": 0,
+            "wrong_target_class_violation": False,
+        }
+    ):
+        raise SystemExit("SHACL inference-mode contrast differs from expected")
+    print("SHACL inference-mode contrast: no inference rejects; RDFS inference passes")
+
 
 if __name__ == "__main__":
     main()

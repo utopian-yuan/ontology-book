@@ -18,6 +18,7 @@
 | 开放世界假设 | open-world assumption | 未知的声明不自动判为假；图里没有规程记录不能推出现实中无规程。 |
 | SPARQL | SPARQL Query Language | 查询 RDF 图的语言；查询自身不核实来源事实。 |
 | SHACL | Shapes Constraint Language | 用形状约束检查指定数据图；通过不等于数据在现实中真实。 |
+| 显式断言 | asserted triple | 直接出现在所查 RDF 图中的三元组；它不同于只由公理推出的蕴含结论，且仍须核对图范围与来源才能判断是否为当前获批事实。见[第 2 章](02-本体的核心概念与技术地图.md)。 |
 | 逻辑蕴含 | entailment | 在指定形式语义下，由公理和事实支持的逻辑结论；本书主案例验证两条指定 OWL-RL 结果，另在第 8 章的导入小例中验证一条。中文产品讨论中的“本体推理”还可能指检索、工具编排或模型规划，见[第 2 章](02-本体的核心概念与技术地图.md#reasoning-meanings)。 |
 | 导入闭包 | import closure | 某 OWL 本体自身及经直接或传递导入取得的全部本体；`owl:imports` 声明本身不等于目标文档已经装入当前 RDF 图。见 [OWL 2 结构规范](https://www.w3.org/TR/owl2-syntax/#Imports)及[第 8 章](08-本体复用设计模式与模块化.md)。 |
 | 定义域和值域 | domain and range | RDF/RDFS 中可产生类型蕴含的属性声明；它们不是默认拒收校验。 |

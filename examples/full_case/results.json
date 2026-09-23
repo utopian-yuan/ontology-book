@@ -58,7 +58,8 @@
     "SPARQL queries: 5/5",
     "OWL-RL entailments: 2/2",
     "Local OWL import closure: 3 documents; missing import rejected",
-    "SHACL scenarios: 4/4"
+    "SHACL scenarios: 4/4",
+    "SHACL inference-mode contrast: no inference rejects; RDFS inference passes"
   ],
   "current_reviewed_claims": [
     "CL-002",

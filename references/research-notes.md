@@ -26,8 +26,8 @@
 | S18 | [W3C OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) | OWL-RL 的范围与基于规则的实现方向 | 本书只核对两个具体蕴含，不声称覆盖整个 OWL 2 语义 |
 | S19 | [RDFLib 7.6.0](https://pypi.org/project/rdflib/) | RDF 解析、序列化及 SPARQL 的实验库 | 五题仅在固定 Python 与库版本的合成数据上运行 |
 | S20 | [OWL-RL 7.6.2](https://pypi.org/project/owlrl/) | 前向展开实验库 | 推理输出可能随图、公理和库版本变化；不将输出当作事实真实性证明 |
-| S21 | [pySHACL 0.40.1](https://pypi.org/project/pyshacl/) | SHACL Core 数据校验和验证报告的实验库 | 明确 `inference=none`；报告只覆盖所给数据图与形状 |
-| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09-23 对新规范进展的核查 | RDF 1.2 Concepts 为候选推荐快照；后两者为工作草案。当前实验只依赖已发布的 RDF/Turtle/SPARQL 1.1 构造 |
+| S21 | [pySHACL 0.40.1](https://pypi.org/project/pyshacl/) | SHACL Core 数据校验和验证报告的实验库 | 四个基础情形使用 `inference=none`；配置对照另以相同输入比较 `none` 与 `rdfs`，均不证明业务事实真实 |
+| S22 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)、[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/)、[SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) 与 [SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/) | 2026-09-23 逐份核查第 2 章版本表：RDF 1.2 Concepts 为候选推荐快照；其余三份为工作草案 | 同为 1.2 的文档成熟度不同；当前实验分别使用 RDF/Turtle/SPARQL 1.1、2017 年 SHACL 和 OWL 2 的已发布构造，不把 1.2 草案当成已实现能力 |
 | S23 | [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/#Imports) | 核对本体 IRI、版本 IRI、`owl:imports` 的直接和传递导入语义，以及离线重定向的许可 | 第 8 章保留五文件源码拆分，另用三份原创本地文档和显式目录映射演示导入闭包；示例 IRI 无远端分发，未导入第三方本体 |
 | S24 | [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 用例与能力问题追踪、定义、模块和发布元数据的工程参考 | FIBO 对外部本体的取舍是其项目标准，不泛化为所有本体项目的要求 |
 | S25 | [Ontology Development Kit](https://github.com/INCATools/ontology-development-kit) | 查看本体生命周期中的质量检查、发布和动态导入组织 | 仅作工程参考；本书没有安装或运行 ODK |
@@ -85,6 +85,7 @@
 | S77 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | 2026-09-23 核对 `OPTIONAL`、`BOUND`、`FILTER` 与比较操作的查询写法，用于半开日期区间的独立审计查询 | 规范的运算符表不能被本书解读成任意引擎对 `xsd:date` 均有同样比较行为；当前结果只在锁定的 RDFLib 7.6.0 上与 Python 日期计算交叉核对 |
 | S78 | [Microsoft Agent Governance Toolkit 的动作绑定审批 ADR](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md)与[Palantir Action 权限说明](https://www.palantir.com/docs/foundry/action-types/permissions) | 2026-09-23 复核：前者把审批绑定到具体请求，并要求执行点重新检查授权；后者区分动作可见、编辑和提交条件。第 11 章据此追问“摘要没变而当前资料变了”时怎么办 | ADR 是项目设计记录，Palantir 文档只描述其产品；二者都不替本书证明跨记录规程唯一、真实身份认证或生产审批。候选重查规则由本书合成案例单独定义并测试 |
 | S79 | [XTDB 官方时间模型](https://docs.xtdb.com/about/time-in-xtdb.html)与[XTDB GitHub 仓库](https://github.com/xtdb/xtdb) | 2026-09-23 核对产品明确分开由数据库维护的系统时间和由业务确定的有效时间，并可查询两种历史；作为第 5 章“两个日期参数”的工程对照 | 本书没有安装或运行 XTDB；教学 `recorded_from` 等字段由作者手写，不能等同数据库维护的事务时间、不可变日志或权限完备的审计记录 |
+| S80 | [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/#ch_range)、[W3C SHACL Core](https://www.w3.org/TR/shacl/#ClassConstraintComponent)与[pySHACL 项目说明](https://github.com/RDFLib/pySHACL) | 2026-09-23 复核 `rdfs:range` 的类型蕴含、`sh:class` 的类型约束及工具的 `inference` 参数；同一错误工单的本地对照结果存于[配置报告](../examples/ontology/validation-mode-results.json) | 这是固定本体、样本、形状及 pySHACL 0.40.1 的配置敏感性演示；推理后符合形状不等于工单真的指向设备，也不代表其他处理器和形状行为相同 |
 
 ## 中文实践讨论
 
@@ -118,10 +119,11 @@
 | C26 | 知乎和微信公众号“本体／规程／时间区间重叠／SHACL”定向检索 | 寻找中文工程实践中可复核的跨修订版区间规则与反例 | 截至 2026-09-23 未取得切题且可稳定核验的原文；第 7 章的区间规则是本书合成案例约定，技术写法以 S76—S77 和本地交叉计算核对 |
 | C27 | [知乎：企业级 AI 工作台的四层架构](https://zhuanlan.zhihu.com/p/2049808103441536942)；知乎及微信公众号“Agent 工具调用／审批／版本冲突”定向检索 | 原文把本体层设想为确定性校验和身份映射边界，促使第 11 章追问提案获批后当前数据是否仍支持它 | 知乎文章是厂商账号提出的产品架构观点，不证明其运行时、身份或审批已按文实现；相关公众号检索未取得可稳定核验的切题原文。本文结论以 S78 官方材料及书中反事实运行结果为依据 |
 | C28 | [知乎：Memory 架构与双时态讨论](https://zhuanlan.zhihu.com/p/2028424572404279163)；微信公众号“时态数据库／有效时间／事务时间”定向检索 | 搜索结果把事后纠错与双时间表达联系起来，提醒第 5 章让读者实际比较“当时所知”和“事后回看” | 知乎原页本轮返回 403，只见搜索结果片段；公众号未取得可稳定核验的切题原文，均不承载技术结论。概念依据回到 S16、S79，结果以本书合成实验复核 |
+| C29 | 知乎、微信公众号“类与实例／RDFS 子类／OWL 与 SHACL 校验”定向检索；[W3C Data Shapes 工作仓库](https://github.com/w3c/data-shapes) | 复查第 2 章是否把“类层级”“实例装配”和“显式断言”混在一起，并确认 SHACL 1.2 仍在工作组仓库持续推进 | 本轮未取得可稳定核验的切题中文原文，未以搜索摘要承载技术定义；分类与验证概念以 S08—S11、S22 及 W3C 正式页面为依据。工作仓库显示开发活动，不替代发布的规范文本 |
 
 ## 本阶段的可核查判断
 
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、修订版重叠反事实、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例，并只核对十条可选模型调用的提示计划；第 11 章运行了九种纯本地动作情形；第 12 章在内存 RDF 数据集中区分早期、当前与来源命名图，并示范宽查询范围会同时返回旧错项与当前项；第 13 章检查了 26 条中文定义、运行一个不写回文件的公理变更反事实，并对五题的已测范围与待补反例作作者人工审查。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、身份权限、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、同一错误样本的两种推理配置对照、修订版重叠反事实、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例，并只核对十条可选模型调用的提示计划；第 11 章运行了十种纯本地动作情形；第 12 章在内存 RDF 数据集中区分早期、当前与来源命名图，并示范宽查询范围会同时返回旧错项与当前项；第 13 章检查了 26 条中文定义、运行一个不写回文件的公理变更反事实，并对五题的已测范围与待补反例作作者人工审查。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、身份权限、大模型生成效果与真实业务动作尚无运行证据。
