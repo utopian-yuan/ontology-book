@@ -41,6 +41,29 @@ def main() -> None:
         raise SystemExit("OWL-RL entailments or the materialized asset query differ")
     print("OWL-RL entailments: 2/2")
 
+    negative = json.loads(run(HERE / "check_negative_assertion.py", "--check"))
+    negative_cases = negative["cases"]
+    if (
+        negative["main_data_changed"] is not False
+        or negative["owl_consistency_reasoner_called"] is not False
+        or negative["rejected_candidate"]["review_state"] != "rejected"
+        or negative["rejected_candidate"]["explicit_negative_in_local_provenance"] is not False
+        or list(negative_cases) != [
+            "main_snapshot", "hypothetical_negative", "different_revision_positive",
+            "same_pair_positive_and_negative",
+        ]
+        or [case["r2_to_EQ-18_negative_assertions"] for case in negative_cases.values()]
+        != [0, 1, 1, 1]
+        or [case["r2_to_EQ-18_positive_triple"] for case in negative_cases.values()]
+        != [False, False, False, True]
+        or negative_cases["different_revision_positive"]["direct_positive_subjects_for_EQ-18"]
+        != ["PROC-HYP@r1"]
+        or negative_cases["different_revision_positive"]["other_revision_explicitly_different_from_r2"]
+        is not True
+    ):
+        raise SystemExit("Absent/rejected/explicit-negative contrast differs")
+    print("Negative assertion contrast: missing, rejected, explicit, and same-pair cases differ")
+
     model_gap = json.loads(run(HERE / "check_cq_model_gap.py", "--check"))
     if (
         model_gap["baseline_instance_questions"] != "5/5"

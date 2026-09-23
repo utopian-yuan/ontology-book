@@ -57,6 +57,7 @@
     "RDF mapping matches JSON: 64 triples",
     "SPARQL queries: 5/5",
     "OWL-RL entailments: 2/2",
+    "Negative assertion contrast: missing, rejected, explicit, and same-pair cases differ",
     "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
     "Qualified applicability: direct dates mispair; relation records select correctly",
     "Class mapping strength: subclass is one-way; equivalence also types review as maintenance",

@@ -26,6 +26,7 @@ python3.12 -m venv .venv
 | 第 7 章推理配置对照 | `.venv/bin/python examples/ontology/compare_validation_modes.py --check` | 相同输入、本体和形状下：无推理时 1 条 `sh:class` 违规；RDFS 预推理后 0 条；显式类型仍不存在 |
 | 第 7 章子类路径对照 | `.venv/bin/python examples/ontology/check_shacl_subclass.py --check` | `inference="none"` 且无额外本体图：子类边在数据图时，`sh:class` 通过、`sh:targetClass` 选中缺目标工单；只在形状图时均不发生；两个父类的直接类型仍不存在 |
 | 第 7 章临时互斥对照 | `.venv/bin/python examples/ontology/check_disjointness_contrast.py --check` | 四组内存输入中，只有错误工单加临时互斥公理时，OWL-RL 7.6.2 写出 1 条指向 `CMP-17` 的互斥诊断；主本体不变 |
+| 第 7 章显式否定对照 | `.venv/bin/python examples/ontology/check_negative_assertion.py --check` | 主图缺失、`CL-004` 被拒、假设图显式否定与同对正反并存分开报告；脚本只核对 RDF 编码，不运行 OWL 2 一致性推理器 |
 | 第 7 章反例 | `.venv/bin/python examples/ontology/check_revision_conflict.py --check` | 临时加入重叠 `r4` 后，CQ-02 返回 `r2`、`r4` 两项；当前形状仍通过；独立 SELECT 查询与 Python 日期计算都检出一对重叠，范围对照均为空，回答策略要求人工处理冲突 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
 | 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/identity_reconciliation.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明；同名候选有两条，只有审核设定的链接使正确别名出现，错误链接污染工单与另一项目查询；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |

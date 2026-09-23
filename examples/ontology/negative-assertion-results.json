@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "main_data_changed": false,
+  "owl_consistency_reasoner_called": false,
+  "rejected_candidate": {
+    "claim": "CL-004",
+    "review_state": "rejected",
+    "reified_candidate_present": true,
+    "direct_positive_in_local_provenance": false,
+    "published_entity_in_local_provenance": false,
+    "explicit_negative_in_local_provenance": false
+  },
+  "cases": {
+    "main_snapshot": {
+      "direct_positive_subjects_for_EQ-18": [],
+      "r2_to_EQ-18_positive_triple": false,
+      "r2_to_EQ-18_negative_assertions": 0,
+      "other_revision_explicitly_different_from_r2": false
+    },
+    "hypothetical_negative": {
+      "direct_positive_subjects_for_EQ-18": [],
+      "r2_to_EQ-18_positive_triple": false,
+      "r2_to_EQ-18_negative_assertions": 1,
+      "other_revision_explicitly_different_from_r2": false
+    },
+    "different_revision_positive": {
+      "direct_positive_subjects_for_EQ-18": [
+        "PROC-HYP@r1"
+      ],
+      "r2_to_EQ-18_positive_triple": false,
+      "r2_to_EQ-18_negative_assertions": 1,
+      "other_revision_explicitly_different_from_r2": true
+    },
+    "same_pair_positive_and_negative": {
+      "direct_positive_subjects_for_EQ-18": [
+        "PROC-07@r2"
+      ],
+      "r2_to_EQ-18_positive_triple": true,
+      "r2_to_EQ-18_negative_assertions": 1,
+      "other_revision_explicitly_different_from_r2": false
+    }
+  },
+  "boundary": "The script only checks explicit RDF triples in separate local graphs. OWL 2 Direct Semantics makes the positive and negative assertions for exactly the same property-individual pair incompatible, but this script does not prove consistency or real-world non-applicability. The hypothetical differentFrom and other revision are not reviewed business facts."
+}
