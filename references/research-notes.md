@@ -78,8 +78,8 @@
 | S70 | [W3C rdf-concepts GitHub 仓库](https://github.com/w3c/rdf-concepts) | 查阅 RDF 1.2 草案维护与公开议题的来源，提醒标准细节仍在讨论 | GitHub 讨论是修订线索；技术断言以 S68 的最新已发布规范文本为准 |
 | S71 | [Microsoft GraphRAG：Bring Your Own Graph](https://github.com/microsoft/graphrag/blob/main/docs/index/byog.md) 与 [Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 2026-09-23 核查现有图接入所需的实体、关系、可选文本单元、社区报告工作流，以及 Local／DRIFT／Basic 查询所需的文本单元和嵌入 | 第 10 章的 RDF/OWL 到索引表映射只是本书设计草案；未生成 Parquet、运行 GraphRAG 或验证权限、撤回及效果，`main` 文档发布前需复核 |
 | S72 | [Ollama 本地聊天 API](https://docs.ollama.com/api/chat)、[结构化输出](https://docs.ollama.com/capabilities/structured-outputs)、[模型清单](https://docs.ollama.com/api/tags)与[安装入门](https://docs.ollama.com/quickstart) | 2026-09-23 核对本地 `/api/chat` 的 `stream=false`、JSON Schema `format`、返回内容和 token／耗时字段，以及 `/api/tags` 的模型 digest | 第 10 章只准备并校验十条提示计划；当前主机无 Ollama 命令或本地服务，尚未运行真实模型，API 文档及模型版本发布前需复核 |
-| S73 | [Keet 与 Khan：能力问题类型研究](https://arxiv.org/abs/2412.13688) | 核对能力问题可承担范围界定、内容验证和关系澄清等不同目的，以及题目歧义会妨碍评估 | 第 13 章只借问题分类意识审查自己的五题；不复制其题库，也未运行论文评估 |
-| S74 | [Lippolis 等：能力问题核验困难预印本](https://arxiv.org/abs/2606.24619) | 2026-09-23 核对自然语言能力问题的歧义与复杂性会影响人判断“本体是否建模了问题”的研究背景 | 这是 2026 年预印本，实验对象和工具均不同于本书；不把其参与者结果当作本书用户测试 |
+| S73 | [Keet 与 Khan：能力问题类型研究](https://arxiv.org/html/2412.13688v1) | 2026-09-23 核对能力问题有范围界定、内容验证和关系分析等不同目的，可涉及术语层或实例层；第 3 章因此明确五题的实例答案目标与额外的 MQ-01 模型目标 | 第 3、13 章只借问题目的区分审查原创案例；不复制论文题库，不声称五题覆盖其全部类型或运行论文评估 |
+| S74 | [Lippolis 等：能力问题核验困难预印本](https://arxiv.org/html/2606.24619v1) | 2026-09-23 核对自然语言能力问题的歧义与复杂性会影响人判断“本体是否建模了问题”的研究背景；提醒第 3 章先澄清“资产”“当前”“适用”的范围 | 这是 2026 年预印本，实验对象和工具均不同于本书；不把其参与者结果当作本书用户测试 |
 | S75 | [OOPS! 官方 GitHub 仓库](https://github.com/oeg-upm/OOPS) | 核对该项目把自身定位为 RDF/OWL 本体陷阱扫描器，示例报告包含“缺少互斥声明”等提示 | 本书未安装或运行 OOPS!；扫描提示不自动证明某一领域术语应互斥，更不能证明五题回答或来源真实 |
 | S76 | [W3C SHACL Recommendation](https://www.w3.org/TR/shacl/) | 2026-09-23 复核 Core 约束与第 5—6 节的 SHACL-SPARQL 扩展是不同能力；本书目前的形状只作逐记录检查 | 新增的修订版重叠检查是独立 SPARQL SELECT，不是 SHACL-SPARQL 约束或已部署的发布门禁 |
 | S77 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | 2026-09-23 核对 `OPTIONAL`、`BOUND`、`FILTER` 与比较操作的查询写法，用于半开日期区间的独立审计查询 | 规范的运算符表不能被本书解读成任意引擎对 `xsd:date` 均有同样比较行为；当前结果只在锁定的 RDFLib 7.6.0 上与 Python 日期计算交叉核对 |
@@ -97,6 +97,7 @@
 | S89 | [Hogan 等：《Knowledge Graphs》在线版](https://kgbook.org/) | 2026-09-23 对照其序言：全书用贯穿案例和图示帮助新读者理解复杂机制；启发本书把第 14 章长段落改为沿来源、查询、片段、提案和结果反查的表，后续绘制原创案例图 | 借鉴的是教学组织，不转用该书受版权保护的文字、图或案例；本书表格与合成故事独立创作 |
 | S90 | [Azure AI Search：Document-level access control](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) | 2026-09-23 核对文档级过滤需在索引与查询中带权限信息，切片索引需投影来源权限元数据；官方区分字符串安全过滤与处于预览期的原生身份权限方案 | 只作当前产品机制与设计问题对照；本书未运行 Azure、未使用 Entra 身份，也不把预览能力说成稳定通用规范 |
 | S91 | [Onyx 搜索流水线源码](https://github.com/onyx-dot-app/onyx/blob/main/backend/onyx/context/search/pipeline.py) | 2026-09-23 阅读 `_build_index_filters`：项目将用户 ACL 列入搜索过滤条件，并检查用户指定文档集的可见性 | `main` 源码会变化；未部署或运行 Onyx，也不能从片段代码推断其所有检索路径、缓存和撤权行为都已验证 |
+| S92 | [OWLunit 项目与测试类型说明](https://github.com/luigi-asprino/owl-unit) | 2026-09-23 核对该开源项目把能力问题验证、蕴含验证和错误激发测试分别列出；CQ 测试可核查查询 IRI 与给定数据上的预期答案 | 本书未安装或运行 OWLunit；第 7 章使用原创脚本做更小的本地反事实，不把工具说明当成自身测试结果 |
 
 ## 中文实践讨论
 
@@ -136,6 +137,7 @@
 | C32 | 知乎、微信公众号“OWL 导入／本体版本 IRI／依赖锁定”定向检索 | 检查中文实践是否有可复核的同版本异内容案例 | 本轮搜索多返回软件配置版本或其他义项的“本体”，未取得稳定可读且与 OWL 版本语义切题的原文；第 8 章结论以 S87 的正式规范、S88 的项目文档和本地反例为据 |
 | C33 | 知乎、微信公众号“RDF 1.2 三元组项／重述／断言”和“SHACL／OWL 校验”定向检索 | 检查中文讨论是否容易把“候选被描述”写成“事实已断言”，据此用 `CL-004` 作为第 2 章的辨析练习 | 搜索多返回 RDF 入门或厂商方案叙事，未取得可稳定打开且直接解释新旧重述语义的公众号原文；知乎相关文章仅作问题线索。技术结论以 S22、S64、S68 的 W3C 原始文本及本地候选/发布图核对 |
 | C34 | [知乎：企业知识库 RAG 为什么必须做权限控制](https://zhuanlan.zhihu.com/p/2057851004574503747)；微信公众号“RAG／文档权限／召回”定向检索 | 可读的中文厂商文章提出切片继承来源权限、检索时先限制可见范围；促使第 10 章把权限顺序和图答案越界分别做成合成反例 | 文章是作者的工程主张，不据此采信产品效果或通用实现保证；本轮未取得可稳定核验且切题的公众号原文。机制对照 S90—S91，本书结论只限本地固定片段和预置可见范围 |
+| C35 | 知乎、微信公众号“本体能力问题／CQ／术语层／实例层／验证”定向检索 | 检查中文工程讨论是否有可复核的实例答案与模型能力分层案例 | 截至 2026-09-23 未取得稳定可读且直接切题的原文；第 3、7 章的技术说明以 S73—S74、S92 和本地公理删除反事实为据，未把搜索摘要写成证据 |
 
 ## 本阶段的可核查判断
 

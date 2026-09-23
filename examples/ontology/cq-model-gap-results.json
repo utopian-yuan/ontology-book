@@ -1,0 +1,11 @@
+{
+  "removed_axiom": "Equipment rdfs:subClassOf Asset",
+  "removed_only_one_triple": true,
+  "baseline_instance_questions": "5/5",
+  "altered_instance_questions": "5/5",
+  "EQ-17_is_Asset_after_owlrl": {
+    "baseline": true,
+    "altered": false
+  },
+  "boundary": "五道实例问句在固定合成数据上的答案不检验这条类层级公理；资产上位类是否适合真实业务仍须领域审定。"
+}

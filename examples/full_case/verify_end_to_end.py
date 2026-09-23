@@ -111,6 +111,7 @@ def report() -> dict:
         "RDF mapping matches JSON: 64 triples",
         "SPARQL queries: 5/5",
         "OWL-RL entailments: 2/2",
+        "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
         "Local OWL import closure: 3 documents; missing import rejected",
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",

@@ -38,6 +38,18 @@ def main() -> None:
         raise SystemExit("OWL-RL entailments differ from expected")
     print("OWL-RL entailments: 2/2")
 
+    model_gap = json.loads(run(HERE / "check_cq_model_gap.py", "--check"))
+    if (
+        model_gap["baseline_instance_questions"] != "5/5"
+        or model_gap["altered_instance_questions"] != "5/5"
+        or model_gap["EQ-17_is_Asset_after_owlrl"] != {
+            "baseline": True,
+            "altered": False,
+        }
+    ):
+        raise SystemExit("Instance-query/model-axiom counterexample differs")
+    print("CQ/model contrast: instance answers stay 5/5; Asset entailment disappears")
+
     imports = json.loads(run(HERE / "import_demo" / "verify_imports.py"))
     if (
         imports["loaded_documents"] != ["application", "extension", "core"]
