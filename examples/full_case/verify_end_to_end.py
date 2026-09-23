@@ -124,6 +124,18 @@ def report() -> dict:
         or dataset_scope["permissions_tested"] is not False
     ):
         raise ValueError("Named-graph query scope differs from the reviewed snapshots")
+    revision_conflict = json.loads(run("examples/ontology/check_revision_conflict.py", "--check"))
+    if (
+        revision_conflict["baseline"]["candidates"] != ["PROC-07@r2"]
+        or revision_conflict["overlap_counterfactual"]["candidates"] != ["PROC-07@r2", "PROC-07@r4"]
+        or revision_conflict["baseline"]["shacl_conforms"] is not True
+        or revision_conflict["overlap_counterfactual"]["shacl_conforms"] is not True
+        or revision_conflict["overlap_counterfactual"]["answer_policy"] != {
+            "status": "conflict_requires_review",
+            "selected": None,
+        }
+    ):
+        raise ValueError("Overlapping approved revisions should remain an unresolved conflict")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
@@ -180,6 +192,11 @@ def report() -> dict:
             "current_targets": dataset_scope["current_targets"],
             "all_graph_matches": dataset_scope["all_graph_matches"],
             "permissions_tested": dataset_scope["permissions_tested"],
+        },
+        "revision_overlap_counterfactual": {
+            "candidates": revision_conflict["overlap_counterfactual"]["candidates"],
+            "shacl_conforms": revision_conflict["overlap_counterfactual"]["shacl_conforms"],
+            "answer_status": revision_conflict["overlap_counterfactual"]["answer_policy"]["status"],
         },
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],

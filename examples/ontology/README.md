@@ -35,6 +35,7 @@ SHACL scenarios: 4/4
 .venv/bin/python examples/ontology/show_inference.py
 .venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/validate_shapes.py
+.venv/bin/python examples/ontology/check_revision_conflict.py --check
 ```
 
 如果修改了 `examples/case/records.json`，先运行 `.venv/bin/python examples/ontology/build_graph.py` 重新生成 `data.ttl`，再检查预期答案是否需要人工修订。脚本不会在 `--check` 模式下悄悄改写数据。
@@ -61,5 +62,7 @@ SHACL scenarios: 4/4
 OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ-17` 关联 `WO-04`”；展开后由 `Equipment` 的上位类与逆属性得到它们。错误目标 `WO-BAD-TYPE → CMP-17` 在本体的 `rdfs:range` 下还会使 `CMP-17` 被推作设备。这是蕴含的结果，不表示输入正确，更不是自动拒收。当前本体没有声明 `Component` 与 `Equipment` 互斥；该实验不声称完成一致性检查。
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
+
+[修订版重叠反事实](check_revision_conflict.py)还在内存中增加一条没有独立来源的已批准 `r4`，其生效区间与 `r2` 重叠。[保存结果](revision-conflict-results.json)显示 CQ-02 同时返回两项，而当前 SHACL 形状对原始图及反事实图都通过。形状只检查已批准版本有生效起日，没有跨版本唯一性条件；应用把两项标为冲突待审核，不按排序擅选。
 
 导入实验只解析入口文件时有 4 条显式三元组，沿 `application → extension → core` 加载后有 17 条；`EQ-17 rdf:type Asset` 在入口文件单独推理和闭包未推理时都不存在，仅在闭包经过 OWL-RL 展开后出现。移除本地目录中的 `core` 映射会得到明确错误。实验没有真实来源可信度验证、文档内容核对、权限判断、Agent 动作，也没有覆盖全部 OWL 2 或 SHACL 特性。若读者换库版本或打开推理预处理，结果可能变化；请先按上面的固定环境重现，再比较配置差异。

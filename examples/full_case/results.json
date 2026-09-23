@@ -57,6 +57,14 @@
     ],
     "permissions_tested": false
   },
+  "revision_overlap_counterfactual": {
+    "candidates": [
+      "PROC-07@r2",
+      "PROC-07@r4"
+    ],
+    "shacl_conforms": true,
+    "answer_status": "conflict_requires_review"
+  },
   "retrieval_positive_questions": 4,
   "retrieval_text_hits": 3,
   "retrieval_structured_hits": 4,
