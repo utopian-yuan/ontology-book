@@ -3,7 +3,7 @@
   "book": {
     "chapters": 15,
     "outline_headings_checked": 189,
-    "markdown_files_checked": 48,
+    "markdown_files_checked": 49,
     "broken_local_links": 0
   },
   "effective_time_boundary_days": {
@@ -291,11 +291,21 @@
     ],
     "extra_mapping_check_flags_gap": true
   },
+  "approved_revision_class_migration": {
+    "cases": 7,
+    "definition_removal_leaves_old_shape_targets": 2,
+    "type_removal_leaves_cq02_answer": [
+      "PROC-07@r2"
+    ],
+    "old_shape_misses_missing_date": true,
+    "replacement_shape_flags_missing_date": true
+  },
   "unverified": [
     "external database synchronization",
     "real enterprise sources",
     "authentic enterprise provenance and independent review of synthetic status, dates, and event",
     "external ontology imports",
+    "external client compatibility after ontology term retirement",
     "full PROV consistency and constraints validation",
     "LLM answer generation",
     "automated claim-citation semantic support and attribution faithfulness",

@@ -1,0 +1,25 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 隔离的教学提案，不修改主案例 shapes.ttl。
+# 只覆盖本例的 approved 与 draft 两种状态代码。
+ob:ProcedureRevisionMigrationShape a sh:NodeShape ;
+    sh:targetClass ob:ProcedureRevision ;
+    sh:property [
+        sh:path ob:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ("approved" "draft")
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path ob:status ; sh:hasValue "draft" ] ]
+        [ sh:property [ sh:path ob:status ; sh:hasValue "approved" ] ;
+          sh:property [
+              sh:path ob:effectiveFrom ;
+              sh:minCount 1 ;
+              sh:maxCount 1 ;
+              sh:datatype xsd:date
+          ]
+        ]
+    ) .

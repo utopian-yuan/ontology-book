@@ -1,0 +1,105 @@
+{
+  "synthetic": true,
+  "source_files_changed": false,
+  "cases": {
+    "baseline": {
+      "old_class_declared": true,
+      "old_class_deprecated": false,
+      "old_instance_types": [
+        "PROC-07@r1",
+        "PROC-07@r2"
+      ],
+      "old_shape_focus_candidates": 2,
+      "replacement_shape_focus_candidates": 0,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "mark_deprecated_only": {
+      "old_class_declared": true,
+      "old_class_deprecated": true,
+      "old_instance_types": [
+        "PROC-07@r1",
+        "PROC-07@r2"
+      ],
+      "old_shape_focus_candidates": 2,
+      "replacement_shape_focus_candidates": 0,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "remove_definition_only": {
+      "old_class_declared": false,
+      "old_class_deprecated": false,
+      "old_instance_types": [
+        "PROC-07@r1",
+        "PROC-07@r2"
+      ],
+      "old_shape_focus_candidates": 2,
+      "replacement_shape_focus_candidates": 0,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "remove_definition_and_types_keep_old_shape": {
+      "old_class_declared": false,
+      "old_class_deprecated": false,
+      "old_instance_types": [],
+      "old_shape_focus_candidates": 0,
+      "replacement_shape_focus_candidates": 0,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "same_with_missing_r2_date": {
+      "old_class_declared": false,
+      "old_class_deprecated": false,
+      "old_instance_types": [],
+      "old_shape_focus_candidates": 0,
+      "replacement_shape_focus_candidates": 0,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": []
+    },
+    "replacement_shape_on_migrated_data": {
+      "old_class_declared": false,
+      "old_class_deprecated": false,
+      "old_instance_types": [],
+      "old_shape_focus_candidates": 0,
+      "replacement_shape_focus_candidates": 3,
+      "shacl_conforms": true,
+      "shacl_violation_count": 0,
+      "shacl_violation_focus": [],
+      "CQ-02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "replacement_shape_catches_missing_date": {
+      "old_class_declared": false,
+      "old_class_deprecated": false,
+      "old_instance_types": [],
+      "old_shape_focus_candidates": 0,
+      "replacement_shape_focus_candidates": 3,
+      "shacl_conforms": false,
+      "shacl_violation_count": 1,
+      "shacl_violation_focus": [
+        "PROC-07@r2"
+      ],
+      "CQ-02_answer": []
+    }
+  },
+  "boundary": "The replacement shape is a local two-status proposal. owl:deprecated is an annotation, not automatic data migration. This script does not rewrite build_graph.py, the old mapping contract, module files, documentation, or released ontology versions; it does not prove backward compatibility for external clients."
+}

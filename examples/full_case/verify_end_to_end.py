@@ -247,6 +247,7 @@ def report() -> dict:
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
     revision_contract = json.loads(run("examples/governance/check_revision_contract.py", "--check"))
+    class_migration = json.loads(run("examples/governance/class_migration.py", "--check"))
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
     if (
@@ -359,6 +360,15 @@ def report() -> dict:
         ]
     ):
         raise ValueError("Revision status/type mapping counterexample differs")
+    if (
+        class_migration["cases"]["remove_definition_only"]["old_shape_focus_candidates"] != 2
+        or class_migration["cases"]["remove_definition_and_types_keep_old_shape"]["old_shape_focus_candidates"] != 0
+        or class_migration["cases"]["remove_definition_and_types_keep_old_shape"]["CQ-02_answer"] != ["PROC-07@r2"]
+        or class_migration["cases"]["same_with_missing_r2_date"]["shacl_conforms"] is not True
+        or class_migration["cases"]["replacement_shape_catches_missing_date"]["shacl_conforms"] is not False
+        or class_migration["cases"]["replacement_shape_catches_missing_date"]["shacl_violation_focus"] != ["PROC-07@r2"]
+    ):
+        raise ValueError("Class removal / validation-target migration differs")
     return {
         "synthetic": True,
         "book": book,
@@ -461,11 +471,19 @@ def report() -> dict:
             "approved_type_gap_keeps_cq02_answer": revision_contract["cases"]["approved_missing_type_only"]["cq02_answer"],
             "extra_mapping_check_flags_gap": bool(revision_contract["cases"]["approved_missing_type_only"]["mapping_contract_issues"]),
         },
+        "approved_revision_class_migration": {
+            "cases": len(class_migration["cases"]),
+            "definition_removal_leaves_old_shape_targets": class_migration["cases"]["remove_definition_only"]["old_shape_focus_candidates"],
+            "type_removal_leaves_cq02_answer": class_migration["cases"]["remove_definition_and_types_keep_old_shape"]["CQ-02_answer"],
+            "old_shape_misses_missing_date": class_migration["cases"]["same_with_missing_r2_date"]["shacl_conforms"],
+            "replacement_shape_flags_missing_date": not class_migration["cases"]["replacement_shape_catches_missing_date"]["shacl_conforms"],
+        },
         "unverified": [
             "external database synchronization",
             "real enterprise sources",
             "authentic enterprise provenance and independent review of synthetic status, dates, and event",
             "external ontology imports",
+            "external client compatibility after ontology term retirement",
             "full PROV consistency and constraints validation",
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",

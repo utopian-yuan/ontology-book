@@ -35,7 +35,7 @@ python3.12 -m venv .venv
 | 第 10 章可选生成准备 | `.venv/bin/python examples/retrieval/generation_trial.py --check` | 五题两路共十条提示计划通过检查；**没有调用模型，也没有生成答案质量分数** |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 十二个场景；规程重叠或执行前来源撤回阻止新任务，正常路径生成一张待人工复核任务，执行后来源撤回只留下历史重试结果 |
 | 第 12 章 | `.venv/bin/python examples/architecture/dataset_scope.py --check` 和 `.venv/bin/python examples/architecture/validation_gate.py --check` | 当前图只返回 `EQ-17`，扫描所有命名图还会看到旧图的 `EQ-18`；先写后验留下错误工单，先验后发布拒绝它并接受修正工单；没有测试身份权限、事务或并发 |
-| 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check`、`.venv/bin/python examples/governance/check_revision_contract.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；状态—类型映射的五种内存输入及公理变更反事实与保存结果一致 |
+| 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check`、`.venv/bin/python examples/governance/check_revision_contract.py --check`、`.venv/bin/python examples/governance/change_impact.py --check` 和 `.venv/bin/python examples/governance/class_migration.py --check` | 26 条定义存在；状态—类型映射、公理变更和删类迁移的隔离反事实与保存结果一致 |
 | 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案；`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
 
 所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../examples/case/README.md)、[本体](../examples/ontology/README.md)、[来源](../examples/ingest/README.md)、[架构](../examples/architecture/README.md)、[检索](../examples/retrieval/README.md)、[动作](../examples/actions/README.md)和[治理](../examples/governance/README.md)目录。两时间反事实的系统所知日期全由作者设定，只能教读者区分提问，不能还原真实系统历史。第 15 章的[迁移卡](../examples/migration/nuclear-design.md)没有可执行行业实验。
