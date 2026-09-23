@@ -138,6 +138,7 @@
 | S129 | [W3C OWL 2 结构规范](https://www.w3.org/TR/owl2-syntax/)与[OWL 2 速查表](https://www.w3.org/TR/owl2-quick-reference/#Annotations) | 2026-09-24 复核：本体 IRI 与版本 IRI 分工；OWL 标注不改变逻辑语义，`owl:deprecated` 是可用于弃用标记的标注属性 | 第 13 章只在内存副本标注或删除教学类，没有给主本体加正式版本 IRI、发布在线文档或测试外部客户端；弃用标记不自动迁移实例和形状 |
 | S130 | [W3C SHACL 2017 的 `sh:targetClass` 定义](https://www.w3.org/TR/shacl/#targetClass) | 2026-09-24 复核：类目标选取数据图中属于目标类的节点，含数据图中的子类路径；目标类自身不要求有显式 `rdf:type rdfs:Class` 声明 | 本书只在固定无相关子类路径的合成实例图运行 pySHACL：删类定义仍有两个旧类型焦点，删实例类型后旧形状焦点为零；不能推广为所有图上都没有焦点 |
 | S131 | [OBO Foundry 术语稳定原则](https://obofoundry.org/principles/fp-019-term-stability.html)、[FIBO 2025 Q4 发布记录](https://github.com/edmcouncil/fibo/releases/tag/master_2025Q4)与[其原仓库编写指南](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 2026-09-24 复核：OBO 要求实质改变术语指称时建新 IRI，并对弃用术语给使用方处理指引；FIBO 发布说明记录旧概念的保留／清除，其指南要求新内容不得继续使用已弃用资源 | OBO 与 FIBO 的规则属于各自项目和社区；本书借作发布审查问题，不继承其期限或宣称符合其正式发布门禁。七组删类对照只证明本地样本行为 |
+| S132 | [Azure AI Search 文档级权限概览](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview)与[SharePoint 权限元数据索引器说明](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) | 2026-09-24 核对：查询时的身份检查比较索引里已同步的权限元数据；来源端权限变更必须经来源特定机制进入索引。SharePoint 预览版在 2026-05-01-preview 及以后支持独立项权限的增量检测，父级继承权限变化仍需显式刷新；较早预览版需重建受影响内容 | [同厂商较概括的安全最佳实践页](https://learn.microsoft.com/en-us/azure/search/search-security-best-practices)仍笼统写“只在首次索引捕获”，与上述细分版本说明不完全一致，本书采用具体索引器页的范围表述。该产品机制不代表本书跑过 Azure、真实 ACL 同步或生产鉴权；本地只比较两份作者预置列表 |
 
 ## 中文实践讨论
 
@@ -199,6 +200,7 @@
 | C53 | 知乎、微信公众号“OWL 负属性断言／开放世界／显式否定”定向检索；[GitHub 上的 OWL 2 Primer 中文译本](https://github.com/Owlput/OWL-2-Primer) | 2026-09-24 检索显示中文译本确有 `owl:NegativePropertyAssertion` 及“否定属性断言”的译法；第 7 章借这个读者熟悉的说法提出“没写、候选被拒、明确不成立”三分问题 | 未找到可稳定核验且直接解释本题的知乎或公众号原文；译本只供术语参照，不复制其译文，也不承担规范结论。编码与逻辑语义只依 S126，本地四组结果只依作者脚本 |
 | C54 | 知乎、微信公众号“知识图谱／本体的业务有效时间、记录时间、审核发布时间”定向检索；另核对 S128 中文期刊原站 | 2026-09-24 检索后保留一个独立教学问题：除了业务有效与数据库事务时间，候选何时获得人工审核的作答资格？第 5、9 章因此增加已有 `claims.json` 的审核时点实验 | 未取得可稳定核验、直接说明三种时间边界的知乎或公众号原文；搜索摘要不承担技术结论。两时间定义依 S127—S128，审核资格是本书明确写出的教学政策，运行结果依保存的五时点对照 |
 | C55 | 知乎、微信公众号“本体术语弃用／版本演化／Schema 兼容与迁移”定向检索；另查 FIBO 和 OBO 原始发布资料 | 2026-09-24 中文搜索多落到一般软件模式演化、术语翻译或产品架构；本书据现有 `ApprovedRevision` 依赖提出删类迁移练习，而不是照抄某篇通用指南 | 未取得可稳定核验且直接说明 OWL 类、实例、SHACL 焦点和旧查询联动的知乎或公众号原文；搜索摘要与邻近话题不承担此处技术结论。规范和开源项目依据见 S129—S131，本地七组结果见 `class-migration-results.json` |
+| C56 | 知乎、微信公众号“RAG 文档权限撤销／索引权限同步／ACL 过期”定向检索；[Onyx 连接器原仓库](https://github.com/onyx-dot-app/onyx/blob/main/backend/onyx/connectors/README.md) | 检查第 10 章是否遗漏“查询前过滤虽正确，但索引所存权限已过期”的反例；在原有 A/B 教学范围外单独让 A 撤销 `K03` 的来源阅读权，旧索引列表仍允许它 | 未取得可稳定核验且直接给出可复现权限时效案例的知乎或公众号原文；Onyx 原仓库只表明项目另设增量与权限同步路径，不证明本书有这些能力。权限元数据机制以 S132 的厂商原始文档为据，反例输出只来自本书固定 JSON 和 Python |
 
 ## 本阶段的可核查判断
 

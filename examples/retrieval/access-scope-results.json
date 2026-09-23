@@ -27,6 +27,16 @@
     "authorized_structured_top1": [],
     "answer_status": "insufficient_visible_evidence"
   },
+  "revocation_without_acl_sync": {
+    "source_can_read_revoked_chunk": false,
+    "stale_index_acl_still_allows_chunk": true,
+    "stale_index_top1_for_internal_comparison": [
+      "K03"
+    ],
+    "current_source_scope_top1": [],
+    "would_be_top1_after_acl_sync": [],
+    "acl_sync_performed": false
+  },
   "authentication_tested": false,
   "source_acl_sync_tested": false,
   "real_graph_permission_tested": false

@@ -1,4 +1,4 @@
-"""Show two synthetic scope mistakes: filter-after-top-k and graph-answer leakage.
+"""Show synthetic scope mistakes: late filtering, graph leakage, stale ACL metadata.
 
 This is a fixed teaching overlay, not authentication or an ACL implementation.
 """
@@ -72,6 +72,18 @@ def report() -> dict:
     b_chunks = visible_chunks(chunks, set(b["visible_chunk_ids"]))
     b_graph = raw_answer if b["current_fact_query_allowed"] else []
     b_structured = structured_rank(b_graph, question, b_chunks)[:1]
+
+    revocation = policy["revocation_without_acl_sync"]
+    if revocation["profile"] != "A" or revocation["revoked_chunk_id"] != "K03":
+        raise ValueError("Unexpected revocation teaching case")
+    source_visible_after = set(revocation["source_visible_chunk_ids_after_revocation"])
+    indexed_acl_copy_before_sync = set(a["visible_chunk_ids"])
+    if source_visible_after != indexed_acl_copy_before_sync - {revocation["revoked_chunk_id"]}:
+        raise ValueError("The revocation case must change only K03 source visibility")
+    source_current_chunks = visible_chunks(chunks, source_visible_after)
+    stale_index_chunks = visible_chunks(chunks, indexed_acl_copy_before_sync)
+    stale_index_top1 = structured_rank(a_graph, question, stale_index_chunks)[:1]
+    current_source_top1 = structured_rank(a_graph, question, source_current_chunks)[:1]
     result = {
         "synthetic": True,
         "question_key": key,
@@ -89,6 +101,14 @@ def report() -> dict:
             "authorized_structured_top1": b_structured,
             "answer_status": "insufficient_visible_evidence",
         },
+        "revocation_without_acl_sync": {
+            "source_can_read_revoked_chunk": revocation["revoked_chunk_id"] in source_visible_after,
+            "stale_index_acl_still_allows_chunk": revocation["revoked_chunk_id"] in indexed_acl_copy_before_sync,
+            "stale_index_top1_for_internal_comparison": stale_index_top1,
+            "current_source_scope_top1": current_source_top1,
+            "would_be_top1_after_acl_sync": current_source_top1,
+            "acl_sync_performed": False,
+        },
         "authentication_tested": False,
         "source_acl_sync_tested": False,
         "real_graph_permission_tested": False,
@@ -101,8 +121,12 @@ def report() -> dict:
         or result["B"]["visible_text_top1"] != ["K09"]
         or result["B"]["authorized_graph_answer"] != []
         or result["B"]["authorized_structured_top1"] != []
+        or result["revocation_without_acl_sync"]["source_can_read_revoked_chunk"]
+        or not result["revocation_without_acl_sync"]["stale_index_acl_still_allows_chunk"]
+        or result["revocation_without_acl_sync"]["stale_index_top1_for_internal_comparison"] != ["K03"]
+        or result["revocation_without_acl_sync"]["current_source_scope_top1"] != []
     ):
-        raise ValueError("The two permission-scope counterexamples no longer hold")
+        raise ValueError("The permission-scope counterexamples no longer hold")
     return result
 
 

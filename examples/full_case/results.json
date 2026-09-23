@@ -254,6 +254,11 @@
       "PROC-07@r2"
     ],
     "B_authorized_graph_answer": [],
+    "stale_acl_source_can_read_K03": false,
+    "stale_acl_index_top1": [
+      "K03"
+    ],
+    "stale_acl_current_scope_top1": [],
     "real_permissions_tested": false
   },
   "retrieval_index_freshness_counterfactual": {

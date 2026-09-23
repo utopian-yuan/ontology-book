@@ -280,6 +280,11 @@ def report() -> dict:
         or access_scope["B"]["unsafe_unscoped_graph_answer_for_internal_comparison"] != ["PROC-07@r2"]
         or access_scope["B"]["authorized_graph_answer"] != []
         or access_scope["B"]["authorized_structured_top1"] != []
+        or access_scope["revocation_without_acl_sync"]["source_can_read_revoked_chunk"] is not False
+        or access_scope["revocation_without_acl_sync"]["stale_index_acl_still_allows_chunk"] is not True
+        or access_scope["revocation_without_acl_sync"]["stale_index_top1_for_internal_comparison"] != ["K03"]
+        or access_scope["revocation_without_acl_sync"]["current_source_scope_top1"] != []
+        or access_scope["revocation_without_acl_sync"]["acl_sync_performed"] is not False
         or any(access_scope[key] for key in ("authentication_tested", "source_acl_sync_tested", "real_graph_permission_tested"))
     ):
         raise ValueError("Teaching visibility-scope comparison differs")
@@ -442,6 +447,9 @@ def report() -> dict:
             "A_filter_before_top1": access_scope["A"]["filter_before_top1"],
             "B_unscoped_graph_answer": access_scope["B"]["unsafe_unscoped_graph_answer_for_internal_comparison"],
             "B_authorized_graph_answer": access_scope["B"]["authorized_graph_answer"],
+            "stale_acl_source_can_read_K03": access_scope["revocation_without_acl_sync"]["source_can_read_revoked_chunk"],
+            "stale_acl_index_top1": access_scope["revocation_without_acl_sync"]["stale_index_top1_for_internal_comparison"],
+            "stale_acl_current_scope_top1": access_scope["revocation_without_acl_sync"]["current_source_scope_top1"],
             "real_permissions_tested": False,
         },
         "retrieval_index_freshness_counterfactual": {

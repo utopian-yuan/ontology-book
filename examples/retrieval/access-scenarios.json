@@ -2,7 +2,7 @@
   "synthetic": true,
   "fixed_snapshot": "2026-03-05",
   "question_key": "CQ-02_effective_procedures",
-  "note": "教学用的两份预置可见范围，不来自身份系统或真实文档 ACL。A 可查看 K03 与当前规程查询结果，却不可查看 K09；B 可查看 K09，却不可查看 K03 或当前规程查询结果。",
+  "note": "教学用的两份预置可见范围及一次独立撤权反事实，不来自身份系统或真实文档 ACL。A 可查看 K03 与当前规程查询结果，却不可查看 K09；B 可查看 K09，却不可查看 K03 或当前规程查询结果。撤权反事实只让 A 在源端失去 K03 的阅读权，保持图查询许可不变，假定索引仍保存旧片段可见列表。",
   "profiles": {
     "A": {
       "visible_chunk_ids": ["K01", "K02", "K03", "K04", "K05", "K06", "K07", "K08"],
@@ -12,5 +12,10 @@
       "visible_chunk_ids": ["K01", "K09"],
       "current_fact_query_allowed": false
     }
+  },
+  "revocation_without_acl_sync": {
+    "profile": "A",
+    "revoked_chunk_id": "K03",
+    "source_visible_chunk_ids_after_revocation": ["K01", "K02", "K04", "K05", "K06", "K07", "K08"]
   }
 }
