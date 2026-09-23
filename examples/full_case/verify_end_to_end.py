@@ -204,6 +204,7 @@ def report() -> dict:
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
+    revision_contract = json.loads(run("examples/governance/check_revision_contract.py", "--check"))
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
     if (
@@ -275,6 +276,14 @@ def report() -> dict:
         raise ValueError("Term documentation coverage differs")
     if impact["only_targetsAsset_range_widened"]["CMP-17_as_Equipment"] is not True:
         raise ValueError("Change impact example differs")
+    if (
+        revision_contract["cases"]["approved_missing_type_only"]["current_shacl_conforms"] is not True
+        or revision_contract["cases"]["approved_missing_type_only"]["cq02_answer"] != ["PROC-07@r2"]
+        or revision_contract["cases"]["approved_missing_type_only"]["mapping_contract_issues"] != [
+            {"revision": "PROC-07@r2", "code": "approved_type_missing"}
+        ]
+    ):
+        raise ValueError("Revision status/type mapping counterexample differs")
     return {
         "synthetic": True,
         "book": book,
@@ -348,6 +357,12 @@ def report() -> dict:
             "claim_exclusion_blocks_answer": True,
         },
         "machine_readable_chinese_definitions": terms["chinese_definitions"],
+        "revision_mapping_contract": {
+            "cases": len(revision_contract["cases"]),
+            "approved_type_gap_escapes_current_shacl": revision_contract["cases"]["approved_missing_type_only"]["current_shacl_conforms"],
+            "approved_type_gap_keeps_cq02_answer": revision_contract["cases"]["approved_missing_type_only"]["cq02_answer"],
+            "extra_mapping_check_flags_gap": bool(revision_contract["cases"]["approved_missing_type_only"]["mapping_contract_issues"]),
+        },
         "unverified": [
             "external database synchronization",
             "real enterprise sources",

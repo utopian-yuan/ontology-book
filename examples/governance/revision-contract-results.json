@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "changed_repository_data": false,
+  "cases": {
+    "baseline": {
+      "current_shacl_conforms": true,
+      "current_shacl_violations": 0,
+      "current_shacl_results": [],
+      "cq02_answer": [
+        "PROC-07@r2"
+      ],
+      "mapping_contract_issues": []
+    },
+    "approved_missing_type_only": {
+      "current_shacl_conforms": true,
+      "current_shacl_violations": 0,
+      "current_shacl_results": [],
+      "cq02_answer": [
+        "PROC-07@r2"
+      ],
+      "mapping_contract_issues": [
+        {
+          "revision": "PROC-07@r2",
+          "code": "approved_type_missing"
+        }
+      ]
+    },
+    "approved_missing_type_and_date": {
+      "current_shacl_conforms": true,
+      "current_shacl_violations": 0,
+      "current_shacl_results": [],
+      "cq02_answer": [],
+      "mapping_contract_issues": [
+        {
+          "revision": "PROC-07@r2",
+          "code": "approved_type_missing"
+        },
+        {
+          "revision": "PROC-07@r2",
+          "code": "effective_from_missing_or_invalid"
+        }
+      ]
+    },
+    "draft_misclassified_with_date": {
+      "current_shacl_conforms": true,
+      "current_shacl_violations": 0,
+      "current_shacl_results": [],
+      "cq02_answer": [
+        "PROC-07@r2"
+      ],
+      "mapping_contract_issues": [
+        {
+          "revision": "PROC-07@r3",
+          "code": "nonapproved_has_approved_type"
+        }
+      ]
+    },
+    "approved_missing_date_only": {
+      "current_shacl_conforms": false,
+      "current_shacl_violations": 1,
+      "current_shacl_results": [
+        {
+          "focus": "PROC-07@r2",
+          "path": "effectiveFrom"
+        }
+      ],
+      "cq02_answer": [],
+      "mapping_contract_issues": [
+        {
+          "revision": "PROC-07@r2",
+          "code": "effective_from_missing_or_invalid"
+        }
+      ]
+    }
+  },
+  "boundary": "额外检查只对带 revisionOf 的教学记录执行状态、显式类型和日期映射约定；若连 revisionOf 都漏掉，须由源记录与图的全量映射对照发现。它不核定真实审批、来源、所有合法状态或版本唯一性。"
+}

@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from rdflib import Graph, OWL, RDFS, SKOS
+from rdflib import Graph, OWL, RDF, RDFS, SKOS
 
 
 HERE = Path(__file__).resolve().parent
@@ -17,7 +17,7 @@ TERM_TYPES = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
 
 def report() -> dict:
     graph = Graph().parse(ONTOLOGY, format="turtle")
-    terms = {subject for category in TERM_TYPES for subject in graph.subjects(None, category)}
+    terms = {subject for category in TERM_TYPES for subject in graph.subjects(RDF.type, category)}
     labels: list[str] = []
     definitions: list[str] = []
     for term in terms:
@@ -25,6 +25,8 @@ def report() -> dict:
         term_definitions = list(graph.objects(term, SKOS.definition))
         if len(term_labels) != 1 or term_labels[0].language != "zh":
             raise ValueError(f"Term needs one Chinese label: {term}")
+        if not str(term_labels[0]).strip():
+            raise ValueError(f"Empty label: {term}")
         if len(term_definitions) != 1 or term_definitions[0].language != "zh":
             raise ValueError(f"Term needs one Chinese definition: {term}")
         if not str(term_definitions[0]).strip():
@@ -37,9 +39,9 @@ def report() -> dict:
             raise ValueError(f"Duplicate {kind}: {duplicates}")
     return {
         "explicit_triples": len(graph),
-        "classes": sum(1 for term in terms if (term, None, OWL.Class) in graph),
-        "object_properties": sum(1 for term in terms if (term, None, OWL.ObjectProperty) in graph),
-        "datatype_properties": sum(1 for term in terms if (term, None, OWL.DatatypeProperty) in graph),
+        "classes": sum(1 for term in terms if (term, RDF.type, OWL.Class) in graph),
+        "object_properties": sum(1 for term in terms if (term, RDF.type, OWL.ObjectProperty) in graph),
+        "datatype_properties": sum(1 for term in terms if (term, RDF.type, OWL.DatatypeProperty) in graph),
         "chinese_labels": len(labels),
         "chinese_definitions": len(definitions),
         "human_reviewed_definitions": 0,
