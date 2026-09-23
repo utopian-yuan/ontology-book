@@ -137,6 +137,12 @@
     ],
     "permissions_tested": false
   },
+  "validation_gate": {
+    "post_write_violation_remains": true,
+    "pre_publish_bad_rejected": true,
+    "pre_publish_good_accepted": true,
+    "persistent_transaction_tested": false
+  },
   "revision_overlap_counterfactual": {
     "candidates": [
       "PROC-07@r2",
@@ -216,6 +222,7 @@
     "LLM answer generation",
     "automated claim-citation semantic support and attribution faithfulness",
     "authenticated approvals",
+    "server-side validation-before-commit gate",
     "production permissions and concurrency",
     "domain expert review"
   ]

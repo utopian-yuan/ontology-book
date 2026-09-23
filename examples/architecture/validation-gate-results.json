@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "validation_mode": "SHACL Core, no inference, in-memory graphs",
+  "baseline": {
+    "conforms": true,
+    "violation_count": 0,
+    "focus_nodes": []
+  },
+  "write_then_check": {
+    "validation": {
+      "conforms": false,
+      "violation_count": 1,
+      "focus_nodes": [
+        "WO-BAD-TYPE"
+      ]
+    },
+    "bad_record_remains": true
+  },
+  "check_then_publish_bad": {
+    "validation": {
+      "conforms": false,
+      "violation_count": 1,
+      "focus_nodes": [
+        "WO-BAD-TYPE"
+      ]
+    },
+    "bad_record_published": false,
+    "current_unchanged_after_rejection": true
+  },
+  "check_then_publish_repaired": {
+    "validation": {
+      "conforms": true,
+      "violation_count": 0,
+      "focus_nodes": []
+    },
+    "good_record_published": true
+  },
+  "persistent_transaction_tested": false,
+  "concurrent_writes_tested": false,
+  "server_endpoint_tested": false
+}

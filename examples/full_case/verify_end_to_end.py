@@ -179,6 +179,26 @@ def report() -> dict:
         or dataset_scope["permissions_tested"] is not False
     ):
         raise ValueError("Named-graph query scope differs from the reviewed snapshots")
+    validation_gate = json.loads(run("examples/architecture/validation_gate.py", "--check"))
+    if (
+        validation_gate["baseline"]["conforms"] is not True
+        or validation_gate["write_then_check"]["validation"] != {
+            "conforms": False,
+            "violation_count": 1,
+            "focus_nodes": ["WO-BAD-TYPE"],
+        }
+        or validation_gate["write_then_check"]["bad_record_remains"] is not True
+        or validation_gate["check_then_publish_bad"]["bad_record_published"] is not False
+        or validation_gate["check_then_publish_bad"]["current_unchanged_after_rejection"] is not True
+        or validation_gate["check_then_publish_repaired"]["validation"]["conforms"] is not True
+        or validation_gate["check_then_publish_repaired"]["good_record_published"] is not True
+        or any(validation_gate[key] for key in (
+            "persistent_transaction_tested",
+            "concurrent_writes_tested",
+            "server_endpoint_tested",
+        ))
+    ):
+        raise ValueError("The in-memory validation and publication order differs")
     revision_conflict = json.loads(run("examples/ontology/check_revision_conflict.py", "--check"))
     if (
         revision_conflict["baseline"]["candidates"] != ["PROC-07@r2"]
@@ -339,6 +359,12 @@ def report() -> dict:
             "all_graph_matches": dataset_scope["all_graph_matches"],
             "permissions_tested": dataset_scope["permissions_tested"],
         },
+        "validation_gate": {
+            "post_write_violation_remains": validation_gate["write_then_check"]["bad_record_remains"],
+            "pre_publish_bad_rejected": not validation_gate["check_then_publish_bad"]["bad_record_published"],
+            "pre_publish_good_accepted": validation_gate["check_then_publish_repaired"]["good_record_published"],
+            "persistent_transaction_tested": validation_gate["persistent_transaction_tested"],
+        },
         "revision_overlap_counterfactual": {
             "candidates": revision_conflict["overlap_counterfactual"]["candidates"],
             "shacl_conforms": revision_conflict["overlap_counterfactual"]["shacl_conforms"],
@@ -394,6 +420,7 @@ def report() -> dict:
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",
             "authenticated approvals",
+            "server-side validation-before-commit gate",
             "production permissions and concurrency",
             "domain expert review",
         ],
