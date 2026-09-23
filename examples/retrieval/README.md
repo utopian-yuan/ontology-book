@@ -25,3 +25,18 @@
 [保存的链接反事实](link-error-results.json)把后一种风险变成可复核结果：图答案固定为 `PROC-07@r2`，正常标注选 `K03`；只把 `K03` 错标为 `r3` 后，图路径没有候选；只把 `K09` 错标为 `r2` 后，图路径首位变成讨论草稿的 `K09`。两次都没有修改原文、原始图或保存的语料。这个实验只证明本书检索函数对人工链接错误敏感，不测自动实体链接，也不推出真实系统的错误率。
 
 引用检查的[保存结果](citation-results.json)有三条“仅指针有效”、一条 ID 不存在、一条指纹不符、一条片段被作者标记为非当前。即使 P4、P5 的指针检查通过，原文仍不能支持所附声明；这是读者需要逐字核对的教学判断，脚本没有自动给出。P3 的全零指纹是故意构造的不匹配，不表示我们真的观察到某个源文档改版。即使指纹相同，也只说明**片段文字相同**，不能证明来源、权限、业务时点或真实性。
+
+## 可选：让同一个本地模型回答两条路径
+
+[generation_trial.py](generation_trial.py)准备同一五题的十次模型输入：每题各用一次文本路径和结构化路径，交替安排先后顺序。两条路径使用同一个中文提示词、相同 JSON 结构和 `temperature=0`；差别只在提供的查询结果与首位片段。结构化路径已有预写 SPARQL、本体图和人工片段链接，不能把随后观察到的差别单独归因于 OWL 或图存储。
+
+本书作者当前主机**没有安装或运行 Ollama，本仓库也没有保存模型答案**。以下命令供读者在自己愿意使用的本地模型上运行；先按 [Ollama 官方安装说明](https://docs.ollama.com/quickstart)准备服务和模型，再从[本地模型清单接口](https://docs.ollama.com/api/tags)取得完整名称与 digest。脚本只请求 `127.0.0.1:11434` 的[聊天接口](https://docs.ollama.com/api/chat)，不会自动安装模型，也不会向远程 API 上传资料。
+
+```bash
+.venv/bin/python examples/retrieval/generation_trial.py --check
+.venv/bin/python examples/retrieval/generation_trial.py --prepare --output examples/retrieval/runs/plan.json
+curl http://127.0.0.1:11434/api/tags
+.venv/bin/python examples/retrieval/generation_trial.py --run --model '你实际安装的完整模型名' --output examples/retrieval/runs/trial.json
+```
+
+`runs/` 已被 Git 忽略，命令要求新文件名以免覆盖旧记录。准备阶段会核对当前检索结果并保存语料、问题、图数据和查询文件的 SHA-256；运行阶段用 Ollama 官方支持的 `stream=false`、JSON Schema `format` 和生成参数，记录模型 digest、返回正文、结束原因、耗时及可用的 token 数。输出中的 `checks` **只查结构和依据指针**，不自动判断回答正确、声明有无被原文支持或模型是否真的依赖引用；`Q` 只是该题在合成图上的查询结果标识。请用[人工复核表](generation-review.md)逐题核对后再讨论表现。`temperature=0` 也不保证不同机器或模型版本逐字一致。

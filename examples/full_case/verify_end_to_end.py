@@ -137,6 +137,7 @@ def report() -> dict:
     ):
         raise ValueError("Overlapping approved revisions should remain an unresolved conflict")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
+    generation_plan = json.loads(run("examples/retrieval/generation_trial.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
@@ -144,6 +145,15 @@ def report() -> dict:
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
+    if (
+        generation_plan["status"] != "prompt_plan_checked_no_model_called"
+        or generation_plan["question_count"] != 5
+        or generation_plan["job_count"] != 10
+        or generation_plan["cq02_text_refs"] != ["K09"]
+        or generation_plan["cq02_structured_refs"] != ["Q", "K03"]
+        or generation_plan["cq04_structured_rows"] != []
+    ):
+        raise ValueError("Optional model generation prompt plan differs")
     if (
         link_errors["graph_answer_unchanged"] != ["PROC-07@r2"]
         or link_errors["baseline"]["structured_top1"] != ["K03"]
@@ -199,6 +209,10 @@ def report() -> dict:
             "answer_status": revision_conflict["overlap_counterfactual"]["answer_policy"]["status"],
         },
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
+        "generation_prompt_plan": {
+            "paired_jobs": generation_plan["job_count"],
+            "model_called": False,
+        },
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
         "retrieval_link_counterfactual": {
