@@ -30,6 +30,31 @@ def check_book_files() -> dict:
         if len(matches) != 1:
             raise ValueError(f"Chapter {number} must have exactly one Markdown file")
         chapters[number] = matches[0]
+    actual_headings = {}
+    for chapter_number, path in chapters.items():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^#{2,3}\s+(\d+(?:\.\d+){1,2})[\s　]+(.+)$", line)
+            if not match:
+                continue
+            heading_number, title = match.groups()
+            if int(heading_number.split(".")[0]) != chapter_number or heading_number in actual_headings:
+                raise ValueError(f"Duplicate or misplaced chapter heading: {heading_number}")
+            actual_headings[heading_number] = title.strip()
+    outline_headings = {}
+    for line in (ROOT / "book" / "目录.md").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^\s*-\s+(\d+(?:\.\d+){1,2})\s+(.+)$", line)
+        if match:
+            number, title = match.groups()
+            if number in outline_headings:
+                raise ValueError(f"Duplicate outline heading: {number}")
+            outline_headings[number] = title.strip()
+    if outline_headings != actual_headings:
+        mismatched = [
+            number
+            for number in sorted(set(outline_headings) | set(actual_headings))
+            if outline_headings.get(number) != actual_headings.get(number)
+        ]
+        raise ValueError(f"Outline differs from chapter headings: {mismatched[:10]}")
     bad_links = []
     markdown_files = [path for path in ROOT.rglob("*.md") if ".venv" not in path.parts]
     for path in markdown_files:
@@ -45,7 +70,12 @@ def check_book_files() -> dict:
         ast.parse(script.read_text(encoding="utf-8"))
     for fixture in ROOT.glob("examples/**/*.json"):
         json.loads(fixture.read_text(encoding="utf-8"))
-    return {"chapters": len(chapters), "markdown_files_checked": len(markdown_files), "broken_local_links": 0}
+    return {
+        "chapters": len(chapters),
+        "outline_headings_checked": len(actual_headings),
+        "markdown_files_checked": len(markdown_files),
+        "broken_local_links": 0,
+    }
 
 
 def report() -> dict:

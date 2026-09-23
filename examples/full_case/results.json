@@ -2,6 +2,7 @@
   "synthetic": true,
   "book": {
     "chapters": 15,
+    "outline_headings_checked": 178,
     "markdown_files_checked": 39,
     "broken_local_links": 0
   },

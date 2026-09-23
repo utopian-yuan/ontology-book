@@ -41,9 +41,9 @@
 | S33 | [Palantir Action types 概述](https://www.palantir.com/docs/foundry/action-types/overview) | 查看产品如何把可执行动作与业务对象组织在一起 | 产品机制不能直接归为 W3C OWL 推理或本书示例已实现能力 |
 | S34 | [Palantir Action types 权限](https://www.palantir.com/docs/foundry/action-types/permissions/) 与 [Action log](https://www.palantir.com/docs/foundry/action-types/action-log) | 对照动作提交条件、对象权限和成功动作日志 | 其产品权限模型可能更新；本书只运行无真实认证的本地模拟 |
 | S35 | [Microsoft Agent Governance Toolkit 的 action-bound approval 设计记录](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md) | 审批绑定具体动作参数、时效和策略版本的工程参考 | 它是项目设计文件；本书 SHA-256 模拟没有身份认证、签名或并发事务 |
-| S36 | [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/) 与 [TDB2](https://jena.apache.org/documentation/tdb2/) | 对照 SPARQL 服务与持久 RDF 存储的候选能力 | 本书未部署，不能比较性能、权限配置或推理与校验行为 |
-| S37 | [Neo4j 属性图概念](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) | 核查节点、定向关系、标签和属性的产品数据模型 | 不将属性图标签或边默认视为 OWL 公理或 SHACL 校验 |
-| S38 | [Palantir Ontologies Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) | 核查该产品 Ontology 中对象、链接、动作等资源的官方定义 | 产品操作模型与 W3C RDF/OWL 并非同一概念集合；未接入实测 |
+| S36 | [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/) 与 [TDB2](https://jena.apache.org/documentation/tdb2/) | 2026-09-23 对照 SPARQL 服务与持久 RDF 存储的候选能力 | 本书未部署，不能比较性能、权限配置或推理与校验行为 |
+| S37 | [Neo4j 属性图概念](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) | 2026-09-23 核查节点、定向关系、标签和属性的产品数据模型 | 不将属性图标签或边默认视为 OWL 公理或 SHACL 校验 |
+| S38 | [Palantir Ontologies Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) | 2026-09-23 核查该产品 Ontology 中对象、链接、动作等资源的官方定义 | 产品操作模型与 W3C RDF/OWL 并非同一概念集合；未接入实测 |
 | S39 | [RDFLib 文档](https://rdflib.readthedocs.io/) | 核对本书所用库的解析、图和 SPARQL 能力 | 只对本地固定依赖与小样本实验负责，不延伸成平台级保证 |
 | S40 | [W3C Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/) | 用质量维度、指标与测量条件组织第 13 章的评估思路 | DQV 不提供适用于所有业务的强制指标清单；本书未把质量表编码成 DQV 图 |
 | S41 | [OBO Foundry 版本原则](https://obofoundry.org/principles/fp-004-versioning.html) | 核查正式版本、不可变发布物和可解析版本 IRI 的社区要求 | 这是 OBO 社区原则；本书示例 IRI 尚未发布，不能声称符合该原则 |
