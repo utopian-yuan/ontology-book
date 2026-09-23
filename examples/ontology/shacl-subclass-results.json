@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "inference": "none",
+  "extra_ontology_graph": false,
+  "class_constraint": {
+    "no_subclass": {
+      "conforms": false,
+      "direct_parent_type_in_input": false,
+      "violations": [
+        {
+          "focus": "WO-04",
+          "constraint": "ClassConstraintComponent"
+        },
+        {
+          "focus": "WO-05",
+          "constraint": "ClassConstraintComponent"
+        }
+      ]
+    },
+    "data_graph": {
+      "conforms": true,
+      "direct_parent_type_in_input": false,
+      "violations": []
+    },
+    "shapes_graph_only": {
+      "conforms": false,
+      "direct_parent_type_in_input": false,
+      "violations": [
+        {
+          "focus": "WO-04",
+          "constraint": "ClassConstraintComponent"
+        },
+        {
+          "focus": "WO-05",
+          "constraint": "ClassConstraintComponent"
+        }
+      ]
+    }
+  },
+  "target_class": {
+    "no_subclass": {
+      "conforms": true,
+      "direct_parent_type_in_input": false,
+      "violations": []
+    },
+    "data_graph": {
+      "conforms": false,
+      "direct_parent_type_in_input": false,
+      "violations": [
+        {
+          "focus": "WO-BAD-MISSING",
+          "constraint": "MinCountConstraintComponent"
+        }
+      ]
+    },
+    "shapes_graph_only": {
+      "conforms": true,
+      "direct_parent_type_in_input": false,
+      "violations": []
+    }
+  },
+  "boundary": "SHACL Core follows subclass edges present in the data graph. This does not establish direct parent-type registration or real-world identity."
+}

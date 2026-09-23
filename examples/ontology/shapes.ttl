@@ -9,13 +9,13 @@ ob:WorkOrderShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class ob:Equipment ;
-        sh:message "工单必须指向一台已按设备类型登记的目标。"@zh
+        sh:message "工单目标须按输入图的类层级属于设备类。"@zh
     ] ;
     sh:property [
         sh:path ob:assignedTo ;
         sh:minCount 1 ;
         sh:class ob:Person ;
-        sh:message "工单必须有已登记的负责人。"@zh
+        sh:message "工单负责人须按输入图的类层级属于人员类。"@zh
     ] .
 
 ob:ApprovedRevisionShape a sh:NodeShape ;

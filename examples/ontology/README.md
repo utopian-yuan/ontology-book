@@ -28,6 +28,7 @@ Class mapping strength: subclass is one-way; equivalence also types review as ma
 Local OWL import closure: 3 documents; missing import rejected
 Local OWL import lock: 3 documents; same-version content drift rejected
 SHACL scenarios: 4/4
+SHACL subclass paths: data-graph edges apply without pre-inference
 SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 ```
@@ -45,6 +46,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 .venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check
 .venv/bin/python examples/ontology/validate_shapes.py
+.venv/bin/python examples/ontology/check_shacl_subclass.py --check
 .venv/bin/python examples/ontology/compare_validation_modes.py --check
 .venv/bin/python examples/ontology/check_disjointness_contrast.py --check
 .venv/bin/python examples/ontology/check_revision_conflict.py --check
@@ -68,6 +70,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 - [check_applicability_pattern.py](check_applicability_pattern.py) 与[保存结果](applicability-pattern-results.json)：独立的假设需求里，同一修订版对两台设备有不同生效起日；日期直接挂在修订版上会错误配对，引入局部 `pat:` 适用记录后能保留各自日期。该模式没有进入主本体或五题查询。
 - [check_mapping_strength.py](check_mapping_strength.py) 与[保存结果](mapping-strength-results.json)：仅在独立内存图中比较无映射、`MaintenanceEvent rdfs:subClassOf prov:Activity` 和 `owl:equivalentClass`；等价类额外把本例的审核活动推为检修事件。没有导入 PROV-O 公理，也没有把映射写入主本体。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
+- [check_shacl_subclass.py](check_shacl_subclass.py) 与[保存结果](shacl-subclass-results.json)：在不做预推理、也不传额外本体图时，分别把子类边放在数据图、形状图或两者都不放，检查 `sh:class` 与 `sh:targetClass` 的结果；主案例文件不被改写。
 - [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。
 - [check_disjointness_contrast.py](check_disjointness_contrast.py) 与[保存结果](disjointness-contrast-results.json)：在内存图中比较正确／错误目标、加入／不加入临时 `Component owl:disjointWith Equipment` 的四种组合。锁定的 OWL-RL 库只在“错误目标＋互斥公理”时生成一条指向 `CMP-17` 的错误诊断；主本体不含这条待领域确认的公理。
 
@@ -89,7 +92,9 @@ OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 
-配置对照实验给 `WO-BAD-TYPE` 同时加载 `ontology.ttl` 与形状图：不启用推理时仍有 1 条 `sh:class` 违规；启用 RDFS 后，`targetsAsset` 的 `rdfs:range` 把 `CMP-17` 推成 `Equipment`，同一个错误目标于是对**当前形状**通过。脚本另核对了显式图中没有、RDFS 展开后才有的类型三元组。这只说明本实验中验证结果依赖预推理配置，不证明 `CMP-17` 真是设备，也不代表所有校验形状都应关闭推理。
+关闭预推理不表示 `sh:class` 只承认直接父类类型。独立对照把 `EQ-17` 的直接类型换成 `Pump`：没有子类边时，`WO-04`、`WO-05` 各报一条类违规；`Pump rdfs:subClassOf Equipment` 在数据图中时两者通过，尽管 `EQ-17 rdf:type Equipment` 仍未出现；相同边只在形状图时仍报错。第二组把缺目标工单改为 `SpecialWorkOrder`：仅当 `SpecialWorkOrder rdfs:subClassOf WorkOrder` 在数据图中，`sh:targetClass WorkOrder` 才选中它并报告缺目标。两组都使用 `inference="none"`，不传 `ont_graph`；具体输入和六项结果见[脚本](check_shacl_subclass.py)与[保存报告](shacl-subclass-results.json)。这说明符合当前类形状不等于“权威台账直接登记为设备”，后者仍需另查来源和原始断言。[W3C SHACL 定义](https://www.w3.org/TR/shacl/#shacl-instance)要求用于判断的子类路径处于数据图中。
+
+配置对照实验给 `WO-BAD-TYPE` 同时加载 `ontology.ttl` 与形状图：额外本体的公理在两种配置中都会混入校验图；不启用预推理时仍有 1 条 `sh:class` 违规，启用 RDFS 后，`targetsAsset` 的 `rdfs:range` 把 `CMP-17` 推成 `Equipment`，同一个错误目标于是对**当前形状**通过。脚本另核对了显式图中没有、RDFS 展开后才有的类型三元组。这只说明本实验中验证结果依赖预推理配置，不证明 `CMP-17` 真是设备，也不代表所有校验形状都应关闭推理。
 
 互斥对照使用的也是该错误目标，但**只在临时副本**加入 `Component owl:disjointWith Equipment`。干净样本、只加错误目标、只加互斥公理三种输入都没有得到该库的互斥错误诊断；两者同时出现时，`rdfs:range` 推出的设备类型与原有部件类型冲突，OWL-RL 7.6.2 在图中写入一条指明个体和两类的实现特定错误节点。这个局部对照既不证明没有其他逻辑冲突，也不证明互斥公理符合实际业务；[第 7 章](../../book/07-推理约束校验与本体测试.md)进一步比较它与 SHACL 的不同报告。
 

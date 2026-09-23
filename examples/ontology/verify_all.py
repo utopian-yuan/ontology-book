@@ -142,6 +142,25 @@ def main() -> None:
         raise SystemExit("SHACL scenario outcomes differ from expected")
     print("SHACL scenarios: 4/4")
 
+    subclass = json.loads(run(HERE / "check_shacl_subclass.py", "--check"))
+    if (
+        subclass["inference"] != "none"
+        or subclass["extra_ontology_graph"] is not False
+        or [subclass["class_constraint"][place]["conforms"] for place in (
+            "no_subclass", "data_graph", "shapes_graph_only"
+        )] != [False, True, False]
+        or [subclass["target_class"][place]["conforms"] for place in (
+            "no_subclass", "data_graph", "shapes_graph_only"
+        )] != [True, False, True]
+        or any(
+            case["direct_parent_type_in_input"]
+            for cases in (subclass["class_constraint"], subclass["target_class"])
+            for case in cases.values()
+        )
+    ):
+        raise SystemExit("SHACL subclass-path contrast differs from expected")
+    print("SHACL subclass paths: data-graph edges apply without pre-inference")
+
     mode_comparison = json.loads(run(HERE / "compare_validation_modes.py", "--check"))
     if (
         mode_comparison["explicit_CMP-17_is_Equipment"] is not False

@@ -261,3 +261,5 @@ F1 的本地技术初查已扩大到可达 Git 历史的路径与有限正文模
 第 12 章现增加[写入校验时序反例](examples/architecture/README.md)：复用第 7 章的错误目标和修正工单，在关闭推理的内存图上比较“先写当前图、再请求校验报告”与“先验候选、通过才发布”。前者报告一条违规但坏关系仍在图里，后者拒绝坏关系并接受修正样本。[Jena 官方 SHACL 文档](https://jena.apache.org/documentation/shacl/)显示其校验端点需显式配置，另介绍 Java API 的提交前验证示例；第 12 章据此把组件支持与写入门禁分开。脚本没有事务、并发、服务器或身份，不能把教学时序结果换算成 Fuseki 部署行为。后续 E2 仍需逐条复核产品版本与写入路径。
 
 第 10 章本轮在[原检索对照](examples/retrieval/README.md)上加一项如实标明的**事后敏感性检查**：看到原始词面路径 3/4 后，仅把精确匹配的 ID／日期特征加倍，同一四题改为 4/4，与图辅助路径的命中数相同；无正例的 CQ-04 仍从文本返回 `K09`。这说明原 3/4 对 4/4 不是本体普遍优于文本检索的证据，新 4/4 也不是独立盲测。[Microsoft GraphRAG v3.1.2 文档](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/index/byog.md)已固定版本核查，另用 [OpenSPG KAG 原仓库](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)补一个不同的图文索引与混合求解方向；两者都未在本书运行。E3 的真实模型、独立题集及真实权限仍未完成。
+
+第 7 章又按 [W3C SHACL 2017](https://www.w3.org/TR/shacl/) 和[pySHACL 项目说明](https://github.com/RDFLib/pySHACL)核对了“无预推理”的确切含义：SHACL Core 在数据图上仍沿 `rdfs:subClassOf` 判断 `sh:class` 和 `sh:targetClass`，而 pySHACL 传入的额外本体定义即使在 `inference="none"` 时也会混入校验图。[六组独立内存反例](examples/ontology/shacl-subclass-results.json)已接入第 7 章与总核验入口；它们纠正“形状通过就证明台账直接登记”的误读，只证明固定合成输入在锁定库版本中的行为。主案例本体和数据未改，真实来源与身份仍待审。

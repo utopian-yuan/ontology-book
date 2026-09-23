@@ -123,6 +123,8 @@
 | S115 | [W3C SHACL：Validation](https://www.w3.org/TR/shacl/#validation)、[Apache Jena SHACL 文档](https://jena.apache.org/documentation/shacl/)与[Jena 内存事务文档](https://jena.apache.org/documentation/rdf/datasets.html) | 2026-09-23 核对：SHACL 定义数据图对形状图的校验与报告；Fuseki 的 SHACL 端点需要显式配置，文档示例先上传再请求报告；同页另描述 Java API 的提交前校验示例。第 12 章据此区分“能校验”与“写入必经门禁”，并用本书合成样本复现两种调用时序 | Jena 页面指向 `Shacl02_validateTransaction` 的源码链接本次返回 404，故只引用官方页面的描述，未检查该示例的具体实现；事务文档描述另一种内存数据集能力。本书未运行 Jena、事务或并发测试，也不由规范推断产品默认拦截写入 |
 | S116 | [OpenSPG KAG 原仓库中文说明](https://github.com/OpenSPG/KAG/blob/master/README_cn.md) | 2026-09-23 查看项目方对知识与 Chunk 互索引、Schema 约束构建、符号规则与文本检索混合求解的描述；第 10 章将其与 Microsoft GraphRAG 的具体索引机制并列为不同设计路线 | README 的“优于 SOTA”“降低噪声”等效果是项目方主张，本书未运行 KAG、下载其基准或复现比较；只引用组件和设计方向，`master` 后续会变 |
 
+| S117 | [W3C SHACL 2017：SHACL instance](https://www.w3.org/TR/shacl/#shacl-instance)、[`sh:class`](https://www.w3.org/TR/shacl/#ClassConstraintComponent)和[`sh:targetClass`](https://www.w3.org/TR/shacl/#targetClass)；[pySHACL 项目用法](https://github.com/RDFLib/pySHACL) | 2026-09-23 核对：SHACL Core 的类判断会沿数据图中直接 `rdf:type` 与 `rdfs:subClassOf` 路径，不需要通用 RDFS 预推理；pySHACL 的 `ont_graph` 定义即使 `inference="none"` 仍会混入校验图。第 7 章新增[六组本地对照](../examples/ontology/shacl-subclass-results.json)分辨数据图与形状图中的子类边 | 子类路径符合 `sh:class` 不证明存在直接父类断言、权威台账登记或现实身份；结果仅在固定输入和 pySHACL 0.40.1 上复现。形状图位置规则以 2017 Recommendation 核对，不以 SHACL 1.2 草案替代 |
+
 ## 中文实践讨论
 
 | 编号 | 资料 | 启发 | 核查状态 |
@@ -175,6 +177,8 @@
 | C46 | 知乎、微信公众号“SHACL 写入校验／事务／本体”定向检索；[OpenSPG 原仓库说明](https://github.com/OpenSPG/openspg/blob/master/README.md) | 检查第 12 章是否该把“产品列有校验或规则组件”与“全部写入受校验门禁”拆开；OpenSPG 原仓库仍只用于核对项目组件范围 | 未找到稳定可读、直接给出事务级写入门禁证据的中文原始案例；本章的机制判断依据 S115 和本地时序实验，不把社区介绍或产品主张当成部署保证 |
 | C47 | 知乎、微信公众号“本体／GraphRAG／自带知识图谱／检索评估”定向检索；[知乎知识库分层文章原文](https://zhuanlan.zhihu.com/p/2050613582593779556)及[KAG 原仓库](https://github.com/OpenSPG/KAG/blob/master/README_cn.md) | 2026-09-23 读到知乎原文：它把朴素检索与可加元数据过滤、重排的路径区分，提示第 10 章不能把一个弱词面排序代表整个文本检索；本书另做自己的排序敏感性反例 | 知乎是作者架构观点，不证明特定产品性能；未取得可独立复核的切题公众号原文。GraphRAG 输入依 S71，KAG 组件依 S116，排序结果依本书代码。ID／日期加权是作者看过基线后的探索，不能充当独立性能评测 |
 | C48 | 知乎、微信公众号“RDF 1.2／RDF-star／重述／断言”定向检索；[中文 GitHub 速记](https://gist.github.com/StructSeeker/5473f8bf88aa2d4c2e5cd3fe7ce9cf8b)；[W3C Turtle 仓库中的公开议题](https://github.com/w3c/rdf-turtle/issues/97) | 速记将单独的 `<<…>>` 解释成会自动断言被重述三元组，与 S68 所列 2026-09-14 草案 §2.11 不符；GitHub 议题作者讨论了不同序列化外形可能造成的误读，因此第 9 章增加 `CL-004` 的语法辨析练习 | 这份速记和 GitHub 议题均不承载规范结论；未找到可稳定核验且直接解释该区别的知乎或原始公众号文章。技术判断只以 W3C 当前发布的 Concepts 和 Turtle 文本为据，尚未用本书工具链运行 RDF 1.2 |
+
+| C49 | 知乎、微信公众号“SHACL／`sh:class`／子类／关闭推理”定向检索；[pySHACL 的公开问答](https://github.com/RDFLib/pySHACL/issues/40)和[W3C Data Shapes 的图位置议题](https://github.com/w3c/data-shapes/issues/185) | 搜索与项目讨论提示：读者可能把“无预推理”“本体图不参与”“只认直接类型”混成一句话；第 7 章把这三层拆开并提供合成对照 | 本轮未取得稳定可核验且直接解释该语义的知乎或原始公众号文章；GitHub 议题是实现者与工作组讨论，不替代规范。具体定义依 S117，六组输出依本书固定实验 |
 
 ## 本阶段的可核查判断
 

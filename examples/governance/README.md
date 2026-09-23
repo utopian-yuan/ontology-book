@@ -15,6 +15,6 @@
 
 [五题能力问题审查表](cq-review.md)把固定查询能证明的结果、已经运行的反事实和仍待核查的业务条件分开。它是作者对合成案例的人工复核材料，不增加机器通过项，也没有领域专家签字。
 
-[修订版映射反例](revision-contract-results.json)在同一 `data.ttl` 的内存副本上比较五种情形。当前 `ApprovedRevisionShape` 以类选目标：`r2` 保持 `status="approved"`、只漏 `ApprovedRevision` 类型时，SHACL 仍通过且 CQ-02 仍返回 `r2`；若连生效起日也漏掉，当前 SHACL 仍通过，但 CQ-02 变为空。另一次给草稿 `r3` 错加该类型和日期，当前 SHACL 与 CQ-02 也仍通过。额外的 Python 检查以 `revisionOf` 找候选，核对本案例的状态、显式类型和生效起日，并指出这些错配。若连 `revisionOf` 都漏写，它也会漏检，须靠源 JSON 与实例图的[全量映射对照](../ontology/build_graph.py)找出。它只验证作者设定的映射契约，不验证真实审批或更复杂的状态制度；五种情形都不修改仓库中的实例图。
+[修订版映射反例](revision-contract-results.json)在同一 `data.ttl` 的内存副本上比较五种情形。当前 `ApprovedRevisionShape` 以类选目标；本例没有可替代的子类路径：`r2` 保持 `status="approved"`、只漏 `ApprovedRevision` 类型时，SHACL 仍通过且 CQ-02 仍返回 `r2`；若连生效起日也漏掉，当前 SHACL 仍通过，但 CQ-02 变为空。另一次给草稿 `r3` 错加该类型和日期，当前 SHACL 与 CQ-02 也仍通过。额外的 Python 检查以 `revisionOf` 找候选，核对本案例的状态、显式类型和生效起日，并指出这些错配。若连 `revisionOf` 都漏写，它也会漏检，须靠源 JSON 与实例图的[全量映射对照](../ontology/build_graph.py)找出。它只验证作者设定的映射契约，不验证真实审批或更复杂的状态制度；五种情形都不修改仓库中的实例图。
 
 当前固定样本还可核对：五条 JSON/SPARQL 能力问题、两个指定 OWL-RL 蕴含、四种 SHACL 输入、九条当前批准的合成来源事实、四道有答案题的片段检索、十二种动作模拟。每项结论都局限在对应输入与配置中。全书仍缺真实领域专家审校、稳定公开 IRI、正式发布许可、真实来源数据、模型调用与生产权限/并发验证；不能把多个局部通过合成一个“企业验收通过”。
