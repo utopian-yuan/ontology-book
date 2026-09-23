@@ -114,6 +114,7 @@ def report() -> dict:
         "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
         "Qualified applicability: direct dates mispair; relation records select correctly",
         "Class mapping strength: subclass is one-way; equivalence also types review as maintenance",
+        "SKOS topic path finds both resources; OWL subclass types only the revision",
         "Local OWL import closure: 3 documents; missing import rejected",
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",

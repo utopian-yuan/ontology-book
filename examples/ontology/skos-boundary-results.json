@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "main_case_changed": false,
+  "external_vocabulary_axioms_loaded": false,
+  "direct_broader_to_top_asserted": false,
+  "broader_path_resources": [
+    "SKOS-INDEX-1",
+    "SKOS-PROC-07-r2"
+  ],
+  "before_owlrl": {
+    "revision_is_engineering_document": false,
+    "index_is_engineering_document": false
+  },
+  "after_owlrl": {
+    "revision_is_engineering_document": true,
+    "index_is_engineering_document": false
+  },
+  "boundary": "The SPARQL path expands two explicit SKOS topic links; it does not classify resources as OWL classes. The revision gets its broader OWL type only from an independent subclass axiom. No real-world document status or external vocabulary semantics are established."
+}

@@ -124,6 +124,10 @@
 | S116 | [OpenSPG KAG 原仓库中文说明](https://github.com/OpenSPG/KAG/blob/master/README_cn.md) | 2026-09-23 查看项目方对知识与 Chunk 互索引、Schema 约束构建、符号规则与文本检索混合求解的描述；第 10 章将其与 Microsoft GraphRAG 的具体索引机制并列为不同设计路线 | README 的“优于 SOTA”“降低噪声”等效果是项目方主张，本书未运行 KAG、下载其基准或复现比较；只引用组件和设计方向，`master` 后续会变 |
 
 | S117 | [W3C SHACL 2017：SHACL instance](https://www.w3.org/TR/shacl/#shacl-instance)、[`sh:class`](https://www.w3.org/TR/shacl/#ClassConstraintComponent)和[`sh:targetClass`](https://www.w3.org/TR/shacl/#targetClass)；[pySHACL 项目用法](https://github.com/RDFLib/pySHACL) | 2026-09-23 核对：SHACL Core 的类判断会沿数据图中直接 `rdf:type` 与 `rdfs:subClassOf` 路径，不需要通用 RDFS 预推理；pySHACL 的 `ont_graph` 定义即使 `inference="none"` 仍会混入校验图。第 7 章新增[六组本地对照](../examples/ontology/shacl-subclass-results.json)分辨数据图与形状图中的子类边 | 子类路径符合 `sh:class` 不证明存在直接父类断言、权威台账登记或现实身份；结果仅在固定输入和 pySHACL 0.40.1 上复现。形状图位置规则以 2017 Recommendation 核对，不以 SHACL 1.2 草案替代 |
+| S118 | [W3C SKOS Reference](https://www.w3.org/TR/skos-reference/) | 2026-09-23 核对：SKOS 面向叙词表、分类法与主题词表；`skos:Concept` 的宽泛关系与 OWL 类的 `rdfs:subClassOf` 用途不同；直接 `skos:broader` 不声明为传递属性，另有 `skos:broaderTransitive`；规范允许同一 IRI 在设计需要时同时是概念和类 | 第 8 章只用这些词汇 IRI 的原创小图，没有导入 SKOS 公理；不能把 `skos:broader` 批量转换为 OWL 子类，也不能说概念与类在规范中绝对互斥 |
+| S119 | [W3C SKOS Primer：主题标引与传递层级](https://www.w3.org/TR/skos-primer/) | 2026-09-23 核对：§3.3 说明 SKOS 自身没有任意资源到概念的标引属性，示例用 `dct:subject`；§4.5 对比直接宽泛边和可传递的上位关系 | Primer 是配套的 Working Group Note，不替代 S118 的规范定义；本书用 SPARQL `skos:broader+` 查询显式两级边，没有运行 SKOS 的传递公理 |
+| S120 | [曾新红：《传统受控词表的SKOS描述规范及应用指南》摘要](https://journals.istic.ac.cn/dlf/ch/reader/view_abstract.aspx?file_no=201404003&flag=1) | 2026-09-23 核对期刊原站摘要：研究对象包括中文叙词表与分类法如何按 SKOS 描述，为第 8 章“知识分类体系”的中文问题背景提供来源 | 本轮只核对摘要，未读取或引述全文细节；技术语义与本书实验结论分别依 S118—S119 和本地结果 |
+| S121 | [dini-ag-kim 的 SKOS 教程原仓库](https://github.com/dini-ag-kim/skos-einfuehrung/blob/master/skos-tutorial.md) | 2026-09-23 阅读原项目的虚构高校文档服务器例子：按学科词表组织、筛选文档，展示概念方案与检索场景如何相连 | 只借场景类型作对照；本书没有复制其具体学科分类、图或 Turtle，`master` 后续可能变化 |
 
 ## 中文实践讨论
 
@@ -179,6 +183,7 @@
 | C48 | 知乎、微信公众号“RDF 1.2／RDF-star／重述／断言”定向检索；[中文 GitHub 速记](https://gist.github.com/StructSeeker/5473f8bf88aa2d4c2e5cd3fe7ce9cf8b)；[W3C Turtle 仓库中的公开议题](https://github.com/w3c/rdf-turtle/issues/97) | 速记将单独的 `<<…>>` 解释成会自动断言被重述三元组，与 S68 所列 2026-09-14 草案 §2.11 不符；GitHub 议题作者讨论了不同序列化外形可能造成的误读，因此第 9 章增加 `CL-004` 的语法辨析练习 | 这份速记和 GitHub 议题均不承载规范结论；未找到可稳定核验且直接解释该区别的知乎或原始公众号文章。技术判断只以 W3C 当前发布的 Concepts 和 Turtle 文本为据，尚未用本书工具链运行 RDF 1.2 |
 
 | C49 | 知乎、微信公众号“SHACL／`sh:class`／子类／关闭推理”定向检索；[pySHACL 的公开问答](https://github.com/RDFLib/pySHACL/issues/40)和[W3C Data Shapes 的图位置议题](https://github.com/w3c/data-shapes/issues/185) | 搜索与项目讨论提示：读者可能把“无预推理”“本体图不参与”“只认直接类型”混成一句话；第 7 章把这三层拆开并提供合成对照 | 本轮未取得稳定可核验且直接解释该语义的知乎或原始公众号文章；GitHub 议题是实现者与工作组讨论，不替代规范。具体定义依 S117，六组输出依本书固定实验 |
+| C50 | 知乎、微信公众号“SKOS／OWL／分类法／主题词”定向检索；[知乎知识图谱建模实践搜索结果](https://zhuanlan.zhihu.com/p/679864565)及 S120 中文期刊摘要 | 提问线索是“知识分类树是否直接等于 OWL 类层级”；第 8 章据此增加主题标引与类蕴含的独立对照 | 知乎原页本轮打开超时、公众号未取得可稳定核验且切题的原文；两者均未承载技术断言。中文学术资料仅核对摘要；语义取自 S118—S119，结果取自本书合成实验 |
 
 ## 本阶段的可核查判断
 

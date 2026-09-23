@@ -25,6 +25,7 @@ OWL-RL entailments: 2/2
 CQ/model contrast: instance answers stay 5/5; Asset entailment disappears
 Qualified applicability: direct dates mispair; relation records select correctly
 Class mapping strength: subclass is one-way; equivalence also types review as maintenance
+SKOS topic path finds both resources; OWL subclass types only the revision
 Local OWL import closure: 3 documents; missing import rejected
 Local OWL import lock: 3 documents; same-version content drift rejected
 SHACL scenarios: 4/4
@@ -43,6 +44,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 .venv/bin/python examples/ontology/check_cq_model_gap.py --check
 .venv/bin/python examples/ontology/check_applicability_pattern.py --check
 .venv/bin/python examples/ontology/check_mapping_strength.py --check
+.venv/bin/python examples/ontology/check_skos_boundary.py --check
 .venv/bin/python examples/ontology/import_demo/verify_imports.py
 .venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check
 .venv/bin/python examples/ontology/validate_shapes.py
@@ -69,6 +71,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 - [check_cq_model_gap.py](check_cq_model_gap.py) 与[保存结果](cq-model-gap-results.json)：只在内存副本删除 `Equipment rdfs:subClassOf Asset`，证明固定五题的实例答案仍为 5/5，但 `EQ-17 rdf:type Asset` 的指定蕴含消失；本地文件不被改写。
 - [check_applicability_pattern.py](check_applicability_pattern.py) 与[保存结果](applicability-pattern-results.json)：独立的假设需求里，同一修订版对两台设备有不同生效起日；日期直接挂在修订版上会错误配对，引入局部 `pat:` 适用记录后能保留各自日期。该模式没有进入主本体或五题查询。
 - [check_mapping_strength.py](check_mapping_strength.py) 与[保存结果](mapping-strength-results.json)：仅在独立内存图中比较无映射、`MaintenanceEvent rdfs:subClassOf prov:Activity` 和 `owl:equivalentClass`；等价类额外把本例的审核活动推为检修事件。没有导入 PROV-O 公理，也没有把映射写入主本体。
+- [check_skos_boundary.py](check_skos_boundary.py) 与[保存结果](skos-boundary-results.json)：以两级原创主题词链和两条资源标引演示 `dct:subject/skos:broader+` 查询扩展，再对照独立 OWL 子类公理的类型蕴含；使用 SKOS、DCMI 的 IRI，但没有加载外部词汇公理或改变主案例。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 - [check_shacl_subclass.py](check_shacl_subclass.py) 与[保存结果](shacl-subclass-results.json)：在不做预推理、也不传额外本体图时，分别把子类边放在数据图、形状图或两者都不放，检查 `sh:class` 与 `sh:targetClass` 的结果；主案例文件不被改写。
 - [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。

@@ -21,6 +21,7 @@ python3.12 -m venv .venv
 | 第 3—8 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；主案例模块 109 条；RDF 64 条；SPARQL 5/5；主案例蕴含 2/2；原创本体离线导入 3 份且缺件时报错；SHACL 4/4；无预推理的子类路径对照；同一错误目标的无推理／RDFS 预推理结果相反 |
 | 第 4 章数量值扩展 | `.venv/bin/python examples/case/measurement_semantics.py --check` | 同一压力数值在 MPa/kPa 中可折算一致；规格、晚一小时读数和缺单位记录均不能作为同一次观测直接合并 |
 | 第 8 章导入内容锁定 | `.venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check` | 三份原创文件的摘要与锁定记录一致；沿用版本 IRI 的改写文件虽能解析，却被内容检查拒绝 |
+| 第 8 章主题词与类层级 | `.venv/bin/python examples/ontology/check_skos_boundary.py --check` | 两条资源都被主题路径检索到；只有有独立类断言与子类公理的修订版得到工程文档类型 |
 | 第 5 章双时间反事实 | `python3 examples/case/bitemporal_revisions.py --check` | 同一个业务日 3 月 5 日：按 3 月 5 日所知返回 `r2`，按 3 月 6 日迟录更正后的所知返回空；其余边界与保存结果一致 |
 | 第 7 章推理配置对照 | `.venv/bin/python examples/ontology/compare_validation_modes.py --check` | 相同输入、本体和形状下：无推理时 1 条 `sh:class` 违规；RDFS 预推理后 0 条；显式类型仍不存在 |
 | 第 7 章子类路径对照 | `.venv/bin/python examples/ontology/check_shacl_subclass.py --check` | `inference="none"` 且无额外本体图：子类边在数据图时，`sh:class` 通过、`sh:targetClass` 选中缺目标工单；只在形状图时均不发生；两个父类的直接类型仍不存在 |

@@ -106,6 +106,24 @@ def main() -> None:
         raise SystemExit("Class-mapping strength counterexample differs")
     print("Class mapping strength: subclass is one-way; equivalence also types review as maintenance")
 
+    skos = json.loads(run(HERE / "check_skos_boundary.py", "--check"))
+    if (
+        skos["main_case_changed"] is not False
+        or skos["external_vocabulary_axioms_loaded"] is not False
+        or skos["direct_broader_to_top_asserted"] is not False
+        or skos["broader_path_resources"] != ["SKOS-INDEX-1", "SKOS-PROC-07-r2"]
+        or skos["before_owlrl"] != {
+            "revision_is_engineering_document": False,
+            "index_is_engineering_document": False,
+        }
+        or skos["after_owlrl"] != {
+            "revision_is_engineering_document": True,
+            "index_is_engineering_document": False,
+        }
+    ):
+        raise SystemExit("SKOS subject-indexing/class-typing contrast differs")
+    print("SKOS topic path finds both resources; OWL subclass types only the revision")
+
     imports = json.loads(run(HERE / "import_demo" / "verify_imports.py"))
     if (
         imports["loaded_documents"] != ["application", "extension", "core"]
