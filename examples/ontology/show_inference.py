@@ -11,12 +11,25 @@ from rdflib import Graph, Namespace, RDF
 
 HERE = Path(__file__).resolve().parent
 OB = Namespace("https://example.org/ontology-book/")
+ASSET_QUERY = """
+PREFIX ob: <https://example.org/ontology-book/>
+SELECT ?id WHERE {
+  ?asset a ob:Asset ;
+         ob:recordId ?id .
+}
+ORDER BY ?id
+"""
 
 
 def load_graph() -> Graph:
     graph = Graph().parse(HERE / "ontology.ttl", format="turtle")
     graph.parse(HERE / "data.ttl", format="turtle")
     return graph
+
+
+def queried_asset_ids(graph: Graph) -> list[str]:
+    """Match the same explicit SPARQL pattern on whichever graph is supplied."""
+    return [str(row.id) for row in graph.query(ASSET_QUERY)]
 
 
 def main() -> None:
@@ -27,15 +40,19 @@ def main() -> None:
         "EQ-17_is_Asset": asset_type in graph,
         "EQ-17_has_WO-04": inverse_work_order in graph,
     }
+    asset_query_before = queried_asset_ids(graph)
     DeductiveClosure(OWLRL_Semantics).expand(graph)
     after = {
         "EQ-17_is_Asset": asset_type in graph,
         "EQ-17_has_WO-04": inverse_work_order in graph,
     }
+    asset_query_after = queried_asset_ids(graph)
     if before != {"EQ-17_is_Asset": False, "EQ-17_has_WO-04": False}:
         raise SystemExit("The teaching entailments were already asserted")
     if after != {"EQ-17_is_Asset": True, "EQ-17_has_WO-04": True}:
         raise SystemExit("Expected OWL-RL entailments were not produced")
+    if asset_query_before != [] or asset_query_after != ["EQ-17", "EQ-18"]:
+        raise SystemExit("The asset query did not reflect materialized class entailments")
 
     wrong = load_graph()
     wrong.parse(HERE / "fixtures" / "wrong-target-type.ttl", format="turtle")
@@ -51,6 +68,10 @@ def main() -> None:
             {
                 "before": before,
                 "after_owlrl": after,
+                "asset_query": {
+                    "before_owlrl": asset_query_before,
+                    "after_owlrl": asset_query_after,
+                },
                 "wrong_target_infers_CMP-17_as_Equipment": True,
             },
             ensure_ascii=False,

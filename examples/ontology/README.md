@@ -63,7 +63,7 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 - [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍。第 9 章[来源图](../ingest/provenance.ttl)直接引用部分 PROV-O 术语 IRI；这里的主案例领域本体没有导入或映射外部公理。
 - [build_graph.py](build_graph.py) 与 [data.ttl](data.ttl)：把 JSON 映射为 RDF 个体数据；生成图有 64 条显式三元组。映射反映本书的建模选择。
 - [queries/](queries/)：五条 SPARQL 能力问题查询，与 CQ-01 至 CQ-05 对应；另有一条[已批准修订版区间重叠审计查询](queries/overlapping-approved-revisions.rq)。[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行五题，重叠审计由 `check_revision_conflict.py` 单独运行。
-- [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
+- [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；同一条资产类型 SPARQL 查询在展开前返回空列表，展开后返回 `EQ-17`、`EQ-18`。另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [check_cq_model_gap.py](check_cq_model_gap.py) 与[保存结果](cq-model-gap-results.json)：只在内存副本删除 `Equipment rdfs:subClassOf Asset`，证明固定五题的实例答案仍为 5/5，但 `EQ-17 rdf:type Asset` 的指定蕴含消失；本地文件不被改写。
 - [check_applicability_pattern.py](check_applicability_pattern.py) 与[保存结果](applicability-pattern-results.json)：独立的假设需求里，同一修订版对两台设备有不同生效起日；日期直接挂在修订版上会错误配对，引入局部 `pat:` 适用记录后能保留各自日期。该模式没有进入主本体或五题查询。
 - [check_mapping_strength.py](check_mapping_strength.py) 与[保存结果](mapping-strength-results.json)：仅在独立内存图中比较无映射、`MaintenanceEvent rdfs:subClassOf prov:Activity` 和 `owl:equivalentClass`；等价类额外把本例的审核活动推为检修事件。没有导入 PROV-O 公理，也没有把映射写入主本体。
@@ -78,6 +78,8 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 五条 SPARQL 查询的结果应与普通 JSON 筛选一致：项目有 `EQ-17`、`EQ-18`；2026-03-05 适用规程是 `PROC-07@r2`；未关闭工单是 `WO-04`；当前样本没有 `EQ-18` 的规程记录；更换事件是 `EVT-04`。这证明两种表示在五个约定问题上结果一致，**不证明本体提高了准确率**。
 
 OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ-17` 关联 `WO-04`”；展开后由 `Equipment` 的上位类与逆属性得到它们。错误目标 `WO-BAD-TYPE → CMP-17` 在本体的 `rdfs:range` 下还会使 `CMP-17` 被推作设备。这是蕴含的结果，不表示输入正确，更不是自动拒收。当前本体没有声明 `Component` 与 `Equipment` 互斥；该实验不声称完成一致性检查。
+
+同一条查询 `?asset a ob:Asset; ob:recordId ?id` 在 OWL-RL 展开前的内存图上没有答案，展开后返回 `EQ-17`、`EQ-18`。脚本改变的是被查询图的内容，**没有**启用 SPARQL 引擎内建的 OWL 蕴含机制；第 6 章的五题仍只查原始 `data.ttl`。因此“查询能否看到推导事实”要同时交代图的版本和推理步骤。
 
 类层级反事实把“五题答对”和“模型满足额外的资产视图承诺”分开：删除唯一一条上位类公理后，五题在原样本上的结果全都不变，因为这些查询只匹配显式实例记录；资产类型蕴含却不再成立。这说明只测实例答案会漏掉该模型改动，**不意味着所有能力问题都应改成术语层问句**，也不能凭一次蕴含确认真实设备分类合理。资产视图是否需要把全部设备归为资产，仍须领域负责人决定。
 

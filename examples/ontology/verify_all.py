@@ -34,8 +34,11 @@ def main() -> None:
     if inference["after_owlrl"] != {
         "EQ-17_is_Asset": True,
         "EQ-17_has_WO-04": True,
+    } or inference["asset_query"] != {
+        "before_owlrl": [],
+        "after_owlrl": ["EQ-17", "EQ-18"],
     }:
-        raise SystemExit("OWL-RL entailments differ from expected")
+        raise SystemExit("OWL-RL entailments or the materialized asset query differ")
     print("OWL-RL entailments: 2/2")
 
     model_gap = json.loads(run(HERE / "check_cq_model_gap.py", "--check"))
