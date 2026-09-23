@@ -170,6 +170,7 @@
     "model_called": false
   },
   "retrieval_text_hits": 3,
+  "retrieval_text_exact_weighted_hits": 4,
   "retrieval_structured_hits": 4,
   "retrieval_link_counterfactual": {
     "baseline_structured_top1": [

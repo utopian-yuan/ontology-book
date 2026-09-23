@@ -1,5 +1,5 @@
 {
-  "settings": "9 synthetic chunks; five fixed questions; top_k=1; no LLM or embeddings",
+  "settings": "9 synthetic chunks; five fixed questions; top_k=1; exploratory post-hoc exact ID/date token weight=2; no LLM or embeddings",
   "results": [
     {
       "key": "CQ-01_project_assets",
@@ -9,10 +9,14 @@
       "text_top1": [
         "K01"
       ],
+      "text_exact_weighted_top1": [
+        "K01"
+      ],
       "structured_top1": [
         "K01"
       ],
       "text_has_gold": true,
+      "text_exact_weighted_has_gold": true,
       "structured_has_gold": true
     },
     {
@@ -23,10 +27,14 @@
       "text_top1": [
         "K09"
       ],
+      "text_exact_weighted_top1": [
+        "K03"
+      ],
       "structured_top1": [
         "K03"
       ],
       "text_has_gold": false,
+      "text_exact_weighted_has_gold": true,
       "structured_has_gold": true
     },
     {
@@ -37,10 +45,14 @@
       "text_top1": [
         "K05"
       ],
+      "text_exact_weighted_top1": [
+        "K05"
+      ],
       "structured_top1": [
         "K05"
       ],
       "text_has_gold": true,
+      "text_exact_weighted_has_gold": true,
       "structured_has_gold": true
     },
     {
@@ -49,8 +61,12 @@
       "text_top1": [
         "K09"
       ],
+      "text_exact_weighted_top1": [
+        "K09"
+      ],
       "structured_top1": [],
       "text_has_gold": null,
+      "text_exact_weighted_has_gold": null,
       "structured_has_gold": null
     },
     {
@@ -61,18 +77,24 @@
       "text_top1": [
         "K07"
       ],
+      "text_exact_weighted_top1": [
+        "K07"
+      ],
       "structured_top1": [
         "K07"
       ],
       "text_has_gold": true,
+      "text_exact_weighted_has_gold": true,
       "structured_has_gold": true
     }
   ],
   "summary": {
     "positive_questions": 4,
     "text_evidence_hits": 3,
+    "text_exact_weighted_evidence_hits": 4,
     "structured_evidence_hits": 4,
     "empty_question_text_returns_chunks": 1,
+    "empty_question_text_exact_weighted_returns_chunks": 1,
     "empty_question_structured_returns_chunks": 0
   }
 }

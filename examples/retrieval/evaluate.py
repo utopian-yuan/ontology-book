@@ -18,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ONTOLOGY = HERE.parent / "ontology"
 TOKEN = re.compile(r"[A-Za-z0-9]+(?:[-@][A-Za-z0-9]+)*|[\u4e00-\u9fff]")
+EXACT_ID_OR_DATE = re.compile(r"[a-z0-9]+(?:[-@][a-z0-9]+)*")
 
 
 def features(value: str) -> set[str]:
@@ -25,7 +26,9 @@ def features(value: str) -> set[str]:
     return set(tokens) | {left + right for left, right in zip(tokens, tokens[1:])}
 
 
-def lexical_rank(question: str, chunks: list[dict]) -> list[str]:
+def lexical_rank(question: str, chunks: list[dict], *, exact_token_weight: int = 1) -> list[str]:
+    if exact_token_weight < 1:
+        raise ValueError("Exact-token weight must be positive")
     text_features = {item["id"]: features(item["text"]) for item in chunks}
     document_frequency: Counter[str] = Counter()
     for terms in text_features.values():
@@ -36,7 +39,11 @@ def lexical_rank(question: str, chunks: list[dict]) -> list[str]:
     def score(item: dict) -> float:
         terms = text_features[item["id"]]
         overlap = query_terms & terms
-        return sum(math.log((size + 1) / (document_frequency[t] + 1)) + 1 for t in overlap) / math.sqrt(len(terms))
+        return sum(
+            (math.log((size + 1) / (document_frequency[t] + 1)) + 1)
+            * (exact_token_weight if EXACT_ID_OR_DATE.fullmatch(t) and any(char.isdigit() for char in t) else 1)
+            for t in overlap
+        ) / math.sqrt(len(terms))
 
     return [item["id"] for item in sorted(chunks, key=lambda item: (-score(item), item["id"]))]
 
@@ -89,25 +96,30 @@ def evaluate() -> dict:
     for item in questions:
         key = item["key"]
         lexical = lexical_rank(item["question"], chunks)[:top_k]
+        exact_weighted = lexical_rank(item["question"], chunks, exact_token_weight=2)[:top_k]
         structured = structured_rank(answers[key], item["question"], chunks)[:top_k]
         gold = set(item["gold_evidence_ids"])
         results.append({
             "key": key,
             "gold": sorted(gold),
             "text_top1": lexical,
+            "text_exact_weighted_top1": exact_weighted,
             "structured_top1": structured,
             "text_has_gold": bool(gold.intersection(lexical)) if gold else None,
+            "text_exact_weighted_has_gold": bool(gold.intersection(exact_weighted)) if gold else None,
             "structured_has_gold": bool(gold.intersection(structured)) if gold else None,
         })
     positives = [item for item in results if item["gold"]]
     return {
-        "settings": "9 synthetic chunks; five fixed questions; top_k=1; no LLM or embeddings",
+        "settings": "9 synthetic chunks; five fixed questions; top_k=1; exploratory post-hoc exact ID/date token weight=2; no LLM or embeddings",
         "results": results,
         "summary": {
             "positive_questions": len(positives),
             "text_evidence_hits": sum(item["text_has_gold"] for item in positives),
+            "text_exact_weighted_evidence_hits": sum(item["text_exact_weighted_has_gold"] for item in positives),
             "structured_evidence_hits": sum(item["structured_has_gold"] for item in positives),
             "empty_question_text_returns_chunks": len(results[3]["text_top1"]),
+            "empty_question_text_exact_weighted_returns_chunks": len(results[3]["text_exact_weighted_top1"]),
             "empty_question_structured_returns_chunks": len(results[3]["structured_top1"]),
         },
     }

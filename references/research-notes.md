@@ -35,9 +35,9 @@
 | S27 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 区分来源实体、生成活动和代理人，思考事实来源记录的结构 | 第 9 章的 JSON 审核账本经本地脚本投影为引用部分 PROV-O 术语的旁路图；未完成第三方本体公理导入或 PROV 约束验证 |
 | S28 | [W3C R2RML](https://www.w3.org/TR/r2rml/) | 关系数据库到 RDF 的定制映射标准；第 9 章据其逻辑表、主语映射和谓词—宾语映射概念对照代码 | 已运行从 CSV 重建的临时 SQLite 行到候选三元组的 Python 映射；未运行 R2RML 或连接外部业务数据库 |
 | S29 | [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) | 对源行位置及行级元数据的表达作规范对照 | 案例只用文件哈希与行号，未实现 CSVW 元数据格式 |
-| S30 | [Microsoft GraphRAG default dataflow](https://github.com/microsoft/graphrag/blob/main/docs/index/default_dataflow.md) | 查阅开源图谱抽取中源文本单元与抽取对象的关联方式 | 仅作工程对照；未运行 GraphRAG，也不引用其效果数字 |
+| S30 | [Microsoft GraphRAG v3.1.2 default dataflow](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/index/default_dataflow.md) | 查阅开源图谱抽取中源文本单元与抽取对象的关联方式；2026-09-23 对照发布标签文本 | 仅作工程对照；未运行 GraphRAG，也不引用其效果数字 |
 | S31 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | 核对 RAG 原始研究中检索记忆与生成模型的组合 | 第 10 章只测检索片段选择与引用指针，没有复现论文训练、模型或生成结论 |
-| S32 | [Microsoft GraphRAG Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 2026-09-23 对照本地、全局、DRIFT 和基础检索的不同问题类型 | GraphRAG 项目中的知识图谱不自动等于本书 RDF/OWL 本体；未运行其系统，`main` 文档发布前还需复核 |
+| S32 | [Microsoft GraphRAG v3.1.2 Query Engine](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/query/overview.md) | 2026-09-23 对照本地、全局、DRIFT 和基础检索的不同问题类型 | GraphRAG 项目中的知识图谱不自动等于本书 RDF/OWL 本体；未运行其系统。已固定阅读版本，未来产品能力仍需按使用版本复核 |
 | S33 | [Palantir Action types 概述](https://www.palantir.com/docs/foundry/action-types/overview) | 查看产品如何把可执行动作与业务对象组织在一起 | 产品机制不能直接归为 W3C OWL 推理或本书示例已实现能力 |
 | S34 | [Palantir Action types 权限](https://www.palantir.com/docs/foundry/action-types/permissions/) 与 [Action log](https://www.palantir.com/docs/foundry/action-types/action-log) | 对照动作提交条件、对象权限和成功动作日志 | 其产品权限模型可能更新；本书只运行无真实认证的本地模拟 |
 | S35 | [Microsoft Agent Governance Toolkit 的 action-bound approval 设计记录](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md) | 审批绑定具体动作参数、时效和策略版本的工程参考 | 它是项目设计文件；本书 SHA-256 模拟没有身份认证、签名或并发事务 |
@@ -76,7 +76,7 @@
 | S68 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)与[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) | 2026-09-23 复核：前者为候选推荐快照，明确三元组项和 `rdf:reifies` 可描述未断言命题；后者 2026-09-14 仍是工作草案 | 第 9 章仅解释与 RDF 1.1 重述的关系，没有运行 1.2 语法；未来迁移需实测解析、查询与旧数据 |
 | S69 | [Palantir Object Permissioning Overview](https://www.palantir.com/docs/foundry/object-permissioning/overview) | 对照产品文档中本体模式资源与实际对象、链接的权限层次 | 它是产品机制，不等于 W3C RDF/OWL 自带权限；本书没有接入或验收产品 |
 | S70 | [W3C rdf-concepts GitHub 仓库](https://github.com/w3c/rdf-concepts) | 查阅 RDF 1.2 草案维护与公开议题的来源，提醒标准细节仍在讨论 | GitHub 讨论是修订线索；技术断言以 S68 的最新已发布规范文本为准 |
-| S71 | [Microsoft GraphRAG：Bring Your Own Graph](https://github.com/microsoft/graphrag/blob/main/docs/index/byog.md) 与 [Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 2026-09-23 核查现有图接入所需的实体、关系、可选文本单元、社区报告工作流，以及 Local／DRIFT／Basic 查询所需的文本单元和嵌入 | 第 10 章的 RDF/OWL 到索引表映射只是本书设计草案；未生成 Parquet、运行 GraphRAG 或验证权限、撤回及效果，`main` 文档发布前需复核 |
+| S71 | [Microsoft GraphRAG v3.1.2：Bring Your Own Graph](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/index/byog.md) 与 [Query Engine](https://github.com/microsoft/graphrag/blob/v3.1.2/docs/query/overview.md) | 2026-09-23 核查现有图接入所需的实体、关系、可选文本单元、社区报告工作流，以及 Local／DRIFT／Basic 查询所需的文本单元和嵌入；[项目发布页](https://github.com/microsoft/graphrag/releases)当日以 v3.1.2 为最新发布标签 | 第 10 章的 RDF/OWL 到索引表映射只是本书设计草案；未生成 Parquet、运行 GraphRAG 或验证权限、撤回及效果。标签便于回查此处论断，不代表所有部署版本都一样 |
 | S72 | [Ollama 本地聊天 API](https://docs.ollama.com/api/chat)、[结构化输出](https://docs.ollama.com/capabilities/structured-outputs)、[模型清单](https://docs.ollama.com/api/tags)与[安装入门](https://docs.ollama.com/quickstart) | 2026-09-23 核对本地 `/api/chat` 的 `stream=false`、JSON Schema `format`、返回内容和 token／耗时字段，以及 `/api/tags` 的模型 digest | 第 10 章只准备并校验十条提示计划；当前主机无 Ollama 命令或本地服务，尚未运行真实模型，API 文档及模型版本发布前需复核 |
 | S73 | [Keet 与 Khan：能力问题类型研究](https://arxiv.org/html/2412.13688v1) | 2026-09-23 核对能力问题有范围界定、内容验证和关系分析等不同目的，可涉及术语层或实例层；第 3 章因此明确五题的实例答案目标与额外的 MQ-01 模型目标 | 第 3、13 章只借问题目的区分审查原创案例；不复制论文题库，不声称五题覆盖其全部类型或运行论文评估 |
 | S74 | [Lippolis 等：能力问题核验困难预印本](https://arxiv.org/html/2606.24619v1) | 2026-09-23 核对自然语言能力问题的歧义与复杂性会影响人判断“本体是否建模了问题”的研究背景；提醒第 3 章先澄清“资产”“当前”“适用”的范围 | 这是 2026 年预印本，实验对象和工具均不同于本书；不把其参与者结果当作本书用户测试 |
@@ -121,6 +121,7 @@
 | S113 | [W3C SPARQL 1.1 Query](https://www.w3.org/TR/sparql11-query/)与[SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/sparql11-entailment/) | 2026-09-23 核对：基础图模式按简单蕴含的子图匹配定义，扩展的蕴含机制可改变可得答案。第 2、7 章据此明确区分“先将推导三元组物化到被查询图”与“配置查询处理器采用特定蕴含机制” | 本书只运行前一种本地流程，未配置或测试 SPARQL 端点的 OWL 蕴含机制；资产查询的具体输出来自固定 RDFLib/OWL-RL 实验，不由规范直接保证 |
 | S114 | [BrickSchema 的 `brick-owl-dl` 开源原型](https://github.com/BrickSchema/brick-owl-dl) | 2026-09-23 查看原仓库 README：示例先在 RDFLib 图上运行 OWL-RL `DeductiveClosure.expand`，再以 `G.query` 查询扩展图，并提及可导出供不支持推理的查询器使用 | 原型年代、领域与公理不同，只作为实现顺序的工程对照；本书没有复制其模型或断言，示例结果由自己的合成数据与锁定依赖验证 |
 | S115 | [W3C SHACL：Validation](https://www.w3.org/TR/shacl/#validation)、[Apache Jena SHACL 文档](https://jena.apache.org/documentation/shacl/)与[Jena 内存事务文档](https://jena.apache.org/documentation/rdf/datasets.html) | 2026-09-23 核对：SHACL 定义数据图对形状图的校验与报告；Fuseki 的 SHACL 端点需要显式配置，文档示例先上传再请求报告；同页另描述 Java API 的提交前校验示例。第 12 章据此区分“能校验”与“写入必经门禁”，并用本书合成样本复现两种调用时序 | Jena 页面指向 `Shacl02_validateTransaction` 的源码链接本次返回 404，故只引用官方页面的描述，未检查该示例的具体实现；事务文档描述另一种内存数据集能力。本书未运行 Jena、事务或并发测试，也不由规范推断产品默认拦截写入 |
+| S116 | [OpenSPG KAG 原仓库中文说明](https://github.com/OpenSPG/KAG/blob/master/README_cn.md) | 2026-09-23 查看项目方对知识与 Chunk 互索引、Schema 约束构建、符号规则与文本检索混合求解的描述；第 10 章将其与 Microsoft GraphRAG 的具体索引机制并列为不同设计路线 | README 的“优于 SOTA”“降低噪声”等效果是项目方主张，本书未运行 KAG、下载其基准或复现比较；只引用组件和设计方向，`master` 后续会变 |
 
 ## 中文实践讨论
 
@@ -172,11 +173,12 @@
 | C44 | 知乎、微信公众号“本体等价类／子类／PROV-O 映射”及 GitHub 映射项目定向检索 | 检查中文材料是否能给第 8 章映射方向反例提供可回查的原始案例，并比较开源项目如何区分两种公理 | 本轮未取得稳定可读且直接切题的知乎或公众号原始案例；第 8 章的技术判断取自 S110—S111 的 W3C 文本和本书的固定实验，GitHub 项目只作 S112 所述实践对照，不把搜索摘要当证据 |
 | C45 | 知乎、微信公众号“SPARQL 查询／OWL 推理／SHACL 校验顺序”及 GitHub 实现定向检索 | 检查中文读者可能把三项机制读成固定流水线的原因，寻找可核验的工程例子 | 中文平台本轮未取得稳定可读且直接说明该配置区别的原始资料；第 2、7 章的定义依据 S113，物化后查询的跨项目对照只用 S114 原仓库，实际答案以本书代码为准 |
 | C46 | 知乎、微信公众号“SHACL 写入校验／事务／本体”定向检索；[OpenSPG 原仓库说明](https://github.com/OpenSPG/openspg/blob/master/README.md) | 检查第 12 章是否该把“产品列有校验或规则组件”与“全部写入受校验门禁”拆开；OpenSPG 原仓库仍只用于核对项目组件范围 | 未找到稳定可读、直接给出事务级写入门禁证据的中文原始案例；本章的机制判断依据 S115 和本地时序实验，不把社区介绍或产品主张当成部署保证 |
+| C47 | 知乎、微信公众号“本体／GraphRAG／自带知识图谱／检索评估”定向检索；[知乎知识库分层文章原文](https://zhuanlan.zhihu.com/p/2050613582593779556)及[KAG 原仓库](https://github.com/OpenSPG/KAG/blob/master/README_cn.md) | 2026-09-23 读到知乎原文：它把朴素检索与可加元数据过滤、重排的路径区分，提示第 10 章不能把一个弱词面排序代表整个文本检索；本书另做自己的排序敏感性反例 | 知乎是作者架构观点，不证明特定产品性能；未取得可独立复核的切题公众号原文。GraphRAG 输入依 S71，KAG 组件依 S116，排序结果依本书代码。ID／日期加权是作者看过基线后的探索，不能充当独立性能评测 |
 
 ## 本阶段的可核查判断
 
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 4 章独立的合成压力数据对照，演示单位、观测时点和记录角色的区别；第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、同一错误样本的两种推理配置对照、修订版重叠反事实、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图，另用独立图复现了同名候选、预置审核链接与错误 `sameAs` 的查询污染；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实、两份预置可见范围反例与六个引用指针样例，并只核对十条可选模型调用的提示计划；第 11 章运行了十二种纯本地动作情形，其中审批后来源撤回阻止新动作、成功后来源撤回不改变旧请求回执；第 12 章在内存 RDF 数据集中区分早期、当前与来源命名图，示范宽查询范围会同时返回旧错项与当前项，并对照先写后验与候选先验的内存结果；第 13 章检查了 26 条中文定义、运行修订版状态—类型映射五种内存对照与一个不写回文件的公理变更反事实，并对五题的已测范围与待补反例作作者人工审查。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、身份权限、事务并发、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 4 章独立的合成压力数据对照，演示单位、观测时点和记录角色的区别；第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、同一错误样本的两种推理配置对照、修订版重叠反事实、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图，另用独立图复现了同名候选、预置审核链接与错误 `sameAs` 的查询污染；第 10 章在固定九段合成文本上运行了原始与事后 ID／日期加权两种词面排序的敏感性对照、图辅助片段选择、实体链接反事实、两份预置可见范围反例与六个引用指针样例，并只核对十条可选模型调用的提示计划；第 11 章运行了十二种纯本地动作情形，其中审批后来源撤回阻止新动作、成功后来源撤回不改变旧请求回执；第 12 章在内存 RDF 数据集中区分早期、当前与来源命名图，示范宽查询范围会同时返回旧错项与当前项，并对照先写后验与候选先验的内存结果；第 13 章检查了 26 条中文定义、运行修订版状态—类型映射五种内存对照与一个不写回文件的公理变更反事实，并对五题的已测范围与待补反例作作者人工审查。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、身份权限、事务并发、大模型生成效果与真实业务动作尚无运行证据。
 5. 第 8 章另已运行同版本异内容的离线反例：本体头、文件长度和显式三元组数量相同，改写一条子类公理后原有蕴含消失；本书的摘要锁定会拒绝这份改写文件。这个检查只说明本地文件与已审查清单一致，不能替代发布者真实性、许可或新版本语义审查。

@@ -231,6 +231,13 @@ def report() -> dict:
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
     if (
+        retrieval["summary"]["text_evidence_hits"] != 3
+        or retrieval["summary"]["text_exact_weighted_evidence_hits"] != 4
+        or retrieval["summary"]["empty_question_text_exact_weighted_returns_chunks"] != 1
+        or next(item for item in retrieval["results"] if item["key"] == "CQ-02_effective_procedures")["text_exact_weighted_top1"] != ["K03"]
+    ):
+        raise ValueError("Lexical ranking sensitivity example differs")
+    if (
         generation_plan["status"] != "prompt_plan_checked_no_model_called"
         or generation_plan["question_count"] != 5
         or generation_plan["job_count"] != 10
@@ -378,6 +385,7 @@ def report() -> dict:
             "model_called": False,
         },
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
+        "retrieval_text_exact_weighted_hits": retrieval["summary"]["text_exact_weighted_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
         "retrieval_link_counterfactual": {
             "baseline_structured_top1": link_errors["baseline"]["structured_top1"],
