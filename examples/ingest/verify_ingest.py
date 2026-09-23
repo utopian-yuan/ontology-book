@@ -6,10 +6,10 @@ import argparse
 import csv
 import hashlib
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
-from rdflib import Graph, Namespace
+from rdflib import Graph, Literal, Namespace, RDF, XSD
 
 
 HERE = Path(__file__).resolve().parent
@@ -17,7 +17,13 @@ SOURCES = HERE / "sources"
 OUTPUT = HERE / "accepted-facts.ttl"
 CANONICAL = HERE.parent / "ontology" / "data.ttl"
 OB = Namespace("https://example.org/ontology-book/")
-ALLOWED_PREDICATES = {"targetsAsset", "appliesToAsset"}
+IRI_PREDICATES = {
+    "targetsAsset", "appliesToAsset", "affectsAsset", "involvesComponent", "rdf:type"
+}
+DATE_PREDICATES = {"effectiveFrom", "approvedAt", "occurredOn"}
+STRING_PREDICATES = {"status"}
+ALLOWED_PREDICATES = IRI_PREDICATES | DATE_PREDICATES | STRING_PREDICATES
+SINGLE_VALUE_PREDICATES = {"targetsAsset", "status", "effectiveFrom", "approvedAt", "occurredOn"}
 
 
 def read_fixture() -> tuple[list[dict], list[dict]]:
@@ -65,8 +71,8 @@ def verify_sources(sources: list[dict], claims: list[dict]) -> None:
             if line != locator["quote"]:
                 raise ValueError(f"Claim text anchor moved: {claim['id']}")
             if claim["subject"] not in "\n".join(lines):
-                raise ValueError(f"Revision ID absent from source: {claim['id']}")
-            if claim["predicate"] != "appliesToAsset":
+                raise ValueError(f"Subject ID absent from source: {claim['id']}")
+            if claim["predicate"] == "targetsAsset":
                 raise ValueError(f"Unsupported document mapping: {claim['id']}")
         else:
             raise ValueError(f"Unknown source format: {source['format']}")
@@ -107,13 +113,14 @@ def approved_claims(claims: list[dict], as_of: datetime) -> list[dict]:
     accepted = [claim for claim in claims if state_as_of(claim, as_of) == "approved"]
     by_key: dict[tuple[str, str], str] = {}
     for claim in accepted:
-        key = (claim["subject"], claim["predicate"])
-        prior = by_key.setdefault(key, claim["object"])
-        if prior != claim["object"]:
-            raise ValueError(f"Conflicting approved values for {key}")
-        if claim["source_version"] == "PROC-SOURCE-r2":
+        if claim["predicate"] in SINGLE_VALUE_PREDICATES:
+            key = (claim["subject"], claim["predicate"])
+            prior = by_key.setdefault(key, claim["object"])
+            if prior != claim["object"]:
+                raise ValueError(f"Conflicting approved values for {key}")
+        if "line" in claim["locator"]:
             if claim["object"] not in claim["locator"]["quote"]:
-                raise ValueError(f"Approved document claim lacks object in source: {claim['id']}")
+                raise ValueError(f"Approved text claim lacks object in source: {claim['id']}")
     return accepted
 
 
@@ -121,7 +128,18 @@ def claim_graph(claims: list[dict]) -> Graph:
     graph = Graph()
     graph.bind("ob", OB)
     for claim in claims:
-        graph.add((OB[claim["subject"]], OB[claim["predicate"]], OB[claim["object"]]))
+        name = claim["predicate"]
+        if name not in ALLOWED_PREDICATES:
+            raise ValueError(f"Unsupported predicate: {name}")
+        predicate = RDF.type if name == "rdf:type" else OB[name]
+        if name in IRI_PREDICATES:
+            obj = OB[claim["object"]]
+        elif name in DATE_PREDICATES:
+            date.fromisoformat(claim["object"])
+            obj = Literal(claim["object"], datatype=XSD.date)
+        else:
+            obj = Literal(claim["object"])
+        graph.add((OB[claim["subject"]], predicate, obj))
     return graph
 
 

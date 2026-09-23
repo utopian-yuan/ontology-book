@@ -3,10 +3,24 @@
   "review_time": "2026-03-05T10:00:00+00:00",
   "reviewed_claim_ids": [
     "CL-002",
-    "CL-003"
+    "CL-003",
+    "CL-005",
+    "CL-006",
+    "CL-007",
+    "CL-008",
+    "CL-009",
+    "CL-010",
+    "CL-011"
   ],
   "source_managed_keys": [
+    "EVT-04 / affectsAsset",
+    "EVT-04 / involvesComponent",
+    "EVT-04 / occurredOn",
+    "EVT-04 / rdf:type",
     "PROC-07@r2 / appliesToAsset",
+    "PROC-07@r2 / approvedAt",
+    "PROC-07@r2 / effectiveFrom",
+    "PROC-07@r2 / status",
     "WO-04 / targetsAsset"
   ],
   "reviewed_view_shacl_conforms": true,
@@ -23,7 +37,17 @@
     }
   },
   "selected_teaching_chunk": "K03",
-  "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+  "proposal_evidence_claim_ids": [
+    "CL-003",
+    "CL-005",
+    "CL-006",
+    "CL-007",
+    "CL-008",
+    "CL-009",
+    "CL-010",
+    "CL-011"
+  ],
+  "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
   "simulated_action": {
     "outcome": "applied",
     "task": {
@@ -42,10 +66,19 @@
   "without_work_order_target_claim": {
     "cq03_answer": []
   },
+  "without_revision_status_claim": {
+    "cq02_answer": []
+  },
+  "without_event_type_claim": {
+    "cq05_answer": []
+  },
+  "without_event_evidence_in_proposal": {
+    "action": "insufficient_evidence",
+    "tasks_after": 0
+  },
   "unreviewed_inputs": [
-    "除两组由来源审核管理的关系外，其余 RDF 实例由作者编写",
-    "修订版批准状态与生效区间尚无独立审核声明",
-    "更换事件与模拟操作者身份尚无独立来源链",
-    "检索片段由作者编写，审批凭据也只是预置样本"
+    "九条来源声明只来自作者编写的合成资料和虚构审核，不能证明真实来源权威性",
+    "除九条来源审核管理的 RDF 事实外，其余实例仍由作者编写；r2 未设截止日也是作者假设",
+    "检索片段由作者编写，模拟操作者身份与审批凭据也只是预置样本"
   ]
 }

@@ -18,9 +18,16 @@
     {
       "id": "PROC-SOURCE-r2",
       "file": "procedure_r2.txt",
-      "sha256": "ec9875d67be4d70f4a8588e7a952f5cbebdb701014537438b93e6f8efb64de2e",
+      "sha256": "0cfbeb524900ab8d67a21974cf7644f86a1102a75327bcea0c641caa20302e02",
       "format": "text",
       "authority": "教学用规程摘录；非真实规程"
+    },
+    {
+      "id": "EVENT-SOURCE-v1",
+      "file": "maintenance_event.txt",
+      "sha256": "f49be1b4fa0fd327a5f820679392ab6af48e247643a9a2f6a887da947b930451",
+      "format": "text",
+      "authority": "教学用检修事件记录；非真实检修单"
     }
   ],
   "claims": [
@@ -67,6 +74,83 @@
       "locator": {"line": 3, "quote": "适用设备：EQ-17（主泵 A）。"},
       "decisions": [
         {"at": "2026-03-05T09:12:00Z", "state": "rejected", "reviewer": "教学审核员乙", "reason": "来源行写 EQ-17，不支持候选的 EQ-18"}
+      ]
+    },
+    {
+      "id": "CL-005",
+      "subject": "PROC-07@r2",
+      "predicate": "status",
+      "object": "approved",
+      "source_version": "PROC-SOURCE-r2",
+      "locator": {"line": 5, "quote": "批准状态：approved。"},
+      "decisions": [
+        {"at": "2026-03-05T09:15:00Z", "state": "approved", "reviewer": "教学审核员乙", "reason": "核对该修订版的合成状态行"}
+      ]
+    },
+    {
+      "id": "CL-006",
+      "subject": "PROC-07@r2",
+      "predicate": "effectiveFrom",
+      "object": "2026-03-01",
+      "source_version": "PROC-SOURCE-r2",
+      "locator": {"line": 4, "quote": "自 2026-03-01 起生效。"},
+      "decisions": [
+        {"at": "2026-03-05T09:16:00Z", "state": "approved", "reviewer": "教学审核员乙", "reason": "核对该修订版的合成生效起日"}
+      ]
+    },
+    {
+      "id": "CL-007",
+      "subject": "PROC-07@r2",
+      "predicate": "approvedAt",
+      "object": "2026-02-27",
+      "source_version": "PROC-SOURCE-r2",
+      "locator": {"line": 6, "quote": "批准日期：2026-02-27。"},
+      "decisions": [
+        {"at": "2026-03-05T09:17:00Z", "state": "approved", "reviewer": "教学审核员乙", "reason": "核对该修订版的合成批准日期"}
+      ]
+    },
+    {
+      "id": "CL-008",
+      "subject": "EVT-04",
+      "predicate": "rdf:type",
+      "object": "ComponentReplacement",
+      "source_version": "EVENT-SOURCE-v1",
+      "locator": {"line": 2, "quote": "事件类型：ComponentReplacement（部件更换）"},
+      "decisions": [
+        {"at": "2026-03-05T09:18:00Z", "state": "approved", "reviewer": "教学审核员丙", "reason": "核对合成事件类型代码"}
+      ]
+    },
+    {
+      "id": "CL-009",
+      "subject": "EVT-04",
+      "predicate": "affectsAsset",
+      "object": "EQ-17",
+      "source_version": "EVENT-SOURCE-v1",
+      "locator": {"line": 3, "quote": "涉及设备：EQ-17"},
+      "decisions": [
+        {"at": "2026-03-05T09:19:00Z", "state": "approved", "reviewer": "教学审核员丙", "reason": "核对合成事件的设备 ID"}
+      ]
+    },
+    {
+      "id": "CL-010",
+      "subject": "EVT-04",
+      "predicate": "involvesComponent",
+      "object": "CMP-17",
+      "source_version": "EVENT-SOURCE-v1",
+      "locator": {"line": 4, "quote": "涉及部件：CMP-17"},
+      "decisions": [
+        {"at": "2026-03-05T09:20:00Z", "state": "approved", "reviewer": "教学审核员丙", "reason": "核对合成事件的部件 ID"}
+      ]
+    },
+    {
+      "id": "CL-011",
+      "subject": "EVT-04",
+      "predicate": "occurredOn",
+      "object": "2026-03-04",
+      "source_version": "EVENT-SOURCE-v1",
+      "locator": {"line": 5, "quote": "发生日期：2026-03-04"},
+      "decisions": [
+        {"at": "2026-03-05T09:21:00Z", "state": "approved", "reviewer": "教学审核员丙", "reason": "核对合成事件的业务发生日"}
       ]
     }
   ]

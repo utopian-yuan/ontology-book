@@ -17,7 +17,14 @@
   ],
   "current_reviewed_claims": [
     "CL-002",
-    "CL-003"
+    "CL-003",
+    "CL-005",
+    "CL-006",
+    "CL-007",
+    "CL-008",
+    "CL-009",
+    "CL-010",
+    "CL-011"
   ],
   "sqlite_snapshot_rows": 2,
   "sqlite_mapped_claims": 2,
@@ -39,7 +46,7 @@
   "unverified": [
     "external database synchronization",
     "real enterprise sources",
-    "complete claim-level provenance for revision status, effective time, and event",
+    "authentic enterprise provenance and independent review of synthetic status, dates, and event",
     "external ontology imports",
     "LLM answer generation",
     "automated claim-citation semantic support and attribution faithfulness",

@@ -4,7 +4,7 @@
   "target_asset_id": "EQ-17",
   "source_event_id": "EVT-04",
   "procedure_revision_id": "PROC-07@r2",
-  "evidence_claim_ids": ["CL-003"],
+  "evidence_claim_ids": ["CL-003", "CL-005", "CL-006", "CL-007", "CL-008", "CL-009", "CL-010", "CL-011"],
   "policy_version": "demo-policy-v1",
   "expected_state_version": 1,
   "idempotency_key": "REQ-001",

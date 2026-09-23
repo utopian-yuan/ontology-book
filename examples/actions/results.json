@@ -9,7 +9,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
-      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": null
     },
     {
@@ -19,7 +19,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
-      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
     {
@@ -29,7 +29,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
-      "proposal_digest": "2eb3a0af8da765bb5c850f21653b6b5aac7af66ce88deb0e4a0eb2e444981369",
+      "proposal_digest": "38b9e72e455af47e8d04de069db65fd3737e785075b937f57128ffcf9d91610e",
       "approval_id": "APP-001"
     },
     {
@@ -49,7 +49,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
-      "proposal_digest": "7d85d9f3f026d7f0adbf41b3299bfea737a5fb8db71225c9f23c7b5953774198",
+      "proposal_digest": "443d69b92467b9c26c122d50ba0817ea944ece89baa1054ae149fb58d12d7ca7",
       "approval_id": "APP-001"
     },
     {
@@ -59,7 +59,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
-      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
     {
@@ -69,7 +69,7 @@
       "version_after": 2,
       "tasks_before": 0,
       "tasks_after": 1,
-      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
     {
@@ -79,7 +79,7 @@
       "version_after": 2,
       "tasks_before": 1,
       "tasks_after": 1,
-      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
     {
@@ -89,7 +89,7 @@
       "version_after": 2,
       "tasks_before": 1,
       "tasks_after": 1,
-      "proposal_digest": "b97f29b6564786a9f1745e835d7b59eeb878d43d4a15fa131d959651be6d95e8",
+      "proposal_digest": "b23ebf95ae0c96181a291f06475afad670909dd84f704327dbd1bb0d4827035a",
       "approval_id": "APP-001"
     }
   ],
@@ -114,7 +114,7 @@
     ],
     "idempotency_records": {
       "REQ-001": {
-        "fingerprint": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+        "fingerprint": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
         "approver": "PER-01",
         "task_id": "TASK-REV-001"
       }

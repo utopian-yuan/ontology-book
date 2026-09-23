@@ -2,7 +2,7 @@
   "approval_id": "APP-001",
   "approver": "PER-01",
   "decision": "approve",
-  "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+  "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
   "issued_at": "2026-03-05T09:30:00Z",
   "expires_at": "2026-03-05T11:00:00Z",
   "note": "仅用于纯本地教学模拟；不是实际签名或身份认证"

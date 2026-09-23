@@ -93,7 +93,9 @@ def report() -> dict:
     if any(line not in ontology for line in required):
         raise ValueError("Ontology integration output differs from the expected teaching case")
     ingest = run("examples/ingest/verify_ingest.py", "--check")
-    if "current: CL-002, CL-003" not in ingest:
+    reviewed_ids = ["CL-002", "CL-003", "CL-005", "CL-006", "CL-007", "CL-008", "CL-009", "CL-010", "CL-011"]
+    current_line = next((line for line in ingest.splitlines() if line.startswith("current: ")), None)
+    if current_line != "current: " + ", ".join(reviewed_ids):
         raise ValueError("Current reviewed claims differ")
     sqlite_mapping = json.loads(run("examples/ingest/sqlite_mapping.py"))
     if (
@@ -120,13 +122,16 @@ def report() -> dict:
         raise ValueError("Action simulation differs")
     pipeline = json.loads(run("examples/full_case/run_pipeline.py", "--check"))
     if (
-        pipeline["reviewed_claim_ids"] != ["CL-002", "CL-003"]
+        pipeline["reviewed_claim_ids"] != reviewed_ids
         or not pipeline["reviewed_view_shacl_conforms"]
         or pipeline["cq02_answer"] != ["PROC-07@r2"]
         or pipeline["selected_teaching_chunk"] != "K03"
         or pipeline["simulated_action"]["outcome"] != "applied"
         or pipeline["without_applicability_claim"]["cq02_answer"] != []
         or pipeline["without_work_order_target_claim"]["cq03_answer"] != []
+        or pipeline["without_revision_status_claim"]["cq02_answer"] != []
+        or pipeline["without_event_type_claim"]["cq05_answer"] != []
+        or pipeline["without_event_evidence_in_proposal"] != {"action": "insufficient_evidence", "tasks_after": 0}
     ):
         raise ValueError("Reviewed-claim pipeline differs")
     if terms["chinese_definitions"] != 26:
@@ -137,7 +142,7 @@ def report() -> dict:
         "synthetic": True,
         "book": book,
         "ontology_checks": list(required),
-        "current_reviewed_claims": ["CL-002", "CL-003"],
+        "current_reviewed_claims": reviewed_ids,
         "sqlite_snapshot_rows": sqlite_mapping["source_rows"],
         "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
         "sqlite_current_published_target": sqlite_mapping["current_published_target"],
@@ -158,7 +163,7 @@ def report() -> dict:
         "unverified": [
             "external database synchronization",
             "real enterprise sources",
-            "complete claim-level provenance for revision status, effective time, and event",
+            "authentic enterprise provenance and independent review of synthetic status, dates, and event",
             "external ontology imports",
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",

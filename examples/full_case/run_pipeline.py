@@ -1,7 +1,7 @@
-"""Carry one synthetic reviewed claim through query, evidence and an in-memory action.
+"""Carry reviewed synthetic claims through query, evidence and an in-memory action.
 
-This exercise replaces two relationship keys in the authored RDF fixture with
-their reviewed source claims. All other fixture facts remain author-written.
+This exercise replaces source-managed keys in the authored RDF fixture with
+reviewed claims. All other fixture facts remain author-written.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Namespace
+from rdflib import Graph, Namespace, RDF
 
 
 HERE = Path(__file__).resolve().parent
@@ -40,7 +40,7 @@ def reviewed_view(claims: list[dict], accepted: list[dict]) -> Graph:
     # The authored baseline cannot silently keep an old or rejected value for
     # a source-managed subject/predicate pair.
     for subject, predicate in {(c["subject"], c["predicate"]) for c in claims}:
-        graph.remove((OB[subject], OB[predicate], None))
+        graph.remove((OB[subject], RDF.type if predicate == "rdf:type" else OB[predicate], None))
     for triple in claim_graph(accepted):
         graph.add(triple)
     return graph
@@ -94,19 +94,42 @@ def run() -> dict:
     if not candidates:
         raise ValueError("No current synthetic text chunk matches the query result")
     chunk_id = candidates[0]
-    event_ids = [
-        event["id"] for event in case["events"]
+    events = [
+        event for event in case["events"]
         if event["type"] == "component_replacement" and event["asset_id"] == target_id
     ]
-    if len(event_ids) != 1:
+    if len(events) != 1:
         raise ValueError("The fixed exercise needs exactly one relevant event")
+    event = events[0]
+    revisions = [item for item in case["document_revisions"] if item["id"] == revision_id]
+    if len(revisions) != 1:
+        raise ValueError("The query result needs one matching revision record")
+    revision = revisions[0]
+    required_facts = [
+        (revision_id, "appliesToAsset", target_id),
+        (revision_id, "status", "approved"),
+        (revision_id, "effectiveFrom", revision["effective_from"]),
+        (revision_id, "approvedAt", revision["approved_at"]),
+        (event["id"], "rdf:type", "ComponentReplacement"),
+        (event["id"], "affectsAsset", target_id),
+        (event["id"], "involvesComponent", event["component_id"]),
+        (event["id"], "occurredOn", event["occurred_on"]),
+    ]
+    evidence_ids = []
+    for fact in required_facts:
+        matches = [item["id"] for item in accepted if (
+            item["subject"], item["predicate"], item["object"]
+        ) == fact]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one reviewed claim for {fact}")
+        evidence_ids.append(matches[0])
 
     proposal = read_json(EXAMPLES / "actions" / "proposal.json")
     proposal.update({
         "target_asset_id": target_id,
-        "source_event_id": event_ids[0],
+        "source_event_id": event["id"],
         "procedure_revision_id": revision_id,
-        "evidence_claim_ids": [claim["id"]],
+        "evidence_claim_ids": evidence_ids,
     })
     approval = read_json(EXAMPLES / "actions" / "approval.json")
     state = copy.deepcopy(read_json(EXAMPLES / "actions" / "state.json"))
@@ -124,6 +147,20 @@ def run() -> dict:
     without_order_answer = run_queries(without_order_claim)["CQ-03_open_work_orders"]
     if without_order_answer:
         raise ValueError("The open work order survived removal of its reviewed target claim")
+    without_status = reviewed_view(claims, [item for item in accepted if item["id"] != "CL-005"])
+    without_status_answer = run_queries(without_status)["CQ-02_effective_procedures"]
+    if without_status_answer:
+        raise ValueError("The applicable revision survived removal of its reviewed status claim")
+    without_event_type = reviewed_view(claims, [item for item in accepted if item["id"] != "CL-008"])
+    without_event_answer = run_queries(without_event_type)["CQ-05_component_events"]
+    if without_event_answer:
+        raise ValueError("The replacement survived removal of its reviewed event type")
+    missing_event_evidence = copy.deepcopy(proposal)
+    missing_event_evidence["evidence_claim_ids"].remove("CL-008")
+    rejected_state = copy.deepcopy(read_json(EXAMPLES / "actions" / "state.json"))
+    rejected_action = apply(rejected_state, missing_event_evidence, approval)
+    if rejected_action != "insufficient_evidence" or rejected_state["review_tasks"]:
+        raise ValueError("The action survived omission of its reviewed event type evidence")
 
     source = next(item for item in sources if item["id"] == claim["source_version"])
     return {
@@ -140,6 +177,7 @@ def run() -> dict:
             "locator": claim["locator"],
         },
         "selected_teaching_chunk": chunk_id,
+        "proposal_evidence_claim_ids": evidence_ids,
         "proposal_digest": digest(proposal),
         "simulated_action": {
             "outcome": outcome,
@@ -152,11 +190,20 @@ def run() -> dict:
         "without_work_order_target_claim": {
             "cq03_answer": without_order_answer,
         },
+        "without_revision_status_claim": {
+            "cq02_answer": without_status_answer,
+        },
+        "without_event_type_claim": {
+            "cq05_answer": without_event_answer,
+        },
+        "without_event_evidence_in_proposal": {
+            "action": rejected_action,
+            "tasks_after": len(rejected_state["review_tasks"]),
+        },
         "unreviewed_inputs": [
-            "除两组由来源审核管理的关系外，其余 RDF 实例由作者编写",
-            "修订版批准状态与生效区间尚无独立审核声明",
-            "更换事件与模拟操作者身份尚无独立来源链",
-            "检索片段由作者编写，审批凭据也只是预置样本",
+            "九条来源声明只来自作者编写的合成资料和虚构审核，不能证明真实来源权威性",
+            "除九条来源审核管理的 RDF 事实外，其余实例仍由作者编写；r2 未设截止日也是作者假设",
+            "检索片段由作者编写，模拟操作者身份与审批凭据也只是预置样本",
         ],
     }
 

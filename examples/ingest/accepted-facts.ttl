@@ -1,5 +1,14 @@
 @prefix ob: <https://example.org/ontology-book/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://example.org/ontology-book/PROC-07@r2> ob:appliesToAsset ob:EQ-17 .
+ob:EVT-04 a ob:ComponentReplacement ;
+    ob:affectsAsset ob:EQ-17 ;
+    ob:involvesComponent ob:CMP-17 ;
+    ob:occurredOn "2026-03-04"^^xsd:date .
+
+<https://example.org/ontology-book/PROC-07@r2> ob:appliesToAsset ob:EQ-17 ;
+    ob:approvedAt "2026-02-27"^^xsd:date ;
+    ob:effectiveFrom "2026-03-01"^^xsd:date ;
+    ob:status "approved" .
 
 ob:WO-04 ob:targetsAsset ob:EQ-17 .

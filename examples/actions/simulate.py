@@ -10,12 +10,14 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
+from rdflib import Literal, RDF, XSD
+
 
 HERE = Path(__file__).resolve().parent
 CASE = HERE.parent / "case" / "records.json"
 INGEST = HERE.parent / "ingest"
 sys.path.insert(0, str(INGEST))
-from verify_ingest import approved_claims, parse_time, read_fixture, verify_sources  # noqa: E402
+from verify_ingest import OB, approved_claims, claim_graph, parse_time, read_fixture, verify_sources  # noqa: E402
 
 NOW = parse_time("2026-03-05T10:00:00Z")
 ACTION = "create_review_task"
@@ -53,14 +55,21 @@ def synthetic_evidence_ok(proposal: dict) -> bool:
     sources, claims = read_fixture()
     verify_sources(sources, claims)
     active = {item["id"]: item for item in approved_claims(claims, NOW)}
-    ids = proposal["evidence_claim_ids"]
-    return bool(ids) and all(
-        claim_id in active
-        and active[claim_id]["subject"] == proposal["procedure_revision_id"]
-        and active[claim_id]["predicate"] == "appliesToAsset"
-        and active[claim_id]["object"] == target
-        for claim_id in ids
-    )
+    ids = proposal.get("evidence_claim_ids", [])
+    if not ids or len(ids) != len(set(ids)) or any(claim_id not in active for claim_id in ids):
+        return False
+    evidence = set(claim_graph([active[claim_id] for claim_id in ids]))
+    required = {
+        (OB[revision["id"]], OB.appliesToAsset, OB[target]),
+        (OB[revision["id"]], OB.status, Literal("approved")),
+        (OB[revision["id"]], OB.effectiveFrom, Literal(revision["effective_from"], datatype=XSD.date)),
+        (OB[revision["id"]], OB.approvedAt, Literal(revision["approved_at"], datatype=XSD.date)),
+        (OB[event["id"]], RDF.type, OB.ComponentReplacement),
+        (OB[event["id"]], OB.affectsAsset, OB[target]),
+        (OB[event["id"]], OB.involvesComponent, OB[event["component_id"]]),
+        (OB[event["id"]], OB.occurredOn, Literal(event["occurred_on"], datatype=XSD.date)),
+    }
+    return required.issubset(evidence)
 
 
 def apply(state: dict, proposal: dict, approval: dict | None) -> str:
@@ -164,13 +173,21 @@ def scenarios() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare against saved simulation report")
+    parser.add_argument("--write", action="store_true", help="save the reviewed simulation report")
     args = parser.parse_args()
+    if args.check and args.write:
+        parser.error("--check and --write are mutually exclusive")
     report = scenarios()
     if args.check:
         saved = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
         if saved != report:
             raise SystemExit("Simulated action results differ from saved report")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.write:
+        temporary = HERE / "results.json.tmp"
+        temporary.write_text(output, encoding="utf-8")
+        temporary.replace(HERE / "results.json")
+    print(output, end="")
 
 
 if __name__ == "__main__":
