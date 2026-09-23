@@ -51,6 +51,19 @@ def main() -> None:
         raise SystemExit("Local OWL import-closure experiment differs from expected")
     print("Local OWL import closure: 3 documents; missing import rejected")
 
+    import_lock = json.loads(run(HERE / "import_demo" / "verify_import_lock.py", "--check"))
+    if (
+        import_lock["pinned_documents"] != 3
+        or import_lock["changed_file_kept_version_header"] is not True
+        or import_lock["changed_file_kept_byte_length"] is not True
+        or import_lock["changed_file_kept_triple_count"] is not True
+        or import_lock["closure_kept_triple_count"] is not True
+        or import_lock["EQ-17_is_Asset_after_content_drift"] is not False
+        or import_lock["changed_content_rejected"] is not True
+    ):
+        raise SystemExit("Local OWL import content-lock counterexample differs")
+    print("Local OWL import lock: 3 documents; same-version content drift rejected")
+
     validation = json.loads(run(HERE / "validate_shapes.py"))
     if {key: item["conforms"] for key, item in validation.items()} != {
         "valid-base": True,

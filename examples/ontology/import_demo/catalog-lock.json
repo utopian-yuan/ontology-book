@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "note": "教学用本地导入内容锁定记录；SHA-256 是对仓库中 Turtle 文件字节的校验，不是发布者签名。",
+  "documents": [
+    {
+      "ontology_iri": "https://example.org/ontology-book/import-demo/application",
+      "version_iri": "https://example.org/ontology-book/import-demo/application/2026-09-23",
+      "file": "application.ttl",
+      "sha256": "d47d2df07ee3a439f27782cbfb7d4918157816f8029729783ad962b9454ddfc5"
+    },
+    {
+      "ontology_iri": "https://example.org/ontology-book/import-demo/extension",
+      "version_iri": "https://example.org/ontology-book/import-demo/extension/2026-09-23",
+      "file": "extension.ttl",
+      "sha256": "e16aad1b9f2aedbe188882813daba56b8549d143caaa939a0f9f5d190625f374"
+    },
+    {
+      "ontology_iri": "https://example.org/ontology-book/import-demo/core",
+      "version_iri": "https://example.org/ontology-book/import-demo/core/2026-09-23",
+      "file": "core.ttl",
+      "sha256": "e2c396fc8516a96f7002665df9ec15251f64e293029f900c75e68c7644df2cb0"
+    }
+  ]
+}

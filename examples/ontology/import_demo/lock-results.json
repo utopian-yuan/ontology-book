@@ -1,0 +1,10 @@
+{
+  "pinned_documents": 3,
+  "changed_file_kept_version_header": true,
+  "changed_file_kept_byte_length": true,
+  "changed_file_kept_triple_count": true,
+  "closure_kept_triple_count": true,
+  "EQ-17_is_Asset_after_content_drift": false,
+  "changed_content_rejected": true,
+  "boundary": "SHA-256 只核对本地文件是否与已审查的锁定记录一致；锁定记录被一同篡改、来源不可信或语义兼容性问题仍须另行处理。"
+}

@@ -112,6 +112,7 @@ def report() -> dict:
         "SPARQL queries: 5/5",
         "OWL-RL entailments: 2/2",
         "Local OWL import closure: 3 documents; missing import rejected",
+        "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",
         "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
     )
