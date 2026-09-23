@@ -104,6 +104,14 @@ def report() -> dict:
         or sqlite_mapping["current_published_target"] != "EQ-17"
     ):
         raise ValueError("SQLite snapshot mapping differs")
+    provenance = json.loads(run("examples/ingest/prov_projection.py", "--check"))
+    if (
+        provenance["candidate_statements"] != 11
+        or provenance["historically_published"] != 10
+        or provenance["currently_published"] != 9
+        or provenance["retracted_publications"] != 1
+    ):
+        raise ValueError("Provenance projection differs from the review ledger")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
@@ -154,6 +162,7 @@ def report() -> dict:
         "sqlite_snapshot_rows": sqlite_mapping["source_rows"],
         "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
         "sqlite_current_published_target": sqlite_mapping["current_published_target"],
+        "provenance_projection": provenance,
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
@@ -178,6 +187,7 @@ def report() -> dict:
             "real enterprise sources",
             "authentic enterprise provenance and independent review of synthetic status, dates, and event",
             "external ontology imports",
+            "full PROV consistency and constraints validation",
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",
             "authenticated approvals",

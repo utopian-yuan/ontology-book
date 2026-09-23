@@ -1,0 +1,292 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology-book/published/CL-001> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-001> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-001-1> ;
+    prov:wasInvalidatedBy <https://example.org/ontology-book/review/CL-001-2> .
+
+<https://example.org/ontology-book/published/CL-002> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-002> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-002-1> .
+
+<https://example.org/ontology-book/published/CL-003> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-003> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-003-1> .
+
+<https://example.org/ontology-book/published/CL-005> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-005> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-005-1> .
+
+<https://example.org/ontology-book/published/CL-006> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-006> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-006-1> .
+
+<https://example.org/ontology-book/published/CL-007> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-007> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-007-1> .
+
+<https://example.org/ontology-book/published/CL-008> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-008> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-008-1> .
+
+<https://example.org/ontology-book/published/CL-009> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-009> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-009-1> .
+
+<https://example.org/ontology-book/published/CL-010> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-010> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-010-1> .
+
+<https://example.org/ontology-book/published/CL-011> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/claim/CL-011> ;
+    prov:wasGeneratedBy <https://example.org/ontology-book/review/CL-011-1> .
+
+<https://example.org/ontology-book/review/CL-004-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:12:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-004>,
+        <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-3> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "来源行写 EQ-17，不支持候选的 EQ-18"@zh ;
+    ob:reviewState "rejected" .
+
+<https://example.org/ontology-book/claim/CL-004> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:EQ-18 ;
+    rdf:predicate ob:appliesToAsset ;
+    rdf:subject <https://example.org/ontology-book/PROC-07@r2> ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-3> .
+
+<https://example.org/ontology-book/review/CL-001-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-04T09:00:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-001>,
+        <https://example.org/ontology-book/fragment/WO-SOURCE-v1-row-2> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E7%94%B2> ;
+    ob:reviewReason "按当时导出行暂存；随后复核发现错误"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-001-2> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:00:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-001>,
+        <https://example.org/ontology-book/fragment/WO-SOURCE-v1-row-2> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "原行设备 ID 错误，保留审计记录并撤回事实"@zh ;
+    ob:reviewState "retracted" .
+
+<https://example.org/ontology-book/review/CL-002-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:05:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-002>,
+        <https://example.org/ontology-book/fragment/WO-SOURCE-v2-row-2> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "核对更正后的源行及设备台账 ID"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-003-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-003>,
+        <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-3> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "逐字核对规程摘录、修订号和适用设备 ID"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-005-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:15:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-005>,
+        <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-5> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "核对该修订版的合成状态行"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-006-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:16:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-006>,
+        <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-4> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "核对该修订版的合成生效起日"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-007-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:17:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-007>,
+        <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-6> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> ;
+    ob:reviewReason "核对该修订版的合成批准日期"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-008-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:18:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-008>,
+        <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-2> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B8%99> ;
+    ob:reviewReason "核对合成事件类型代码"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-009-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:19:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-009>,
+        <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-3> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B8%99> ;
+    ob:reviewReason "核对合成事件的设备 ID"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-010-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:20:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-010>,
+        <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-4> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B8%99> ;
+    ob:reviewReason "核对合成事件的部件 ID"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/review/CL-011-1> a prov:Activity ;
+    prov:endedAtTime "2026-03-05T09:21:00+00:00"^^xsd:dateTime ;
+    prov:used <https://example.org/ontology-book/claim/CL-011>,
+        <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-5> ;
+    prov:wasAssociatedWith <https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B8%99> ;
+    ob:reviewReason "核对合成事件的业务发生日"@zh ;
+    ob:reviewState "approved" .
+
+<https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E7%94%B2> a prov:Agent ;
+    rdfs:label "教学审核员甲"@zh .
+
+<https://example.org/ontology-book/source/WO-SOURCE-v1> a prov:Entity ;
+    ob:fileName "work_orders_v1.csv" ;
+    ob:sha256 "c4eb73a3ee84bf282fb299e9f88d5d9df6dcf52980eaf84bc2803359a86a47d8" .
+
+<https://example.org/ontology-book/source/WO-SOURCE-v2> a prov:Entity ;
+    ob:fileName "work_orders_v2.csv" ;
+    ob:sha256 "2875c223e62bc9c14c8d696a02cc123184ca0279d877c8bc09bed3c026da18ef" .
+
+<https://example.org/ontology-book/claim/CL-002> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:EQ-17 ;
+    rdf:predicate ob:targetsAsset ;
+    rdf:subject ob:WO-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/WO-SOURCE-v2-row-2> .
+
+<https://example.org/ontology-book/claim/CL-003> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:EQ-17 ;
+    rdf:predicate ob:appliesToAsset ;
+    rdf:subject <https://example.org/ontology-book/PROC-07@r2> ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-3> .
+
+<https://example.org/ontology-book/claim/CL-005> a rdf:Statement,
+        prov:Entity ;
+    rdf:object "approved" ;
+    rdf:predicate ob:status ;
+    rdf:subject <https://example.org/ontology-book/PROC-07@r2> ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-5> .
+
+<https://example.org/ontology-book/claim/CL-006> a rdf:Statement,
+        prov:Entity ;
+    rdf:object "2026-03-01"^^xsd:date ;
+    rdf:predicate ob:effectiveFrom ;
+    rdf:subject <https://example.org/ontology-book/PROC-07@r2> ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-4> .
+
+<https://example.org/ontology-book/claim/CL-007> a rdf:Statement,
+        prov:Entity ;
+    rdf:object "2026-02-27"^^xsd:date ;
+    rdf:predicate ob:approvedAt ;
+    rdf:subject <https://example.org/ontology-book/PROC-07@r2> ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-6> .
+
+<https://example.org/ontology-book/claim/CL-008> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:ComponentReplacement ;
+    rdf:predicate rdf:type ;
+    rdf:subject ob:EVT-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-2> .
+
+<https://example.org/ontology-book/claim/CL-009> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:EQ-17 ;
+    rdf:predicate ob:affectsAsset ;
+    rdf:subject ob:EVT-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-3> .
+
+<https://example.org/ontology-book/claim/CL-010> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:CMP-17 ;
+    rdf:predicate ob:involvesComponent ;
+    rdf:subject ob:EVT-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-4> .
+
+<https://example.org/ontology-book/claim/CL-011> a rdf:Statement,
+        prov:Entity ;
+    rdf:object "2026-03-04"^^xsd:date ;
+    rdf:predicate ob:occurredOn ;
+    rdf:subject ob:EVT-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-5> .
+
+<https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-2> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/EVENT-SOURCE-v1> ;
+    ob:lineNumber 2 ;
+    ob:sourceQuote "事件类型：ComponentReplacement（部件更换）" .
+
+<https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-3> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/EVENT-SOURCE-v1> ;
+    ob:lineNumber 3 ;
+    ob:sourceQuote "涉及设备：EQ-17" .
+
+<https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-4> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/EVENT-SOURCE-v1> ;
+    ob:lineNumber 4 ;
+    ob:sourceQuote "涉及部件：CMP-17" .
+
+<https://example.org/ontology-book/fragment/EVENT-SOURCE-v1-line-5> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/EVENT-SOURCE-v1> ;
+    ob:lineNumber 5 ;
+    ob:sourceQuote "发生日期：2026-03-04" .
+
+<https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-4> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/PROC-SOURCE-r2> ;
+    ob:lineNumber 4 ;
+    ob:sourceQuote "自 2026-03-01 起生效。" .
+
+<https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-5> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/PROC-SOURCE-r2> ;
+    ob:lineNumber 5 ;
+    ob:sourceQuote "批准状态：approved。" .
+
+<https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-6> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/PROC-SOURCE-r2> ;
+    ob:lineNumber 6 ;
+    ob:sourceQuote "批准日期：2026-02-27。" .
+
+<https://example.org/ontology-book/fragment/WO-SOURCE-v2-row-2> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/WO-SOURCE-v2> ;
+    ob:rowNumber 2 .
+
+<https://example.org/ontology-book/claim/CL-001> a rdf:Statement,
+        prov:Entity ;
+    rdf:object ob:EQ-18 ;
+    rdf:predicate ob:targetsAsset ;
+    rdf:subject ob:WO-04 ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/fragment/WO-SOURCE-v1-row-2> .
+
+<https://example.org/ontology-book/fragment/WO-SOURCE-v1-row-2> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/WO-SOURCE-v1> ;
+    ob:rowNumber 2 .
+
+<https://example.org/ontology-book/fragment/PROC-SOURCE-r2-line-3> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/ontology-book/source/PROC-SOURCE-r2> ;
+    ob:lineNumber 3 ;
+    ob:sourceQuote "适用设备：EQ-17（主泵 A）。" .
+
+<https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B8%99> a prov:Agent ;
+    rdfs:label "教学审核员丙"@zh .
+
+<https://example.org/ontology-book/source/EVENT-SOURCE-v1> a prov:Entity ;
+    ob:fileName "maintenance_event.txt" ;
+    ob:sha256 "f49be1b4fa0fd327a5f820679392ab6af48e247643a9a2f6a887da947b930451" .
+
+<https://example.org/ontology-book/source/PROC-SOURCE-r2> a prov:Entity ;
+    ob:fileName "procedure_r2.txt" ;
+    ob:sha256 "0cfbeb524900ab8d67a21974cf7644f86a1102a75327bcea0c641caa20302e02" .
+
+<https://example.org/ontology-book/reviewer/%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E5%91%98%E4%B9%99> a prov:Agent ;
+    rdfs:label "教学审核员乙"@zh .

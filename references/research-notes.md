@@ -20,7 +20,7 @@
 | S12 | [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) | RDF 图模式匹配和查询能力 | 查询结果的真实性还受数据、来源和推理配置影响 |
 | S13 | [OBO Relations Ontology](https://github.com/oborel/obo-relations) | 展示关系本体有明确领域、定义和维护边界 | 其关系主要服务生物医学；本书不把“部件安装于设备”直接断言为它的某个关系 |
 | S14 | [W3C Time Ontology in OWL](https://www.w3.org/TR/owl-time/) | 时间点、区间与关系的词汇候选 | 当前第 5 章仅以日期比较演示有效期，未导入或运行 OWL-Time |
-| S15 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 来源实体、活动和代理人概念 | 当前案例无真实来源系统、导入活动或审批人，不声称已实现 PROV-O |
+| S15 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 来源实体、活动和代理人概念 | 第 9 章只直接使用部分词汇描述合成来源和虚构审核；无真实身份、外部系统或整份公理导入 |
 | S16 | [Martin Fowler, Bitemporal History](https://martinfowler.com/articles/bitemporal-history.html) | 区分实际历史与记录历史的工程视角 | 作者文章是设计参考；当前快照没有双时间历史，不能重建当时系统所知 |
 | S17 | [W3C RDF 1.1 Turtle](https://www.w3.org/TR/turtle/) | 本书 `.ttl` 文件所用的稳定文本语法 | 只使用 RDF 1.1 语法；不声称采用 RDF 1.2 新构造 |
 | S18 | [W3C OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) | OWL-RL 的范围与基于规则的实现方向 | 本书只核对两个具体蕴含，不声称覆盖整个 OWL 2 语义 |
@@ -32,7 +32,7 @@
 | S24 | [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md) | 用例与能力问题追踪、定义、模块和发布元数据的工程参考 | FIBO 对外部本体的取舍是其项目标准，不泛化为所有本体项目的要求 |
 | S25 | [Ontology Development Kit](https://github.com/INCATools/ontology-development-kit) | 查看本体生命周期中的质量检查、发布和动态导入组织 | 仅作工程参考；本书没有安装或运行 ODK |
 | S26 | [ROBOT extract](https://robot.obolibrary.org/extract) | 区分外部本体模块抽取方式和简单的本地文件拆分 | 没有在本案例运行 ROBOT，也没有宣称保留外部本体的全部蕴含 |
-| S27 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 区分来源实体、生成活动和代理人，思考事实来源记录的结构 | 第 9 章使用原创 JSON 审核账本，未声明 PROV-O 兼容或完成其导入 |
+| S27 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | 区分来源实体、生成活动和代理人，思考事实来源记录的结构 | 第 9 章的 JSON 审核账本经本地脚本投影为引用部分 PROV-O 术语的旁路图；未完成第三方本体公理导入或 PROV 约束验证 |
 | S28 | [W3C R2RML](https://www.w3.org/TR/r2rml/) | 关系数据库到 RDF 的定制映射标准；第 9 章据其逻辑表、主语映射和谓词—宾语映射概念对照代码 | 已运行从 CSV 重建的临时 SQLite 行到候选三元组的 Python 映射；未运行 R2RML 或连接外部业务数据库 |
 | S29 | [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) | 对源行位置及行级元数据的表达作规范对照 | 案例只用文件哈希与行号，未实现 CSVW 元数据格式 |
 | S30 | [Microsoft GraphRAG default dataflow](https://github.com/microsoft/graphrag/blob/main/docs/index/default_dataflow.md) | 查阅开源图谱抽取中源文本单元与抽取对象的关联方式 | 仅作工程对照；未运行 GraphRAG，也不引用其效果数字 |
@@ -68,6 +68,9 @@
 | S60 | [BYOKG-RAG，EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1417/) 与[作者开源工具库](https://github.com/awslabs/graphrag-toolkit) | 原论文将实体链接错误列为图问答检索的一项挑战，启发第 10 章检查片段实体 ID 错标 | 本书只对九段自写片段做内存反事实，未运行 BYOKG-RAG 或复现论文实验与效果 |
 | S61 | [EKRAG，KnowledgeNLP 2025](https://aclanthology.org/2025.knowledgenlp-1.13/) | 企业文档问答研究把检索策略与生成答案的正确性、相关性、忠实性分别评价 | 其文档和判据不同于本书案例；本书没有运行生成模型或该基准 |
 | S62 | [GraphRAG-Bench 官方 GitHub 仓库](https://github.com/GraphRAG-Bench/GraphRAG-Benchmark) | 对照建图、检索与生成等环节的分层评价以及不同任务类型 | 项目说明和排行榜不是本书方法的性能证据；未下载数据或运行其框架 |
+| S63 | [W3C PROV-O Recommendation](https://www.w3.org/TR/prov-o/) | 2026-09-23 核对 `Entity`、`Activity`、`Agent`、`used`、`wasAssociatedWith`、`wasGeneratedBy`、`wasDerivedFrom` 与 `wasInvalidatedBy` 的方向及含义 | 第 9 章只将本书合成审核账本投影到这些术语；“曾从来源派生”不等于候选为真，“发布失效”不等于设备真实状态变更 |
+| S64 | [W3C RDF 1.1 Semantics：Reification](https://www.w3.org/TR/rdf11-mt/#reification) | 核对 `rdf:Statement`、`rdf:subject`、`rdf:predicate`、`rdf:object` 描述三元组而不蕴含该三元组本身 | 来源图可保留 `CL-004` 错误候选而不把它加入领域事实图；脚本检查十一条候选业务三元组均未被直接断言 |
+| S65 | [W3C PROV 命名空间说明](https://www.w3.org/ns/prov)与[W3C/ns 官方 GitHub 源文件](https://github.com/w3c/ns/blob/main/prov-o.ttl) | 核对 `http://www.w3.org/ns/prov#` 词汇 IRI 与官方 Turtle 发布物的存在 | 本书没有复制该源文件或运行 `owl:imports`，仅在原创示例中引用选定术语 IRI |
 
 ## 中文实践讨论
 
@@ -92,10 +95,11 @@
 | C17 | [知乎：RAG 文档切片、混合检索与权限过滤讨论](https://zhuanlan.zhihu.com/p/2065830575689283100) | 提醒第 10 章把片段元数据和权限放进检索质量问题，而不只评价模型答案 | 原文可读，但其切片长度、召回数量等是作者建议，不能当成本书的通用参数或已验证效果；技术结论仍由原始研究和本地实验支撑 |
 | C18 | [知乎：SAG 项目作者的事件—实体索引讨论](https://zhuanlan.zhihu.com/p/2051011747641925786) | 提醒区分服务检索的轻量实体索引和承诺明确公理、约束与身份规则的本体 | 原文可读，性能数字属项目方自述，本书未运行其代码或复现对照；不把这种索引等同于 RDF/OWL 本体 |
 | C19 | 微信公众号“GraphRAG 图谱质量／实体链接／检索评估”定向检索 | 寻找能核对原文的中文工程反例 | 截至 2026-09-23 未取得稳定可打开的切题公众号原文；未用搜索摘要支持任何技术断言 |
+| C20 | 知乎、微信公众号“PROV-O／来源溯源／本体复用”定向检索 | 寻找中文实践中将候选、审核和当前发布事实混为一谈的反例 | 本轮未取得可稳定核验、且细节足以支持该投影设计的原文；术语方向和重述语义改以 S63—S65 的原始资料核对 |
 
 ## 本阶段的可核查判断
 
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。

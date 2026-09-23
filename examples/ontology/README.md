@@ -46,13 +46,13 @@ SHACL scenarios: 4/4
 - [ontology.ttl](ontology.ttl)：本书最小领域本体，含类、关系、类层级、一对逆属性和 26 条原创中文术语定义。
 - [modules/](modules/) 与 [assemble_modules.py](assemble_modules.py)：第 8 章的五个本地源码模块，检查它们的三元组并集与 `ontology.ttl` 相同；经人工审查后可用 `--write` 重建合并文件。这里没有使用 OWL 的 `owl:imports`。
 - [import_demo/](import_demo/) 与 [verify_imports.py](import_demo/verify_imports.py)：独立的三份原创教学本体，以 `owl:imports` 声明两级依赖；脚本通过固定本地目录取得版本 IRI 对应文档，验证传递闭包、缺失依赖报错和闭包推理。
-- [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍；尚未实际导入或映射。
+- [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍。第 9 章[来源图](../ingest/provenance.ttl)直接引用部分 PROV-O 术语 IRI；这里的主案例领域本体没有导入或映射外部公理。
 - [build_graph.py](build_graph.py) 与 [data.ttl](data.ttl)：把 JSON 映射为 RDF 个体数据；生成图有 64 条显式三元组。映射反映本书的建模选择。
 - [queries/](queries/)：五条 SPARQL 查询，与 CQ-01 至 CQ-05 对应；[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行。
 - [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 
-所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个源码文件的本地拆分只检验显式三元组是否保留；独立的 `import_demo/` 检验的是**本书原创文档经离线目录映射形成的导入闭包**，不证明远端 IRI 可访问，也不表示已经导入第三方本体。
+所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个源码文件的本地拆分只检验显式三元组是否保留；独立的 `import_demo/` 检验的是**本书原创文档经离线目录映射形成的导入闭包**，不证明远端 IRI 可访问，也不表示已经导入第三方本体公理。第 9 章的词汇引用则不经过这个导入解析器。
 
 ## 应看到什么，以及不能推出什么
 

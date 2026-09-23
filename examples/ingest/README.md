@@ -1,6 +1,6 @@
 # 第 9 章：合成来源、候选事实与审核历史
 
-本目录只含本书原创的虚构数据。它模拟两次工单导出、一段规程文本、一份更换事件记录、十一条候选声明和人工审核决策；还把两个 CSV 快照装入临时内存 SQLite，演示一次按来源版本和主键查询后的 RDF 映射。它没有连接外部数据库、OCR、抽取模型、审批系统或企业文档。
+本目录只含本书原创的虚构数据。它模拟两次工单导出、一段规程文本、一份更换事件记录、十一条候选声明和人工审核决策；还把两个 CSV 快照装入临时内存 SQLite，演示一次按来源版本和主键查询后的 RDF 映射。另有一张引用选定 PROV-O 词汇的**旁路来源图**，记录候选与审核历史，不取代当前事实图。它没有连接外部数据库、OCR、抽取模型、审批系统或企业文档。
 
 从仓库根目录，在第 6—8 章的[固定 Python 环境](../ontology/README.md)中运行：
 
@@ -26,6 +26,14 @@ Current published facts match reviewed claims: 9 triples
 
 SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，以及当前发布目标 `EQ-17`。表的复合主键是 `(source_version, work_order_id)`；同一工单在两个来源快照中的不同 `asset_id` 不代表它真实地转移了设备。脚本只把数据库行映射为候选，仍按审核账本确定当前发布事实。数据库是每次运行时从 CSV 重建的 `:memory:`，退出后消失，不是业务系统的持久库或同步链路。
 
+再检查来源图投影：
+
+```bash
+.venv/bin/python examples/ingest/prov_projection.py --check
+```
+
+结果应为四个来源版本、十个源行/文本行片段、十一条候选、十二次审核、三名虚构审核员、历史曾发布十条、其中撤回一条、当前九条。脚本同时比较[来源图](provenance.ttl)与 JSON 账本、[当前事实图](accepted-facts.ttl)与当前审核快照；十一条被 `rdf:Statement` 描述的候选业务三元组，**一条也不在来源图中直接断言**。`CL-004` 的错误候选仍可审计，却没有发布实体；`CL-001` 的旧发布实体被撤回活动失效。用“没有看到失效关系”筛选当前项只在本例**审核账本完整**的约定下成立，不是开放世界中的通用真值判断。
+
 文件分工：
 
 - [sources/](sources/) 保存原始的合成 CSV 和文档片段；版本文件不覆盖。来源 ID、SHA-256、行号或文本行号和原文见 [claims.json](claims.json)。
@@ -33,7 +41,8 @@ SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，
 - [expected-snapshots.json](expected-snapshots.json) 是手工给定的两次预期审核快照，不由脚本自动生成。
 - [verify_ingest.py](verify_ingest.py) 核对来源文件哈希、锚点、状态转移、快照与当前[合成基准图](../ontology/data.ttl)中的对应关系；只有当前已批准的事实写入 [accepted-facts.ttl](accepted-facts.ttl)。
 - [sqlite_mapping.py](sqlite_mapping.py) 将已校验哈希的两个 CSV 快照装入内存 SQLite，按复合主键查询并映射到 `ob:targetsAsset`；同时核对旧值没有混入当前发布图。它是 Python 写的映射演示，未执行 R2RML。
+- [prov_projection.py](prov_projection.py) 根据同一账本生成并核对 [provenance.ttl](provenance.ttl)。它使用 W3C PROV-O 的 `Entity`、`Activity`、`Agent`、衍生、使用、生成和失效等术语，以及 RDF 1.1 的声明重述词汇；`ob:rowNumber`、`ob:lineNumber`、`ob:sourceQuote`、`ob:reviewState`、`ob:reviewReason` 是本书在此图中的局部元数据谓词。没有下载或 `owl:imports` 导入第三方本体文件。
 
-如果审核过的来源文件内容变化，`--check` 会失败；应保留旧版本、增加新版本，并重新审核关联候选。脚本将设备、部件和事件类型映射为 IRI，将日期映射为 `xsd:date` 字面量，将状态映射为字符串字面量；这些值的类型由[W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/)区分。脚本只检查文本行的逐字锚点与对象值出现，不从自然语言自动抽取，也不能辨别否定句或证明人工审核正确。`accepted-facts.ttl` 是供下游查询的九条事实，具体来源、审核和撤回历史留在 `claims.json`，使用时必须一起保存和展示。这里以显式记录 ID 对齐；真实数据仍需处理跨系统 ID、重名、拆并和历史变更。
+如果审核过的来源文件内容变化，`--check` 会失败；应保留旧版本、增加新版本，并重新审核关联候选。脚本将设备、部件和事件类型映射为 IRI，将日期映射为 `xsd:date` 字面量，将状态映射为字符串字面量；这些值的类型由[W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/)区分。脚本只检查文本行的逐字锚点与对象值出现，不从自然语言自动抽取，也不能辨别否定句或证明人工审核正确。`accepted-facts.ttl` 是供下游查询的九条事实；来源、审核和撤回历史保留在 `claims.json`，并投影到 `provenance.ttl`，使用时必须一起保存和展示。这里以显式记录 ID 对齐；真实数据仍需处理跨系统 ID、重名、拆并和历史变更。
 
-本案例借鉴 [W3C PROV-O](https://www.w3.org/TR/prov-o/)区分实体、活动和代理人的思路，但未把账本编码为 PROV-O 图，也没有写 `owl:imports`。真实系统若要使用 PROV-O，应设计源文件版本、抽取活动、审核活动及生成事实间的精确映射，并验证与领域事实图的查询契约。
+本例直接使用 [W3C PROV-O](https://www.w3.org/TR/prov-o/)的少量词汇 IRI，但没有导入其公理或证明完整 PROV 一致性。[RDF 1.1 Semantics](https://www.w3.org/TR/rdf11-mt/#reification)说明对三元组的重述不蕴含该三元组本身；因此来源图与领域事实图分别保存。真实系统还须设计抽取活动、源文件版本的稳定地址、真实审核身份、跨系统权限和撤回传播，并验证与领域事实图的查询契约。这里的来源文件、审核人及审核决定全是作者编写，图结构正确不等于事实真实。
