@@ -132,6 +132,22 @@ def main() -> None:
         raise SystemExit("SHACL inference-mode contrast differs from expected")
     print("SHACL inference-mode contrast: no inference rejects; RDFS inference passes")
 
+    disjoint = json.loads(run(HERE / "check_disjointness_contrast.py", "--check"))
+    cases = disjoint["cases"]
+    if (
+        disjoint["main_ontology_changed"] is not False
+        or [cases[name]["owlrl_error_messages"] for name in (
+            "clean_without_disjointness",
+            "wrong_without_disjointness",
+            "clean_with_disjointness",
+            "wrong_with_disjointness",
+        )] != [0, 0, 0, 1]
+        or cases["wrong_with_disjointness"]["CMP-17_Equipment_after_owlrl"] is not True
+        or cases["wrong_with_disjointness"]["error_identifies_CMP-17_and_both_classes"] is not True
+    ):
+        raise SystemExit("Temporary disjointness contrast differs")
+    print("Disjointness contrast: only wrong target plus temporary axiom reports a conflict")
+
 
 if __name__ == "__main__":
     main()

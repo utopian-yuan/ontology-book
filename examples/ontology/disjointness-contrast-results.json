@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "main_ontology_changed": false,
+  "temporary_axiom": "Component owl:disjointWith Equipment",
+  "cases": {
+    "clean_without_disjointness": {
+      "CMP-17_explicitly_Component": true,
+      "CMP-17_Equipment_after_owlrl": false,
+      "owlrl_error_messages": 0,
+      "error_identifies_CMP-17_and_both_classes": false
+    },
+    "wrong_without_disjointness": {
+      "CMP-17_explicitly_Component": true,
+      "CMP-17_Equipment_after_owlrl": true,
+      "owlrl_error_messages": 0,
+      "error_identifies_CMP-17_and_both_classes": false
+    },
+    "clean_with_disjointness": {
+      "CMP-17_explicitly_Component": true,
+      "CMP-17_Equipment_after_owlrl": false,
+      "owlrl_error_messages": 0,
+      "error_identifies_CMP-17_and_both_classes": false
+    },
+    "wrong_with_disjointness": {
+      "CMP-17_explicitly_Component": true,
+      "CMP-17_Equipment_after_owlrl": true,
+      "owlrl_error_messages": 1,
+      "error_identifies_CMP-17_and_both_classes": true
+    }
+  },
+  "boundary": "OWL-RL 7.6.2 emits one implementation-specific error node only for the wrong target with this temporary axiom. Its absence in the other three cases is not a complete consistency proof; the axiom's business truth is unreviewed."
+}

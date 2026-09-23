@@ -3,7 +3,7 @@
   "book": {
     "chapters": 15,
     "outline_headings_checked": 188,
-    "markdown_files_checked": 45,
+    "markdown_files_checked": 46,
     "broken_local_links": 0
   },
   "effective_time_boundary_days": {
@@ -62,7 +62,8 @@
     "Local OWL import closure: 3 documents; missing import rejected",
     "Local OWL import lock: 3 documents; same-version content drift rejected",
     "SHACL scenarios: 4/4",
-    "SHACL inference-mode contrast: no inference rejects; RDFS inference passes"
+    "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
+    "Disjointness contrast: only wrong target plus temporary axiom reports a conflict"
   ],
   "current_reviewed_claims": [
     "CL-002",

@@ -28,6 +28,7 @@ Local OWL import closure: 3 documents; missing import rejected
 Local OWL import lock: 3 documents; same-version content drift rejected
 SHACL scenarios: 4/4
 SHACL inference-mode contrast: no inference rejects; RDFS inference passes
+Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 ```
 
 `verify_all.py` 是一条集成检查，不隐藏每个步骤。可分别运行：
@@ -43,6 +44,7 @@ SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 .venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check
 .venv/bin/python examples/ontology/validate_shapes.py
 .venv/bin/python examples/ontology/compare_validation_modes.py --check
+.venv/bin/python examples/ontology/check_disjointness_contrast.py --check
 .venv/bin/python examples/ontology/check_revision_conflict.py --check
 ```
 
@@ -64,6 +66,7 @@ SHACL inference-mode contrast: no inference rejects; RDFS inference passes
 - [check_applicability_pattern.py](check_applicability_pattern.py) 与[保存结果](applicability-pattern-results.json)：独立的假设需求里，同一修订版对两台设备有不同生效起日；日期直接挂在修订版上会错误配对，引入局部 `pat:` 适用记录后能保留各自日期。该模式没有进入主本体或五题查询。
 - [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
 - [compare_validation_modes.py](compare_validation_modes.py) 与[保存结果](validation-mode-results.json)：在相同的错误输入、本体和形状上只改变推理设置；检查 `inference="none"` 报 1 条类型违规，而 `inference="rdfs"` 因值域蕴含通过。
+- [check_disjointness_contrast.py](check_disjointness_contrast.py) 与[保存结果](disjointness-contrast-results.json)：在内存图中比较正确／错误目标、加入／不加入临时 `Component owl:disjointWith Equipment` 的四种组合。锁定的 OWL-RL 库只在“错误目标＋互斥公理”时生成一条指向 `CMP-17` 的错误诊断；主本体不含这条待领域确认的公理。
 
 所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个源码文件的本地拆分只检验显式三元组是否保留；独立的 `import_demo/` 检验的是**本书原创文档经离线目录映射形成的导入闭包及本地内容锁定**，不证明远端 IRI 可访问、原始发布者可信或已经导入第三方本体公理。第 9 章的词汇引用则不经过这个导入解析器。
 
@@ -80,6 +83,8 @@ OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 
 配置对照实验给 `WO-BAD-TYPE` 同时加载 `ontology.ttl` 与形状图：不启用推理时仍有 1 条 `sh:class` 违规；启用 RDFS 后，`targetsAsset` 的 `rdfs:range` 把 `CMP-17` 推成 `Equipment`，同一个错误目标于是对**当前形状**通过。脚本另核对了显式图中没有、RDFS 展开后才有的类型三元组。这只说明本实验中验证结果依赖预推理配置，不证明 `CMP-17` 真是设备，也不代表所有校验形状都应关闭推理。
+
+互斥对照使用的也是该错误目标，但**只在临时副本**加入 `Component owl:disjointWith Equipment`。干净样本、只加错误目标、只加互斥公理三种输入都没有得到该库的互斥错误诊断；两者同时出现时，`rdfs:range` 推出的设备类型与原有部件类型冲突，OWL-RL 7.6.2 在图中写入一条指明个体和两类的实现特定错误节点。这个局部对照既不证明没有其他逻辑冲突，也不证明互斥公理符合实际业务；[第 7 章](../../book/07-推理约束校验与本体测试.md)进一步比较它与 SHACL 的不同报告。
 
 [修订版重叠反事实](check_revision_conflict.py)还在内存中增加一条没有独立来源的已批准 `r4`，其生效区间与 `r2` 重叠。[保存结果](revision-conflict-results.json)显示 CQ-02 同时返回两项，而当前 SHACL 形状对原始图及反事实图都通过。单独的 SELECT 查询检出 `r2`/`r4` 区间交叠，结果与 Python 对源 JSON 的日期计算一致；相邻不重叠的 `r1`/`r2`、不同文件、不同设备和草稿三个范围对照均不报冲突。它是审计线索，尚未成为 SHACL 形状或经业务批准的“禁止并行”规则；应用把两候选标为冲突待审核，不按排序擅选。日期比较已在锁定的 RDFLib 上验证，迁往别的查询引擎需要重新测试。
 

@@ -117,6 +117,7 @@ def report() -> dict:
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",
         "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
+        "Disjointness contrast: only wrong target plus temporary axiom reports a conflict",
     )
     ontology_lines = set(ontology.splitlines())
     if any(line not in ontology_lines for line in required):

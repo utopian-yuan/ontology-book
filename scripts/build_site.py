@@ -160,7 +160,7 @@ def main() -> None:
     chapters = sorted(path for path in tracked if path.parent == BOOK and re.fullmatch(r"[0-9]{2}-.*\.md", path.name))
     if len(chapters) != 15:
         raise ValueError("Expected exactly 15 chapter Markdown files")
-    sources = [ROOT / "README.md", ROOT / "BOOK_PLAN.md", ROOT / "CONTRIBUTING.md"]
+    sources = [ROOT / "README.md", ROOT / "写作与开源方案.md", ROOT / "BOOK_PLAN.md", ROOT / "CONTRIBUTING.md"]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.parent == BOOK)
