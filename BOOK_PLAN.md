@@ -142,6 +142,8 @@ ontology-book/
 
 当前本地站点用 Pandoc 把同一批中文 Markdown 生成为静态 HTML；`site/` 是构建产物，不入库。公开仓库建立后，按 [GitHub Pages 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)将发布来源设为 **GitHub Actions**，由仓库中的构建与部署工作流发布。上线前先确认许可、署名与仓库可见范围，并检查实际构建产物。
 
+首次公开推送的本地证据、许可范围待决项与线上核验顺序见[开源发布前核查记录](references/publication-readiness.md)。
+
 ## 八、当前进度与下一步
 
 截至 2026-09-23，已有[十五章正文初稿与阅读目录](book/目录.md)，并补齐前言、后记和四份附录。第 3—8 章的合成案例、RDF/OWL-RL/SHACL、SPARQL、本地模块及三份原创本体的离线导入实验，第 9—11 章的来源审核、临时 SQLite 快照映射、检索阶段对照与片段实体链接反事实、六个引用指针样例和纯本地动作模拟，以及第 13 章的术语与公理影响检查均已运行。第 14 章的[贯穿案例总入口](examples/full_case/README.md)复核 15 章文件、目录与 180 个正文标题、本地 Markdown 链接、五题答案、推理、校验、来源和模拟动作；局部流水线将九条当前审核过的合成声明送入查询图，以 CQ-02 结果选择证据片段，把八条规程及事件声明送入内存任务提案，并检查临时排除状态或事件声明后的答案和动作变化。第 15 章形成两份**未实施**的[核电迁移卡](examples/migration/nuclear-design.md)与[办公迁移卡](examples/migration/office-design.md)。本地中文阅读站点已构建并检查本地链接及章节锚点，尚未公开部署。这些运行只覆盖教学样本；来源文件和审批决定也都是作者编写，尚无外部数据库同步、真实来源可信度、第三方本体导入、大模型生成、企业权限或行业验收证据。
