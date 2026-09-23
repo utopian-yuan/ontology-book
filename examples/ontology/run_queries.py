@@ -20,8 +20,9 @@ QUERIES = {
 }
 
 
-def run() -> dict:
-    graph = Graph().parse(HERE / "data.ttl", format="turtle")
+def run(graph: Graph | None = None) -> dict:
+    if graph is None:
+        graph = Graph().parse(HERE / "data.ttl", format="turtle")
     answers = {}
     for key, filename in QUERIES.items():
         query = (HERE / "queries" / filename).read_text(encoding="utf-8")

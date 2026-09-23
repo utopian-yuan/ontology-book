@@ -118,6 +118,17 @@ def report() -> dict:
         raise ValueError("Citation pointer scenarios differ")
     if len(actions["audit"]) != 9 or len(actions["final_state"]["review_tasks"]) != 1:
         raise ValueError("Action simulation differs")
+    pipeline = json.loads(run("examples/full_case/run_pipeline.py", "--check"))
+    if (
+        pipeline["reviewed_claim_ids"] != ["CL-002", "CL-003"]
+        or not pipeline["reviewed_view_shacl_conforms"]
+        or pipeline["cq02_answer"] != ["PROC-07@r2"]
+        or pipeline["selected_teaching_chunk"] != "K03"
+        or pipeline["simulated_action"]["outcome"] != "applied"
+        or pipeline["without_applicability_claim"]["cq02_answer"] != []
+        or pipeline["without_work_order_target_claim"]["cq03_answer"] != []
+    ):
+        raise ValueError("Reviewed-claim pipeline differs")
     if terms["chinese_definitions"] != 26:
         raise ValueError("Term documentation coverage differs")
     if impact["only_targetsAsset_range_widened"]["CMP-17_as_Equipment"] is not True:
@@ -136,10 +147,18 @@ def report() -> dict:
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
+        "reviewed_claim_pipeline": {
+            "applicability_claim": pipeline["cq02_applicability_source"]["claim_id"],
+            "cq02_revision": pipeline["cq02_answer"][0],
+            "teaching_chunk": pipeline["selected_teaching_chunk"],
+            "simulated_task": pipeline["simulated_action"]["task"]["id"],
+            "claim_exclusion_blocks_answer": True,
+        },
         "machine_readable_chinese_definitions": terms["chinese_definitions"],
         "unverified": [
             "external database synchronization",
             "real enterprise sources",
+            "complete claim-level provenance for revision status, effective time, and event",
             "external ontology imports",
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",

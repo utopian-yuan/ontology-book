@@ -12,7 +12,7 @@ python3.12 -m venv .venv
 .venv/bin/python examples/full_case/verify_end_to_end.py --check
 ```
 
-若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
+如果系统没有名为 `python3.12` 的命令，请用实际安装的 Python 3.12 解释器路径替换第一行，并先核对 `--version`。作者已在同一主机新建临时 3.12.14 虚拟环境，按锁定版本重新安装八个依赖并通过总入口；尚未在另一操作系统验证。若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
 
 ## C.2　按章节拆开检查
 
@@ -24,6 +24,7 @@ python3.12 -m venv .venv
 | 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；六个引用样例中三条仅指针有效 |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 九个场景，一张待人工复核任务 |
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
+| 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 两条审核关系进入查询图；CQ-02 返回 `r2`，选择 `K03` 并创建内存任务；分别排除关系时相应答案消失 |
 
 所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../examples/case/README.md)、[本体](../examples/ontology/README.md)、[来源](../examples/ingest/README.md)、[检索](../examples/retrieval/README.md)、[动作](../examples/actions/README.md)和[治理](../examples/governance/README.md)目录。第 15 章的[迁移卡](../examples/migration/nuclear-design.md)没有可执行行业实验。
 
@@ -31,6 +32,6 @@ python3.12 -m venv .venv
 
 若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、`inference=none` 配置和加载的数据图。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。真实资料改版不能保留旧哈希而仍声称来源未变。
 
-检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。第 14 章流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 
 读者有意改动样本做练习时，先复制工作目录或记录变更，改完后恢复或更新所有受影响的人工预期，并解释答案为什么应变化。对真实项目也应保持这种顺序：先判断业务预期，再调整测试与实现。
