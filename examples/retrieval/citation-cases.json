@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "note": "六条原创教学声明；这里只让程序检查引用指针，声明是否受文字支持由读者按正文逐条审阅。",
+  "cases": [
+    {
+      "id": "P1",
+      "claim": "2026-03-05，EQ-17 当前适用已批准的 PROC-07@r2。",
+      "citation_id": "K03",
+      "chunk_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+    },
+    {
+      "id": "P2",
+      "claim": "2026-03-05，EQ-17 当前适用已批准的 PROC-07@r2。",
+      "citation_id": "K99",
+      "chunk_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+    },
+    {
+      "id": "P3",
+      "claim": "2026-03-05，EQ-17 当前适用已批准的 PROC-07@r2。",
+      "citation_id": "K03",
+      "chunk_text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "P4",
+      "claim": "2026-03-05，EQ-17 当前适用已批准的 PROC-07@r2。",
+      "citation_id": "K09",
+      "chunk_text_sha256": "8f5673e56ef226311e599914e3c1237de0682a97b7dc403bccf98513ea15b1cb"
+    },
+    {
+      "id": "P5",
+      "claim": "2026-03-05，EQ-18 当前适用已批准的 PROC-07@r2。",
+      "citation_id": "K03",
+      "chunk_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+    },
+    {
+      "id": "P6",
+      "claim": "WO-04 当前针对 EQ-18。",
+      "citation_id": "K08",
+      "chunk_text_sha256": "dcaa79ffc0d8a14216fa78e01fa79b5b0c1f497f7510af752f77ddf9eb9c80d6"
+    }
+  ]
+}

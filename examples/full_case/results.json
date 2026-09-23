@@ -2,7 +2,7 @@
   "synthetic": true,
   "book": {
     "chapters": 15,
-    "outline_headings_checked": 179,
+    "outline_headings_checked": 180,
     "markdown_files_checked": 39,
     "broken_local_links": 0
   },
@@ -25,6 +25,7 @@
   "retrieval_positive_questions": 4,
   "retrieval_text_hits": 3,
   "retrieval_structured_hits": 4,
+  "citation_pointer_scenarios": 6,
   "action_scenarios": 9,
   "simulated_review_tasks": 1,
   "machine_readable_chinese_definitions": 26,
@@ -33,6 +34,7 @@
     "real enterprise sources",
     "external ontology imports",
     "LLM answer generation",
+    "automated claim-citation semantic support and attribution faithfulness",
     "authenticated approvals",
     "production permissions and concurrency",
     "domain expert review"

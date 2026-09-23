@@ -21,7 +21,7 @@ python3.12 -m venv .venv
 | 第 3—8 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；主案例模块 109 条；RDF 64 条；SPARQL 5/5；主案例蕴含 2/2；原创本体离线导入 3 份且缺件时报错；SHACL 4/4 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
 | 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py` | 早期 `CL-001`；当前 `CL-002, CL-003`；SQLite 两行映射、当前目标 `EQ-17` |
-| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4 |
+| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4；六个引用样例中三条仅指针有效 |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 九个场景，一张待人工复核任务 |
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
 
@@ -31,6 +31,6 @@ python3.12 -m venv .venv
 
 若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、`inference=none` 配置和加载的数据图。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。真实资料改版不能保留旧哈希而仍声称来源未变。
 
-检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 
 读者有意改动样本做练习时，先复制工作目录或记录变更，改完后恢复或更新所有受影响的人工预期，并解释答案为什么应变化。对真实项目也应保持这种顺序：先判断业务预期，再调整测试与实现。

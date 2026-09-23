@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "scope": "ID, current flag and UTF-8 chunk-text SHA-256 only; no claim-support or source-authenticity judgment",
+  "cases": [
+    {
+      "id": "P1",
+      "citation_id": "K03",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
+    },
+    {
+      "id": "P2",
+      "citation_id": "K99",
+      "id_exists": false,
+      "text_hash_matches": null,
+      "marked_current": null,
+      "mechanical_status": "missing_id"
+    },
+    {
+      "id": "P3",
+      "citation_id": "K03",
+      "id_exists": true,
+      "text_hash_matches": false,
+      "marked_current": true,
+      "mechanical_status": "changed_text"
+    },
+    {
+      "id": "P4",
+      "citation_id": "K09",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
+    },
+    {
+      "id": "P5",
+      "citation_id": "K03",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
+    },
+    {
+      "id": "P6",
+      "citation_id": "K08",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": false,
+      "mechanical_status": "marked_not_current"
+    }
+  ],
+  "counts": {
+    "valid_pointer_only": 3,
+    "missing_id": 1,
+    "changed_text": 1,
+    "marked_not_current": 1
+  }
+}

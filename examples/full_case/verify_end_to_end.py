@@ -103,11 +103,19 @@ def report() -> dict:
     ):
         raise ValueError("SQLite snapshot mapping differs")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
+    citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
     if retrieval["summary"]["structured_evidence_hits"] != 4:
         raise ValueError("Structured retrieval evidence differs")
+    if citations["counts"] != {
+        "valid_pointer_only": 3,
+        "missing_id": 1,
+        "changed_text": 1,
+        "marked_not_current": 1,
+    }:
+        raise ValueError("Citation pointer scenarios differ")
     if len(actions["audit"]) != 9 or len(actions["final_state"]["review_tasks"]) != 1:
         raise ValueError("Action simulation differs")
     if terms["chinese_definitions"] != 26:
@@ -125,6 +133,7 @@ def report() -> dict:
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
+        "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
         "machine_readable_chinese_definitions": terms["chinese_definitions"],
@@ -133,6 +142,7 @@ def report() -> dict:
             "real enterprise sources",
             "external ontology imports",
             "LLM answer generation",
+            "automated claim-citation semantic support and attribution faithfulness",
             "authenticated approvals",
             "production permissions and concurrency",
             "domain expert review",

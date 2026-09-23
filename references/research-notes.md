@@ -36,8 +36,8 @@
 | S28 | [W3C R2RML](https://www.w3.org/TR/r2rml/) | 关系数据库到 RDF 的定制映射标准；第 9 章据其逻辑表、主语映射和谓词—宾语映射概念对照代码 | 已运行从 CSV 重建的临时 SQLite 行到候选三元组的 Python 映射；未运行 R2RML 或连接外部业务数据库 |
 | S29 | [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) | 对源行位置及行级元数据的表达作规范对照 | 案例只用文件哈希与行号，未实现 CSVW 元数据格式 |
 | S30 | [Microsoft GraphRAG default dataflow](https://github.com/microsoft/graphrag/blob/main/docs/index/default_dataflow.md) | 查阅开源图谱抽取中源文本单元与抽取对象的关联方式 | 仅作工程对照；未运行 GraphRAG，也不引用其效果数字 |
-| S31 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | 核对 RAG 原始研究中检索记忆与生成模型的组合 | 第 10 章仅测检索，没有复现论文训练、模型或结论 |
-| S32 | [Microsoft GraphRAG Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 对照本地、全局和基础检索的不同问题类型 | GraphRAG 项目中的知识图谱不自动等于本书 RDF/OWL 本体；未运行其系统 |
+| S31 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | 核对 RAG 原始研究中检索记忆与生成模型的组合 | 第 10 章只测检索片段选择与引用指针，没有复现论文训练、模型或生成结论 |
+| S32 | [Microsoft GraphRAG Query Engine](https://github.com/microsoft/graphrag/blob/main/docs/query/overview.md) | 2026-09-23 对照本地、全局、DRIFT 和基础检索的不同问题类型 | GraphRAG 项目中的知识图谱不自动等于本书 RDF/OWL 本体；未运行其系统，`main` 文档发布前还需复核 |
 | S33 | [Palantir Action types 概述](https://www.palantir.com/docs/foundry/action-types/overview) | 查看产品如何把可执行动作与业务对象组织在一起 | 产品机制不能直接归为 W3C OWL 推理或本书示例已实现能力 |
 | S34 | [Palantir Action types 权限](https://www.palantir.com/docs/foundry/action-types/permissions/) 与 [Action log](https://www.palantir.com/docs/foundry/action-types/action-log) | 对照动作提交条件、对象权限和成功动作日志 | 其产品权限模型可能更新；本书只运行无真实认证的本地模拟 |
 | S35 | [Microsoft Agent Governance Toolkit 的 action-bound approval 设计记录](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/adr/0030-action-bound-approval-protocol.md) | 审批绑定具体动作参数、时效和策略版本的工程参考 | 它是项目设计文件；本书 SHA-256 模拟没有身份认证、签名或并发事务 |
@@ -54,6 +54,9 @@
 | S46 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/) 与 [SPARQL 1.2 Query](https://www.w3.org/TR/sparql12-query/) | 2026-09-23 核对后记中规范演化的页面状态 | RDF 1.2 Concepts 页面标示候选推荐快照；本书实验不依赖新构造，发布前需复核状态 |
 | S47 | [W3C SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/) | 2026-09-23 页面为 **2026-09-18 Working Draft**，用来区分最新草案与本书实验的基准 | 工作草案并非 Recommendation；本书形状实验依据 [2017 SHACL Recommendation](https://www.w3.org/TR/shacl/) 已有的构造，不声称支持 1.2 新特性 |
 | S48 | [Python 3.12 `sqlite3` 文档](https://docs.python.org/3.12/library/sqlite3.html) | 核对内存数据库、参数占位符和行读取的标准库用法 | 示例只有两行合成快照，无真实数据库事务或同步证明 |
+| S49 | [ALCE, Enabling Large Language Models to Generate Text with Citations](https://aclanthology.org/2023.emnlp-main.398/) | 将回答正确性与引用质量作为不同评估维度 | 论文任务与语料不是本书案例；第 10 章仅做原创引用指针检查，没有复现 ALCE 或生成结果 |
+| S50 | [Correctness is not Faithfulness in RAG Attributions](https://arxiv.org/abs/2412.18004) | 区分引用内容能否支持声明与模型是否真正依赖该内容 | 本书没有运行生成模型或因果归因实验，不采用该研究的效果比例作为本书结论 |
+| S51 | [ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems](https://aclanthology.org/2024.naacl-long.20/) | 对照上下文相关、答案忠于上下文、答案相关三种评估问题，以及人工标注校正的重要性 | 本书未运行 ARES；六个引用样例的人工判断没有独立标注者复核 |
 
 ## 中文实践讨论
 
@@ -71,10 +74,12 @@
 | C10 | [知乎：WorkBuddy 与企业微信场景讨论](https://zhuanlan.zhihu.com/p/2075645171220403105) | 展示中文办公讨论常把纪要抽取与同步任务放在一条流程中，促使第 15 章拆开候选和真实动作 | 是产品场景叙述，不作为该产品实际权限、质量或本书迁移可行性的独立证据 |
 | C11 | 知乎、微信公众号“核电知识管理／会议纪要权限”相关检索 | 寻找中文语境里的数据责任、版本和权限反例 | 本轮没有获得切题且可稳定核验的公众号原文；核电背景改以 IAEA 正式出版物为依据 |
 | C12 | [知乎：企业本体大模型——什么是本体推理](https://zhuanlan.zhihu.com/p/2050618010667325350) | 文章把检索、工具调用、候选核查和动态路径规划放在一个“推理强度”叙事里；促使第 2、10 章明确区分机制 | 已读到原文；其案例、专用模型必要性及优越性属于作者主张，未见可供本书复核的同条件对照，不作为实测结论 |
+| C13 | [知乎：Zilliz 的 RAG 引用评估讨论](https://zhuanlan.zhihu.com/p/2052398287517438329) | 以引用 ID、文本版本和声明支持三个层次组织第 10 章的原创反例 | 已读到原文；其中的工程建议不是本书已实现的语义校验，技术判断再以 S49—S51 与本地实验核对 |
+| C14 | 微信公众号“本体/GraphRAG/引用评测”定向检索；[腾讯云开发者社区所载公众号文章](https://developer.cloud.tencent.com/article/2394236) | 继续找中文项目中可复核的来源与版本失效案例 | 找到标注“分享自微信公众号”的转载页，但未核到可稳定打开的原始公众号全文和独立实验；不以转载摘要作技术结论 |
 
 ## 本阶段的可核查判断
 
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查；第 10 章在固定九段合成文本上运行了检索片段选择对照；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查；第 10 章在固定九段合成文本上运行了检索片段选择对照与六个引用指针样例；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。
