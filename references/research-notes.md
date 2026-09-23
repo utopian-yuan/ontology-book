@@ -71,6 +71,11 @@
 | S63 | [W3C PROV-O Recommendation](https://www.w3.org/TR/prov-o/) | 2026-09-23 核对 `Entity`、`Activity`、`Agent`、`used`、`wasAssociatedWith`、`wasGeneratedBy`、`wasDerivedFrom` 与 `wasInvalidatedBy` 的方向及含义 | 第 9 章只将本书合成审核账本投影到这些术语；“曾从来源派生”不等于候选为真，“发布失效”不等于设备真实状态变更 |
 | S64 | [W3C RDF 1.1 Semantics：Reification](https://www.w3.org/TR/rdf11-mt/#reification) | 核对 `rdf:Statement`、`rdf:subject`、`rdf:predicate`、`rdf:object` 描述三元组而不蕴含该三元组本身 | 来源图可保留 `CL-004` 错误候选而不把它加入领域事实图；脚本检查十一条候选业务三元组均未被直接断言 |
 | S65 | [W3C PROV 命名空间说明](https://www.w3.org/ns/prov)与[W3C/ns 官方 GitHub 源文件](https://github.com/w3c/ns/blob/main/prov-o.ttl) | 核对 `http://www.w3.org/ns/prov#` 词汇 IRI 与官方 Turtle 发布物的存在 | 本书没有复制该源文件或运行 `owl:imports`，仅在原创示例中引用选定术语 IRI |
+| S66 | [W3C RDF 1.1 Concepts：Datasets](https://www.w3.org/TR/rdf-concepts/#section-dataset) 与 [SPARQL 1.1 Query：Querying the Dataset](https://www.w3.org/TR/sparql11-query/#queryDataset) | 核对默认图/命名图的结构与 `GRAPH` 固定图名、变量图名的查询范围；第 12 章用旧与当前审核快照复现实验 | 标准定义数据组织和查询行为，不为图名赋予权限；本书未运行联网 RDF 服务或跨用户授权 |
+| S67 | [Apache Jena Fuseki Main 数据访问控制](https://jena.apache.org/documentation/fuseki2/fuseki-data-access-control)与[服务配置](https://jena.apache.org/documentation/fuseki2/fuseki-configuration.html) | 核对服务器、数据集、端点及图级 ACL 的产品机制，图级控制目前限只读数据集，默认图也可由服务配置改变 | 第 12 章只作架构对照；未部署 Fuseki、设置 ACL 或证明文档库的访问权 |
+| S68 | [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)与[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/) | 2026-09-23 复核：前者为候选推荐快照，明确三元组项和 `rdf:reifies` 可描述未断言命题；后者 2026-09-14 仍是工作草案 | 第 9 章仅解释与 RDF 1.1 重述的关系，没有运行 1.2 语法；未来迁移需实测解析、查询与旧数据 |
+| S69 | [Palantir Object Permissioning Overview](https://www.palantir.com/docs/foundry/object-permissioning/overview) | 对照产品文档中本体模式资源与实际对象、链接的权限层次 | 它是产品机制，不等于 W3C RDF/OWL 自带权限；本书没有接入或验收产品 |
+| S70 | [W3C rdf-concepts GitHub 仓库](https://github.com/w3c/rdf-concepts) | 查阅 RDF 1.2 草案维护与公开议题的来源，提醒标准细节仍在讨论 | GitHub 讨论是修订线索；技术断言以 S68 的最新已发布规范文本为准 |
 
 ## 中文实践讨论
 
@@ -96,10 +101,12 @@
 | C18 | [知乎：SAG 项目作者的事件—实体索引讨论](https://zhuanlan.zhihu.com/p/2051011747641925786) | 提醒区分服务检索的轻量实体索引和承诺明确公理、约束与身份规则的本体 | 原文可读，性能数字属项目方自述，本书未运行其代码或复现对照；不把这种索引等同于 RDF/OWL 本体 |
 | C19 | 微信公众号“GraphRAG 图谱质量／实体链接／检索评估”定向检索 | 寻找能核对原文的中文工程反例 | 截至 2026-09-23 未取得稳定可打开的切题公众号原文；未用搜索摘要支持任何技术断言 |
 | C20 | 知乎、微信公众号“PROV-O／来源溯源／本体复用”定向检索 | 寻找中文实践中将候选、审核和当前发布事实混为一谈的反例 | 本轮未取得可稳定核验、且细节足以支持该投影设计的原文；术语方向和重述语义改以 S63—S65 的原始资料核对 |
+| C21 | [知乎：企业级语义层构建指南](https://zhuanlan.zhihu.com/p/2043707208085590467)与[本体论 vs 语义层](https://zhuanlan.zhihu.com/p/2043381232004814555) | 中文产业讨论提醒第 12 章把指标口径统一与对象、关系、动作的目标拆开，而非只按“语义层”一词选产品 | 两文均由相关厂商账号发布，包含产品主张；只作为选题与提问线索，不采用“更快、效果更好”等未经本书实测的比较结论 |
+| C22 | 微信公众号“企业本体／命名图权限／语义层架构”定向检索 | 寻找可核对的中文工程实践和权限反例 | 截至 2026-09-23 未取得稳定可打开、细节足以支撑本章实现断言的原文；命名图与访问控制结论回到 S66—S67 核对 |
 
 ## 本阶段的可核查判断
 
 1. 第 3 章采用“用途与范围 → 能力问题 → 术语候选 → 验收样例”的写法，主要根据 S01、S02 和 S03。具体案例和判断表由本书独立编写。
 2. 主案例的 JSON 数据完全合成；关于规程生效、工单关闭等判断是案例约定，未声称为行业标准。
 3. 对中文实践文章提到的建模问题保留讨论价值，同时让规范、项目文档和可运行实验承担技术结论的证据责任。
-4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例；第 11 章运行了九种纯本地动作情形；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、大模型生成效果与真实业务动作尚无运行证据。
+4. 当前已经运行第 6—8 章的 JSON/RDF 对照、SPARQL、两条 OWL-RL 蕴含、四种 SHACL 情形、本地模块等价检查及三份原创本体的离线导入闭包检查；第 9 章又运行了合成文件哈希、来源锚点、审核状态和撤回后的事实图检查，并把十一条候选、十二次审核及历史发布/失效投影为引用部分 PROV-O 词汇的旁路图；第 10 章在固定九段合成文本上运行了检索片段选择对照、实体链接反事实与六个引用指针样例；第 11 章运行了九种纯本地动作情形；第 12 章在内存 RDF 数据集中区分早期、当前与来源命名图，并示范宽查询范围会同时返回旧错项与当前项；第 13 章检查了 26 条中文定义并运行了一个不写回文件的公理变更反事实。第 14 章是总复核入口，第 15 章只有两份未实施的迁移卡。**第三方本体公理**导入、真实来源可信度、身份权限、大模型生成效果与真实业务动作尚无运行证据。

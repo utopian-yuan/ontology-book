@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "named_graphs": [
+    "graph/accepted-current",
+    "graph/accepted-early",
+    "graph/provenance"
+  ],
+  "default_targets": [],
+  "current_targets": [
+    "EQ-17"
+  ],
+  "all_graph_matches": [
+    {
+      "graph": "graph/accepted-current",
+      "asset": "EQ-17"
+    },
+    {
+      "graph": "graph/accepted-early",
+      "asset": "EQ-18"
+    }
+  ],
+  "old_candidate_described_in_provenance": true,
+  "old_business_triple_in_provenance": false,
+  "permissions_tested": false
+}

@@ -112,6 +112,18 @@ def report() -> dict:
         or provenance["retracted_publications"] != 1
     ):
         raise ValueError("Provenance projection differs from the review ledger")
+    dataset_scope = json.loads(run("examples/architecture/dataset_scope.py", "--check"))
+    if (
+        dataset_scope["default_targets"] != []
+        or dataset_scope["current_targets"] != ["EQ-17"]
+        or dataset_scope["all_graph_matches"] != [
+            {"graph": "graph/accepted-current", "asset": "EQ-17"},
+            {"graph": "graph/accepted-early", "asset": "EQ-18"},
+        ]
+        or dataset_scope["old_business_triple_in_provenance"] is not False
+        or dataset_scope["permissions_tested"] is not False
+    ):
+        raise ValueError("Named-graph query scope differs from the reviewed snapshots")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
@@ -163,6 +175,12 @@ def report() -> dict:
         "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
         "sqlite_current_published_target": sqlite_mapping["current_published_target"],
         "provenance_projection": provenance,
+        "dataset_scope": {
+            "default_targets": dataset_scope["default_targets"],
+            "current_targets": dataset_scope["current_targets"],
+            "all_graph_matches": dataset_scope["all_graph_matches"],
+            "permissions_tested": dataset_scope["permissions_tested"],
+        },
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],

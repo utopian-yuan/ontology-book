@@ -3,7 +3,7 @@
   "book": {
     "chapters": 15,
     "outline_headings_checked": 180,
-    "markdown_files_checked": 40,
+    "markdown_files_checked": 41,
     "broken_local_links": 0
   },
   "ontology_checks": [
@@ -39,6 +39,23 @@
     "currently_published": 9,
     "retracted_publications": 1,
     "unasserted_candidate_triples": 11
+  },
+  "dataset_scope": {
+    "default_targets": [],
+    "current_targets": [
+      "EQ-17"
+    ],
+    "all_graph_matches": [
+      {
+        "graph": "graph/accepted-current",
+        "asset": "EQ-17"
+      },
+      {
+        "graph": "graph/accepted-early",
+        "asset": "EQ-18"
+      }
+    ],
+    "permissions_tested": false
   },
   "retrieval_positive_questions": 4,
   "retrieval_text_hits": 3,
