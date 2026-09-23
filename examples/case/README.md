@@ -21,3 +21,5 @@
 这些结果是对 JSON 快照的直接核对结果。它们不证明 OWL 推理、SHACL 校验、权限控制或真实业务流程已经运行。章节正文会把“已有记录可查”“语义可推导”“数据符合约束”和“获准执行业务动作”逐一分开。
 
 在仓库根目录运行 python3 examples/case/answer_baseline.py，可以用 Python 标准库复现这五个问题的基础答案。脚本只筛选 JSON 记录；CQ-04 输出空列表的含义是“当前样本没有记录”。
+
+第 4 章另有一组**不属于主快照**的[压力记录](measurement-records.json)和[数量值对照脚本](measurement_semantics.py)。在仓库根目录运行 `.venv/bin/python examples/case/measurement_semantics.py --check`；[保存结果](measurement-results.json)显示 `2.5 MPa` 与 `2500 kPa` 均为 `2 500 000 Pa`，带时区的两个观测时间也指向同一时刻，但只形成可能重复的候选。设计压力是另一种记录角色，较晚的读数是另一时刻，缺单位的记录无法折算。所有值、来源标识和时间均为作者虚构；脚本没有仪表接入、物理量本体导入或真实测量身份确认。

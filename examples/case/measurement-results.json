@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "normalized_to_pascal": [
+    {
+      "id": "READ-MPA",
+      "status": "normalized",
+      "pascals": "2500000",
+      "observed_utc": "2026-03-05T01:00:00Z"
+    },
+    {
+      "id": "READ-KPA",
+      "status": "normalized",
+      "pascals": "2500000",
+      "observed_utc": "2026-03-05T01:00:00Z"
+    },
+    {
+      "id": "DESIGN-MPA",
+      "status": "normalized",
+      "pascals": "2500000"
+    },
+    {
+      "id": "READ-LATER",
+      "status": "normalized",
+      "pascals": "2500000",
+      "observed_utc": "2026-03-05T02:00:00Z"
+    },
+    {
+      "id": "READ-NO-UNIT",
+      "status": "missing_or_unrecognized_unit"
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": [
+        "READ-MPA",
+        "READ-KPA"
+      ],
+      "same_magnitude": true,
+      "same_reading_candidate": true,
+      "reason": "same_context_and_magnitude_requires_source_review"
+    },
+    {
+      "pair": [
+        "READ-MPA",
+        "DESIGN-MPA"
+      ],
+      "same_magnitude": true,
+      "same_reading_candidate": false,
+      "reason": "specification_is_not_observation"
+    },
+    {
+      "pair": [
+        "READ-MPA",
+        "READ-LATER"
+      ],
+      "same_magnitude": true,
+      "same_reading_candidate": false,
+      "reason": "different_observation_time"
+    },
+    {
+      "pair": [
+        "READ-MPA",
+        "READ-NO-UNIT"
+      ],
+      "same_magnitude": null,
+      "same_reading_candidate": false,
+      "reason": "missing_or_unrecognized_unit"
+    }
+  ],
+  "same_record_identity_proven": false,
+  "boundary": "数值与时间归一只形成复核候选，不能证明两条来源记录属于同一次真实测量；本例没有导入 QUDT 或 SOSA/SSN 本体。"
+}

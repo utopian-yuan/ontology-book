@@ -147,6 +147,21 @@ def report() -> dict:
         or identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"] != ["EQ-17", "PUMP-A-99"]
     ):
         raise ValueError("Cross-system identity counterexample differs")
+    measurement = json.loads(run("examples/case/measurement_semantics.py", "--check"))
+    measurement_values = {item["id"]: item for item in measurement["normalized_to_pascal"]}
+    measurement_pairs = {item["pair"][1]: item for item in measurement["comparisons"]}
+    if (
+        measurement["synthetic"] is not True
+        or measurement["same_record_identity_proven"] is not False
+        or measurement_values["READ-MPA"]["pascals"] != "2500000"
+        or measurement_values["READ-KPA"]["pascals"] != "2500000"
+        or measurement_values["READ-MPA"]["observed_utc"] != "2026-03-05T01:00:00Z"
+        or measurement_values["READ-KPA"]["observed_utc"] != "2026-03-05T01:00:00Z"
+        or measurement_values["READ-NO-UNIT"]["status"] != "missing_or_unrecognized_unit"
+        or measurement_pairs["READ-KPA"]["same_reading_candidate"] is not True
+        or any(measurement_pairs[item]["same_reading_candidate"] for item in ("DESIGN-MPA", "READ-LATER", "READ-NO-UNIT"))
+    ):
+        raise ValueError("Measurement context comparison differs")
     dataset_scope = json.loads(run("examples/architecture/dataset_scope.py", "--check"))
     if (
         dataset_scope["default_targets"] != []
@@ -267,6 +282,14 @@ def report() -> dict:
             "reviewed_link_targets": identity["reviewed_link"]["WO-04_targets_after_owlrl"],
             "false_link_targets": identity["false_link_counterfactual"]["WO-04_targets_after_owlrl"],
             "false_link_other_project_assets": identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"],
+        },
+        "measurement_context": {
+            "normalized_pascal": measurement_values["READ-MPA"]["pascals"],
+            "same_context_candidate": measurement_pairs["READ-KPA"]["same_reading_candidate"],
+            "specification_candidate": measurement_pairs["DESIGN-MPA"]["same_reading_candidate"],
+            "later_time_candidate": measurement_pairs["READ-LATER"]["same_reading_candidate"],
+            "unitless_status": measurement_values["READ-NO-UNIT"]["status"],
+            "same_record_identity_proven": measurement["same_record_identity_proven"],
         },
         "dataset_scope": {
             "default_targets": dataset_scope["default_targets"],

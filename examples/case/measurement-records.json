@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "note": "独立教学数据；不属于 records.json 的业务事实，也不来自真实仪表或设计文件。",
+  "records": [
+    {
+      "id": "READ-MPA",
+      "role": "observation",
+      "asset_id": "EQ-17",
+      "quantity_kind": "outlet_gauge_pressure",
+      "value": "2.5",
+      "unit": "MPa",
+      "observed_at": "2026-03-05T09:00:00+08:00",
+      "source_id": "SYNTHETIC-SENSOR-A"
+    },
+    {
+      "id": "READ-KPA",
+      "role": "observation",
+      "asset_id": "EQ-17",
+      "quantity_kind": "outlet_gauge_pressure",
+      "value": "2500",
+      "unit": "kPa",
+      "observed_at": "2026-03-05T01:00:00Z",
+      "source_id": "SYNTHETIC-EXPORT-B"
+    },
+    {
+      "id": "DESIGN-MPA",
+      "role": "specification",
+      "asset_id": "EQ-17",
+      "quantity_kind": "design_pressure",
+      "value": "2.5",
+      "unit": "MPa",
+      "source_id": "SYNTHETIC-DESIGN-CARD"
+    },
+    {
+      "id": "READ-LATER",
+      "role": "observation",
+      "asset_id": "EQ-17",
+      "quantity_kind": "outlet_gauge_pressure",
+      "value": "2.5",
+      "unit": "MPa",
+      "observed_at": "2026-03-05T10:00:00+08:00",
+      "source_id": "SYNTHETIC-SENSOR-A"
+    },
+    {
+      "id": "READ-NO-UNIT",
+      "role": "observation",
+      "asset_id": "EQ-17",
+      "quantity_kind": "outlet_gauge_pressure",
+      "value": "2500",
+      "unit": null,
+      "observed_at": "2026-03-05T09:00:00+08:00",
+      "source_id": "SYNTHETIC-IMPORT-ERROR"
+    }
+  ]
+}
