@@ -1,0 +1,31 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ob:Procedure a owl:Class ; rdfs:label "规程"@zh .
+ob:ProcedureRevision a owl:Class ; rdfs:label "规程修订版"@zh .
+ob:ApprovedRevision a owl:Class ;
+    rdfs:subClassOf ob:ProcedureRevision ;
+    rdfs:label "已批准修订版"@zh .
+
+ob:revisionOf a owl:ObjectProperty ;
+    rdfs:domain ob:ProcedureRevision ; rdfs:range ob:Procedure ;
+    rdfs:label "是规程的修订版"@zh .
+ob:appliesToAsset a owl:ObjectProperty ;
+    rdfs:domain ob:ProcedureRevision ; rdfs:range ob:Equipment ;
+    rdfs:label "适用于设备"@zh .
+
+ob:approvedAt a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "批准日期"@zh .
+ob:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "生效起始日"@zh .
+ob:effectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "生效截止日（不包含）"@zh .
+
+ob:Procedure skos:definition "跨修订版持续存在、由文档编号标识的检修规程身份。"@zh .
+ob:ProcedureRevision skos:definition "某一规程身份下可单独审核和设定生效期的内容版本。"@zh .
+ob:ApprovedRevision skos:definition "在当前样本中已获批准、并被显式归类的规程内容版本；是否当日有效仍须核对日期。"@zh .
+ob:revisionOf skos:definition "把一个可单独审核的内容版本关联到其持续存在的规程身份。"@zh .
+ob:appliesToAsset skos:definition "记录某一规程内容版本所适用的物理工作对象；当日适用性还取决于状态和生效期。"@zh .
+ob:approvedAt skos:definition "记录某一规程内容版本获得批准的日期。"@zh .
+ob:effectiveFrom skos:definition "记录某一规程内容版本在业务上开始适用的日期，该日包含在有效区间内。"@zh .
+ob:effectiveUntil skos:definition "记录某一规程内容版本在业务上停止适用的边界日期，该日不包含在有效区间内。"@zh .

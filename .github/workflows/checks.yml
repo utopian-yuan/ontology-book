@@ -1,0 +1,39 @@
+name: Check Chinese book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.14'
+          cache: pip
+          cache-dependency-path: requirements-ontology.txt
+      - name: Install experiment dependencies and Pandoc
+        run: |
+          python -m pip install -r requirements-ontology.txt
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+      - name: Verify teaching examples and links
+        run: python examples/full_case/verify_end_to_end.py --check
+      - name: Build static reading site
+        run: python scripts/build_site.py
+      - name: Reject private Word source in tracked files
+        run: |
+          python - <<'PY'
+          import subprocess
+          paths = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          forbidden = [path for path in paths if path.lower().endswith('.docx')]
+          if forbidden:
+              raise SystemExit('Word source must not be published: ' + ', '.join(forbidden))
+          PY

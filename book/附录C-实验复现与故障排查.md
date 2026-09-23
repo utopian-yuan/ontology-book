@@ -1,0 +1,36 @@
+# 附录 C　实验复现与故障排查
+
+本附录把实验入口放在一起。所有示例均为合成数据，默认只在本地读写书中示例文件；第 11 章动作是内存模拟，不会连接真实办公或工单系统。
+
+## C.1　运行环境
+
+本书已在 Python 3.12.14 和[固定依赖](../requirements-ontology.txt)下运行。请在仓库根目录执行：
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-ontology.txt
+.venv/bin/python examples/full_case/verify_end_to_end.py --check
+```
+
+若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
+
+## C.2　按章节拆开检查
+
+| 章节 | 命令 | 正常应看到什么 |
+| --- | --- | --- |
+| 第 3—7 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；模块 109 条；RDF 64 条；SPARQL 5/5；蕴含 2/2；SHACL 4/4 |
+| 第 8 章 | `.venv/bin/python examples/ontology/assemble_modules.py --check` | 五个本地模块与发布文件三元组相同 |
+| 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check` | 早期 `CL-001`；当前 `CL-002, CL-003` |
+| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check` | 四道有正例证据题：文本首条 3/4，结构化路径 4/4 |
+| 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 九个场景，一张待人工复核任务 |
+| 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check` 和 `.venv/bin/python examples/governance/change_impact.py --check` | 26 条定义存在；反事实类型变化与保存结果一致 |
+
+所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../examples/case/README.md)、[本体](../examples/ontology/README.md)、[来源](../examples/ingest/README.md)、[检索](../examples/retrieval/README.md)、[动作](../examples/actions/README.md)和[治理](../examples/governance/README.md)目录。第 15 章的[迁移卡](../examples/migration/nuclear-design.md)没有可执行行业实验。
+
+## C.3　遇到失败先定位哪一层
+
+若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、`inference=none` 配置和加载的数据图。若来源实验失败，核对文件哈希、行锚点、审核与撤回顺序；真实资料改版不能保留旧哈希而仍声称来源未变。
+
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。总入口发现 Markdown 链接错误时，按报出的本地路径修复；它只检查本地文件存在，不验证外网链接仍可访问或内容仍正确。
+
+读者有意改动样本做练习时，先复制工作目录或记录变更，改完后恢复或更新所有受影响的人工预期，并解释答案为什么应变化。对真实项目也应保持这种顺序：先判断业务预期，再调整测试与实现。

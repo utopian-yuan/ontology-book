@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "version": 1,
+  "policy_version": "demo-policy-v1",
+  "roles": {"PER-01": ["maintenance_reviewer"]},
+  "review_tasks": [],
+  "idempotency_records": {},
+  "consumed_approvals": []
+}

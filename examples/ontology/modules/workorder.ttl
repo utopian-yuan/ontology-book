@@ -1,0 +1,22 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ob:WorkOrder a owl:Class ; rdfs:label "工单"@zh .
+
+ob:targetsAsset a owl:ObjectProperty ;
+    rdfs:domain ob:WorkOrder ; rdfs:range ob:Equipment ;
+    owl:inverseOf ob:hasWorkOrder ;
+    rdfs:label "工单针对设备"@zh .
+ob:hasWorkOrder a owl:ObjectProperty ;
+    rdfs:domain ob:Equipment ; rdfs:range ob:WorkOrder ;
+    rdfs:label "设备关联工单"@zh .
+ob:assignedTo a owl:ObjectProperty ;
+    rdfs:domain ob:WorkOrder ; rdfs:range ob:Person ;
+    rdfs:label "分配给人员"@zh .
+
+ob:WorkOrder skos:definition "在案例业务中有独立标识、状态及负责人的检修任务记录。"@zh .
+ob:targetsAsset skos:definition "记录检修任务所针对的物理工作对象；当前数据完整性要求见独立 SHACL 形状。"@zh .
+ob:hasWorkOrder skos:definition "从物理工作对象指向针对它的检修任务，是本案例中目标关系的逆向表达。"@zh .
+ob:assignedTo skos:definition "把检修任务记录关联到当前样本指定的负责人，不授予其执行或审批权限。"@zh .

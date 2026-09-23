@@ -1,0 +1,79 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ob:EQ-18 a ob:Equipment ;
+    rdfs:label "备用泵 B"@zh ;
+    ob:inProject ob:PRJ-01 ;
+    ob:recordId "EQ-18" .
+
+ob:EVT-04 a ob:ComponentReplacement ;
+    rdfs:label "EVT-04"@zh ;
+    ob:affectsAsset ob:EQ-17 ;
+    ob:involvesComponent ob:CMP-17 ;
+    ob:occurredOn "2026-03-04"^^xsd:date ;
+    ob:recordId "EVT-04" .
+
+<https://example.org/ontology-book/PROC-07@r1> a ob:ApprovedRevision,
+        ob:ProcedureRevision ;
+    rdfs:label "主泵 A 检修规程 PROC-07@r1"@zh ;
+    ob:appliesToAsset ob:EQ-17 ;
+    ob:approvedAt "2025-01-10"^^xsd:date ;
+    ob:effectiveFrom "2025-01-10"^^xsd:date ;
+    ob:effectiveUntil "2026-03-01"^^xsd:date ;
+    ob:recordId "PROC-07@r1" ;
+    ob:revisionOf ob:PROC-07 ;
+    ob:status "approved" .
+
+<https://example.org/ontology-book/PROC-07@r2> a ob:ApprovedRevision,
+        ob:ProcedureRevision ;
+    rdfs:label "主泵 A 检修规程 PROC-07@r2"@zh ;
+    ob:appliesToAsset ob:EQ-17 ;
+    ob:approvedAt "2026-02-27"^^xsd:date ;
+    ob:effectiveFrom "2026-03-01"^^xsd:date ;
+    ob:recordId "PROC-07@r2" ;
+    ob:revisionOf ob:PROC-07 ;
+    ob:status "approved" .
+
+<https://example.org/ontology-book/PROC-07@r3> a ob:ProcedureRevision ;
+    rdfs:label "主泵 A 检修规程 PROC-07@r3"@zh ;
+    ob:appliesToAsset ob:EQ-17 ;
+    ob:recordId "PROC-07@r3" ;
+    ob:revisionOf ob:PROC-07 ;
+    ob:status "draft" .
+
+ob:WO-04 a ob:WorkOrder ;
+    rdfs:label "WO-04"@zh ;
+    ob:assignedTo ob:PER-01 ;
+    ob:recordId "WO-04" ;
+    ob:status "open" ;
+    ob:targetsAsset ob:EQ-17 .
+
+ob:WO-05 a ob:WorkOrder ;
+    rdfs:label "WO-05"@zh ;
+    ob:assignedTo ob:PER-01 ;
+    ob:recordId "WO-05" ;
+    ob:status "closed" ;
+    ob:targetsAsset ob:EQ-17 .
+
+ob:CMP-17 a ob:Component ;
+    rdfs:label "机械密封组件"@zh ;
+    ob:installedOn ob:EQ-17 ;
+    ob:recordId "CMP-17" .
+
+ob:PER-01 a ob:Person ;
+    rdfs:label "林工"@zh ;
+    ob:recordId "PER-01" .
+
+ob:PRJ-01 a ob:Project ;
+    rdfs:label "栖桥泵站改造"@zh ;
+    ob:recordId "PRJ-01" .
+
+ob:PROC-07 a ob:Procedure ;
+    rdfs:label "主泵 A 检修规程"@zh ;
+    ob:recordId "PROC-07" .
+
+ob:EQ-17 a ob:Equipment ;
+    rdfs:label "主泵 A"@zh ;
+    ob:inProject ob:PRJ-01 ;
+    ob:recordId "EQ-17" .

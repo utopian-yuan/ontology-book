@@ -1,0 +1,78 @@
+{
+  "settings": "9 synthetic chunks; five fixed questions; top_k=1; no LLM or embeddings",
+  "results": [
+    {
+      "key": "CQ-01_project_assets",
+      "gold": [
+        "K01"
+      ],
+      "text_top1": [
+        "K01"
+      ],
+      "structured_top1": [
+        "K01"
+      ],
+      "text_has_gold": true,
+      "structured_has_gold": true
+    },
+    {
+      "key": "CQ-02_effective_procedures",
+      "gold": [
+        "K03"
+      ],
+      "text_top1": [
+        "K09"
+      ],
+      "structured_top1": [
+        "K03"
+      ],
+      "text_has_gold": false,
+      "structured_has_gold": true
+    },
+    {
+      "key": "CQ-03_open_work_orders",
+      "gold": [
+        "K05"
+      ],
+      "text_top1": [
+        "K05"
+      ],
+      "structured_top1": [
+        "K05"
+      ],
+      "text_has_gold": true,
+      "structured_has_gold": true
+    },
+    {
+      "key": "CQ-04_recorded_procedures_for_EQ-18",
+      "gold": [],
+      "text_top1": [
+        "K09"
+      ],
+      "structured_top1": [],
+      "text_has_gold": null,
+      "structured_has_gold": null
+    },
+    {
+      "key": "CQ-05_component_events",
+      "gold": [
+        "K07"
+      ],
+      "text_top1": [
+        "K07"
+      ],
+      "structured_top1": [
+        "K07"
+      ],
+      "text_has_gold": true,
+      "structured_has_gold": true
+    }
+  ],
+  "summary": {
+    "positive_questions": 4,
+    "text_evidence_hits": 3,
+    "structured_evidence_hits": 4,
+    "empty_question_text_returns_chunks": 1,
+    "empty_question_structured_returns_chunks": 0
+  }
+}

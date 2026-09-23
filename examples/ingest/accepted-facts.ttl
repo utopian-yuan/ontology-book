@@ -1,0 +1,5 @@
+@prefix ob: <https://example.org/ontology-book/> .
+
+<https://example.org/ontology-book/PROC-07@r2> ob:appliesToAsset ob:EQ-17 .
+
+ob:WO-04 ob:targetsAsset ob:EQ-17 .

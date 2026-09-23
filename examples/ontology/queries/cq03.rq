@@ -1,0 +1,10 @@
+PREFIX ob: <https://example.org/ontology-book/>
+SELECT ?id ?assignee_id WHERE {
+  ?order a ob:WorkOrder ;
+         ob:targetsAsset ob:EQ-17 ;
+         ob:status "open" ;
+         ob:assignedTo ?assignee ;
+         ob:recordId ?id .
+  ?assignee ob:recordId ?assignee_id .
+}
+ORDER BY ?id

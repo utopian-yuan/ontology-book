@@ -1,0 +1,53 @@
+"""Run the book's first end-to-end ontology example checks."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+CASE = HERE.parent / "case"
+
+
+def run(script: Path, *args: str) -> str:
+    return subprocess.check_output([sys.executable, str(script), *args], text=True)
+
+
+def main() -> None:
+    expected = json.loads((CASE / "expected-answers.json").read_text(encoding="utf-8"))
+    baseline = json.loads(run(CASE / "answer_baseline.py"))
+    if baseline != expected:
+        raise SystemExit("Plain JSON baseline differs from expected answers")
+    print("JSON baseline: 5/5")
+
+    print(run(HERE / "assemble_modules.py", "--check").strip())
+    print(run(HERE / "build_graph.py", "--check").strip())
+    query_output = run(HERE / "run_queries.py", "--check")
+    if "All five SPARQL answers match" not in query_output:
+        raise SystemExit("SPARQL query check did not confirm the fixture")
+    print("SPARQL queries: 5/5")
+
+    inference = json.loads(run(HERE / "show_inference.py"))
+    if inference["after_owlrl"] != {
+        "EQ-17_is_Asset": True,
+        "EQ-17_has_WO-04": True,
+    }:
+        raise SystemExit("OWL-RL entailments differ from expected")
+    print("OWL-RL entailments: 2/2")
+
+    validation = json.loads(run(HERE / "validate_shapes.py"))
+    if {key: item["conforms"] for key, item in validation.items()} != {
+        "valid-base": True,
+        "missing-target": False,
+        "wrong-target-type": False,
+        "repaired-target": True,
+    }:
+        raise SystemExit("SHACL scenario outcomes differ from expected")
+    print("SHACL scenarios: 4/4")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+@prefix ob: <https://example.org/ontology-book/> .
+
+ob:WO-BAD-TYPE a ob:WorkOrder ;
+    ob:recordId "WO-BAD-TYPE" ;
+    ob:targetsAsset ob:CMP-17 ;
+    ob:assignedTo ob:PER-01 ;
+    ob:status "open" .

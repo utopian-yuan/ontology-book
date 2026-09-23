@@ -1,0 +1,6 @@
+@prefix ob: <https://example.org/ontology-book/> .
+
+ob:WO-BAD-MISSING a ob:WorkOrder ;
+    ob:recordId "WO-BAD-MISSING" ;
+    ob:assignedTo ob:PER-01 ;
+    ob:status "open" .

@@ -1,0 +1,8 @@
+@prefix ob: <https://example.org/ontology-book/> .
+
+# The same example order as missing-target.ttl, now with a verified target.
+ob:WO-BAD-MISSING a ob:WorkOrder ;
+    ob:recordId "WO-BAD-MISSING" ;
+    ob:targetsAsset ob:EQ-17 ;
+    ob:assignedTo ob:PER-01 ;
+    ob:status "open" .

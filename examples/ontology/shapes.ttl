@@ -1,0 +1,28 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ob:WorkOrderShape a sh:NodeShape ;
+    sh:targetClass ob:WorkOrder ;
+    sh:property [
+        sh:path ob:targetsAsset ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ob:Equipment ;
+        sh:message "工单必须指向一台已按设备类型登记的目标。"@zh
+    ] ;
+    sh:property [
+        sh:path ob:assignedTo ;
+        sh:minCount 1 ;
+        sh:class ob:Person ;
+        sh:message "工单必须有已登记的负责人。"@zh
+    ] .
+
+ob:ApprovedRevisionShape a sh:NodeShape ;
+    sh:targetClass ob:ApprovedRevision ;
+    sh:property [
+        sh:path ob:effectiveFrom ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "已批准修订版必须记载生效起始日。"@zh
+    ] .

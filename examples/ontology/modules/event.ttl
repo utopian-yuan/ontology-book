@@ -1,0 +1,25 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ob:MaintenanceEvent a owl:Class ; rdfs:label "检修事件"@zh .
+ob:ComponentReplacement a owl:Class ;
+    rdfs:subClassOf ob:MaintenanceEvent ;
+    rdfs:label "部件更换事件"@zh .
+
+ob:affectsAsset a owl:ObjectProperty ;
+    rdfs:domain ob:MaintenanceEvent ; rdfs:range ob:Equipment ;
+    rdfs:label "事件涉及设备"@zh .
+ob:involvesComponent a owl:ObjectProperty ;
+    rdfs:domain ob:MaintenanceEvent ; rdfs:range ob:Component ;
+    rdfs:label "事件涉及部件"@zh .
+
+ob:occurredOn a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "发生日期"@zh .
+
+ob:MaintenanceEvent skos:definition "在业务世界中有独立记录标识并涉及资产的检修过程或变化，不等同于登记该记录的信息处理活动。"@zh .
+ob:ComponentReplacement skos:definition "以某个部件的更换为主题、关联受影响资产的检修事件。"@zh .
+ob:affectsAsset skos:definition "把检修事件关联到在该事件中受到影响的物理工作对象。"@zh .
+ob:involvesComponent skos:definition "把检修事件关联到其中被处理的部件记录。"@zh .
+ob:occurredOn skos:definition "记录检修事件在业务世界中的发生日期，不表示系统登记时间。"@zh .

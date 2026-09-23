@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "book": {
+    "chapters": 15,
+    "markdown_files_checked": 39,
+    "broken_local_links": 0
+  },
+  "ontology_checks": [
+    "JSON baseline: 5/5",
+    "Five local modules match ontology.ttl: 109 triples",
+    "RDF mapping matches JSON: 64 triples",
+    "SPARQL queries: 5/5",
+    "OWL-RL entailments: 2/2",
+    "SHACL scenarios: 4/4"
+  ],
+  "current_reviewed_claims": [
+    "CL-002",
+    "CL-003"
+  ],
+  "retrieval_positive_questions": 4,
+  "retrieval_text_hits": 3,
+  "retrieval_structured_hits": 4,
+  "action_scenarios": 9,
+  "simulated_review_tasks": 1,
+  "machine_readable_chinese_definitions": 26,
+  "unverified": [
+    "real enterprise sources",
+    "external ontology imports",
+    "LLM answer generation",
+    "authenticated approvals",
+    "production permissions and concurrency",
+    "domain expert review"
+  ]
+}

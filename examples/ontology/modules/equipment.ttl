@@ -1,0 +1,19 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ob:Equipment a owl:Class ; rdfs:subClassOf ob:Asset ; rdfs:label "设备"@zh .
+ob:Component a owl:Class ; rdfs:label "部件记录"@zh .
+
+ob:inProject a owl:ObjectProperty ;
+    rdfs:domain ob:Equipment ; rdfs:range ob:Project ;
+    rdfs:label "位于项目范围"@zh .
+ob:installedOn a owl:ObjectProperty ;
+    rdfs:domain ob:Component ; rdfs:range ob:Equipment ;
+    rdfs:label "安装于设备"@zh .
+
+ob:Equipment skos:definition "具有稳定资产编号、可被工单和检修事件指向的物理工作对象。"@zh .
+ob:Component skos:definition "具有独立记录标识、在当前样本中与某个物理工作对象存在安装关系的部件。"@zh .
+ob:inProject skos:definition "把物理工作对象关联到其所属的案例工程任务范围；不表示所有权或地理位置。"@zh .
+ob:installedOn skos:definition "表示部件记录在当前样本中安装于某个物理工作对象；不自动表示永久组成关系。"@zh .

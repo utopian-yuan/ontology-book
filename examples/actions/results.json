@@ -1,0 +1,126 @@
+{
+  "synthetic": true,
+  "simulated_now": "2026-03-05T10:00:00+00:00",
+  "audit": [
+    {
+      "scenario": "no_approval",
+      "outcome": "missing_approval",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "approval_id": null
+    },
+    {
+      "scenario": "wrong_role",
+      "outcome": "role_denied",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "stale_version",
+      "outcome": "stale_state",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "2eb3a0af8da765bb5c850f21653b6b5aac7af66ce88deb0e4a0eb2e444981369",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "missing_evidence",
+      "outcome": "insufficient_evidence",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "56b1bf940a6fb21d601c0e9e74431879e9ba1a238566987f3f19ac106f21cc5a",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "changed_parameters",
+      "outcome": "approval_mismatch",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "7d85d9f3f026d7f0adbf41b3299bfea737a5fb8db71225c9f23c7b5953774198",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "expired_approval",
+      "outcome": "approval_expired",
+      "version_before": 1,
+      "version_after": 1,
+      "tasks_before": 0,
+      "tasks_after": 0,
+      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "approved_action",
+      "outcome": "applied",
+      "version_before": 1,
+      "version_after": 2,
+      "tasks_before": 0,
+      "tasks_after": 1,
+      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "retry_same_request",
+      "outcome": "idempotent_replay",
+      "version_before": 2,
+      "version_after": 2,
+      "tasks_before": 1,
+      "tasks_after": 1,
+      "proposal_digest": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+      "approval_id": "APP-001"
+    },
+    {
+      "scenario": "retry_changed_request",
+      "outcome": "idempotency_conflict",
+      "version_before": 2,
+      "version_after": 2,
+      "tasks_before": 1,
+      "tasks_after": 1,
+      "proposal_digest": "b97f29b6564786a9f1745e835d7b59eeb878d43d4a15fa131d959651be6d95e8",
+      "approval_id": "APP-001"
+    }
+  ],
+  "final_state": {
+    "synthetic": true,
+    "version": 2,
+    "policy_version": "demo-policy-v1",
+    "roles": {
+      "PER-01": [
+        "maintenance_reviewer"
+      ]
+    },
+    "review_tasks": [
+      {
+        "id": "TASK-REV-001",
+        "asset_id": "EQ-17",
+        "event_id": "EVT-04",
+        "procedure_revision_id": "PROC-07@r2",
+        "status": "pending_human_review",
+        "reason": "部件更换后，请人工复核现行规程是否仍适用；教学策略 R-01"
+      }
+    ],
+    "idempotency_records": {
+      "REQ-001": {
+        "fingerprint": "0a1f28e00123db63ef36705ed861a1a73703c4e24d59eb9d91b16c279a4914f3",
+        "approver": "PER-01",
+        "task_id": "TASK-REV-001"
+      }
+    },
+    "consumed_approvals": [
+      "APP-001"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# 第 13 章：术语质量与公理变更影响
+
+从仓库根目录，在[固定环境](../ontology/README.md)中运行：
+
+```bash
+.venv/bin/python examples/governance/check_quality.py --check
+.venv/bin/python examples/governance/change_impact.py --check
+.venv/bin/python examples/ontology/verify_all.py
+```
+
+[术语检查](quality-results.json)在当前本体中数出 11 个类、9 个对象属性、6 个数据属性，共 26 个术语；每个术语恰有一条带 `@zh` 的 `rdfs:label` 和一条带 `@zh` 的 `skos:definition`。这只证明字段存在、非空且没有重复文字。26 条定义均为作者写的教学初稿，**没有业务专家签字或形式语义完整性证明**。
+
+[变更影响实验](change-impact-results.json)完全在内存中运行，不改动发布文件。对错误样例 `WO-BAD-TYPE → CMP-17`：原本体会推得 `CMP-17` 为 `Equipment`；只把 `targetsAsset` 的值域从 `Equipment` 放宽到 `Asset`，仍会推得 `Equipment`，因为逆属性 `hasWorkOrder` 的定义域仍是 `Equipment`；再连逆属性定义域也放宽，才不再推得 `Equipment`，但仍推得 `Asset`。独立的 SHACL `sh:class Equipment` 检查没有因公理变化而取消。此实验展示变更影响链，**不建议实际放宽这些语义来掩盖错误数据**。
+
+当前固定样本还可核对：五条 JSON/SPARQL 能力问题、两个指定 OWL-RL 蕴含、四种 SHACL 输入、两条当前批准来源事实、四道有答案题的片段检索、九种动作模拟。每项结论都局限在对应输入与配置中。全书仍缺真实领域专家审校、稳定公开 IRI、正式发布许可、真实来源数据、模型调用与生产权限/并发验证；不能把多个局部通过合成一个“企业验收通过”。

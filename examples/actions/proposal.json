@@ -1,0 +1,12 @@
+{
+  "action": "create_review_task",
+  "proposed_by": "agent-demo",
+  "target_asset_id": "EQ-17",
+  "source_event_id": "EVT-04",
+  "procedure_revision_id": "PROC-07@r2",
+  "evidence_claim_ids": ["CL-003"],
+  "policy_version": "demo-policy-v1",
+  "expected_state_version": 1,
+  "idempotency_key": "REQ-001",
+  "reason": "部件更换后，请人工复核现行规程是否仍适用；教学策略 R-01"
+}

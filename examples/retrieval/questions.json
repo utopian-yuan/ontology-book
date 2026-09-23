@@ -1,0 +1,11 @@
+{
+  "fixed_snapshot": "2026-03-05",
+  "top_k": 1,
+  "questions": [
+    {"key": "CQ-01_project_assets", "question": "项目 PRJ-01 包含哪些设备？", "gold_evidence_ids": ["K01"]},
+    {"key": "CQ-02_effective_procedures", "question": "2026-03-05，设备 EQ-17 当前适用哪版已批准规程？", "gold_evidence_ids": ["K03"]},
+    {"key": "CQ-03_open_work_orders", "question": "设备 EQ-17 有哪些未关闭工单，负责人是谁？", "gold_evidence_ids": ["K05"]},
+    {"key": "CQ-04_recorded_procedures_for_EQ-18", "question": "设备 EQ-18 有已记录的适用规程吗？", "gold_evidence_ids": []},
+    {"key": "CQ-05_component_events", "question": "2026-03-04 哪个事件涉及 EQ-17 的机械密封组件？", "gold_evidence_ids": ["K07"]}
+  ]
+}

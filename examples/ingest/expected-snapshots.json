@@ -1,0 +1,10 @@
+{
+  "early": {
+    "as_of": "2026-03-04T10:00:00Z",
+    "accepted_claim_ids": ["CL-001"]
+  },
+  "current": {
+    "as_of": "2026-03-05T10:00:00Z",
+    "accepted_claim_ids": ["CL-002", "CL-003"]
+  }
+}

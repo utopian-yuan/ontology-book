@@ -1,0 +1,13 @@
+PREFIX ob: <https://example.org/ontology-book/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?id WHERE {
+  ?revision a ob:ProcedureRevision ;
+            ob:appliesToAsset ob:EQ-17 ;
+            ob:status "approved" ;
+            ob:effectiveFrom ?start ;
+            ob:recordId ?id .
+  OPTIONAL { ?revision ob:effectiveUntil ?end . }
+  FILTER (?start <= "2026-03-05"^^xsd:date)
+  FILTER (!BOUND(?end) || "2026-03-05"^^xsd:date < ?end)
+}
+ORDER BY ?id

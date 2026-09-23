@@ -1,0 +1,22 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ob: a owl:Ontology ;
+    rdfs:label "本体驱动智能教学案例本体"@zh ;
+    rdfs:comment "教学示例 v0.1；只定义支撑本书首批能力问题的少量术语。"@zh .
+
+ob:Project a owl:Class ; rdfs:label "项目"@zh .
+ob:Asset a owl:Class ; rdfs:label "资产"@zh .
+ob:Person a owl:Class ; rdfs:label "人员"@zh .
+
+ob:recordId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "源记录 ID"@zh .
+ob:status a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "状态代码"@zh .
+
+ob:Project skos:definition "有独立标识、用于组织本案例设备和工作范围的工程任务集合。"@zh .
+ob:Asset skos:definition "在本案例中可作为检修和规程适用对象的资产类别。"@zh .
+ob:Person skos:definition "具有稳定人员标识、可承担工单任务的自然人记录；岗位和执行权限另行管理。"@zh .
+ob:recordId skos:definition "保存教学源记录中的标识字符串，用于在实例图与原始记录之间对照。"@zh .
+ob:status skos:definition "保存源记录给出的状态代码；允许值和业务含义由数据来源与任务约定确定。"@zh .

@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "CMP-17_as_Equipment": true,
+    "CMP-17_as_Asset": true
+  },
+  "only_targetsAsset_range_widened": {
+    "CMP-17_as_Equipment": true,
+    "CMP-17_as_Asset": true
+  },
+  "both_range_and_inverse_domain_widened": {
+    "CMP-17_as_Equipment": false,
+    "CMP-17_as_Asset": true
+  },
+  "note": "In-memory counterfactual; no ontology file is changed and SHACL is separate"
+}

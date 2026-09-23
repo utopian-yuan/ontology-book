@@ -1,0 +1,122 @@
+"""Run every fixed synthetic example and check the book's local navigation."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def run(script: str, *args: str) -> str:
+    return subprocess.check_output(
+        [sys.executable, str(ROOT / script), *args],
+        cwd=ROOT,
+        text=True,
+    )
+
+
+def check_book_files() -> dict:
+    chapters = {}
+    for number in range(1, 16):
+        matches = list((ROOT / "book").glob(f"{number:02d}-*.md"))
+        if len(matches) != 1:
+            raise ValueError(f"Chapter {number} must have exactly one Markdown file")
+        chapters[number] = matches[0]
+    bad_links = []
+    markdown_files = [path for path in ROOT.rglob("*.md") if ".venv" not in path.parts]
+    for path in markdown_files:
+        content = path.read_text(encoding="utf-8")
+        for raw in re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", content):
+            local = raw.split("#", 1)[0]
+            if local and not local.startswith(("http:", "https:", "mailto:")):
+                if not (path.parent / local).exists():
+                    bad_links.append(f"{path.relative_to(ROOT)} -> {raw}")
+    if bad_links:
+        raise ValueError("Broken local Markdown links: " + "; ".join(bad_links))
+    for script in ROOT.glob("examples/**/*.py"):
+        ast.parse(script.read_text(encoding="utf-8"))
+    for fixture in ROOT.glob("examples/**/*.json"):
+        json.loads(fixture.read_text(encoding="utf-8"))
+    return {"chapters": len(chapters), "markdown_files_checked": len(markdown_files), "broken_local_links": 0}
+
+
+def report() -> dict:
+    book = check_book_files()
+    ontology = run("examples/ontology/verify_all.py")
+    required = (
+        "JSON baseline: 5/5",
+        "Five local modules match ontology.ttl: 109 triples",
+        "RDF mapping matches JSON: 64 triples",
+        "SPARQL queries: 5/5",
+        "OWL-RL entailments: 2/2",
+        "SHACL scenarios: 4/4",
+    )
+    if any(line not in ontology for line in required):
+        raise ValueError("Ontology integration output differs from the expected teaching case")
+    ingest = run("examples/ingest/verify_ingest.py", "--check")
+    if "current: CL-002, CL-003" not in ingest:
+        raise ValueError("Current reviewed claims differ")
+    retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
+    actions = json.loads(run("examples/actions/simulate.py", "--check"))
+    terms = json.loads(run("examples/governance/check_quality.py", "--check"))
+    impact = json.loads(run("examples/governance/change_impact.py", "--check"))
+    if retrieval["summary"]["structured_evidence_hits"] != 4:
+        raise ValueError("Structured retrieval evidence differs")
+    if len(actions["audit"]) != 9 or len(actions["final_state"]["review_tasks"]) != 1:
+        raise ValueError("Action simulation differs")
+    if terms["chinese_definitions"] != 26:
+        raise ValueError("Term documentation coverage differs")
+    if impact["only_targetsAsset_range_widened"]["CMP-17_as_Equipment"] is not True:
+        raise ValueError("Change impact example differs")
+    return {
+        "synthetic": True,
+        "book": book,
+        "ontology_checks": list(required),
+        "current_reviewed_claims": ["CL-002", "CL-003"],
+        "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
+        "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
+        "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
+        "action_scenarios": len(actions["audit"]),
+        "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
+        "machine_readable_chinese_definitions": terms["chinese_definitions"],
+        "unverified": [
+            "real enterprise sources",
+            "external ontology imports",
+            "LLM answer generation",
+            "authenticated approvals",
+            "production permissions and concurrency",
+            "domain expert review",
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare with saved integrated report")
+    parser.add_argument("--write", action="store_true", help="atomically update the saved report after review")
+    args = parser.parse_args()
+    if args.check and args.write:
+        parser.error("--check and --write are mutually exclusive")
+    result = report()
+    if args.check:
+        saved = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+        if saved != result:
+            raise SystemExit("Full case report differs from the saved result")
+    output = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if args.write:
+        temporary = HERE / "results.json.tmp"
+        temporary.write_text(output, encoding="utf-8")
+        temporary.replace(HERE / "results.json")
+    print(output, end="")
+
+
+if __name__ == "__main__":
+    main()

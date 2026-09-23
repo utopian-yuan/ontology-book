@@ -1,0 +1,7 @@
+{
+  "CQ-01_project_assets": ["EQ-17", "EQ-18"],
+  "CQ-02_effective_procedures": ["PROC-07@r2"],
+  "CQ-03_open_work_orders": [{"id": "WO-04", "assignee_id": "PER-01"}],
+  "CQ-04_recorded_procedures_for_EQ-18": [],
+  "CQ-05_component_events": ["EVT-04"]
+}

@@ -1,0 +1,62 @@
+# 第 6—8 章：RDF、SPARQL、OWL-RL、SHACL 与本地模块实验
+
+> 已于 2026-09-23 在 macOS、Python 3.12.14、[固定依赖](../../requirements-ontology.txt)下运行。使用[合成案例](../case/README.md)，不连接真实企业系统。
+
+## 安装与运行
+
+从仓库根目录开始，准备 Python 3.12 环境。以下命令适用于 macOS/Linux；Windows 请使用对应的虚拟环境 Python 路径。
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-ontology.txt
+.venv/bin/python examples/ontology/verify_all.py
+```
+
+本书验证时使用固定版本：RDFLib 7.6.0、OWL-RL 7.6.2、pySHACL 0.40.1。`requirements-ontology.txt` 还固定了当前解析出的传递依赖。若系统有多个 Python，请用 `.venv/bin/python` 执行，避免不知情地使用另一套库。
+
+预期的汇总输出：
+
+```text
+JSON baseline: 5/5
+Five local modules match ontology.ttl: 109 triples
+RDF mapping matches JSON: 64 triples
+SPARQL queries: 5/5
+OWL-RL entailments: 2/2
+SHACL scenarios: 4/4
+```
+
+`verify_all.py` 是一条集成检查，不隐藏每个步骤。可分别运行：
+
+```bash
+.venv/bin/python examples/ontology/build_graph.py --check
+.venv/bin/python examples/ontology/assemble_modules.py --check
+.venv/bin/python examples/ontology/run_queries.py --check
+.venv/bin/python examples/ontology/show_inference.py
+.venv/bin/python examples/ontology/validate_shapes.py
+```
+
+如果修改了 `examples/case/records.json`，先运行 `.venv/bin/python examples/ontology/build_graph.py` 重新生成 `data.ttl`，再检查预期答案是否需要人工修订。脚本不会在 `--check` 模式下悄悄改写数据。
+
+## 输入与文件分工
+
+- [records.json](../case/records.json)：合成业务记录，第一手教学输入。
+- [expected-answers.json](../case/expected-answers.json)：人工确定的五题预期答案，不由 SPARQL 查询自动生成。
+- [ontology.ttl](ontology.ttl)：本书最小领域本体，含类、关系、类层级、一对逆属性和 26 条原创中文术语定义。
+- [modules/](modules/) 与 [assemble_modules.py](assemble_modules.py)：第 8 章的五个本地源码模块，检查它们的三元组并集与 `ontology.ttl` 相同；经人工审查后可用 `--write` 重建合并文件。这里没有使用 OWL 的 `owl:imports`。
+- [reuse-decisions.md](reuse-decisions.md)：外部本体候选与当前取舍；尚未实际导入或映射。
+- [build_graph.py](build_graph.py) 与 [data.ttl](data.ttl)：把 JSON 映射为 RDF 个体数据；生成图有 64 条显式三元组。映射反映本书的建模选择。
+- [queries/](queries/)：五条 SPARQL 查询，与 CQ-01 至 CQ-05 对应；[run_queries.py](run_queries.py) 在**不启用蕴含**的图上运行。
+- [show_inference.py](show_inference.py)：把 `ontology.ttl` 和 `data.ttl` 合并，运行 OWL-RL 前向展开，核对两个新结论；另展示错误目标关系如何通过 `rdfs:range` 推出误导性的类型。
+- [shapes.ttl](shapes.ttl)：按特定数据范围写出的 SHACL 形状；[validate_shapes.py](validate_shapes.py) 使用 `inference="none"` 分别验证正确、缺目标、目标类型错误及修正后的样本。
+
+所有 `https://example.org/ontology-book/` IRI 都是教学标识，不代表公开服务或真实业务对象。`data.ttl` 只包含实例图；`ontology.ttl` 与形状图单独存放，便于观察不同机制的输入。五个文件的本地拆分只检验显式三元组是否保留，不证明远端 IRI 可访问或 OWL 导入闭包已工作。
+
+## 应看到什么，以及不能推出什么
+
+五条 SPARQL 查询的结果应与普通 JSON 筛选一致：项目有 `EQ-17`、`EQ-18`；2026-03-05 适用规程是 `PROC-07@r2`；未关闭工单是 `WO-04`；当前样本没有 `EQ-18` 的规程记录；更换事件是 `EVT-04`。这证明两种表示在五个约定问题上结果一致，**不证明本体提高了准确率**。
+
+OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ-17` 关联 `WO-04`”；展开后由 `Equipment` 的上位类与逆属性得到它们。错误目标 `WO-BAD-TYPE → CMP-17` 在本体的 `rdfs:range` 下还会使 `CMP-17` 被推作设备。这是蕴含的结果，不表示输入正确，更不是自动拒收。当前本体没有声明 `Component` 与 `Equipment` 互斥；该实验不声称完成一致性检查。
+
+SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
+
+实验没有真实来源可信度验证、文档内容核对、权限判断、Agent 动作，也没有覆盖全部 OWL 2 或 SHACL 特性。若读者换库版本或打开推理预处理，结果可能变化；请先按上面的固定环境重现，再比较配置差异。

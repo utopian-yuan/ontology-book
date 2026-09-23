@@ -1,0 +1,7 @@
+PREFIX ob: <https://example.org/ontology-book/>
+SELECT ?id WHERE {
+  ?revision a ob:ProcedureRevision ;
+            ob:appliesToAsset ob:EQ-18 ;
+            ob:recordId ?id .
+}
+ORDER BY ?id

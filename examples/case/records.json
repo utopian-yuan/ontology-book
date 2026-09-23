@@ -1,0 +1,92 @@
+{
+  "case_id": "fictional-engineering-maintenance-v0.1",
+  "synthetic": true,
+  "snapshot_date": "2026-03-05",
+  "date_policy": "effective_from inclusive, effective_until exclusive",
+  "projects": [
+    {
+      "id": "PRJ-01",
+      "name": "栖桥泵站改造"
+    }
+  ],
+  "assets": [
+    {
+      "id": "EQ-17",
+      "name": "主泵 A",
+      "project_id": "PRJ-01"
+    },
+    {
+      "id": "EQ-18",
+      "name": "备用泵 B",
+      "project_id": "PRJ-01"
+    }
+  ],
+  "components": [
+    {
+      "id": "CMP-17",
+      "name": "机械密封组件",
+      "asset_id": "EQ-17"
+    }
+  ],
+  "people": [
+    {
+      "id": "PER-01",
+      "name": "林工"
+    }
+  ],
+  "document_revisions": [
+    {
+      "id": "PROC-07@r1",
+      "document_id": "PROC-07",
+      "title": "主泵 A 检修规程",
+      "applies_to_asset_id": "EQ-17",
+      "status": "approved",
+      "approved_at": "2025-01-10",
+      "effective_from": "2025-01-10",
+      "effective_until": "2026-03-01"
+    },
+    {
+      "id": "PROC-07@r2",
+      "document_id": "PROC-07",
+      "title": "主泵 A 检修规程",
+      "applies_to_asset_id": "EQ-17",
+      "status": "approved",
+      "approved_at": "2026-02-27",
+      "effective_from": "2026-03-01",
+      "effective_until": null
+    },
+    {
+      "id": "PROC-07@r3",
+      "document_id": "PROC-07",
+      "title": "主泵 A 检修规程",
+      "applies_to_asset_id": "EQ-17",
+      "status": "draft",
+      "approved_at": null,
+      "effective_from": null,
+      "effective_until": null
+    }
+  ],
+  "work_orders": [
+    {
+      "id": "WO-04",
+      "asset_id": "EQ-17",
+      "status": "open",
+      "assignee_id": "PER-01"
+    },
+    {
+      "id": "WO-05",
+      "asset_id": "EQ-17",
+      "status": "closed",
+      "assignee_id": "PER-01"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-04",
+      "type": "component_replacement",
+      "asset_id": "EQ-17",
+      "component_id": "CMP-17",
+      "occurred_on": "2026-03-04"
+    }
+  ]
+}

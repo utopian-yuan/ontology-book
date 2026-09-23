@@ -1,0 +1,140 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology-book/> a owl:Ontology ;
+    rdfs:label "本体驱动智能教学案例本体"@zh ;
+    rdfs:comment "教学示例 v0.1；只定义支撑本书首批能力问题的少量术语。"@zh .
+
+<https://example.org/ontology-book/ApprovedRevision> a owl:Class ;
+    rdfs:label "已批准修订版"@zh ;
+    rdfs:subClassOf <https://example.org/ontology-book/ProcedureRevision> ;
+    skos:definition "在当前样本中已获批准、并被显式归类的规程内容版本；是否当日有效仍须核对日期。"@zh .
+
+<https://example.org/ontology-book/ComponentReplacement> a owl:Class ;
+    rdfs:label "部件更换事件"@zh ;
+    rdfs:subClassOf <https://example.org/ontology-book/MaintenanceEvent> ;
+    skos:definition "以某个部件的更换为主题、关联受影响资产的检修事件。"@zh .
+
+<https://example.org/ontology-book/affectsAsset> a owl:ObjectProperty ;
+    rdfs:label "事件涉及设备"@zh ;
+    rdfs:domain <https://example.org/ontology-book/MaintenanceEvent> ;
+    rdfs:range <https://example.org/ontology-book/Equipment> ;
+    skos:definition "把检修事件关联到在该事件中受到影响的物理工作对象。"@zh .
+
+<https://example.org/ontology-book/appliesToAsset> a owl:ObjectProperty ;
+    rdfs:label "适用于设备"@zh ;
+    rdfs:domain <https://example.org/ontology-book/ProcedureRevision> ;
+    rdfs:range <https://example.org/ontology-book/Equipment> ;
+    skos:definition "记录某一规程内容版本所适用的物理工作对象；当日适用性还取决于状态和生效期。"@zh .
+
+<https://example.org/ontology-book/approvedAt> a owl:DatatypeProperty ;
+    rdfs:label "批准日期"@zh ;
+    rdfs:range xsd:date ;
+    skos:definition "记录某一规程内容版本获得批准的日期。"@zh .
+
+<https://example.org/ontology-book/assignedTo> a owl:ObjectProperty ;
+    rdfs:label "分配给人员"@zh ;
+    rdfs:domain <https://example.org/ontology-book/WorkOrder> ;
+    rdfs:range <https://example.org/ontology-book/Person> ;
+    skos:definition "把检修任务记录关联到当前样本指定的负责人，不授予其执行或审批权限。"@zh .
+
+<https://example.org/ontology-book/effectiveFrom> a owl:DatatypeProperty ;
+    rdfs:label "生效起始日"@zh ;
+    rdfs:range xsd:date ;
+    skos:definition "记录某一规程内容版本在业务上开始适用的日期，该日包含在有效区间内。"@zh .
+
+<https://example.org/ontology-book/effectiveUntil> a owl:DatatypeProperty ;
+    rdfs:label "生效截止日（不包含）"@zh ;
+    rdfs:range xsd:date ;
+    skos:definition "记录某一规程内容版本在业务上停止适用的边界日期，该日不包含在有效区间内。"@zh .
+
+<https://example.org/ontology-book/inProject> a owl:ObjectProperty ;
+    rdfs:label "位于项目范围"@zh ;
+    rdfs:domain <https://example.org/ontology-book/Equipment> ;
+    rdfs:range <https://example.org/ontology-book/Project> ;
+    skos:definition "把物理工作对象关联到其所属的案例工程任务范围；不表示所有权或地理位置。"@zh .
+
+<https://example.org/ontology-book/installedOn> a owl:ObjectProperty ;
+    rdfs:label "安装于设备"@zh ;
+    rdfs:domain <https://example.org/ontology-book/Component> ;
+    rdfs:range <https://example.org/ontology-book/Equipment> ;
+    skos:definition "表示部件记录在当前样本中安装于某个物理工作对象；不自动表示永久组成关系。"@zh .
+
+<https://example.org/ontology-book/involvesComponent> a owl:ObjectProperty ;
+    rdfs:label "事件涉及部件"@zh ;
+    rdfs:domain <https://example.org/ontology-book/MaintenanceEvent> ;
+    rdfs:range <https://example.org/ontology-book/Component> ;
+    skos:definition "把检修事件关联到其中被处理的部件记录。"@zh .
+
+<https://example.org/ontology-book/occurredOn> a owl:DatatypeProperty ;
+    rdfs:label "发生日期"@zh ;
+    rdfs:range xsd:date ;
+    skos:definition "记录检修事件在业务世界中的发生日期，不表示系统登记时间。"@zh .
+
+<https://example.org/ontology-book/recordId> a owl:DatatypeProperty ;
+    rdfs:label "源记录 ID"@zh ;
+    rdfs:range xsd:string ;
+    skos:definition "保存教学源记录中的标识字符串，用于在实例图与原始记录之间对照。"@zh .
+
+<https://example.org/ontology-book/revisionOf> a owl:ObjectProperty ;
+    rdfs:label "是规程的修订版"@zh ;
+    rdfs:domain <https://example.org/ontology-book/ProcedureRevision> ;
+    rdfs:range <https://example.org/ontology-book/Procedure> ;
+    skos:definition "把一个可单独审核的内容版本关联到其持续存在的规程身份。"@zh .
+
+<https://example.org/ontology-book/status> a owl:DatatypeProperty ;
+    rdfs:label "状态代码"@zh ;
+    rdfs:range xsd:string ;
+    skos:definition "保存源记录给出的状态代码；允许值和业务含义由数据来源与任务约定确定。"@zh .
+
+<https://example.org/ontology-book/targetsAsset> a owl:ObjectProperty ;
+    rdfs:label "工单针对设备"@zh ;
+    rdfs:domain <https://example.org/ontology-book/WorkOrder> ;
+    rdfs:range <https://example.org/ontology-book/Equipment> ;
+    owl:inverseOf <https://example.org/ontology-book/hasWorkOrder> ;
+    skos:definition "记录检修任务所针对的物理工作对象；当前数据完整性要求见独立 SHACL 形状。"@zh .
+
+<https://example.org/ontology-book/Asset> a owl:Class ;
+    rdfs:label "资产"@zh ;
+    skos:definition "在本案例中可作为检修和规程适用对象的资产类别。"@zh .
+
+<https://example.org/ontology-book/Person> a owl:Class ;
+    rdfs:label "人员"@zh ;
+    skos:definition "具有稳定人员标识、可承担工单任务的自然人记录；岗位和执行权限另行管理。"@zh .
+
+<https://example.org/ontology-book/Procedure> a owl:Class ;
+    rdfs:label "规程"@zh ;
+    skos:definition "跨修订版持续存在、由文档编号标识的检修规程身份。"@zh .
+
+<https://example.org/ontology-book/Project> a owl:Class ;
+    rdfs:label "项目"@zh ;
+    skos:definition "有独立标识、用于组织本案例设备和工作范围的工程任务集合。"@zh .
+
+<https://example.org/ontology-book/hasWorkOrder> a owl:ObjectProperty ;
+    rdfs:label "设备关联工单"@zh ;
+    rdfs:domain <https://example.org/ontology-book/Equipment> ;
+    rdfs:range <https://example.org/ontology-book/WorkOrder> ;
+    skos:definition "从物理工作对象指向针对它的检修任务，是本案例中目标关系的逆向表达。"@zh .
+
+<https://example.org/ontology-book/Component> a owl:Class ;
+    rdfs:label "部件记录"@zh ;
+    skos:definition "具有独立记录标识、在当前样本中与某个物理工作对象存在安装关系的部件。"@zh .
+
+<https://example.org/ontology-book/MaintenanceEvent> a owl:Class ;
+    rdfs:label "检修事件"@zh ;
+    skos:definition "在业务世界中有独立记录标识并涉及资产的检修过程或变化，不等同于登记该记录的信息处理活动。"@zh .
+
+<https://example.org/ontology-book/ProcedureRevision> a owl:Class ;
+    rdfs:label "规程修订版"@zh ;
+    skos:definition "某一规程身份下可单独审核和设定生效期的内容版本。"@zh .
+
+<https://example.org/ontology-book/WorkOrder> a owl:Class ;
+    rdfs:label "工单"@zh ;
+    skos:definition "在案例业务中有独立标识、状态及负责人的检修任务记录。"@zh .
+
+<https://example.org/ontology-book/Equipment> a owl:Class ;
+    rdfs:label "设备"@zh ;
+    rdfs:subClassOf <https://example.org/ontology-book/Asset> ;
+    skos:definition "具有稳定资产编号、可被工单和检修事件指向的物理工作对象。"@zh .
