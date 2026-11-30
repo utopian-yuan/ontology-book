@@ -279,7 +279,6 @@ def build(args: argparse.Namespace) -> None:
             "--standalone",
             "--toc",
             "--toc-depth=2",
-            "--syntax-highlighting=tango",
             "--include-in-header",
             str(HEADER),
             "--metadata",
