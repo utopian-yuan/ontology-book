@@ -89,3 +89,16 @@ python3.12 -m venv .venv
 可选模型运行另见[第 18 章实验说明](../../examples/04-applications/ch18-rag/README.md)。它需要读者另行安装本地模型；`--check` 通过只能证明输入计划按当前合成资料生成，不能证明 Ollama 通信或模型表现。真实运行后先检查模型 digest、结束原因、输出 JSON 以及是否有未在 `claims` 中列出的实质断言，再按人工复核表审读语义支持。作者当前尚无真实模型运行记录。
 
 读者有意改动样本做练习时，先复制工作目录或记录变更，改完后恢复或更新所有受影响的人工预期，并解释答案为什么应变化。对真实项目也应保持这种顺序：先判断业务预期，再调整测试与实现。
+
+## E.4　生成阅读站点与 PDF
+
+HTML 与 PDF 都从 Markdown 源生成，不分别维护正文。站点构建使用 Pandoc；PDF 构建额外需要 XeLaTeX、中文字体和图片转换工具：
+
+```bash
+.venv/bin/python scripts/build_site.py
+.venv/bin/python scripts/build_pdf.py
+```
+
+站点输出到 `site/`，PDF 输出到 `dist/ontology-book.pdf`，两者都被 Git 忽略。macOS 可安装 Homebrew 的 `pandoc`、`texlive` 与 `poppler`；Ubuntu 可安装 `pandoc`、`texlive-xetex`、`texlive-lang-chinese`、`texlive-latex-extra`、`texlive-fonts-recommended`、`fonts-noto-cjk` 和 `poppler-utils`。构建器会从可用字体中选择中文宋体、黑体和等宽字体；也可用 `--cjk-font`、`--sans-font`、`--mono-font` 等参数指定本机字体名。
+
+章节图片统一放在 `book/assets/chXX/`，正文用相对路径引用。SVG 需要 `rsvg-convert`，PNG、JPEG 和 PDF 图片可直接使用。PDF 构建会按[书稿清单](../manifest.json)合并全部章节、项目和附录，将本地文件链接转为 GitHub 源码链接，并在编译后检查文件头与页数。命令成功只说明当前环境能生成文件；仍需人工查看中文字体、目录、代码换行、表格跨页、图片比例、链接和页眉页脚，不能把自动编译称为完整排版验收。

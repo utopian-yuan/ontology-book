@@ -46,7 +46,7 @@ python3.12 -m venv .venv
 .venv/bin/python examples/verify_all.py --check
 ```
 
-结构检查确认清单、章节编号、目录标题和本地链接；总入口还会运行书稿固定的合成实验，[实验清单](examples/manifest.json)用于登记归属、命令和预期结果，当前不驱动总入口调度。2026-11-30 已重跑并保存[全量结果](examples/results.json)：24 章、2 个项目、6 个附录、17 组实验、303 个目录标题、65 份 Markdown、零本地断链，固定合成实验全部通过。命令从仓库根目录执行。
+结构检查确认清单、章节编号、目录标题和本地链接；总入口还会运行书稿固定的合成实验，[实验清单](examples/manifest.json)用于登记归属、命令和预期结果，当前不驱动总入口调度。2026-11-30 已重跑并保存[全量结果](examples/results.json)：24 章、2 个项目、6 个附录、17 组实验、304 个目录标题、66 份 Markdown、零本地断链，固定合成实验全部通过。命令从仓库根目录执行。
 
 ## 合成数据与安全边界
 
@@ -54,7 +54,7 @@ python3.12 -m venv .venv
 
 现有实验不验证真实企业资料、外部数据库同步、第三方本体公理导入、真实登录权限、事务与并发、外部系统写入、大模型生成效果、GraphRAG 部署、核电设施或办公租户。查询、SHACL、引用指针和模拟审批通过，都不能替代来源真实性、领域确认或业务授权。复现范围见[附录 E](book/07-附录/E-实验环境与复现指南.md)。
 
-## 本地阅读站点
+## 本地阅读站点与 PDF
 
 安装 Pandoc 后运行：
 
@@ -63,6 +63,14 @@ python3.12 -m venv .venv
 ```
 
 输出位于已忽略的 `site/`。构建器只从 Git 已跟踪文件生成页面并检查本地链接；站点构建通过不等于内容审校或公开部署。根目录的 Word 选题稿含本地出版资料，已被忽略规则排除，不得纳入公开提交。
+
+PDF 使用同一份 Markdown、书稿清单和 `book/assets/` 图片，通过 Pandoc + XeLaTeX 自动生成，不单独维护 PDF 源文件。macOS 可安装 `pandoc` 与 Homebrew 的 `texlive`、`poppler`；Ubuntu 需安装 `pandoc`、`texlive-xetex`、`texlive-lang-chinese`、`texlive-latex-extra`、`texlive-fonts-recommended`、`fonts-noto-cjk` 和 `poppler-utils`。SVG 图片还需要 `rsvg-convert`。
+
+```bash
+.venv/bin/python scripts/build_pdf.py
+```
+
+输出为已忽略的 `dist/ontology-book.pdf`。构建器按清单合并章节，生成目录和分页，将正文中的本地文件链接转为 GitHub 源码链接，并在编译后检查 PDF 文件头与页数。字体与环境差异可能影响排版；首次生成后应查看目录、代码块、表格、图片和页眉页脚。GitHub Actions 会构建 PDF 并上传为 `ontology-book-pdf` Artifact。
 
 ## 许可
 
