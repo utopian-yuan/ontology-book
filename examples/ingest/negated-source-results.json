@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "positive_source": {
+    "source_line": "适用设备：EQ-18。",
+    "source_anchor_check_passed": true,
+    "preloaded_review_state": "approved",
+    "positive_triple_published": true,
+    "published_triple_count": 1
+  },
+  "negated_source": {
+    "source_line": "不适用设备：EQ-18。",
+    "source_anchor_check_passed": true,
+    "preloaded_review_state": "approved",
+    "positive_triple_published": true,
+    "published_triple_count": 1
+  },
+  "both_published_with_preloaded_approval": true,
+  "semantic_review_performed_by_script": false,
+  "main_case_unchanged": true
+}

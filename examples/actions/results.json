@@ -19,6 +19,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": null
     },
@@ -30,6 +31,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -41,6 +43,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "38b9e72e455af47e8d04de069db65fd3737e785075b937f57128ffcf9d91610e",
       "approval_id": "APP-001"
     },
@@ -52,6 +55,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "56b1bf940a6fb21d601c0e9e74431879e9ba1a238566987f3f19ac106f21cc5a",
       "approval_id": "APP-001"
     },
@@ -63,6 +67,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "443d69b92467b9c26c122d50ba0817ea944ece89baa1054ae149fb58d12d7ca7",
       "approval_id": "APP-001"
     },
@@ -74,6 +79,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -85,6 +91,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -96,6 +103,7 @@
       "version_after": 1,
       "tasks_before": 0,
       "tasks_after": 0,
+      "task_id": null,
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -107,6 +115,7 @@
       "version_after": 2,
       "tasks_before": 0,
       "tasks_after": 1,
+      "task_id": "TASK-REV-001",
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -118,6 +127,7 @@
       "version_after": 2,
       "tasks_before": 1,
       "tasks_after": 1,
+      "task_id": "TASK-REV-001",
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -129,6 +139,7 @@
       "version_after": 2,
       "tasks_before": 1,
       "tasks_after": 1,
+      "task_id": "TASK-REV-001",
       "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
       "approval_id": "APP-001"
     },
@@ -140,6 +151,7 @@
       "version_after": 2,
       "tasks_before": 1,
       "tasks_after": 1,
+      "task_id": null,
       "proposal_digest": "b23ebf95ae0c96181a291f06475afad670909dd84f704327dbd1bb0d4827035a",
       "approval_id": "APP-001"
     }

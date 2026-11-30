@@ -12,30 +12,65 @@ python3.12 -m venv .venv
 .venv/bin/python examples/full_case/verify_end_to_end.py --check
 ```
 
-如果系统没有名为 `python3.12` 的命令，请用实际安装的 Python 3.12 解释器路径替换第一行，并先核对 `--version`。加入同名身份反例后，作者已在同一主机重新创建临时 3.12.14 虚拟环境，使用本机 uv 缓存离线安装八个锁定版本并通过总入口；尚未在另一操作系统或从网络重新下载依赖验证。若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
+如果系统没有名为 `python3.12` 的命令，请用实际安装的 Python 3.12 解释器路径替换第一行，并先核对 `--version`。若环境无法访问依赖源，可以先阅读正文和保存的[总报告](../examples/full_case/results.json)，但这不算一次新的复现。安装失败时先记录 Python 版本、操作系统、安装命令与错误文本；不要修改预期文件来掩盖环境问题。
+
+清单把八个包及其传递依赖锁定到具体版本，但没有记录每个平台所用发行包的哈希。[pip 的可重复安装说明](https://pip.pypa.io/en/stable/topics/repeatable-installs/)把版本固定与发行包哈希校验列为不同强度：前者减少版本漂移，后者还可核对取得的归档字节。本书目前只验证了特定环境中的安装和运行；不能因为 `==` 版本相同，就声称另一个平台会取得同一 wheel、安装过程可离线复现或供应链来源已核清。若正式发布需要更严格的安装复现，应审查目标平台的原始发行包、为所有依赖提供适用的哈希或受控归档，并按 [pip 的哈希校验要求](https://pip.pypa.io/en/stable/topics/secure-installs/)另跑安装测试；本书没有把临时重新封装的 wheel 当作官方发行包哈希。
+
+### 作者本机隔离环境复现记录：2026-09-24
+
+在 Darwin 27.0.0 arm64 上，作者用已有的 Python 3.12.14 在仓库外 `/tmp` 新建虚拟环境；`sys.prefix != sys.base_prefix`，且 `include-system-site-packages = false`。全新环境只含 `pip 25.0.1` 和[锁定清单](../requirements-ontology.txt)中的八个包。Python 官方[虚拟环境说明](https://docs.python.org/3.12/library/venv.html)支持这种独立 `site-packages` 的检查方法，但它本身不证明另一台机器能取得相同依赖。
+
+该次运行时，所在 shell 的 `python3` 是 3.9.6、没有 `python3.12` 命令；实际使用已安装的 3.12.14 解释器绝对路径创建环境。执行环境无法解析 PyPI，uv 的原缓存目录又不能由当次沙箱直接初始化；为检查**新环境中的运行行为**，作者把本机 uv 缓存里八个已解包版本临时重新封装成 wheel，再以 `pip install --no-index --find-links <临时目录> -r requirements-ontology.txt` 安装。这里的 `--no-index` 与 `--find-links` 含义见[pip 官方安装说明](https://pip.pypa.io/en/stable/cli/pip_install/)。这一过程没有核验原始发行包的签名、下载可用性或软件供应链来源，临时 wheel 也不随仓库分发。
+
+随后用该新环境的解释器运行当时的 `examples/full_case/verify_end_to_end.py --check`，退出码为 0；**当时**的报告核对了 15 章、194 个编号标题、49 份 Markdown 的本地链接、JSON/SPARQL 各 5/5、两条指定蕴含、四种基础 SHACL 输入、九条合成审核声明和十二种动作情形。当时的依赖清单 SHA-256 为 `15cfe0c6bad87d589cf8739d616d7641ebff35876c5c97964b96ca2a46058c8d`；后来只改动说明注释、八个版本未变时，清单文本 SHA-256 为 `fcb52e05816bcb4fd50eb67e6dc901d76be2859a01dd86e904b22457000a77c1`。这两个摘要都只是文件文本指纹，不是八个安装包各自的哈希。之后第 12、11 章各增一节，保存的[总报告](../examples/full_case/results.json)在原锁定 `.venv` 中重算为 196 个标题；这些后续改动没有进入**当时**的临时新环境复现。
+
+### 工作树隔离副本复现记录：2026-09-24
+
+第一次隔离副本复现时，作者将当时 Git 跟踪的 212 个文件按工作树内容复制到仓库外的临时目录，逐文件比较 SHA-256，212 个均一致；副本建立独立 Git 索引，供站点构建脚本枚举文件。它包含复制时尚未提交的正文与实验改动，不使用原仓库的虚拟环境或生成目录。副本内用同一台机器已有的 Python 3.12.14 新建虚拟环境，确认未启用系统 `site-packages`，只安装 `pip 25.0.1` 和清单固定的八个包。安装仍使用上文所述的本机缓存重封装 wheel，而非从官方源下载。
+
+在该副本运行总入口 `--check`，退出码为 0：核对 15 章、196 个编号标题、49 份 Markdown、0 个失效的本地链接；再运行 `scripts/build_site.py`，生成 67 个 HTML 页面并通过本地链接和锚点检查。这是**当时 212 文件快照**的独立环境结果。
+
+补入第 12 章审核关系视图实验后，作者又把**当时 214 个 Git 跟踪文件**按工作树内容复制到另一临时目录，逐项 SHA-256 均一致，并建立新的独立 Git 索引。此次没有重新下载或安装依赖，而是复用上一次位于仓库外的独立 Python 3.12 虚拟环境。新副本的总入口 `--check` 与站点构建均退出 0：15 章、196 个编号标题、49 份 Markdown、0 个失效本地链接，站点仍为 67 个 HTML 页面且本地锚点通过。它验证**该次快照**可在同机另一目录、独立于仓库 `.venv` 的环境运行；仍不证明后续改稿、官方源安装、另一台机器、外部读者、真实数据或真实业务系统验收。
+
+在上述副本检查之后，作者又针对**当时含第 1、2、4 章文字校对的工作树**新建一套 Python 3.12.14 虚拟环境，检查 `sys.prefix != sys.base_prefix` 且 `include-system-site-packages = false`；该环境只含 `pip 25.0.1` 与清单中的八个固定版本。由于该次仍未取得官方源下载安装证据，依赖由前述本机缓存临时 wheel 通过 `pip --no-index --find-links` 安装。在该次工作树运行总入口 `--check` 退出 0：15 章、196 个编号标题、49 份 Markdown、0 个失效本地链接，十二种模拟动作仍通过；运行站点构建生成 67 个 HTML 页面，所有本地链接和标题锚点通过。报告当时暂存于仓库外临时目录，不是发布物。此次验证了**该次工作树在新依赖环境中运行**；此前的 214 文件副本验证了**更早快照在独立目录运行**。两次证据都不自动覆盖后续改稿，也不能合并称作在另一台机器或官方源安装后复现。最新状态以重新运行总入口与站点构建所得报告为准；未验证项仍见总报告的 `unverified` 列表。
 
 ## C.2　按章节拆开检查
 
 | 章节 | 命令 | 正常应看到什么 |
 | --- | --- | --- |
+| 第 3 章逐条判定 | `python3 examples/case/answer_baseline.py --explain-cq02 --check` | 三条合成记录分别给出 `r1` 截止日已到、`r2` 入选、`r3` 草稿且无生效起日；记录位置和文件摘要仅指向教学输入，不证明真实来源 |
+| 第 3 章输入变化 | `python3 examples/case/check_cq02_sensitivity.py --check` | 原题为 `r2`，改问 2 月 28 日为 `r1`，换设备或在内存中把 `r2` 改草稿均为空；固定 `r2` 与固定空答案都无法通过全部四项 |
+| 第 3 章 CQ-04 范围 | `.venv/bin/python examples/case/check_cq04_scope.py --check` | 独立内存副本中新增指向 `EQ-18` 的草稿或未来生效版时，CQ-04 均有记录，指定 3 月 5 日的参数化 CQ-02 仍为空；已批准且当日生效时两题同答。JSON 与 RDF/SPARQL 均按保存结果复核，不改主样本 |
 | 第 3—8 章 | `.venv/bin/python examples/ontology/verify_all.py` | JSON 5/5；主案例模块 109 条；RDF 64 条；SPARQL 5/5；主案例蕴含 2/2；原创本体离线导入 3 份且缺件时报错；SHACL 4/4；无预推理的子类路径对照；同一错误目标的无推理／RDFS 预推理结果相反 |
+| 第 6 章参数变式 | `.venv/bin/python examples/ontology/check_cq02_parameters.py --check` | 同一显式实例图上，固定 CQ-02 查询一直返回 `r2`；绑定设备和日期的新查询依次得到 `r2`、空、`r1`，与 JSON 和人工预期一致；未运行远端端点 |
+| 第 6—7 章双截止日反例 | `.venv/bin/python examples/ontology/check_cq02_endpoint_multivalue.py --check` | 同一 `r2` 有两个不同截止日时，CQ-02 可保留一行或产生两行同一 ID；现有形状均通过，内存中临时加入的 `sh:maxCount 1` 对两例各报一条违规；主图与主形状不变 |
+| 第 6 章快照语境 | `.venv/bin/python examples/ontology/check_snapshot_context_gap.py --check` | 只在内存中改 JSON 顶层提问日期：普通基线从 `r2` 变 `r1`，实例图和固定查询不变；绑定新日期的查询返回 `r1`；主文件不改 |
+| 第 4、6 章关系路径 | `.venv/bin/python examples/ontology/check_relation_path.py --check` | 两跳属性路径找到 `CMP-17`，原图没有组件到项目的 `inProject` 直连；只在内存中误加直连后，OWL-RL 因该属性的域将组件推为设备，CQ-01 多出组件；主文件不改 |
 | 第 4 章数量值扩展 | `.venv/bin/python examples/case/measurement_semantics.py --check` | 同一压力数值在 MPa/kPa 中可折算一致；规格、晚一小时读数和缺单位记录均不能作为同一次观测直接合并 |
 | 第 8 章导入内容锁定 | `.venv/bin/python examples/ontology/import_demo/verify_import_lock.py --check` | 三份原创文件的摘要与锁定记录一致；沿用版本 IRI 的改写文件虽能解析，却被内容检查拒绝 |
+| 第 8 章见证差别 | `.venv/bin/python examples/ontology/check_separate_witnesses.py --check` | 同过程和分开过程两组经本地 OWL-RL 都得到演示类；分开组的有限解释没有共同过程见证，缺输入组未取得类型。只运行自造表达式，不加载 IOF |
 | 第 8 章主题词与类层级 | `.venv/bin/python examples/ontology/check_skos_boundary.py --check` | 两条资源都被主题路径检索到；只有有独立类断言与子类公理的修订版得到工程文档类型 |
-| 第 5 章双时间反事实 | `python3 examples/case/bitemporal_revisions.py --check` | 同一个业务日 3 月 5 日：按 3 月 5 日所知返回 `r2`，按 3 月 6 日迟录更正后的所知返回空；其余边界与保存结果一致 |
+| 第 5 章双时间反事实 | `python3 examples/case/bitemporal_revisions.py --check` | 同一个业务日 3 月 5 日：按 3 月 5 日所知返回 `r2`，按 3 月 6 日迟录截止日更正后的所知返回空；脚本锁定仅 `effective_until` 变化、两段 `status=approved`，没有模拟撤销批准 |
+| 第 5 章规则选版反例 | `python3 examples/case/rule_version_contrast.py --check` | 3 月 31 日发生、4 月 2 日评估的事件按两种日期分别选 v1、v2；4 月 1 日边界事件都选 v2。选版政策未获批准，也没有业务动作 |
 | 第 9 章审核时点对照 | `.venv/bin/python examples/full_case/check_review_timeline.py --check` | 固定业务查询日，09:15:30 缺已审核生效起日故 CQ-02 为空，09:16:30 出现 `r2`；09:17:30 才有批准日期声明。账本无候选入库或数据库系统时间 |
+| 第 9 章来源定位边界 | `.venv/bin/python examples/ingest/check_locator_bounds.py --check` | 原始 CSV 源行 2、文本行 6 通过；表头行 1、文本行 0、越界和布尔值等八种错误定位被拒绝。只检查本例简化 CSV 和逐字文本锚点，不检查业务语义 |
+| 第 9 章审核后缀 | `.venv/bin/python examples/ingest/check_review_suffix.py --check` | 3 月 6 日合法撤回不改变 3 月 5 日的历史视图；更后的非法再次批准、倒序决定和缺审核员使整份账本在当前时点查询时被拒绝。只检查本书状态机，不验证真实审批或全部 PROV 约束 |
 | 第 7 章推理配置对照 | `.venv/bin/python examples/ontology/compare_validation_modes.py --check` | 相同输入、本体和形状下：无推理时 1 条 `sh:class` 违规；RDFS 预推理后 0 条；显式类型仍不存在 |
 | 第 7 章子类路径对照 | `.venv/bin/python examples/ontology/check_shacl_subclass.py --check` | `inference="none"` 且无额外本体图：子类边在数据图时，`sh:class` 通过、`sh:targetClass` 选中缺目标工单；只在形状图时均不发生；两个父类的直接类型仍不存在 |
+| 第 7 章工单状态范围 | `.venv/bin/python examples/ontology/check_work_order_status_scope.py --check` | 同一份缺目标工单只切换 `open/closed`，现有形状两次都报告 `MinCount` 违规；主形状没有实现“只检查未关闭工单” |
+| 第 7 章隔离的条件形状 | `.venv/bin/python examples/ontology/check_conditional_work_order.py --check` | 六组状态与目标对照：假设形状让 `closed` 缺目标通过，但仍拒绝已填的错误类型、缺状态与未知状态；主形状不变 |
 | 第 7 章函数属性对照 | `.venv/bin/python examples/ontology/check_functional_vs_max_count.py --check` | 第二个工单目标在未展开图上触发一条 `sh:maxCount` 违规；临时函数属性让 OWL-RL 推出 `EQ-17 sameAs EQ-18`，再加临时相异声明才出现冲突诊断；主本体不变，未做写入门禁 |
 | 第 7 章临时互斥对照 | `.venv/bin/python examples/ontology/check_disjointness_contrast.py --check` | 四组内存输入中，只有错误工单加临时互斥公理时，OWL-RL 7.6.2 写出 1 条指向 `CMP-17` 的互斥诊断；主本体不变 |
 | 第 7 章显式否定对照 | `.venv/bin/python examples/ontology/check_negative_assertion.py --check` | 主图缺失、`CL-004` 被拒、假设图显式否定与同对正反并存分开报告；脚本只核对 RDF 编码，不运行 OWL 2 一致性推理器 |
+| 第 7／9 章物化撤回对照 | `.venv/bin/python examples/ontology/check_retraction_materialization.py --check` | 只从旧 OWL-RL 展开图删除正向显式关系时，旧逆向结果仍在且再次展开可反推正向关系；从当前显式图重新展开则两者均无，若另有独立显式逆向关系则两者仍获支持。本例没有撤回真实账本或实现增量失效 |
 | 第 7 章反例 | `.venv/bin/python examples/ontology/check_revision_conflict.py --check` | 临时加入重叠 `r4` 后，CQ-02 返回 `r2`、`r4` 两项；当前形状仍通过；独立 SELECT 查询与 Python 日期计算都检出一对重叠，范围对照均为空，回答策略要求人工处理冲突 |
 | 第 8 章单项 | `.venv/bin/python examples/ontology/assemble_modules.py --check` 与 `.venv/bin/python examples/ontology/import_demo/verify_imports.py` | 五个本地源码模块与发布文件三元组相同；导入小例区分取件前、取件后和推理后 |
-| 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/identity_reconciliation.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明；同名候选有两条，只有审核设定的链接使正确别名出现，错误链接污染工单与另一项目查询；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
-| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check`、`.venv/bin/python examples/retrieval/check_link_errors.py --check`、`.venv/bin/python examples/retrieval/check_access_scope.py --check`、`.venv/bin/python examples/retrieval/check_index_freshness.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：原始词面首条 3/4、事后 ID／日期加权 4/4、结构化路径 4/4；CQ-04 两种文本排序仍返回片段；漏标后空结果、错标后选 `K09`；A 先取 top-1 再过滤为空，先限定可见范围则得 `K03`，B 的图答案需单独受控；撤回 `CL-003` 后图答案变空而旧文本仍选 `K03`；六个引用样例中三条仅指针有效 |
+| 第 9 章 | `.venv/bin/python examples/ingest/verify_ingest.py --check`；`.venv/bin/python examples/ingest/identity_reconciliation.py --check`；`.venv/bin/python examples/ingest/sqlite_mapping.py`；`.venv/bin/python examples/ingest/prov_projection.py --check` | 早期 `CL-001`；当前九条合成声明；同名设备候选有两条，只有审核设定的链接使正确别名出现，错误链接污染工单与另一项目查询；另一个源行／设备反例错连时让工单目标多出 `ASSET-ROW-17`、设备获得 `SourceRecord` 类型；SQLite 两行映射；来源图十一条候选、十二次审核、历史十条发布和一条失效 |
+| 第 10 章 | `.venv/bin/python examples/retrieval/evaluate.py --check`、`.venv/bin/python examples/retrieval/check_graph_projection.py --check`、`.venv/bin/python examples/retrieval/check_link_errors.py --check`、`.venv/bin/python examples/retrieval/check_access_scope.py --check`、`.venv/bin/python examples/retrieval/check_index_freshness.py --check` 和 `.venv/bin/python examples/retrieval/check_citations.py --check` | 四道有正例证据题：原始词面首条 3/4、事后 ID／日期加权 4/4、结构化路径 4/4；CQ-04 两种文本排序仍返回片段；三条相同的关系边在推迟生效日或改草稿后不变，但 CQ-02 由 `r2` 变为空；漏标后空结果、错标后选 `K09`；A 先取 top-1 再过滤为空，先限定可见范围则得 `K03`，B 的图答案需单独受控；分别撤回 `CL-003` 与 `CL-007`：前者使图答案和当前合格片段变空，旧索引仍选 `K03`；后者不改变本题图答案或 `K03` 的资格；九个引用样例中六条仅指针有效 |
 | 第 10 章可选生成准备 | `.venv/bin/python examples/retrieval/generation_trial.py --check` | 五题两路共十条提示计划通过检查；**没有调用模型，也没有生成答案质量分数** |
 | 第 11 章 | `.venv/bin/python examples/actions/simulate.py --check` | 十二个场景；规程重叠或执行前来源撤回阻止新任务，正常路径生成一张待人工复核任务，执行后来源撤回只留下历史重试结果 |
-| 第 12 章 | `.venv/bin/python examples/architecture/dataset_scope.py --check` 和 `.venv/bin/python examples/architecture/validation_gate.py --check` | 当前图只返回 `EQ-17`，扫描所有命名图还会看到旧图的 `EQ-18`；空默认图的 SHACL 合格但焦点为零，并集因混入旧关系而违规；先写后验留下错误工单，先验后发布拒绝它并接受修正工单；没有测试真实 Fuseki、身份权限、事务或并发 |
+| 第 11 章响应丢失反例 | `.venv/bin/python examples/actions/check_unknown_outcome.py --check` | 同一 `no_response` 对应提交前 0 张或提交后 1 张；无服务端契约的盲重试使后者变 2 张；假服务按稳定键去重时回到原任务 ID，同键改内容报冲突。它不连接外部系统，也不重跑主动作前置检查 |
+| 第 12 章 | `.venv/bin/python examples/architecture/dataset_scope.py --check`、`.venv/bin/python examples/architecture/validation_gate.py --check` 和 `.venv/bin/python examples/architecture/check_reviewed_relational_view.py --check` | 当前图只返回 `EQ-17`，扫描所有命名图还会看到旧图的 `EQ-18`；空默认图的 SHACL 合格但焦点为零，并集因混入旧关系而违规；先写后验留下错误工单，先验后发布拒绝它并接受另一份已补目标工单；`WO-RACE` 两份候选各自合格、盲目并入旧增量后违规；临时 SQLite 的审核时点视图从原始两行中分别选出旧值、空档、新值；没有测试真实 Fuseki、Ontop、R2RML、身份权限、事务或并发线程 |
 | 第 13 章 | `.venv/bin/python examples/governance/check_quality.py --check`、`.venv/bin/python examples/governance/check_revision_contract.py --check`、`.venv/bin/python examples/governance/change_impact.py --check` 和 `.venv/bin/python examples/governance/class_migration.py --check` | 26 条定义存在；状态—类型映射、公理变更和删类迁移的隔离反事实与保存结果一致 |
 | 第 14 章数据流 | `.venv/bin/python examples/full_case/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案；`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
 
@@ -45,9 +80,11 @@ python3.12 -m venv .venv
 
 ## C.3　遇到失败先定位哪一层
 
-若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若内容锁定检查失败，先对照改动文件与已审查的[锁定记录](../examples/ontology/import_demo/catalog-lock.json)；合法更新应先审查新公理和推理后果，再发布新的版本 IRI 与摘要，不能只重算旧版本的哈希以求通过。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。第 4 章数量值实验若给出意外的比较结果，应分别核对大小写敏感的单位、带时区的观测时间、记录角色和量种；不能只改换算系数让预期通过。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案；若区间审计与 Python 计算不一致，再看半开区间边界、开放终点、比较范围和查询引擎的日期比较行为。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、数据图、额外本体图和 `inference` 配置；RDFS 值域蕴含可能使当前 `sh:class` 检查放行该样本。若身份反例多出意料外的别名，先看图里是否加入了被拒绝的 `sameAs`，不要把同名候选当成审核决定。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。若旁路来源图与账本不一致，先看源片段、决策顺序与发布/失效关系；不能为了让 `CL-004`“查得到”而把它的业务三元组直接加入图。真实资料改版不能保留旧哈希而仍声称来源未变。
+若模块等价检查失败，先看是否只编辑了 `modules/*.ttl` 而没有审查并更新 `ontology.ttl`；不要无条件覆盖发布文件，应确认新增公理对查询和推理的影响。若离线导入实验报告缺件，核对版本 IRI 是否在本地目录中有对应文档、文档头是否声明同一版本；不要把缺依赖当成空图继续推理。若内容锁定检查失败，先对照改动文件与已审查的[锁定记录](../examples/ontology/import_demo/catalog-lock.json)；合法更新应先审查新公理和推理后果，再发布新的版本 IRI 与摘要，不能只重算旧版本的哈希以求通过。若 RDF 映射与 JSON 预期不一致，先定位 ID、状态、日期和映射字段，再判断是样本变了还是程序错了。第 4 章数量值实验若给出意外的比较结果，应分别核对大小写敏感的单位、带时区的观测时间、记录角色和量种；不能只改换算系数让预期通过。若 SPARQL 多出一个修订版，优先看审批状态和生效期过滤，不要直接扩大预期答案；若区间审计与 Python 计算不一致，再看半开区间边界、开放终点、比较范围和查询引擎的日期比较行为。若 SHACL 错误样本意外通过，核对形状选中的焦点节点、数据图、额外本体图和 `inference` 配置；RDFS 值域蕴含可能使当前 `sh:class` 检查放行该样本。若身份反例多出意料外的别名，先看图里是否加入了被拒绝的设备链接，或误把源行与设备写成 `sameAs`；核对两端 IRI 的所指，不要把同名候选当成审核决定。若 SQLite 映射失败，核对 CSV 哈希、复合主键、参数查询结果与候选 ID 是否一致；若来源审核失败，核对文件哈希、行锚点、审核与撤回顺序。若旁路来源图与账本不一致，先看源片段、决策顺序与发布/失效关系；不能为了让 `CL-004`“查得到”而把它的业务三元组直接加入图。真实资料改版不能保留旧哈希而仍声称来源未变。
 
-检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查内存撤回时点、`CL-003` 的状态和手写的 `K03` 声明依赖；它没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。第 14 章流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
+若物化撤回对照与保存结果不一致，先确认 `ontology.ttl` 的逆属性公理、`data.ttl` 的正向边，以及实验是否从未展开的显式图重新开始。不能把旧展开图里剩下的逆向边当作独立审核来源；反过来，新图缺边也不是现实中的否定证明。该实验没有测试推理服务的增量撤回机制。
+
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。边表投影反例若不同，检查 `data.ttl` 中三条适用关系、`r2` 生效起日和状态，以及固定 `cq02.rq`；该脚本不运行 GraphRAG。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查两份独立内存撤回的时点、`CL-003` 与 `CL-007` 的状态，以及手写的 `K03` 三条必要依赖；前者撤回应使本题的 `K03` 失去资格，后者撤回不应误伤它。该脚本没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。第 14 章流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 15 章的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 
 可选模型运行另见[第 10 章实验说明](../examples/retrieval/README.md)。它需要读者另行安装本地模型；`--check` 通过只能证明输入计划按当前合成资料生成，不能证明 Ollama 通信或模型表现。真实运行后先检查模型 digest、结束原因、输出 JSON 以及是否有未在 `claims` 中列出的实质断言，再按人工复核表审读语义支持。作者当前尚无真实模型运行记录。
 

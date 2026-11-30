@@ -1,0 +1,27 @@
+{
+  "original_explicit": {
+    "WO-04_targets_EQ-17": true,
+    "EQ-17_has_WO-04": false
+  },
+  "materialized_before_retraction": {
+    "WO-04_targets_EQ-17": true,
+    "EQ-17_has_WO-04": true
+  },
+  "delete_only_from_old_materialization": {
+    "WO-04_targets_EQ-17": false,
+    "EQ-17_has_WO-04": true
+  },
+  "expand_old_materialization_again": {
+    "WO-04_targets_EQ-17": true,
+    "EQ-17_has_WO-04": true
+  },
+  "rebuild_from_current_explicit": {
+    "WO-04_targets_EQ-17": false,
+    "EQ-17_has_WO-04": false
+  },
+  "rebuild_with_independent_inverse_support": {
+    "WO-04_targets_EQ-17": true,
+    "EQ-17_has_WO-04": true
+  },
+  "original_files_modified": false
+}

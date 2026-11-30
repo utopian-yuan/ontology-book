@@ -1,0 +1,55 @@
+{
+  "removed_triple": "PROC-07@r2 revisionOf PROC-07",
+  "removed_only_one_triple": true,
+  "fixed_instance_questions": {
+    "original": "5/5",
+    "without_link": "5/5"
+  },
+  "cq02_answer": {
+    "original": [
+      "PROC-07@r2"
+    ],
+    "without_link": [
+      "PROC-07@r2"
+    ]
+  },
+  "current_shapes": {
+    "original": {
+      "conforms": true,
+      "violations": 0,
+      "focus_nodes": [],
+      "result_paths": [],
+      "constraint_components": []
+    },
+    "without_link": {
+      "conforms": true,
+      "violations": 0,
+      "focus_nodes": [],
+      "result_paths": [],
+      "constraint_components": []
+    }
+  },
+  "candidate_link_shape": {
+    "original": {
+      "conforms": true,
+      "violations": 0,
+      "focus_nodes": [],
+      "result_paths": [],
+      "constraint_components": []
+    },
+    "without_link": {
+      "conforms": false,
+      "violations": 1,
+      "focus_nodes": [
+        "PROC-07@r2"
+      ],
+      "result_paths": [
+        "revisionOf"
+      ],
+      "constraint_components": [
+        "MinCountConstraintComponent"
+      ]
+    }
+  },
+  "boundary": "临时形状只检查给定数据图中修订版至少连一份按类路径属于 Procedure 的规程；不限定最多一份，也不核验文档身份、来源权威、真实批准或跨系统版本沿革。"
+}

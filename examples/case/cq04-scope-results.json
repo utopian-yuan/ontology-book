@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "query_date": "2026-03-05",
+  "cases": [
+    {
+      "case": "baseline",
+      "added_revision_status": null,
+      "added_revision_effective_from": null,
+      "answers": {
+        "cq04_recorded_target": {
+          "json": [],
+          "sparql": []
+        },
+        "cq02_approved_effective_EQ-18": {
+          "json": [],
+          "sparql": []
+        }
+      }
+    },
+    {
+      "case": "draft",
+      "added_revision_status": "draft",
+      "added_revision_effective_from": null,
+      "answers": {
+        "cq04_recorded_target": {
+          "json": [
+            "PROC-18@r1"
+          ],
+          "sparql": [
+            "PROC-18@r1"
+          ]
+        },
+        "cq02_approved_effective_EQ-18": {
+          "json": [],
+          "sparql": []
+        }
+      }
+    },
+    {
+      "case": "approved_future",
+      "added_revision_status": "approved",
+      "added_revision_effective_from": "2026-03-10",
+      "answers": {
+        "cq04_recorded_target": {
+          "json": [
+            "PROC-18@r1"
+          ],
+          "sparql": [
+            "PROC-18@r1"
+          ]
+        },
+        "cq02_approved_effective_EQ-18": {
+          "json": [],
+          "sparql": []
+        }
+      }
+    },
+    {
+      "case": "approved_current",
+      "added_revision_status": "approved",
+      "added_revision_effective_from": "2026-03-01",
+      "answers": {
+        "cq04_recorded_target": {
+          "json": [
+            "PROC-18@r1"
+          ],
+          "sparql": [
+            "PROC-18@r1"
+          ]
+        },
+        "cq02_approved_effective_EQ-18": {
+          "json": [
+            "PROC-18@r1"
+          ],
+          "sparql": [
+            "PROC-18@r1"
+          ]
+        }
+      }
+    }
+  ],
+  "interpretation": "CQ-04 checks a recorded appliesToAsset target, regardless of approval or dates; CQ-02 additionally checks approval and the effective interval.",
+  "boundary": "One invented revision per independent in-memory copy; no real document, approval, coverage proof, entailment, or published-case change.",
+  "saved_inputs_changed": false
+}

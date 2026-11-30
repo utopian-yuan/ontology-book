@@ -1,0 +1,12 @@
+PREFIX ob: <https://example.org/ontology-book/>
+SELECT ?id WHERE {
+  ?revision a ob:ProcedureRevision ;
+            ob:appliesToAsset ?asset ;
+            ob:status "approved" ;
+            ob:effectiveFrom ?start ;
+            ob:recordId ?id .
+  OPTIONAL { ?revision ob:effectiveUntil ?end . }
+  FILTER (?start <= ?onDate)
+  FILTER (!BOUND(?end) || ?onDate < ?end)
+}
+ORDER BY ?id

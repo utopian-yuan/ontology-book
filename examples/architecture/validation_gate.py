@@ -1,7 +1,7 @@
-"""Compare checking after an in-memory write with checking before publication.
+"""Compare write/check order and two stale candidates in an in-memory graph.
 
 This is a sequencing counterexample, not a persistent transaction, a Fuseki
-deployment, or a test of concurrent updates. All records are synthetic.
+deployment, or a test with concurrent threads. All records are synthetic.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Namespace, RDF
+from rdflib import Graph, Literal, Namespace, RDF
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +22,7 @@ OB = Namespace("https://example.org/ontology-book/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 BAD_TRIPLE = (OB["WO-BAD-TYPE"], OB.targetsAsset, OB["CMP-17"])
 GOOD_TRIPLE = (OB["WO-BAD-MISSING"], OB.targetsAsset, OB["EQ-17"])
+RACE_ORDER = OB["WO-RACE"]
 
 
 def copy_graph(source: Graph) -> Graph:
@@ -87,6 +88,37 @@ def report() -> dict:
     if GOOD_TRIPLE not in current or BAD_TRIPLE in current:
         raise AssertionError("The current teaching graph has the wrong published record")
 
+    # Two writers prepare different targets for the same new order from the
+    # same snapshot. Each proposed graph passes. A blind merge of the second
+    # stale delta after the first publication violates sh:maxCount 1.
+    race_base = copy_graph(base)
+    race_base.add((RACE_ORDER, RDF.type, OB.WorkOrder))
+    race_base.add((RACE_ORDER, OB.recordId, Literal("WO-RACE")))
+    race_base.add((RACE_ORDER, OB.assignedTo, OB["PER-01"]))
+    candidate_a = copy_graph(race_base)
+    candidate_b = copy_graph(race_base)
+    candidate_a.add((RACE_ORDER, OB.targetsAsset, OB["EQ-17"]))
+    candidate_b.add((RACE_ORDER, OB.targetsAsset, OB["EQ-18"]))
+    candidate_a_validation = check(candidate_a, shapes)
+    candidate_b_validation = check(candidate_b, shapes)
+    if candidate_a_validation != baseline or candidate_b_validation != baseline:
+        raise AssertionError("Each isolated candidate must conform")
+    blindly_merged = copy_graph(candidate_a)
+    for triple in candidate_b:
+        if triple not in base:
+            blindly_merged.add(triple)
+    merged_validation = check(blindly_merged, shapes)
+    merged_targets = sorted(
+        str(value).removeprefix(str(OB))
+        for value in blindly_merged.objects(RACE_ORDER, OB.targetsAsset)
+    )
+    if merged_targets != ["EQ-17", "EQ-18"] or merged_validation != {
+        "conforms": False,
+        "violation_count": 1,
+        "focus_nodes": ["WO-RACE"],
+    }:
+        raise AssertionError("Merging stale, individually valid candidates must violate maxCount")
+
     return {
         "synthetic": True,
         "validation_mode": "SHACL Core, no inference, in-memory graphs",
@@ -103,6 +135,13 @@ def report() -> dict:
         "check_then_publish_repaired": {
             "validation": accepted,
             "good_record_published": GOOD_TRIPLE in current,
+        },
+        "interleaved_writes": {
+            "candidate_A_validation": candidate_a_validation,
+            "candidate_B_validation": candidate_b_validation,
+            "blind_merge_targets": merged_targets,
+            "blind_merge_validation": merged_validation,
+            "real_threads_tested": False,
         },
         "persistent_transaction_tested": False,
         "concurrent_writes_tested": False,

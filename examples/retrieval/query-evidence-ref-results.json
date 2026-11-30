@@ -1,0 +1,88 @@
+{
+  "synthetic": true,
+  "model_called": false,
+  "job_id": "CQ-04_recorded_procedures_for_EQ-18:structured",
+  "query_ref": "Q",
+  "query_rows": [],
+  "supplied_chunk_ids": [],
+  "cases": [
+    {
+      "case": "bounded_empty_result",
+      "authored_answer": {
+        "answer": "在本书当前教学图中，未找到将 EQ-18 列为适用对象的规程修订版记录。",
+        "abstain": true,
+        "uncertainty": "只针对本书当前合成图；未验证真实规程库覆盖范围。",
+        "claims": [
+          {
+            "text": "在本书当前教学图中，未找到将 EQ-18 列为适用对象的规程修订版记录。",
+            "evidence_refs": [
+              "Q"
+            ]
+          }
+        ]
+      },
+      "mechanical_check": {
+        "json_valid": true,
+        "schema_valid": true,
+        "pointer_valid": true,
+        "unknown_evidence_refs": [],
+        "uncited_claims": 0,
+        "semantic_support_checked": false
+      },
+      "author_reading": "作者判断：可用于限定描述当前所查图的空结果，不能证明现实中无规程。"
+    },
+    {
+      "case": "unsupported_positive_with_valid_Q",
+      "authored_answer": {
+        "answer": "EQ-18 当前适用已批准的 PROC-07@r2。",
+        "abstain": false,
+        "uncertainty": "只针对本书当前合成图；未验证真实规程库覆盖范围。",
+        "claims": [
+          {
+            "text": "EQ-18 当前适用已批准的 PROC-07@r2。",
+            "evidence_refs": [
+              "Q"
+            ]
+          }
+        ]
+      },
+      "mechanical_check": {
+        "json_valid": true,
+        "schema_valid": true,
+        "pointer_valid": true,
+        "unknown_evidence_refs": [],
+        "uncited_claims": 0,
+        "semantic_support_checked": false
+      },
+      "author_reading": "作者判断：Q 的行集为空，且 CQ-04 本身也不查批准和有效期；该引用不能支持这句话。"
+    },
+    {
+      "case": "unavailable_chunk_pointer",
+      "authored_answer": {
+        "answer": "EQ-18 当前适用已批准的 PROC-07@r2。",
+        "abstain": false,
+        "uncertainty": "只针对本书当前合成图；未验证真实规程库覆盖范围。",
+        "claims": [
+          {
+            "text": "EQ-18 当前适用已批准的 PROC-07@r2。",
+            "evidence_refs": [
+              "K09"
+            ]
+          }
+        ]
+      },
+      "mechanical_check": {
+        "json_valid": true,
+        "schema_valid": true,
+        "pointer_valid": false,
+        "unknown_evidence_refs": [
+          "K09"
+        ],
+        "uncited_claims": 0,
+        "semantic_support_checked": false
+      },
+      "author_reading": "作者判断：K09 未提供给本次结构化查询任务，指针检查应拒绝；其内容也不支持该声明。"
+    }
+  ],
+  "boundary": "Q means the rows of this one prewritten query in the selected teaching graph, not a document citation or a complete proof. A valid pointer says only that the label was supplied; the second authored claim conflicts with the empty rows and adds conditions CQ-04 does not test. Source coverage, query version, permissions and claim support still need separate review."
+}

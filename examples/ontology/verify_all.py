@@ -29,6 +29,55 @@ def main() -> None:
     if "All five SPARQL answers match" not in query_output:
         raise SystemExit("SPARQL query check did not confirm the fixture")
     print("SPARQL queries: 5/5")
+    projection = json.loads(run(HERE / "check_record_id_projection.py", "--check"))
+    if (
+        projection["published_cq01_ids"] != ["EQ-17", "EQ-18"]
+        or projection["cq01_ids_after_addition"] != ["EQ-17", "EQ-17", "EQ-18"]
+        or projection["distinct_ids_after_addition"] != ["EQ-17", "EQ-18"]
+        or len({row["node_iri"] for row in projection["identity_preserving_rows"][:2]}) != 2
+        or projection["entailment_used"] is not False
+    ):
+        raise SystemExit("Local-ID projection / node-identity contrast differs")
+    print("CQ-01 identity projection: same local ID hides two node IRIs; DISTINCT hides the repeated row")
+    parameters = json.loads(run(HERE / "check_cq02_parameters.py", "--check"))
+    if (
+        [item["bound_query_answer"] for item in parameters["cases"]]
+        != [["PROC-07@r2"], [], ["PROC-07@r1"]]
+        or [item["fixed_query_matches_expected"] for item in parameters["cases"]]
+        != [True, False, False]
+        or parameters["entailment_used"] is not False
+    ):
+        raise SystemExit("CQ-02 parameter binding contrast differs")
+    print("CQ-02 parameters: fixed query ignores new inputs; bound query follows asset and date")
+
+    endpoints = json.loads(run(HERE / "check_cq02_endpoint_multivalue.py", "--check"))
+    endpoint_cases = endpoints["cases"]
+    if (
+        endpoints["source_r2_effective_until"] is not None
+        or endpoints["candidate_policy_approved"] is not False
+        or [item["raw_cq02_answers"] for item in endpoint_cases] != [
+            ["PROC-07@r2"], ["PROC-07@r2"], ["PROC-07@r2", "PROC-07@r2"]
+        ]
+        or [item["published_shapes"]["conforms"] for item in endpoint_cases]
+        != [True, True, True]
+        or [item["temporary_max_count_shape"]["r2_effectiveUntil_maxCount_violations"]
+            for item in endpoint_cases] != [0, 1, 1]
+    ):
+        raise SystemExit("CQ-02 multi-endpoint / SHACL contrast differs")
+    print("CQ-02 endpoints: two dates can leave one answer or duplicate it; temporary maxCount detects both")
+
+    snapshot_gap = json.loads(run(HERE / "check_snapshot_context_gap.py", "--check"))
+    if (
+        snapshot_gap["rdf_graph_unchanged"] is not True
+        or snapshot_gap["snapshot_date_triple_in_graph"] is not False
+        or snapshot_gap["json_answer_original"] != ["PROC-07@r2"]
+        or snapshot_gap["json_answer_shifted"] != ["PROC-07@r1"]
+        or snapshot_gap["fixed_rdf_answer_shifted"] != ["PROC-07@r2"]
+        or snapshot_gap["bound_rdf_answer_shifted"] != ["PROC-07@r1"]
+        or snapshot_gap["source_file_unchanged"] is not True
+    ):
+        raise SystemExit("Snapshot context / RDF mapping counterexample differs")
+    print("Snapshot context: changed source date leaves graph and fixed query unchanged")
 
     inference = json.loads(run(HERE / "show_inference.py"))
     if inference["after_owlrl"] != {
@@ -40,6 +89,51 @@ def main() -> None:
     }:
         raise SystemExit("OWL-RL entailments or the materialized asset query differ")
     print("OWL-RL entailments: 2/2")
+
+    retraction = json.loads(run(HERE / "check_retraction_materialization.py", "--check"))
+    if (
+        retraction["original_explicit"] != {
+            "WO-04_targets_EQ-17": True,
+            "EQ-17_has_WO-04": False,
+        }
+        or retraction["delete_only_from_old_materialization"] != {
+            "WO-04_targets_EQ-17": False,
+            "EQ-17_has_WO-04": True,
+        }
+        or retraction["expand_old_materialization_again"] != {
+            "WO-04_targets_EQ-17": True,
+            "EQ-17_has_WO-04": True,
+        }
+        or retraction["rebuild_from_current_explicit"] != {
+            "WO-04_targets_EQ-17": False,
+            "EQ-17_has_WO-04": False,
+        }
+        or retraction["rebuild_with_independent_inverse_support"] != {
+            "WO-04_targets_EQ-17": True,
+            "EQ-17_has_WO-04": True,
+        }
+        or retraction["original_files_modified"] is not False
+    ):
+        raise SystemExit("Retraction/materialization support contrast differs")
+    print("Retraction/materialization: stale inverse persists; clean rebuild follows current supports")
+
+    relation_path = json.loads(run(HERE / "check_relation_path.py", "--check"))
+    if (
+        relation_path["path_query_component_ids"] != ["CMP-17"]
+        or relation_path["direct_project_component_ids"] != []
+        or relation_path["baseline_after_owlrl"] != {
+            "CMP-17_is_Equipment": False,
+            "CQ-01_device_ids": ["EQ-17", "EQ-18"],
+        }
+        or relation_path["mistaken_direct_assertion"] != {
+            "triple": "CMP-17 inProject PRJ-01",
+            "CQ-01_device_ids_before_owlrl": ["EQ-17", "EQ-18"],
+            "CMP-17_is_Equipment_after_owlrl": True,
+            "CQ-01_device_ids_after_owlrl": ["CMP-17", "EQ-17", "EQ-18"],
+        }
+    ):
+        raise SystemExit("Relation-path/direct-assertion counterexample differs")
+    print("Relation path: component is found by query; false direct edge changes its type and CQ-01")
 
     negative = json.loads(run(HERE / "check_negative_assertion.py", "--check"))
     negative_cases = negative["cases"]
@@ -75,6 +169,26 @@ def main() -> None:
     ):
         raise SystemExit("Instance-query/model-axiom counterexample differs")
     print("CQ/model contrast: instance answers stay 5/5; Asset entailment disappears")
+
+    revision_link = json.loads(run(HERE / "check_revision_link_gap.py", "--check"))
+    if (
+        revision_link["removed_only_one_triple"] is not True
+        or revision_link["fixed_instance_questions"]
+        != {"original": "5/5", "without_link": "5/5"}
+        or revision_link["cq02_answer"]
+        != {"original": ["PROC-07@r2"], "without_link": ["PROC-07@r2"]}
+        or revision_link["current_shapes"]["without_link"]["conforms"] is not True
+        or revision_link["candidate_link_shape"]["original"]["conforms"] is not True
+        or revision_link["candidate_link_shape"]["without_link"] != {
+            "conforms": False,
+            "violations": 1,
+            "focus_nodes": ["PROC-07@r2"],
+            "result_paths": ["revisionOf"],
+            "constraint_components": ["MinCountConstraintComponent"],
+        }
+    ):
+        raise SystemExit("Revision-document link counterexample differs")
+    print("Revision link: CQ-02 and current shapes pass after one deletion; candidate shape catches it")
 
     applicability = json.loads(run(HERE / "check_applicability_pattern.py", "--check"))
     scenarios = applicability["scenarios"]
@@ -128,6 +242,24 @@ def main() -> None:
     ):
         raise SystemExit("Class-mapping strength counterexample differs")
     print("Class mapping strength: subclass is one-way; equivalence also types review as maintenance")
+
+    witnesses = json.loads(run(HERE / "check_separate_witnesses.py", "--check"))
+    witness_cases = witnesses["cases"]
+    if (
+        witnesses["external_iof_ontology_loaded"] is not False
+        or witnesses["main_ontology_or_data_changed"] is not False
+        or list(witness_cases) != ["same_process", "separate_processes", "missing_input"]
+        or [case["demo_class_type_after_owlrl"] for case in witness_cases.values()]
+        != [True, True, False]
+        or [
+            case["finite_interpretation"]["shared_witness_condition_satisfied"]
+            for case in witness_cases.values()
+        ] != [True, False, False]
+        or witness_cases["separate_processes"]["processes_explicitly_different"]
+        is not True
+    ):
+        raise SystemExit("Separate-witness/OWL-class contrast differs")
+    print("Separate witnesses: split processes satisfy the demo OWL class, not a shared witness")
 
     skos = json.loads(run(HERE / "check_skos_boundary.py", "--check"))
     if (
@@ -183,6 +315,40 @@ def main() -> None:
         raise SystemExit("SHACL scenario outcomes differ from expected")
     print("SHACL scenarios: 4/4")
 
+    status_scope = json.loads(run(HERE / "check_work_order_status_scope.py", "--check"))
+    expected_status_result = {
+        "conforms": False,
+        "violation_count": 1,
+        "focus": "WO-STATUS-SCOPE",
+        "constraint": "MinCountConstraintComponent",
+    }
+    if (
+        status_scope["cases"] != {"open": expected_status_result, "closed": expected_status_result}
+        or status_scope["status_filtered_policy_implemented"] is not False
+    ):
+        raise SystemExit("The WorkOrder shape's status scope differs")
+    print("SHACL status scope: open and closed orders without targets both fail")
+
+    conditional = json.loads(run(HERE / "check_conditional_work_order.py", "--check"))
+    if (
+        conditional["published_shape_changed"] is not False
+        or {name: item["conforms"] for name, item in conditional["cases"].items()}
+        != {
+            "open_missing_target": False,
+            "closed_missing_target": True,
+            "open_valid_target": True,
+            "closed_wrong_target": False,
+            "missing_status_valid_target": False,
+            "unknown_status_valid_target": False,
+        }
+        or conditional["cases"]["open_missing_target"]["violations"] != [["OrConstraintComponent", None]]
+        or conditional["cases"]["closed_wrong_target"]["violations"] != [["ClassConstraintComponent", "targetsAsset"]]
+        or conditional["cases"]["missing_status_valid_target"]["violations"] != [["MinCountConstraintComponent", "status"]]
+        or conditional["cases"]["unknown_status_valid_target"]["violations"] != [["InConstraintComponent", "status"]]
+    ):
+        raise SystemExit("The isolated conditional WorkOrder shape differs")
+    print("SHACL conditional policy: six isolated status and target cases match")
+
     functional = json.loads(run(HERE / "check_functional_vs_max_count.py", "--check"))
     functional_cases = functional["cases"]
     if (
@@ -223,7 +389,8 @@ def main() -> None:
 
     mode_comparison = json.loads(run(HERE / "compare_validation_modes.py", "--check"))
     if (
-        mode_comparison["explicit_CMP-17_is_Equipment"] is not False
+        mode_comparison["direct_query_targets"] != ["CMP-17"]
+        or mode_comparison["explicit_CMP-17_is_Equipment"] is not False
         or mode_comparison["rdfs_entails_CMP-17_is_Equipment"] is not True
         or mode_comparison["without_inference"] != {
             "conforms": False,
@@ -238,6 +405,27 @@ def main() -> None:
     ):
         raise SystemExit("SHACL inference-mode contrast differs from expected")
     print("SHACL inference-mode contrast: no inference rejects; RDFS inference passes")
+
+    instance_scope = json.loads(run(HERE / "check_ontology_instance_scope.py", "--check"))
+    scope_cases = instance_scope["cases"]
+    if (
+        instance_scope["inference"] != "none"
+        or instance_scope["starting_graphs_unchanged"] is not True
+        or [scope_cases[name]["conforms"] for name in (
+            "ordinary_type_in_ontology_only",
+            "ordinary_type_in_data",
+            "named_individual_in_ontology",
+        )] != [False, True, True]
+        or scope_cases["ordinary_type_in_ontology_only"]["violations"] != [
+            {
+                "focus": "WO-ONT-REF",
+                "path": "targetsAsset",
+                "constraint": "ClassConstraintComponent",
+            }
+        ]
+    ):
+        raise SystemExit("Extra-ontology instance-scope contrast differs from expected")
+    print("SHACL ontology input: ordinary instance typing is skipped; data or named individual passes")
 
     disjoint = json.loads(run(HERE / "check_disjointness_contrast.py", "--check"))
     cases = disjoint["cases"]

@@ -5,8 +5,7 @@
   "k03_required_claim_ids": [
     "CL-003",
     "CL-005",
-    "CL-006",
-    "CL-007"
+    "CL-006"
   ],
   "baseline": {
     "known_at": "2026-03-05T10:00:00Z",
@@ -35,5 +34,21 @@
     "k03_eligible_for_current_answer": [],
     "answer_policy": "hold_for_review"
   },
-  "scope": "Only an in-memory CL-003 review decision changes. K03 remains an authored text chunk, not a source document; the index is represented by the unchanged corpus. The dependency mapping is handwritten. No real index refresh, cache invalidation, authorization, or LLM generation was tested."
+  "approval_date_only_retraction": {
+    "retracted_claim_id": "CL-007",
+    "retracted_at": "2026-03-05T10:15:00Z",
+    "known_at": "2026-03-05T10:30:00Z",
+    "approval_date_claim_published": false,
+    "graph_answer": [
+      "PROC-07@r2"
+    ],
+    "structured_top1": [
+      "K03"
+    ],
+    "missing_k03_dependencies": [],
+    "k03_eligible_for_current_answer": [
+      "K03"
+    ]
+  },
+  "scope": "Two separate in-memory branches retract CL-003 or CL-007. K03 remains an authored text chunk, not a source document; the index is represented by the unchanged corpus. The three-claim dependency mapping is handwritten for the fixed CQ-02 and K03 wording. No real index refresh, cache invalidation, authorization, or LLM generation was tested."
 }

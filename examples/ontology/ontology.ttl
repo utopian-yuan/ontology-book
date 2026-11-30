@@ -98,7 +98,7 @@
 
 <https://example.org/ontology-book/Asset> a owl:Class ;
     rdfs:label "资产"@zh ;
-    skos:definition "在本案例中可作为检修和规程适用对象的资产类别。"@zh .
+    skos:definition "为检修知识的统一检索设置的上位类；本案例仅明确设备属于资产，部件是否归入尚待领域确认。资产类型本身不表示规程直接适用。"@zh .
 
 <https://example.org/ontology-book/Person> a owl:Class ;
     rdfs:label "人员"@zh ;
@@ -137,4 +137,4 @@
 <https://example.org/ontology-book/Equipment> a owl:Class ;
     rdfs:label "设备"@zh ;
     rdfs:subClassOf <https://example.org/ontology-book/Asset> ;
-    skos:definition "具有稳定资产编号、可被工单和检修事件指向的物理工作对象。"@zh .
+    skos:definition "本案例中有独立记录 ID、可被工单和检修事件指向的物理设备；真实资产编号的分配方与持续性仍待核对。"@zh .

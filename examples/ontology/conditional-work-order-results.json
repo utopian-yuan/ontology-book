@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "scope": "isolated SHACL Core shape and independent in-memory copies",
+  "published_shape_changed": false,
+  "hypothetical_policy": "status must be open or closed; only open requires a target; any supplied target is at most one Equipment",
+  "cases": {
+    "open_missing_target": {
+      "conforms": false,
+      "violations": [
+        [
+          "OrConstraintComponent",
+          null
+        ]
+      ]
+    },
+    "closed_missing_target": {
+      "conforms": true,
+      "violations": []
+    },
+    "open_valid_target": {
+      "conforms": true,
+      "violations": []
+    },
+    "closed_wrong_target": {
+      "conforms": false,
+      "violations": [
+        [
+          "ClassConstraintComponent",
+          "targetsAsset"
+        ]
+      ]
+    },
+    "missing_status_valid_target": {
+      "conforms": false,
+      "violations": [
+        [
+          "MinCountConstraintComponent",
+          "status"
+        ]
+      ]
+    },
+    "unknown_status_valid_target": {
+      "conforms": false,
+      "violations": [
+        [
+          "InConstraintComponent",
+          "status"
+        ]
+      ]
+    }
+  }
+}

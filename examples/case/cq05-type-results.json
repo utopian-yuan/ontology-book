@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "question": "CQ-05: replacement events on 2026-03-04 involving EQ-17 and CMP-17",
+  "original_answers": {
+    "json": [
+      "EVT-04"
+    ],
+    "sparql": [
+      "EVT-04"
+    ]
+  },
+  "type_changed_in_memory": {
+    "only_change": "EVT-04 type: component_replacement -> inspection; RDF type: ComponentReplacement -> InspectionEvent",
+    "answers": {
+      "json": [],
+      "sparql": []
+    }
+  },
+  "boundary": "Two isolated copies demonstrate the question predicate, not a mapped new event category, source review, or permission to create a task.",
+  "saved_inputs_changed": false
+}

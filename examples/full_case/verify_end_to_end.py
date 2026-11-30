@@ -80,6 +80,102 @@ def check_book_files() -> dict:
 
 def report() -> dict:
     book = check_book_files()
+    cq02_sensitivity = json.loads(run("examples/case/check_cq02_sensitivity.py", "--check"))
+    cq04_scope = json.loads(run("examples/case/check_cq04_scope.py", "--check"))
+    cq05_type = json.loads(run("examples/case/check_cq05_type.py", "--check"))
+    cq02_explanation = json.loads(
+        run("examples/case/answer_baseline.py", "--explain-cq02", "--check")
+    )
+    cq_explanations = json.loads(
+        run("examples/case/answer_baseline.py", "--explain-all", "--check")
+    )
+    baseline_answers = json.loads(run("examples/case/answer_baseline.py"))
+    expected_answers = json.loads(
+        (ROOT / "examples/case/expected-answers.json").read_text(encoding="utf-8")
+    )
+    questions = cq_explanations["questions"]
+    if (
+        cq_explanations["synthetic"] is not True
+        or cq_explanations["source_sha256"] != cq02_explanation["source_sha256"]
+        or list(questions) != ["CQ-01", "CQ-02", "CQ-03", "CQ-04", "CQ-05"]
+        or baseline_answers != expected_answers
+        or {key: questions[question]["answer"] for question, key in (
+            ("CQ-01", "CQ-01_project_assets"),
+            ("CQ-02", "CQ-02_effective_procedures"),
+            ("CQ-03", "CQ-03_open_work_orders"),
+            ("CQ-04", "CQ-04_recorded_procedures_for_EQ-18"),
+            ("CQ-05", "CQ-05_component_events"),
+        )} != expected_answers
+        or questions["CQ-02"] != cq02_explanation
+        or [row["source_ref"] for row in questions["CQ-01"]["rows"]]
+        != ["records.json#/assets/0", "records.json#/assets/1"]
+        or [(row["work_order_id"], row["selected"]) for row in questions["CQ-03"]["rows"]]
+        != [("WO-04", True), ("WO-05", False)]
+        or questions["CQ-03"]["rows"][1]["exclusion_reasons"] != ["status_is_open=false"]
+        or any(row["selected"] for row in questions["CQ-04"]["rows"])
+        or questions["CQ-04"]["unused_for_selection"] != ["status", "effective_from", "effective_until"]
+        or [(row["event_id"], row["selected"]) for row in questions["CQ-05"]["rows"]]
+        != [("EVT-04", True)]
+        or questions["CQ-05"]["required_event_type"] != "component_replacement"
+        or questions["CQ-05"]["rows"][0]["checks"]["type_is_component_replacement"] is not True
+    ):
+        raise ValueError("Five-question evidence and decision report differs")
+    if (
+        cq05_type["original_answers"] != {"json": ["EVT-04"], "sparql": ["EVT-04"]}
+        or cq05_type["type_changed_in_memory"]["answers"] != {"json": [], "sparql": []}
+        or cq05_type["saved_inputs_changed"] is not False
+    ):
+        raise ValueError("CQ-05 type-only contrast differs")
+    if (
+        [item["case"] for item in cq04_scope["cases"]]
+        != ["baseline", "draft", "approved_future", "approved_current"]
+        or [item["answers"]["cq04_recorded_target"]["json"] for item in cq04_scope["cases"]]
+        != [[], ["PROC-18@r1"], ["PROC-18@r1"], ["PROC-18@r1"]]
+        or [item["answers"]["cq02_approved_effective_EQ-18"]["json"] for item in cq04_scope["cases"]]
+        != [[], [], [], ["PROC-18@r1"]]
+        or cq04_scope["saved_inputs_changed"] is not False
+    ):
+        raise ValueError("CQ-04 recorded-target / effective-revision contrast differs")
+    if (
+        cq02_explanation["synthetic"] is not True
+        or cq02_explanation["asset_id"] != "EQ-17"
+        or cq02_explanation["on_date"] != "2026-03-05"
+        or cq02_explanation["unused_for_selection"] != ["approved_at"]
+        or cq02_explanation["answer"] != baseline_answers["CQ-02_effective_procedures"]
+        or [
+            (row["revision_id"], row["selected"], row["exclusion_reasons"])
+            for row in cq02_explanation["rows"]
+        ]
+        != [
+            ("PROC-07@r1", False, ["effective_until_reached"]),
+            ("PROC-07@r2", True, []),
+            ("PROC-07@r3", False, ["status_not_approved", "effective_from_missing"]),
+        ]
+    ):
+        raise ValueError("CQ-02 source and exclusion explanation differs")
+    if (
+        cq02_sensitivity["actual_answers"] != {
+            "original_EQ-17": ["PROC-07@r2"],
+            "earlier_date_EQ-17": ["PROC-07@r1"],
+            "other_asset_EQ-18": [],
+            "r2_draft_in_memory_EQ-17": [],
+        }
+        or cq02_sensitivity["fixed_r2_answer_passes"] != {
+            "original_EQ-17": True,
+            "earlier_date_EQ-17": False,
+            "other_asset_EQ-18": False,
+            "r2_draft_in_memory_EQ-17": False,
+        }
+        or cq02_sensitivity["fixed_empty_answer_passes"] != {
+            "original_EQ-17": False,
+            "earlier_date_EQ-17": False,
+            "other_asset_EQ-18": True,
+            "r2_draft_in_memory_EQ-17": True,
+        }
+        or cq02_sensitivity["earlier_question_on"] != "2026-02-28"
+        or cq02_sensitivity["saved_snapshot_changed"] is not False
+    ):
+        raise ValueError("CQ-02 positive/negative input contrast differs")
     temporal_baseline = json.loads(run("examples/case/temporal_baseline.py"))
     if temporal_baseline != {
         "2026-02-28": ["PROC-07@r1"],
@@ -98,12 +194,28 @@ def report() -> dict:
     if (
         two_time["recorded_versions"] != 2
         or two_time["main_snapshot_date"] != "2026-03-05"
+        or two_time["changed_business_field"] != "effective_until"
+        or two_time["approval_status_unchanged"] is not True
+        or two_time["approval_withdrawal_simulated"] is not False
         or [
             (item["business_on"], item["known_on"], item["applicable_revisions"])
             for item in two_time["answers"]
         ] != expected_two_time
     ):
         raise ValueError("The two-time correction exercise differs")
+    rule_version = json.loads(run("examples/case/rule_version_contrast.py", "--check"))
+    if (
+        [(row["id"], row["by_event_date"]["rule_version"],
+          row["by_evaluation_date"]["rule_version"], row["versions_differ"])
+         for row in rule_version["cases"]] != [
+            ("EVT-LATE-01", "R-REVIEW-EXAMPLE@v1", "R-REVIEW-EXAMPLE@v2", True),
+            ("EVT-BOUNDARY-01", "R-REVIEW-EXAMPLE@v2", "R-REVIEW-EXAMPLE@v2", False),
+        ]
+        or rule_version["selection_policy_approved"] is not False
+        or rule_version["source_or_identity_verified"] is not False
+        or rule_version["action_executed"] is not False
+    ):
+        raise ValueError("The rule-version date contrast differs")
     review_time = json.loads(run("examples/full_case/check_review_timeline.py", "--check"))
     if (
         review_time["candidate_ingestion_time_recorded"] is not False
@@ -125,15 +237,24 @@ def report() -> dict:
         "Five local modules match ontology.ttl: 109 triples",
         "RDF mapping matches JSON: 64 triples",
         "SPARQL queries: 5/5",
+        "CQ-01 identity projection: same local ID hides two node IRIs; DISTINCT hides the repeated row",
+        "CQ-02 parameters: fixed query ignores new inputs; bound query follows asset and date",
+        "CQ-02 endpoints: two dates can leave one answer or duplicate it; temporary maxCount detects both",
+        "Snapshot context: changed source date leaves graph and fixed query unchanged",
         "OWL-RL entailments: 2/2",
+        "Retraction/materialization: stale inverse persists; clean rebuild follows current supports",
+        "Relation path: component is found by query; false direct edge changes its type and CQ-01",
         "Negative assertion contrast: missing, rejected, explicit, and same-pair cases differ",
         "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
         "Qualified applicability: direct dates mispair; relation records select correctly",
         "Class mapping strength: subclass is one-way; equivalence also types review as maintenance",
+        "Separate witnesses: split processes satisfy the demo OWL class, not a shared witness",
         "SKOS topic path finds both resources; OWL subclass types only the revision",
         "Local OWL import closure: 3 documents; missing import rejected",
         "Local OWL import lock: 3 documents; same-version content drift rejected",
         "SHACL scenarios: 4/4",
+        "SHACL status scope: open and closed orders without targets both fail",
+        "SHACL conditional policy: six isolated status and target cases match",
         "Functional-property contrast: OWL entails sameAs; raw SHACL flags two values",
         "SHACL subclass paths: data-graph edges apply without pre-inference",
         "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
@@ -147,6 +268,54 @@ def report() -> dict:
     current_line = next((line for line in ingest.splitlines() if line.startswith("current: ")), None)
     if current_line != "current: " + ", ".join(reviewed_ids):
         raise ValueError("Current reviewed claims differ")
+    locator_bounds = json.loads(run("examples/ingest/check_locator_bounds.py", "--check"))
+    if (
+        locator_bounds["synthetic"] is not True
+        or locator_bounds["baseline_valid"] is not True
+        or locator_bounds["valid_locators"]["CL-002"] != {"row": 2}
+        or locator_bounds["valid_locators"]["CL-007"]["line"] != 6
+        or locator_bounds["negative_index_alias_if_unchecked"] != {"csv_row_1": -1, "text_line_0": -1}
+        or [item["case"] for item in locator_bounds["invalid_locators_rejected"]] != [
+            "csv_header_row", "csv_zero_row", "csv_past_last_row", "csv_boolean_row",
+            "text_zero_line", "text_negative_line", "text_past_last_line", "text_boolean_line",
+        ]
+        or locator_bounds["saved_inputs_changed"] is not False
+    ):
+        raise ValueError("Source locator bounds differ")
+    review_suffix = json.loads(run("examples/ingest/check_review_suffix.py", "--check"))
+    if (
+        review_suffix["synthetic"] is not True
+        or review_suffix["baseline_current_approved_claim_ids"] != reviewed_ids
+        or review_suffix["valid_future_retraction_states"] != {
+            "current": "approved", "after_retraction": "retracted"
+        }
+        or [item["case"] for item in review_suffix["invalid_future_suffixes_rejected_at_current_snapshot"]]
+        != ["reapprove_after_retraction", "out_of_order", "missing_reviewer"]
+        or review_suffix["saved_inputs_changed"] is not False
+    ):
+        raise ValueError("Review suffix integrity differs")
+    source_polarity = json.loads(run("examples/ingest/check_negated_source.py", "--check"))
+    if (
+        source_polarity["synthetic"] is not True
+        or source_polarity["positive_source"] != {
+            "source_line": "适用设备：EQ-18。",
+            "source_anchor_check_passed": True,
+            "preloaded_review_state": "approved",
+            "positive_triple_published": True,
+            "published_triple_count": 1,
+        }
+        or source_polarity["negated_source"] != {
+            "source_line": "不适用设备：EQ-18。",
+            "source_anchor_check_passed": True,
+            "preloaded_review_state": "approved",
+            "positive_triple_published": True,
+            "published_triple_count": 1,
+        }
+        or source_polarity["both_published_with_preloaded_approval"] is not True
+        or source_polarity["semantic_review_performed_by_script"] is not False
+        or source_polarity["main_case_unchanged"] is not True
+    ):
+        raise ValueError("Negated source must not be mistaken for a validated positive claim")
     sqlite_mapping = json.loads(run("examples/ingest/sqlite_mapping.py"))
     if (
         sqlite_mapping["source_rows"] != 2
@@ -169,6 +338,11 @@ def report() -> dict:
         or identity["reviewed_link"]["WO-04_targets_after_owlrl"] != ["EQ-17", "PUMP-A-17"]
         or identity["false_link_counterfactual"]["WO-04_targets_after_owlrl"] != ["EQ-17", "PUMP-A-99"]
         or identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"] != ["EQ-17", "PUMP-A-99"]
+        or identity["source_record_vs_equipment"]["source_location"] != "examples/case/records.json#/assets/0"
+        or identity["source_record_vs_equipment"]["without_sameAs"]["WO-04_targets_after_owlrl"] != ["EQ-17"]
+        or identity["source_record_vs_equipment"]["without_sameAs"]["EQ-17_is_source_record_after_owlrl"] is not False
+        or identity["source_record_vs_equipment"]["false_sameAs_counterfactual"]["WO-04_targets_after_owlrl"] != ["ASSET-ROW-17", "EQ-17"]
+        or identity["source_record_vs_equipment"]["false_sameAs_counterfactual"]["EQ-17_is_source_record_after_owlrl"] is not True
     ):
         raise ValueError("Cross-system identity counterexample differs")
     measurement = json.loads(run("examples/case/measurement_semantics.py", "--check"))
@@ -186,6 +360,24 @@ def report() -> dict:
         or any(measurement_pairs[item]["same_reading_candidate"] for item in ("DESIGN-MPA", "READ-LATER", "READ-NO-UNIT"))
     ):
         raise ValueError("Measurement context comparison differs")
+    reviewed_relation = json.loads(
+        run("examples/architecture/check_reviewed_relational_view.py", "--check")
+    )
+    if (
+        [(row["source_version"], row["asset_id"]) for row in reviewed_relation["raw_source_rows"]]
+        != [("WO-SOURCE-v1", "EQ-18"), ("WO-SOURCE-v2", "EQ-17")]
+        or reviewed_relation["unfiltered_view_targets"] != ["EQ-18", "EQ-17"]
+        or [row["claim_id"] for row in reviewed_relation["snapshots"]["early"]["rows"]] != ["CL-001"]
+        or reviewed_relation["snapshots"]["gap_after_retraction"]["rows"] != []
+        or [row["claim_id"] for row in reviewed_relation["snapshots"]["current"]["rows"]] != ["CL-002"]
+        or reviewed_relation["published_current_targets"] != ["EQ-17"]
+        or reviewed_relation["sqlite_view_tested"] is not True
+        or any(reviewed_relation[key] for key in (
+            "ontop_tested", "r2rml_tested", "external_database_tested",
+            "cache_permissions_and_transactions_tested",
+        ))
+    ):
+        raise ValueError("As-of reviewed SQLite relation differs from the audited snapshots")
     dataset_scope = json.loads(run("examples/architecture/dataset_scope.py", "--check"))
     if (
         dataset_scope["default_targets"] != []
@@ -217,6 +409,13 @@ def report() -> dict:
         or validation_gate["check_then_publish_bad"]["current_unchanged_after_rejection"] is not True
         or validation_gate["check_then_publish_repaired"]["validation"]["conforms"] is not True
         or validation_gate["check_then_publish_repaired"]["good_record_published"] is not True
+        or validation_gate["interleaved_writes"] != {
+            "candidate_A_validation": {"conforms": True, "violation_count": 0, "focus_nodes": []},
+            "candidate_B_validation": {"conforms": True, "violation_count": 0, "focus_nodes": []},
+            "blind_merge_targets": ["EQ-17", "EQ-18"],
+            "blind_merge_validation": {"conforms": False, "violation_count": 1, "focus_nodes": ["WO-RACE"]},
+            "real_threads_tested": False,
+        }
         or any(validation_gate[key] for key in (
             "persistent_transaction_tested",
             "concurrent_writes_tested",
@@ -244,13 +443,26 @@ def report() -> dict:
         }
     ):
         raise ValueError("Overlapping approved revisions should remain an unresolved conflict")
+    endpoint_values = json.loads(run("examples/ontology/check_cq02_endpoint_multivalue.py", "--check"))
+    if (
+        endpoint_values["main_files_changed"] is not False
+        or endpoint_values["candidate_policy_approved"] is not False
+        or [row["raw_cq02_answers"] for row in endpoint_values["cases"]]
+        != [["PROC-07@r2"], ["PROC-07@r2"], ["PROC-07@r2", "PROC-07@r2"]]
+        or [row["temporary_max_count_shape"]["conforms"] for row in endpoint_values["cases"]]
+        != [True, False, False]
+    ):
+        raise ValueError("CQ-02 endpoint cardinality counterexample differs")
     retrieval = json.loads(run("examples/retrieval/evaluate.py", "--check"))
+    graph_projection = json.loads(run("examples/retrieval/check_graph_projection.py", "--check"))
     generation_plan = json.loads(run("examples/retrieval/generation_trial.py", "--check"))
+    query_ref = json.loads(run("examples/retrieval/check_query_evidence_ref.py", "--check"))
     link_errors = json.loads(run("examples/retrieval/check_link_errors.py", "--check"))
     access_scope = json.loads(run("examples/retrieval/check_access_scope.py", "--check"))
     index_freshness = json.loads(run("examples/retrieval/check_index_freshness.py", "--check"))
     citations = json.loads(run("examples/retrieval/check_citations.py", "--check"))
     actions = json.loads(run("examples/actions/simulate.py", "--check"))
+    unknown_outcome = json.loads(run("examples/actions/check_unknown_outcome.py", "--check"))
     terms = json.loads(run("examples/governance/check_quality.py", "--check"))
     impact = json.loads(run("examples/governance/change_impact.py", "--check"))
     revision_contract = json.loads(run("examples/governance/check_revision_contract.py", "--check"))
@@ -265,6 +477,17 @@ def report() -> dict:
     ):
         raise ValueError("Lexical ranking sensitivity example differs")
     if (
+        [row["source"] for row in graph_projection["teaching_edge_projection"] if row["target"] == "EQ-17"]
+        != ["PROC-07@r1", "PROC-07@r2", "PROC-07@r3"]
+        or graph_projection["baseline"]["cq02_answer"] != ["PROC-07@r2"]
+        or graph_projection["postpone_r2_start"]["same_edge_projection"] is not True
+        or graph_projection["postpone_r2_start"]["cq02_answer"] != []
+        or graph_projection["make_r2_draft"]["same_edge_projection"] is not True
+        or graph_projection["make_r2_draft"]["cq02_answer"] != []
+        or graph_projection["real_graph_index_or_model_run"] is not False
+    ):
+        raise ValueError("Graph edge projection loss example differs")
+    if (
         generation_plan["status"] != "prompt_plan_checked_no_model_called"
         or generation_plan["question_count"] != 5
         or generation_plan["job_count"] != 10
@@ -273,6 +496,15 @@ def report() -> dict:
         or generation_plan["cq04_structured_rows"] != []
     ):
         raise ValueError("Optional model generation prompt plan differs")
+    if (
+        query_ref["model_called"] is not False
+        or query_ref["query_rows"] != []
+        or query_ref["supplied_chunk_ids"] != []
+        or [case["mechanical_check"]["pointer_valid"] for case in query_ref["cases"]]
+        != [True, True, False]
+        or any(case["mechanical_check"]["semantic_support_checked"] for case in query_ref["cases"])
+    ):
+        raise ValueError("Q-pointer / empty-query support counterexample differs")
     if (
         link_errors["graph_answer_unchanged"] != ["PROC-07@r2"]
         or link_errors["baseline"]["structured_top1"] != ["K03"]
@@ -297,15 +529,22 @@ def report() -> dict:
         raise ValueError("Teaching visibility-scope comparison differs")
     if (
         index_freshness["baseline"]["graph_answer"] != ["PROC-07@r2"]
+        or index_freshness["k03_required_claim_ids"] != ["CL-003", "CL-005", "CL-006"]
         or index_freshness["after_review_retraction"]["graph_answer"] != []
         or index_freshness["after_review_retraction"]["unchanged_index_exact_weighted_text_top1"] != ["K03"]
         or index_freshness["after_review_retraction"]["missing_k03_dependencies"] != ["CL-003"]
         or index_freshness["after_review_retraction"]["k03_eligible_for_current_answer"] != []
         or index_freshness["baseline"]["k03_text_sha256"] != index_freshness["after_review_retraction"]["k03_text_sha256"]
+        or index_freshness["approval_date_only_retraction"]["retracted_claim_id"] != "CL-007"
+        or index_freshness["approval_date_only_retraction"]["approval_date_claim_published"] is not False
+        or index_freshness["approval_date_only_retraction"]["graph_answer"] != ["PROC-07@r2"]
+        or index_freshness["approval_date_only_retraction"]["structured_top1"] != ["K03"]
+        or index_freshness["approval_date_only_retraction"]["missing_k03_dependencies"] != []
+        or index_freshness["approval_date_only_retraction"]["k03_eligible_for_current_answer"] != ["K03"]
     ):
-        raise ValueError("Retracted-review / stale-text counterfactual differs")
+        raise ValueError("Fine-grained review dependency / stale-text counterfactual differs")
     if citations["counts"] != {
-        "valid_pointer_only": 3,
+        "valid_pointer_only": 6,
         "missing_id": 1,
         "changed_text": 1,
         "marked_not_current": 1,
@@ -327,6 +566,10 @@ def report() -> dict:
         (entry for entry in actions["audit"] if entry["scenario"] == "retry_after_source_retraction"),
         None,
     )
+    retry_same_request = next(
+        (entry for entry in actions["audit"] if entry["scenario"] == "retry_same_request"),
+        None,
+    )
     if (
         len(actions["audit"]) != 12
         or len(actions["final_state"]["review_tasks"]) != 1
@@ -334,6 +577,7 @@ def report() -> dict:
         or approved_action is None
         or retracted_before_action is None
         or retry_after_retraction is None
+        or retry_same_request is None
         or overlap_action["outcome"] != "ambiguous_revision"
         or overlap_action["tasks_after"] != 0
         or overlap_action["proposal_digest"] != approved_action["proposal_digest"]
@@ -343,24 +587,118 @@ def report() -> dict:
         or retry_after_retraction["outcome"] != "idempotent_replay"
         or retry_after_retraction["tasks_after"] != 1
         or retry_after_retraction["proposal_digest"] != approved_action["proposal_digest"]
+        or approved_action["task_id"] != "TASK-REV-001"
+        or retry_same_request["outcome"] != "idempotent_replay"
+        or retry_same_request["task_id"] != approved_action["task_id"]
+        or retry_after_retraction["task_id"] != approved_action["task_id"]
+        or any(
+            entry["task_id"] is not None
+            for entry in actions["audit"]
+            if entry["outcome"] not in {"applied", "idempotent_replay"}
+        )
         or actions["source_retraction_counterfactual"]["current_revision_in_unchanged_case_records"] != ["PROC-07@r2"]
     ):
         raise ValueError("Action simulation differs")
+    if (
+        unknown_outcome["synthetic"] is not True
+        or unknown_outcome["external_service_contacted"] is not False
+        or unknown_outcome["main_action_preconditions_rechecked"] is not False
+        or [row["caller_result"]["outcome"] for row in unknown_outcome["indistinguishable_to_caller"]]
+        != ["no_response", "no_response"]
+        or [row["test_harness_task_count"] for row in unknown_outcome["indistinguishable_to_caller"]]
+        != [0, 1]
+        or unknown_outcome["blind_retry_without_service_contract"]["test_harness_task_ids"]
+        != ["TASK-EXT-001", "TASK-EXT-002"]
+        or unknown_outcome["pause_without_service_contract"]["retry_sent"] is not False
+        or unknown_outcome["pause_without_service_contract"]["caller_knows_commit_state"] is not False
+        or unknown_outcome["service_contract_with_stable_key"]["retry_result"]
+        != {"outcome": "replayed_result", "task_id": "TASK-EXT-001"}
+        or unknown_outcome["service_contract_with_stable_key"]["changed_payload_result"]
+        != {"outcome": "parameter_conflict", "task_id": None}
+        or unknown_outcome["service_contract_with_stable_key"]["test_harness_task_ids"]
+        != ["TASK-EXT-001"]
+    ):
+        raise ValueError("Lost acknowledgement / retry contrast differs")
     pipeline = json.loads(run("examples/full_case/run_pipeline.py", "--check"))
+    post_approval_retraction = pipeline["after_approval_before_action_retraction"]
+    date_claim_retraction = pipeline["document_date_claim_retraction"]
+    authored_end_date = pipeline["authored_end_date_counterfactual"]
     if (
         pipeline["reviewed_claim_ids"] != reviewed_ids
+        or pipeline["proposal_replayed_at"] != "2026-03-05T09:25:00+00:00"
+        or pipeline["approval_issued_at"] != "2026-03-05T09:30:00Z"
+        or len(pipeline["review_ledger_content_sha256"]) != 64
         or not pipeline["reviewed_view_shacl_conforms"]
         or pipeline["cq02_answer"] != ["PROC-07@r2"]
         or pipeline["selected_teaching_chunk"] != "K03"
         or pipeline["simulated_action"]["outcome"] != "applied"
         or pipeline["without_applicability_claim"]["cq02_answer"] != []
+        or pipeline["without_applicability_claim"]["shacl_conforms"] is not True
         or pipeline["without_work_order_target_claim"]["cq03_answer"] != []
         or pipeline["without_revision_status_claim"]["cq02_answer"] != []
+        or pipeline["without_effective_start_claim"] != {
+            "cq02_answer": [],
+            "shacl_conforms": False,
+            "shacl_violations": [{
+                "focus_node": "PROC-07@r2",
+                "path": "effectiveFrom",
+                "constraint": "MinCountConstraintComponent",
+            }],
+        }
         or pipeline["without_event_type_claim"]["cq05_answer"] != []
         or pipeline["without_event_evidence_in_proposal"] != {"action": "insufficient_evidence", "tasks_after": 0}
+        or post_approval_retraction["claim_id"] != "CL-003"
+        or post_approval_retraction["retracted_at"] != "2026-03-05T09:45:00Z"
+        or post_approval_retraction["action_checked_at"] != pipeline["review_time"]
+        or post_approval_retraction["review_ledger_content_sha256"] == pipeline["review_ledger_content_sha256"]
+        or len(post_approval_retraction["review_ledger_content_sha256"]) != 64
+        or post_approval_retraction["same_time_original_ledger_cq02_answer"] != ["PROC-07@r2"]
+        or post_approval_retraction["current_graph_cq02_answer"] != []
+        or post_approval_retraction["unchanged_text_exact_weighted_top1"] != ["K03"]
+        or post_approval_retraction["current_graph_guided_top1"] != []
+        or post_approval_retraction["proposal_digest_unchanged"] is not True
+        or post_approval_retraction["action"] != "insufficient_evidence"
+        or post_approval_retraction["tasks_after"] != 0
+        or date_claim_retraction["claim_id"] != "CL-007"
+        or date_claim_retraction["retracted_at"] != "2026-03-05T09:45:00Z"
+        or date_claim_retraction["action_checked_at"] != pipeline["review_time"]
+        or date_claim_retraction["review_ledger_content_sha256"] in {
+            pipeline["review_ledger_content_sha256"],
+            post_approval_retraction["review_ledger_content_sha256"],
+        }
+        or len(date_claim_retraction["review_ledger_content_sha256"]) != 64
+        or date_claim_retraction["current_graph_approved_at_values"] != []
+        or date_claim_retraction["current_graph_cq02_answer"] != ["PROC-07@r2"]
+        or date_claim_retraction["shacl_conforms"] is not True
+        or date_claim_retraction["current_graph_guided_top1"] != ["K03"]
+        or date_claim_retraction["proposal_digest_unchanged"] is not True
+        or date_claim_retraction["action"] != "insufficient_evidence"
+        or date_claim_retraction["tasks_after"] != 0
+        or authored_end_date["added_statement"] != "PROC-07@r2 effectiveUntil 2026-03-05"
+        or authored_end_date["review_ledger_content_sha256"] != pipeline["review_ledger_content_sha256"]
+        or authored_end_date["reviewed_positive_condition_claim_ids"] != ["CL-003", "CL-005", "CL-006"]
+        or authored_end_date["baseline_cq02_answer"] != ["PROC-07@r2"]
+        or authored_end_date["changed_cq02_answer"] != []
+        or authored_end_date["shacl_conforms"] is not True
     ):
         raise ValueError("Reviewed-claim pipeline differs")
-    if terms["chinese_definitions"] != 26:
+    if (
+        terms["classes"] != 11
+        or terms["object_properties"] != 9
+        or terms["datatype_properties"] != 6
+        or terms["chinese_labels"] != 26
+        or terms["chinese_definitions"] != 26
+        or len(terms["checked_term_iris"]) != 26
+        or terms["checked_term_iris"] != sorted(set(terms["checked_term_iris"]))
+        or any(not iri.startswith(terms["term_namespace"]) for iri in terms["checked_term_iris"])
+        or terms["local_reference_check"]["referenced_local_iris"] != 26
+        or terms["local_reference_check"]["undeclared_local_iris"] != []
+        or terms["local_reference_check"]["range_typo_probe"]["declared_terms_unchanged"] != 26
+        or terms["local_reference_check"]["range_typo_probe"]["undeclared_local_iris"] != [
+            "https://example.org/ontology-book/Equipmnt"
+        ]
+        or terms["expert_review_coverage"] != "not_evaluated"
+    ):
         raise ValueError("Term documentation coverage differs")
     if impact["only_targetsAsset_range_widened"]["CMP-17_as_Equipment"] is not True:
         raise ValueError("Change impact example differs")
@@ -384,10 +722,49 @@ def report() -> dict:
     return {
         "synthetic": True,
         "book": book,
+        "cq_explanations": {
+            "source_sha256": cq_explanations["source_sha256"],
+            "questions": list(questions),
+            "rows_checked": {key: len(value["rows"]) for key, value in questions.items()},
+            "answers": {key: value["answer"] for key, value in questions.items()},
+        },
+        "cq02_explanation": {
+            "source_sha256": cq02_explanation["source_sha256"],
+            "answer": cq02_explanation["answer"],
+            "excluded": {
+                row["revision_id"]: row["exclusion_reasons"]
+                for row in cq02_explanation["rows"]
+                if not row["selected"]
+            },
+        },
+        "cq02_input_sensitivity": {
+            "actual_answers": cq02_sensitivity["actual_answers"],
+            "fixed_r2_answer_passes": cq02_sensitivity["fixed_r2_answer_passes"],
+            "fixed_empty_answer_passes": cq02_sensitivity["fixed_empty_answer_passes"],
+        },
+        "cq04_record_scope": {
+            item["case"]: {
+                "recorded": item["answers"]["cq04_recorded_target"]["json"],
+                "approved_effective": item["answers"]["cq02_approved_effective_EQ-18"]["json"],
+            }
+            for item in cq04_scope["cases"]
+        },
+        "cq05_event_type_contrast": {
+            "original_answers": cq05_type["original_answers"],
+            "type_changed_answers": cq05_type["type_changed_in_memory"]["answers"],
+        },
         "effective_time_boundary_days": temporal_baseline,
         "two_time_counterfactual": {
             "recorded_versions": two_time["recorded_versions"],
+            "changed_business_field": two_time["changed_business_field"],
+            "approval_status_unchanged": two_time["approval_status_unchanged"],
+            "approval_withdrawal_simulated": two_time["approval_withdrawal_simulated"],
             "answers": two_time["answers"],
+        },
+        "rule_version_counterfactual": {
+            "cases": rule_version["cases"],
+            "selection_policy_approved": rule_version["selection_policy_approved"],
+            "action_executed": rule_version["action_executed"],
         },
         "review_publication_timeline": {
             "candidate_ingestion_time_recorded": review_time["candidate_ingestion_time_recorded"],
@@ -402,12 +779,19 @@ def report() -> dict:
         "sqlite_mapped_claims": len(sqlite_mapping["mapped_claims"]),
         "sqlite_current_published_target": sqlite_mapping["current_published_target"],
         "provenance_projection": provenance,
+        "source_locator_bounds": locator_bounds,
+        "review_suffix_integrity": review_suffix,
+        "source_polarity_counterexample": source_polarity,
         "identity_counterexample": {
             "same_name_candidates": identity["same_name_candidates"],
             "without_link_targets": identity["without_link"]["WO-04_targets_after_owlrl"],
             "reviewed_link_targets": identity["reviewed_link"]["WO-04_targets_after_owlrl"],
             "false_link_targets": identity["false_link_counterfactual"]["WO-04_targets_after_owlrl"],
             "false_link_other_project_assets": identity["false_link_counterfactual"]["PRJ-99_assets_after_owlrl"],
+            "source_record_id": identity["source_record_vs_equipment"]["source_record_id"],
+            "distinct_record_targets": identity["source_record_vs_equipment"]["without_sameAs"]["WO-04_targets_after_owlrl"],
+            "conflated_record_targets": identity["source_record_vs_equipment"]["false_sameAs_counterfactual"]["WO-04_targets_after_owlrl"],
+            "conflated_equipment_is_source_record": identity["source_record_vs_equipment"]["false_sameAs_counterfactual"]["EQ-17_is_source_record_after_owlrl"],
         },
         "measurement_context": {
             "normalized_pascal": measurement_values["READ-MPA"]["pascals"],
@@ -416,6 +800,15 @@ def report() -> dict:
             "later_time_candidate": measurement_pairs["READ-LATER"]["same_reading_candidate"],
             "unitless_status": measurement_values["READ-NO-UNIT"]["status"],
             "same_record_identity_proven": measurement["same_record_identity_proven"],
+        },
+        "reviewed_relational_view": {
+            "raw_targets": [row["asset_id"] for row in reviewed_relation["raw_source_rows"]],
+            "unfiltered_view_targets": reviewed_relation["unfiltered_view_targets"],
+            "early_targets": [row["asset_id"] for row in reviewed_relation["snapshots"]["early"]["rows"]],
+            "gap_targets": [row["asset_id"] for row in reviewed_relation["snapshots"]["gap_after_retraction"]["rows"]],
+            "current_targets": [row["asset_id"] for row in reviewed_relation["snapshots"]["current"]["rows"]],
+            "published_current_targets": reviewed_relation["published_current_targets"],
+            "ontop_tested": reviewed_relation["ontop_tested"],
         },
         "dataset_scope": {
             "default_targets": dataset_scope["default_targets"],
@@ -429,6 +822,8 @@ def report() -> dict:
             "post_write_violation_remains": validation_gate["write_then_check"]["bad_record_remains"],
             "pre_publish_bad_rejected": not validation_gate["check_then_publish_bad"]["bad_record_published"],
             "pre_publish_good_accepted": validation_gate["check_then_publish_repaired"]["good_record_published"],
+            "interleaved_blind_merge_targets": validation_gate["interleaved_writes"]["blind_merge_targets"],
+            "interleaved_blind_merge_conforms": validation_gate["interleaved_writes"]["blind_merge_validation"]["conforms"],
             "persistent_transaction_tested": validation_gate["persistent_transaction_tested"],
         },
         "revision_overlap_counterfactual": {
@@ -438,14 +833,37 @@ def report() -> dict:
             "scope_controls": revision_conflict["scope_controls"],
             "answer_status": revision_conflict["overlap_counterfactual"]["answer_policy"]["status"],
         },
+        "cq02_endpoint_multivalue_counterfactual": {
+            "raw_answers": [row["raw_cq02_answers"] for row in endpoint_values["cases"]],
+            "published_shapes_conform": [row["published_shapes"]["conforms"] for row in endpoint_values["cases"]],
+            "temporary_max_count_conform": [row["temporary_max_count_shape"]["conforms"] for row in endpoint_values["cases"]],
+            "candidate_policy_approved": endpoint_values["candidate_policy_approved"],
+        },
         "retrieval_positive_questions": retrieval["summary"]["positive_questions"],
         "generation_prompt_plan": {
             "paired_jobs": generation_plan["job_count"],
             "model_called": False,
         },
+        "empty_query_reference_counterexample": {
+            "query_rows": query_ref["query_rows"],
+            "mechanical_pointer_valid": [
+                case["mechanical_check"]["pointer_valid"] for case in query_ref["cases"]
+            ],
+            "semantic_support_checked": False,
+            "model_called": False,
+        },
         "retrieval_text_hits": retrieval["summary"]["text_evidence_hits"],
         "retrieval_text_exact_weighted_hits": retrieval["summary"]["text_exact_weighted_evidence_hits"],
         "retrieval_structured_hits": retrieval["summary"]["structured_evidence_hits"],
+        "retrieval_graph_projection_counterfactual": {
+            "edge_rows": len(graph_projection["teaching_edge_projection"]),
+            "baseline_cq02_answer": graph_projection["baseline"]["cq02_answer"],
+            "postponed_start_same_edges": graph_projection["postpone_r2_start"]["same_edge_projection"],
+            "postponed_start_cq02_answer": graph_projection["postpone_r2_start"]["cq02_answer"],
+            "draft_same_edges": graph_projection["make_r2_draft"]["same_edge_projection"],
+            "draft_cq02_answer": graph_projection["make_r2_draft"]["cq02_answer"],
+            "graphrag_run": False,
+        },
         "retrieval_link_counterfactual": {
             "baseline_structured_top1": link_errors["baseline"]["structured_top1"],
             "missing_link_top1": link_errors["missing_link"]["structured_top1"],
@@ -462,17 +880,35 @@ def report() -> dict:
             "real_permissions_tested": False,
         },
         "retrieval_index_freshness_counterfactual": {
+            "k03_required_claim_ids": index_freshness["k03_required_claim_ids"],
             "baseline_graph_answer": index_freshness["baseline"]["graph_answer"],
             "after_retraction_graph_answer": index_freshness["after_review_retraction"]["graph_answer"],
             "unchanged_text_top1": index_freshness["after_review_retraction"]["unchanged_index_exact_weighted_text_top1"],
             "missing_k03_dependencies": index_freshness["after_review_retraction"]["missing_k03_dependencies"],
+            "approval_date_only_graph_answer": index_freshness["approval_date_only_retraction"]["graph_answer"],
+            "approval_date_only_structured_top1": index_freshness["approval_date_only_retraction"]["structured_top1"],
+            "approval_date_only_k03_eligible": index_freshness["approval_date_only_retraction"]["k03_eligible_for_current_answer"],
             "real_index_sync_tested": False,
         },
         "citation_pointer_scenarios": len(citations["cases"]),
         "action_scenarios": len(actions["audit"]),
+        "lost_acknowledgement_counterfactual": {
+            "caller_observation": "no_response",
+            "possible_first_attempt_task_counts": [
+                row["test_harness_task_count"]
+                for row in unknown_outcome["indistinguishable_to_caller"]
+            ],
+            "blind_retry_task_count": len(
+                unknown_outcome["blind_retry_without_service_contract"]["test_harness_task_ids"]
+            ),
+            "stable_key_recovered_task_id": unknown_outcome["service_contract_with_stable_key"]
+            ["retry_result"]["task_id"],
+            "external_service_contacted": False,
+        },
         "overlapping_revision_action_outcome": overlap_action["outcome"],
         "retracted_source_before_action_outcome": retracted_before_action["outcome"],
         "retry_after_source_retraction_outcome": retry_after_retraction["outcome"],
+        "retry_after_source_retraction_task_id": retry_after_retraction["task_id"],
         "simulated_review_tasks": len(actions["final_state"]["review_tasks"]),
         "reviewed_claim_pipeline": {
             "applicability_claim": pipeline["cq02_applicability_source"]["claim_id"],
@@ -480,8 +916,48 @@ def report() -> dict:
             "teaching_chunk": pipeline["selected_teaching_chunk"],
             "simulated_task": pipeline["simulated_action"]["task"]["id"],
             "claim_exclusion_blocks_answer": True,
+            "same_empty_answer_shacl_contrast": {
+                "without_CL-003_conforms": pipeline["without_applicability_claim"]["shacl_conforms"],
+                "without_CL-006_conforms": pipeline["without_effective_start_claim"]["shacl_conforms"],
+            },
+            "same_review_time_ledger_comparison": {
+                "review_as_of": pipeline["review_time"],
+                "original_ledger_content_sha256": pipeline["review_ledger_content_sha256"],
+                "original_cq02_answer": post_approval_retraction["same_time_original_ledger_cq02_answer"],
+                "retracted_ledger_content_sha256": post_approval_retraction["review_ledger_content_sha256"],
+                "retracted_cq02_answer": post_approval_retraction["current_graph_cq02_answer"],
+                "document_date_retracted_ledger_content_sha256": date_claim_retraction["review_ledger_content_sha256"],
+                "document_date_retracted_cq02_answer": date_claim_retraction["current_graph_cq02_answer"],
+            },
+            "post_approval_retraction": {
+                "current_graph_answer": post_approval_retraction["current_graph_cq02_answer"],
+                "unchanged_text_top1": post_approval_retraction["unchanged_text_exact_weighted_top1"],
+                "action": post_approval_retraction["action"],
+                "tasks_after": post_approval_retraction["tasks_after"],
+            },
+            "document_date_claim_retraction": {
+                "current_graph_answer": date_claim_retraction["current_graph_cq02_answer"],
+                "graph_guided_top1": date_claim_retraction["current_graph_guided_top1"],
+                "action": date_claim_retraction["action"],
+                "tasks_after": date_claim_retraction["tasks_after"],
+            },
+            "authored_end_date_counterfactual": {
+                "reviewed_positive_condition_claim_ids": authored_end_date["reviewed_positive_condition_claim_ids"],
+                "baseline_answer": authored_end_date["baseline_cq02_answer"],
+                "changed_answer": authored_end_date["changed_cq02_answer"],
+                "shacl_conforms": authored_end_date["shacl_conforms"],
+            },
         },
         "machine_readable_chinese_definitions": terms["chinese_definitions"],
+        "term_documentation_measurement": {
+            "term_namespace": terms["term_namespace"],
+            "terms_checked": len(terms["checked_term_iris"]),
+            "ontology_sha256": terms["ontology_sha256"],
+            "checker_sha256": terms["checker_sha256"],
+            "undeclared_local_iris": terms["local_reference_check"]["undeclared_local_iris"],
+            "range_typo_probe_undeclared_iris": terms["local_reference_check"]["range_typo_probe"]["undeclared_local_iris"],
+            "expert_review_coverage": terms["expert_review_coverage"],
+        },
         "revision_mapping_contract": {
             "cases": len(revision_contract["cases"]),
             "approved_type_gap_escapes_current_shacl": revision_contract["cases"]["approved_missing_type_only"]["current_shacl_conforms"],
@@ -497,7 +973,9 @@ def report() -> dict:
         },
         "unverified": [
             "external database synchronization",
+            "Ontop and R2RML virtual RDF query over an audited SQL view",
             "real enterprise sources",
+            "semantic review of Chinese negation and exceptions",
             "authentic enterprise provenance and independent review of synthetic status, dates, and event",
             "external ontology imports",
             "external client compatibility after ontology term retirement",
@@ -505,6 +983,8 @@ def report() -> dict:
             "LLM answer generation",
             "automated claim-citation semantic support and attribution faithfulness",
             "authenticated approvals",
+            "durable unattended approval queue and resume",
+            "external task service idempotency and lost-acknowledgement recovery",
             "server-side validation-before-commit gate",
             "production permissions and concurrency",
             "production index freshness and cache invalidation",

@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "baseline_valid": true,
+  "valid_locators": {
+    "CL-002": {
+      "row": 2
+    },
+    "CL-007": {
+      "line": 6,
+      "quote": "批准日期：2026-02-27。"
+    }
+  },
+  "negative_index_alias_if_unchecked": {
+    "csv_row_1": -1,
+    "text_line_0": -1
+  },
+  "invalid_locators_rejected": [
+    {
+      "case": "csv_header_row",
+      "claim_id": "CL-002",
+      "reason": "CSV locator must identify an existing data row: CL-002"
+    },
+    {
+      "case": "csv_zero_row",
+      "claim_id": "CL-002",
+      "reason": "CSV locator must identify an existing data row: CL-002"
+    },
+    {
+      "case": "csv_past_last_row",
+      "claim_id": "CL-002",
+      "reason": "CSV locator must identify an existing data row: CL-002"
+    },
+    {
+      "case": "csv_boolean_row",
+      "claim_id": "CL-002",
+      "reason": "CSV locator must identify an existing data row: CL-002"
+    },
+    {
+      "case": "text_zero_line",
+      "claim_id": "CL-007",
+      "reason": "Text locator must identify an existing line: CL-007"
+    },
+    {
+      "case": "text_negative_line",
+      "claim_id": "CL-007",
+      "reason": "Text locator must identify an existing line: CL-007"
+    },
+    {
+      "case": "text_past_last_line",
+      "claim_id": "CL-007",
+      "reason": "Text locator must identify an existing line: CL-007"
+    },
+    {
+      "case": "text_boolean_line",
+      "claim_id": "CL-007",
+      "reason": "Text locator must identify an existing line: CL-007"
+    }
+  ],
+  "saved_inputs_changed": false
+}

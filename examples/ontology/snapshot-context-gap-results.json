@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "changed_source_field": "snapshot_date",
+  "original_date": "2026-03-05",
+  "shifted_date": "2026-02-28",
+  "instance_graph_triples": 64,
+  "rdf_graph_unchanged": true,
+  "snapshot_date_triple_in_graph": false,
+  "json_answer_original": [
+    "PROC-07@r2"
+  ],
+  "json_answer_shifted": [
+    "PROC-07@r1"
+  ],
+  "fixed_rdf_answer_original": [
+    "PROC-07@r2"
+  ],
+  "fixed_rdf_answer_shifted": [
+    "PROC-07@r2"
+  ],
+  "bound_rdf_answer_shifted": [
+    "PROC-07@r1"
+  ],
+  "entailment_used": false,
+  "source_file_unchanged": true
+}

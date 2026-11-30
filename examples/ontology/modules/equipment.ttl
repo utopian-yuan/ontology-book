@@ -13,7 +13,7 @@ ob:installedOn a owl:ObjectProperty ;
     rdfs:domain ob:Component ; rdfs:range ob:Equipment ;
     rdfs:label "安装于设备"@zh .
 
-ob:Equipment skos:definition "具有稳定资产编号、可被工单和检修事件指向的物理工作对象。"@zh .
+ob:Equipment skos:definition "本案例中有独立记录 ID、可被工单和检修事件指向的物理设备；真实资产编号的分配方与持续性仍待核对。"@zh .
 ob:Component skos:definition "具有独立记录标识、在当前样本中与某个物理工作对象存在安装关系的部件。"@zh .
 ob:inProject skos:definition "把物理工作对象关联到其所属的案例工程任务范围；不表示所有权或地理位置。"@zh .
 ob:installedOn skos:definition "表示部件记录在当前样本中安装于某个物理工作对象；不自动表示永久组成关系。"@zh .

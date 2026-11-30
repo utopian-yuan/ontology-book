@@ -1,6 +1,9 @@
 {
   "synthetic": true,
   "fixture": "wrong-target-type.ttl",
+  "direct_query_targets": [
+    "CMP-17"
+  ],
   "explicit_CMP-17_is_Equipment": false,
   "rdfs_entails_CMP-17_is_Equipment": true,
   "without_inference": {

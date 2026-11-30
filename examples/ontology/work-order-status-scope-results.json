@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "validation_mode": "SHACL Core, no pre-inference, base data plus one in-memory order",
+  "cases": {
+    "open": {
+      "conforms": false,
+      "violation_count": 1,
+      "focus": "WO-STATUS-SCOPE",
+      "constraint": "MinCountConstraintComponent"
+    },
+    "closed": {
+      "conforms": false,
+      "violation_count": 1,
+      "focus": "WO-STATUS-SCOPE",
+      "constraint": "MinCountConstraintComponent"
+    }
+  },
+  "status_filtered_policy_implemented": false
+}

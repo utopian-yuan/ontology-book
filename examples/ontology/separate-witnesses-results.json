@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "external_iof_ontology_loaded": false,
+  "main_ontology_or_data_changed": false,
+  "class_expression": "InformationContentEntity and (describes some MaintenanceProcess) and (isInputOf some MaintenanceProcess)",
+  "comparison": "The independent existentials admit different process witnesses. The finite shared-witness condition uses one process for both relations. OWL-RL classification is shown only for this local fragment; missing_input is not a proof that no process exists in the open world.",
+  "cases": {
+    "same_process": {
+      "describes": [
+        "PROCESS-A"
+      ],
+      "is_input_of": [
+        "PROCESS-A"
+      ],
+      "processes_explicitly_different": false,
+      "finite_interpretation": {
+        "independent_existentials_satisfied": true,
+        "shared_witness_condition_satisfied": true
+      },
+      "demo_class_type_before_owlrl": false,
+      "demo_class_type_after_owlrl": true
+    },
+    "separate_processes": {
+      "describes": [
+        "PROCESS-A"
+      ],
+      "is_input_of": [
+        "PROCESS-B"
+      ],
+      "processes_explicitly_different": true,
+      "finite_interpretation": {
+        "independent_existentials_satisfied": true,
+        "shared_witness_condition_satisfied": false
+      },
+      "demo_class_type_before_owlrl": false,
+      "demo_class_type_after_owlrl": true
+    },
+    "missing_input": {
+      "describes": [
+        "PROCESS-A"
+      ],
+      "is_input_of": [],
+      "processes_explicitly_different": false,
+      "finite_interpretation": {
+        "independent_existentials_satisfied": false,
+        "shared_witness_condition_satisfied": false
+      },
+      "demo_class_type_before_owlrl": false,
+      "demo_class_type_after_owlrl": false
+    }
+  }
+}

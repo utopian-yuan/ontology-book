@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "instance_graph_triples": 64,
+  "entailment_used": false,
+  "binding_api": "RDFLib Graph.query(initBindings=...) on prepared queries",
+  "cases": [
+    {
+      "case": "original",
+      "asset_id": "EQ-17",
+      "on_date": "2026-03-05",
+      "expected": [
+        "PROC-07@r2"
+      ],
+      "json_answer": [
+        "PROC-07@r2"
+      ],
+      "fixed_query_with_unused_bindings": [
+        "PROC-07@r2"
+      ],
+      "bound_query_answer": [
+        "PROC-07@r2"
+      ],
+      "fixed_query_matches_expected": true
+    },
+    {
+      "case": "other_asset",
+      "asset_id": "EQ-18",
+      "on_date": "2026-03-05",
+      "expected": [],
+      "json_answer": [],
+      "fixed_query_with_unused_bindings": [
+        "PROC-07@r2"
+      ],
+      "bound_query_answer": [],
+      "fixed_query_matches_expected": false
+    },
+    {
+      "case": "earlier_date",
+      "asset_id": "EQ-17",
+      "on_date": "2026-02-28",
+      "expected": [
+        "PROC-07@r1"
+      ],
+      "json_answer": [
+        "PROC-07@r1"
+      ],
+      "fixed_query_with_unused_bindings": [
+        "PROC-07@r2"
+      ],
+      "bound_query_answer": [
+        "PROC-07@r1"
+      ],
+      "fixed_query_matches_expected": false
+    }
+  ],
+  "main_files_changed": false
+}

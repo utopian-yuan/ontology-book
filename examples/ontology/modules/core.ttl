@@ -16,7 +16,7 @@ ob:recordId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "源记�
 ob:status a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "状态代码"@zh .
 
 ob:Project skos:definition "有独立标识、用于组织本案例设备和工作范围的工程任务集合。"@zh .
-ob:Asset skos:definition "在本案例中可作为检修和规程适用对象的资产类别。"@zh .
+ob:Asset skos:definition "为检修知识的统一检索设置的上位类；本案例仅明确设备属于资产，部件是否归入尚待领域确认。资产类型本身不表示规程直接适用。"@zh .
 ob:Person skos:definition "具有稳定人员标识、可承担工单任务的自然人记录；岗位和执行权限另行管理。"@zh .
 ob:recordId skos:definition "保存教学源记录中的标识字符串，用于在实例图与原始记录之间对照。"@zh .
 ob:status skos:definition "保存源记录给出的状态代码；允许值和业务含义由数据来源与任务约定确定。"@zh .

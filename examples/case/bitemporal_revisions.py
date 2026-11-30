@@ -28,12 +28,17 @@ def validate_history(fixture: dict, records: dict) -> None:
     if len(matches) != 1:
         raise ValueError("The hypothetical history needs one matching revision in the main case")
     history = fixture["history"]
-    if len(history) < 2:
-        raise ValueError("The example needs an initial record and a later correction")
+    if len(history) != 2:
+        raise ValueError("This teaching contrast needs exactly two known versions")
     first = history[0]
     original = matches[0]
     if any(first[key] != original[key] for key in ("effective_from", "effective_until", "status")):
         raise ValueError("The first history row differs from the main case's original revision")
+    corrected = history[1]
+    if any(corrected[key] != first[key] for key in ("effective_from", "status")):
+        raise ValueError("This contrast changes the effective endpoint, not approval or start date")
+    if corrected["effective_until"] == first["effective_until"]:
+        raise ValueError("The later known version must correct the effective endpoint")
     previous_end = None
     for index, row in enumerate(history):
         recorded_from = date.fromisoformat(row["recorded_from"])
@@ -86,6 +91,9 @@ def report() -> dict:
         "main_snapshot_date": records["snapshot_date"],
         "revision_id": fixture["revision_id"],
         "recorded_versions": len(fixture["history"]),
+        "changed_business_field": "effective_until",
+        "approval_status_unchanged": True,
+        "approval_withdrawal_simulated": False,
         "answers": [
             {
                 "business_on": business_on,
@@ -96,7 +104,7 @@ def report() -> dict:
             }
             for business_on, known_on in questions
         ],
-        "boundary": "All record dates and the retroactive withdrawal are author-written teaching assumptions, not a source-system audit history.",
+        "boundary": "All record dates and the retroactive effective-until correction are author-written teaching assumptions; approval status stays approved, and this is not a source-system audit history.",
     }
 
 

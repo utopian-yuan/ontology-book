@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "rule_family": "R-REVIEW-EXAMPLE",
+  "rule_versions": [
+    {
+      "id": "R-REVIEW-EXAMPLE@v1",
+      "effective_from": "2026-03-01",
+      "effective_until": "2026-04-01",
+      "candidate_output": "show_review_hint"
+    },
+    {
+      "id": "R-REVIEW-EXAMPLE@v2",
+      "effective_from": "2026-04-01",
+      "effective_until": null,
+      "candidate_output": "prepare_approval_proposal"
+    }
+  ],
+  "cases": [
+    {
+      "id": "EVT-LATE-01",
+      "occurred_on": "2026-03-31",
+      "evaluated_on": "2026-04-02",
+      "by_event_date": {
+        "rule_version": "R-REVIEW-EXAMPLE@v1",
+        "candidate_output": "show_review_hint"
+      },
+      "by_evaluation_date": {
+        "rule_version": "R-REVIEW-EXAMPLE@v2",
+        "candidate_output": "prepare_approval_proposal"
+      },
+      "versions_differ": true
+    },
+    {
+      "id": "EVT-BOUNDARY-01",
+      "occurred_on": "2026-04-01",
+      "evaluated_on": "2026-04-02",
+      "by_event_date": {
+        "rule_version": "R-REVIEW-EXAMPLE@v2",
+        "candidate_output": "prepare_approval_proposal"
+      },
+      "by_evaluation_date": {
+        "rule_version": "R-REVIEW-EXAMPLE@v2",
+        "candidate_output": "prepare_approval_proposal"
+      },
+      "versions_differ": false
+    }
+  ],
+  "selection_policy_approved": false,
+  "source_or_identity_verified": false,
+  "action_executed": false,
+  "boundary": "The dates and outputs are teaching assumptions. A responsible owner must choose the time basis, approve rule versions, and authorize any later action."
+}

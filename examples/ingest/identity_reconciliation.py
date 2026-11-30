@@ -1,6 +1,6 @@
-"""Show how a reviewed owl:sameAs link, or a false link, changes answers.
+"""Show how reviewed and false owl:sameAs links change answers.
 
-All identifiers, name matches and review decisions are authored teaching data.
+All identifiers, denotation choices, name matches and review decisions are authored teaching data.
 The program never infers identity from a matching label or serial number.
 """
 
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from owlrl import DeductiveClosure, OWLRL_Semantics
-from rdflib import Graph, Literal, Namespace, OWL, RDFS
+from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS
 
 
 HERE = Path(__file__).resolve().parent
@@ -41,12 +41,46 @@ def graph_for(records: dict, linked_id: str | None = None) -> Graph:
     return graph
 
 
+def source_record_graph(records: dict, conflate_with_equipment: bool = False) -> Graph:
+    """Keep a source row distinct from the equipment it describes."""
+    graph = Graph()
+    record_id = records["source_record"]["id"]
+    equipment_id = records["local"]["id"]
+    graph.add((OB[record_id], RDF.type, OB.SourceRecord))
+    graph.add((OB[record_id], OB.describesAsset, OB[equipment_id]))
+    graph.add((OB["WO-04"], OB.targetsAsset, OB[equipment_id]))
+    if conflate_with_equipment:
+        graph.add((OB[record_id], OWL.sameAs, OB[equipment_id]))
+    DeductiveClosure(OWLRL_Semantics).expand(graph)
+    return graph
+
+
 def report() -> dict:
     records = json.loads((HERE / "identity_records.json").read_text(encoding="utf-8"))
     if records["synthetic"] is not True or records["local"]["id"] != "EQ-17":
         raise ValueError("Unexpected identity teaching fixture")
 
     local = records["local"]
+    if local.get("denotes") != "physical_equipment" or any(
+        row.get("denotes") != "physical_equipment"
+        for row in records["external_candidates"]
+    ):
+        raise ValueError("The equipment IRI denotation contract changed")
+    source_record = records["source_record"]
+    if (
+        source_record.get("id") != "ASSET-ROW-17"
+        or source_record.get("denotes") != "source_record"
+        or source_record.get("source_file") != "examples/case/records.json"
+        or source_record.get("source_array") != "assets"
+        or source_record.get("source_array_index") != 0
+        or source_record.get("describes_asset_id") != local["id"]
+    ):
+        raise ValueError("The source-row denotation contract changed")
+    case_records = json.loads((HERE.parent / "case" / "records.json").read_text(encoding="utf-8"))
+    source_asset = case_records[source_record["source_array"]][source_record["source_array_index"]]
+    if source_asset["id"] != local["id"] or source_asset["name"] != local["label"]:
+        raise ValueError("The teaching source row no longer describes EQ-17")
+
     candidates = sorted(
         row["id"] for row in records["external_candidates"]
         if row["label"] == local["label"]
@@ -79,6 +113,21 @@ def report() -> dict:
     ):
         raise ValueError("The three identity scenarios do not show the expected contrast")
 
+    distinct_record = source_record_graph(records)
+    conflated_record = source_record_graph(records, conflate_with_equipment=True)
+    distinct_targets = identifiers(distinct_record, "WO-04", "targetsAsset")
+    conflated_targets = identifiers(conflated_record, "WO-04", "targetsAsset")
+    distinct_equipment_is_record = (OB[local["id"]], RDF.type, OB.SourceRecord) in distinct_record
+    conflated_equipment_is_record = (OB[local["id"]], RDF.type, OB.SourceRecord) in conflated_record
+    if (
+        distinct_targets != ["EQ-17"]
+        or conflated_targets != ["ASSET-ROW-17", "EQ-17"]
+        or distinct_equipment_is_record
+        or not conflated_equipment_is_record
+        or (OB[source_record["id"]], OB.describesAsset, OB[local["id"]]) not in distinct_record
+    ):
+        raise ValueError("The source-record and equipment contrast changed")
+
     return {
         "synthetic": True,
         "candidate_rule": "exact_display_name_only",
@@ -94,7 +143,21 @@ def report() -> dict:
             "WO-04_targets_after_owlrl": false_targets,
             "PRJ-99_assets_after_owlrl": false_project_assets,
         },
-        "boundary": "审核决定是作者预置的教学输入，并非自动身份认证。错误的 sameAs 会传播出错误查询结果；本例不声称发现逻辑矛盾或核实了真实设备。",
+        "source_record_vs_equipment": {
+            "source_record_id": source_record["id"],
+            "source_location": f"{source_record['source_file']}#/{source_record['source_array']}/{source_record['source_array_index']}",
+            "describes_asset_id": local["id"],
+            "without_sameAs": {
+                "WO-04_targets_after_owlrl": distinct_targets,
+                "EQ-17_is_source_record_after_owlrl": distinct_equipment_is_record,
+            },
+            "false_sameAs_counterfactual": {
+                "asserted_sameAs": [source_record["id"], local["id"]],
+                "WO-04_targets_after_owlrl": conflated_targets,
+                "EQ-17_is_source_record_after_owlrl": conflated_equipment_is_record,
+            },
+        },
+        "boundary": "IRI 的所指与审核决定均为作者预置的教学输入，并非自动身份认证。源行描述设备，不因字段中写有设备 ID 就成为设备。错误的 sameAs 会传播出错误查询结果；本例不声称发现逻辑矛盾或核实了真实设备。",
     }
 
 

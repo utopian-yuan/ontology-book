@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "question_on": "2026-03-05",
+  "earlier_question_on": "2026-02-28",
+  "actual_answers": {
+    "original_EQ-17": [
+      "PROC-07@r2"
+    ],
+    "earlier_date_EQ-17": [
+      "PROC-07@r1"
+    ],
+    "other_asset_EQ-18": [],
+    "r2_draft_in_memory_EQ-17": []
+  },
+  "fixed_r2_answer_passes": {
+    "original_EQ-17": true,
+    "earlier_date_EQ-17": false,
+    "other_asset_EQ-18": false,
+    "r2_draft_in_memory_EQ-17": false
+  },
+  "fixed_empty_answer_passes": {
+    "original_EQ-17": false,
+    "earlier_date_EQ-17": false,
+    "other_asset_EQ-18": true,
+    "r2_draft_in_memory_EQ-17": true
+  },
+  "changed_record": "Only r2.status becomes draft in an in-memory copy",
+  "saved_snapshot_changed": false
+}

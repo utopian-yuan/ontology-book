@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "query_asset": "EQ-17",
+  "query_date": "2026-03-05",
+  "source_r2_effective_from": "2026-03-01",
+  "source_r2_effective_until": null,
+  "main_files_changed": false,
+  "candidate_policy_approved": false,
+  "cases": [
+    {
+      "case": "published_snapshot",
+      "r2_effective_until_values": [],
+      "raw_cq02_answers": [
+        "PROC-07@r2"
+      ],
+      "distinct_cq02_answers": [
+        "PROC-07@r2"
+      ],
+      "published_shapes": {
+        "conforms": true,
+        "violation_count": 0,
+        "r2_effectiveUntil_maxCount_violations": 0
+      },
+      "temporary_max_count_shape": {
+        "conforms": true,
+        "violation_count": 0,
+        "r2_effectiveUntil_maxCount_violations": 0
+      }
+    },
+    {
+      "case": "one_expired_one_future",
+      "r2_effective_until_values": [
+        "2026-03-04",
+        "2026-03-10"
+      ],
+      "raw_cq02_answers": [
+        "PROC-07@r2"
+      ],
+      "distinct_cq02_answers": [
+        "PROC-07@r2"
+      ],
+      "published_shapes": {
+        "conforms": true,
+        "violation_count": 0,
+        "r2_effectiveUntil_maxCount_violations": 0
+      },
+      "temporary_max_count_shape": {
+        "conforms": false,
+        "violation_count": 1,
+        "r2_effectiveUntil_maxCount_violations": 1
+      }
+    },
+    {
+      "case": "two_future_dates",
+      "r2_effective_until_values": [
+        "2026-03-10",
+        "2026-03-20"
+      ],
+      "raw_cq02_answers": [
+        "PROC-07@r2",
+        "PROC-07@r2"
+      ],
+      "distinct_cq02_answers": [
+        "PROC-07@r2"
+      ],
+      "published_shapes": {
+        "conforms": true,
+        "violation_count": 0,
+        "r2_effectiveUntil_maxCount_violations": 0
+      },
+      "temporary_max_count_shape": {
+        "conforms": false,
+        "violation_count": 1,
+        "r2_effectiveUntil_maxCount_violations": 1
+      }
+    }
+  ],
+  "boundary": "The two-date cases change only isolated RDF graphs, while source JSON has one scalar endpoint field. Each proposed end date is individually later than the source start date. DISTINCT hides repeated answer rows but cannot choose an authoritative date. The temporary sh:maxCount 1 rule checks value count in the selected graph only; it does not establish date order, interval uniqueness, provenance, or real approval."
+}

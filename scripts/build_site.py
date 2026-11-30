@@ -44,6 +44,10 @@ class Links(HTMLParser):
         self.ids.update(value for key, value in attrs if key == "id" and value)
         if tag == "a":
             self.hrefs.extend(value for key, value in attrs if key == "href" and value)
+        elif tag in {"iframe", "img"}:
+            self.hrefs.extend(value for key, value in attrs if key == "src" and value)
+        elif tag == "object":
+            self.hrefs.extend(value for key, value in attrs if key == "data" and value)
 
 
 def title_of(source: Path) -> str:
@@ -177,6 +181,15 @@ def main() -> None:
     shutil.copy2(ROOT / "requirements-ontology.txt", OUT / "requirements-ontology.txt")
     for path in tracked:
         if path.is_relative_to(ROOT / "examples") and path.suffix in {".py", ".json", ".ttl", ".rq", ".csv", ".txt"}:
+            destination = OUT / path.relative_to(ROOT)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination)
+        elif path.parent == ROOT / "figures" and path.suffix == ".html":
+            destination = OUT / path.relative_to(ROOT)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination)
+            html_files.append(destination)
+        elif path.parent == ROOT / "images" and path.suffix == ".svg":
             destination = OUT / path.relative_to(ROOT)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, destination)

@@ -1,0 +1,26 @@
+{
+  "path_query_component_ids": [
+    "CMP-17"
+  ],
+  "direct_project_component_ids": [],
+  "baseline_after_owlrl": {
+    "CMP-17_is_Equipment": false,
+    "CQ-01_device_ids": [
+      "EQ-17",
+      "EQ-18"
+    ]
+  },
+  "mistaken_direct_assertion": {
+    "triple": "CMP-17 inProject PRJ-01",
+    "CQ-01_device_ids_before_owlrl": [
+      "EQ-17",
+      "EQ-18"
+    ],
+    "CMP-17_is_Equipment_after_owlrl": true,
+    "CQ-01_device_ids_after_owlrl": [
+      "CMP-17",
+      "EQ-17",
+      "EQ-18"
+    ]
+  }
+}

@@ -35,6 +35,30 @@
     },
     "good_record_published": true
   },
+  "interleaved_writes": {
+    "candidate_A_validation": {
+      "conforms": true,
+      "violation_count": 0,
+      "focus_nodes": []
+    },
+    "candidate_B_validation": {
+      "conforms": true,
+      "violation_count": 0,
+      "focus_nodes": []
+    },
+    "blind_merge_targets": [
+      "EQ-17",
+      "EQ-18"
+    ],
+    "blind_merge_validation": {
+      "conforms": false,
+      "violation_count": 1,
+      "focus_nodes": [
+        "WO-RACE"
+      ]
+    },
+    "real_threads_tested": false
+  },
   "persistent_transaction_tested": false,
   "concurrent_writes_tested": false,
   "server_endpoint_tested": false

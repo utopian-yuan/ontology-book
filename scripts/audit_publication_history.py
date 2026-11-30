@@ -1,7 +1,7 @@
-"""Summarize publication risks in Git-reachable history without printing matches.
+"""Summarize publication risks in Git history, index and worktree without printing matches.
 
 This heuristic is a pre-publication aid, not a rights review or a complete
-secret scanner. Run it on the full local history before a first public push.
+secret scanner. Re-run it on the intended release state before a public push.
 """
 
 from __future__ import annotations
@@ -30,6 +30,9 @@ CONTENT_PATTERNS = {
     "private_key_block": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "github_token": re.compile(rb"\b(?:ghp_|gho_|ghu_|ghs_|github_pat_)[A-Za-z0-9_]{20,}\b"),
 }
+ZHIHU_QUESTION_URL = re.compile(
+    rb"https://www\.zhihu\.com/question/(\d{11})/answer/\d+(?!\d)"
+)
 
 
 def git(*args: str, input_bytes: bytes | None = None) -> bytes:
@@ -56,19 +59,50 @@ def reachable_objects() -> list[str]:
     ]
 
 
+def indexed_blobs() -> list[str]:
+    raw = git("ls-files", "-s", "-z")
+    return sorted({
+        entry.partition(b"\t")[0].split(b" ")[1].decode("ascii")
+        for entry in raw.split(b"\0") if entry
+    })
+
+
+def tracked_paths() -> list[str]:
+    return [os.fsdecode(item) for item in git("ls-files", "-z").split(b"\0") if item]
+
+
+def content_hits(data: bytes) -> tuple[list[str], int]:
+    # A Zhihu question route contains a platform-generated 11-digit ID. Suppress
+    # only that URL path segment; a phone-like number elsewhere still flags.
+    known_id_spans = {match.span(1) for match in ZHIHU_QUESTION_URL.finditer(data)}
+    labels = []
+    recognized_ids = 0
+    for label, pattern in CONTENT_PATTERNS.items():
+        matches = list(pattern.finditer(data))
+        if label == "cn_mobile":
+            recognized_ids += sum(match.span() in known_id_spans for match in matches)
+            matches = [match for match in matches if match.span() not in known_id_spans]
+        if matches:
+            labels.append(label)
+    return labels, recognized_ids
+
+
 def report() -> dict:
     head = git("rev-parse", "--short", "HEAD").decode().strip()
     raw_paths = git("log", "--all", "--format=", "--name-only", "-z")
     paths = [os.fsdecode(item) for item in raw_paths.split(b"\0") if item]
     path_flags = sorted({name for name in paths if flagged_path(name)})
 
-    object_ids = reachable_objects()
+    history_object_ids = set(reachable_objects())
+    index_object_ids = set(indexed_blobs())
+    object_ids = sorted(history_object_ids | index_object_ids)
     metadata = git(
         "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)",
         input_bytes=("\n".join(object_ids) + "\n").encode("ascii"),
     ).decode().splitlines()
     text_count = binary_count = large_count = 0
     hits: dict[str, list[str]] = defaultdict(list)
+    recognized_url_ids: list[str] = []
     for line in metadata:
         oid, kind, size_text = line.split()
         if kind != "blob":
@@ -82,9 +116,31 @@ def report() -> dict:
             binary_count += 1
             continue
         text_count += 1
-        for label, pattern in CONTENT_PATTERNS.items():
-            if pattern.search(data):
-                hits[label].append(oid[:10])
+        labels, recognized_count = content_hits(data)
+        for label in labels:
+            hits[label].append(oid[:10])
+        if recognized_count:
+            recognized_url_ids.append(oid[:10])
+
+    worktree_hits: dict[str, list[str]] = defaultdict(list)
+    worktree_recognized_urls: list[str] = []
+    worktree_skipped: list[str] = []
+    worktree_scanned = 0
+    for name in tracked_paths():
+        path = ROOT / name
+        if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_TEXT_BLOB_BYTES:
+            worktree_skipped.append(name)
+            continue
+        data = path.read_bytes()
+        if b"\0" in data:
+            worktree_skipped.append(name)
+            continue
+        worktree_scanned += 1
+        labels, recognized_count = content_hits(data)
+        for label in labels:
+            worktree_hits[label].append(name)
+        if recognized_count:
+            worktree_recognized_urls.append(name)
 
     return {
         "head": head,
@@ -92,10 +148,16 @@ def report() -> dict:
         "reachable_commits": int(git("rev-list", "--all", "--count")),
         "history_path_records": len(paths),
         "flagged_history_paths": path_flags,
+        "indexed_blobs_included": len(index_object_ids),
         "text_blobs_scanned": text_count,
         "binary_blobs_skipped": binary_count,
         "large_blobs_skipped": large_count,
         "content_pattern_hits_by_object": dict(hits),
+        "recognized_zhihu_question_ids_by_object": sorted(recognized_url_ids),
+        "worktree_text_files_scanned": worktree_scanned,
+        "worktree_files_skipped": worktree_skipped,
+        "content_pattern_hits_by_worktree_path": dict(worktree_hits),
+        "recognized_zhihu_question_ids_by_worktree_path": sorted(worktree_recognized_urls),
     }
 
 
@@ -109,8 +171,10 @@ def main() -> None:
         result["shallow_history"]
         or result["flagged_history_paths"]
         or result["content_pattern_hits_by_object"]
+        or result["content_pattern_hits_by_worktree_path"]
         or result["binary_blobs_skipped"]
         or result["large_blobs_skipped"]
+        or result["worktree_files_skipped"]
     ):
         raise SystemExit("Publication history needs manual review")
 

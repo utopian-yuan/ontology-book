@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "note": "六条原创教学声明；这里只让程序检查引用指针，声明是否受文字支持由读者按正文逐条审阅。",
+  "note": "九条原创教学声明；这里只让程序检查引用指针，声明是否受文字支持由读者按正文逐条审阅。",
   "cases": [
     {
       "id": "P1",
@@ -37,6 +37,24 @@
       "claim": "WO-04 当前针对 EQ-18。",
       "citation_id": "K08",
       "chunk_text_sha256": "dcaa79ffc0d8a14216fa78e01fa79b5b0c1f497f7510af752f77ddf9eb9c80d6"
+    },
+    {
+      "id": "P7",
+      "claim": "2026-12-31，EQ-17 仍适用已批准的 PROC-07@r2。",
+      "citation_id": "K03",
+      "chunk_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+    },
+    {
+      "id": "P8",
+      "claim": "2026-03-05，PROC-07@r2 是 EQ-17 唯一适用的已批准规程。",
+      "citation_id": "K03",
+      "chunk_text_sha256": "84e07dd7ff25bc5d66034a7e27a2f604a7499785d30c7404431bc2ceee08e30c"
+    },
+    {
+      "id": "P9",
+      "claim": "2026-03-04，EVT-04 将旧物理件 CMP-17 从 EQ-17 拆下。",
+      "citation_id": "K07",
+      "chunk_text_sha256": "21317dfa8a0584eadefb85d97f33ea75c204d0a7878fbb42495a5fefff60826b"
     }
   ]
 }

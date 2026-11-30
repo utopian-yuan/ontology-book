@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "data_input": "WO-ONT-REF targetsAsset EQ-ONT; PER-ONT is a Person",
+  "shape": "WorkOrderShape requires targetsAsset to be an Equipment",
+  "inference": "none",
+  "cases": {
+    "ordinary_type_in_ontology_only": {
+      "conforms": false,
+      "violations": [
+        {
+          "focus": "WO-ONT-REF",
+          "path": "targetsAsset",
+          "constraint": "ClassConstraintComponent"
+        }
+      ]
+    },
+    "ordinary_type_in_data": {
+      "conforms": true,
+      "violations": []
+    },
+    "named_individual_in_ontology": {
+      "conforms": true,
+      "violations": []
+    }
+  },
+  "starting_graphs_unchanged": true,
+  "boundary": "pySHACL 0.40.1 ontology inoculation is not a plain union of all instance triples. These outcomes do not prove any real asset identity or other validator's behavior."
+}

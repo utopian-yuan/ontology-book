@@ -110,6 +110,12 @@ def evaluate() -> dict:
             "structured_has_gold": bool(gold.intersection(structured)) if gold else None,
         })
     positives = [item for item in results if item["gold"]]
+    no_gold_questions = [item for item in results if not item["gold"]]
+    if len(no_gold_questions) != 1:
+        raise ValueError("The fixed evaluation set must contain exactly one question without gold evidence")
+    no_gold = no_gold_questions[0]
+    if answers[no_gold["key"]]:
+        raise ValueError("The question without gold evidence has a structured answer")
     return {
         "settings": "9 synthetic chunks; five fixed questions; top_k=1; exploratory post-hoc exact ID/date token weight=2; no LLM or embeddings",
         "results": results,
@@ -118,9 +124,9 @@ def evaluate() -> dict:
             "text_evidence_hits": sum(item["text_has_gold"] for item in positives),
             "text_exact_weighted_evidence_hits": sum(item["text_exact_weighted_has_gold"] for item in positives),
             "structured_evidence_hits": sum(item["structured_has_gold"] for item in positives),
-            "empty_question_text_returns_chunks": len(results[3]["text_top1"]),
-            "empty_question_text_exact_weighted_returns_chunks": len(results[3]["text_exact_weighted_top1"]),
-            "empty_question_structured_returns_chunks": len(results[3]["structured_top1"]),
+            "empty_question_text_returns_chunks": len(no_gold["text_top1"]),
+            "empty_question_text_exact_weighted_returns_chunks": len(no_gold["text_exact_weighted_top1"]),
+            "empty_question_structured_returns_chunks": len(no_gold["structured_top1"]),
         },
     }
 

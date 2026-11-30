@@ -39,11 +39,11 @@ def read_fixture() -> tuple[list[dict], list[dict]]:
     return sources, claims
 
 
-def verify_sources(sources: list[dict], claims: list[dict]) -> None:
+def verify_sources(sources: list[dict], claims: list[dict], source_root: Path = SOURCES) -> None:
     by_id = {item["id"]: item for item in sources}
     for source in sources:
-        path = (SOURCES / source["file"]).resolve()
-        if path.parent != SOURCES.resolve():
+        path = (source_root / source["file"]).resolve()
+        if path.parent != source_root.resolve():
             raise ValueError("Source files must stay within the synthetic sources directory")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != source["sha256"]:
@@ -53,12 +53,19 @@ def verify_sources(sources: list[dict], claims: list[dict]) -> None:
         if claim["predicate"] not in ALLOWED_PREDICATES:
             raise ValueError(f"Unreviewed predicate: {claim['predicate']}")
         source = by_id[claim["source_version"]]
-        path = SOURCES / source["file"]
+        path = source_root / source["file"]
         locator = claim["locator"]
         if source["format"] == "csv":
             with path.open(newline="", encoding="utf-8") as handle:
                 rows = list(csv.DictReader(handle))
-            row = rows[locator["row"] - 2]
+            source_row = locator.get("row")
+            if (
+                set(locator) != {"row"}
+                or type(source_row) is not int
+                or not 2 <= source_row <= len(rows) + 1
+            ):
+                raise ValueError(f"CSV locator must identify an existing data row: {claim['id']}")
+            row = rows[source_row - 2]
             if (
                 claim["predicate"] != "targetsAsset"
                 or row["work_order_id"] != claim["subject"]
@@ -67,7 +74,15 @@ def verify_sources(sources: list[dict], claims: list[dict]) -> None:
                 raise ValueError(f"Claim does not match CSV source row: {claim['id']}")
         elif source["format"] == "text":
             lines = path.read_text(encoding="utf-8").splitlines()
-            line = lines[locator["line"] - 1]
+            source_line = locator.get("line")
+            if (
+                set(locator) != {"line", "quote"}
+                or type(source_line) is not int
+                or not 1 <= source_line <= len(lines)
+                or not isinstance(locator["quote"], str)
+            ):
+                raise ValueError(f"Text locator must identify an existing line: {claim['id']}")
+            line = lines[source_line - 1]
             if line != locator["quote"]:
                 raise ValueError(f"Claim text anchor moved: {claim['id']}")
             if claim["subject"] not in "\n".join(lines):
@@ -86,7 +101,9 @@ def parse_time(value: str) -> datetime:
 
 
 def state_as_of(claim: dict, as_of: datetime) -> str:
-    state = "candidate"
+    """Validate the full decision sequence, then return its state at ``as_of``."""
+    history_state = "candidate"
+    snapshot_state = "candidate"
     previous_time: datetime | None = None
     for decision in claim["decisions"]:
         at = parse_time(decision["at"])
@@ -94,19 +111,18 @@ def state_as_of(claim: dict, as_of: datetime) -> str:
             raise ValueError(f"Decisions out of order: {claim['id']}")
         previous_time = at
         next_state = decision["state"]
-        if (state, next_state) not in {
+        if not decision["reviewer"] or not decision["reason"]:
+            raise ValueError(f"Review needs reviewer and reason: {claim['id']}")
+        if (history_state, next_state) not in {
             ("candidate", "approved"),
             ("candidate", "rejected"),
             ("approved", "retracted"),
         }:
             raise ValueError(f"Invalid review transition: {claim['id']}")
-        if not decision["reviewer"] or not decision["reason"]:
-            raise ValueError(f"Review needs reviewer and reason: {claim['id']}")
         if at <= as_of:
-            state = next_state
-        else:
-            break
-    return state
+            snapshot_state = next_state
+        history_state = next_state
+    return snapshot_state
 
 
 def approved_claims(claims: list[dict], as_of: datetime) -> list[dict]:

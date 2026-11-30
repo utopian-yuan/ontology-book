@@ -34,8 +34,8 @@ REQUIRED_CLAIMS = {
     "CL-003": ("PROC-07@r2", "appliesToAsset", "EQ-17"),
     "CL-005": ("PROC-07@r2", "status", "approved"),
     "CL-006": ("PROC-07@r2", "effectiveFrom", "2026-03-01"),
-    "CL-007": ("PROC-07@r2", "approvedAt", "2026-02-27"),
 }
+APPROVAL_DATE_CLAIM = ("CL-007", ("PROC-07@r2", "approvedAt", "2026-02-27"))
 
 
 def read_json(path: Path) -> dict:
@@ -57,13 +57,21 @@ def run() -> dict:
     k03_text_sha256 = hashlib.sha256(k03["text"].encode("utf-8")).hexdigest()
 
     claims_by_id = {claim["id"]: claim for claim in claims}
-    if any(
+    dependent_claim_changed = any(
         tuple(claims_by_id[claim_id][key] for key in ("subject", "predicate", "object")) != fact
         for claim_id, fact in REQUIRED_CLAIMS.items()
-    ):
-        raise ValueError("The manually mapped K03 dependencies changed")
+    )
+    approval_date_claim_changed = (
+        tuple(claims_by_id[APPROVAL_DATE_CLAIM[0]][key] for key in ("subject", "predicate", "object"))
+        != APPROVAL_DATE_CLAIM[1]
+    )
+    if dependent_claim_changed or approval_date_claim_changed:
+        raise ValueError("The manually compared K03 claims changed")
 
     before_claims = approved_claims(claims, parse_time(BASELINE_AT))
+    before_ids = {claim["id"] for claim in before_claims}
+    if not set(REQUIRED_CLAIMS).issubset(before_ids) or APPROVAL_DATE_CLAIM[0] not in before_ids:
+        raise ValueError("The baseline review view no longer includes all compared claims")
     before_answer = run_queries(reviewed_view(claims, before_claims))[QUESTION_KEY]
     before_selected = structured_rank(before_answer, question["question"], chunks)[:1]
 
@@ -96,6 +104,31 @@ def run() -> dict:
     ):
         raise ValueError("The stale-index counterfactual no longer has the intended outcome")
 
+    # A separate in-memory branch retracts only the source-reported approval
+    # date. K03 does not state that date, and the fixed CQ-02 does not use it.
+    date_changed = copy.deepcopy(claims)
+    date_by_id = {claim["id"]: claim for claim in date_changed}
+    date_by_id[APPROVAL_DATE_CLAIM[0]]["decisions"].append({
+        "at": RETRACTED_AT,
+        "state": "retracted",
+        "reviewer": "教学审核员丁",
+        "reason": "反事实：只撤回文档所载批准日期的声明",
+    })
+    date_approved = approved_claims(date_changed, parse_time(RECHECK_AT))
+    date_ids = {claim["id"] for claim in date_approved}
+    date_answer = run_queries(reviewed_view(date_changed, date_approved))[QUESTION_KEY]
+    date_selected = structured_rank(date_answer, question["question"], chunks)[:1]
+    date_missing_dependencies = sorted(set(REQUIRED_CLAIMS) - date_ids)
+    date_current_evidence = ["K03"] if not date_missing_dependencies and date_answer else []
+    if (
+        APPROVAL_DATE_CLAIM[0] in date_ids
+        or date_answer != ["PROC-07@r2"]
+        or date_selected != ["K03"]
+        or date_missing_dependencies != []
+        or date_current_evidence != ["K03"]
+    ):
+        raise ValueError("Approval-date-only retraction should not invalidate K03 for CQ-02")
+
     return {
         "synthetic": True,
         "question_key": QUESTION_KEY,
@@ -120,7 +153,17 @@ def run() -> dict:
             "k03_eligible_for_current_answer": current_evidence,
             "answer_policy": "hold_for_review",
         },
-        "scope": "Only an in-memory CL-003 review decision changes. K03 remains an authored text chunk, not a source document; the index is represented by the unchanged corpus. The dependency mapping is handwritten. No real index refresh, cache invalidation, authorization, or LLM generation was tested.",
+        "approval_date_only_retraction": {
+            "retracted_claim_id": APPROVAL_DATE_CLAIM[0],
+            "retracted_at": RETRACTED_AT,
+            "known_at": RECHECK_AT,
+            "approval_date_claim_published": APPROVAL_DATE_CLAIM[0] in date_ids,
+            "graph_answer": date_answer,
+            "structured_top1": date_selected,
+            "missing_k03_dependencies": date_missing_dependencies,
+            "k03_eligible_for_current_answer": date_current_evidence,
+        },
+        "scope": "Two separate in-memory branches retract CL-003 or CL-007. K03 remains an authored text chunk, not a source document; the index is represented by the unchanged corpus. The three-claim dependency mapping is handwritten for the fixed CQ-02 and K03 wording. No real index refresh, cache invalidation, authorization, or LLM generation was tested.",
     }
 
 

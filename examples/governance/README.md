@@ -10,7 +10,9 @@
 .venv/bin/python examples/ontology/verify_all.py
 ```
 
-[术语检查](quality-results.json)在当前本体中数出 11 个类、9 个对象属性、6 个数据属性，共 26 个术语；每个术语恰有一条带 `@zh` 的 `rdfs:label` 和一条带 `@zh` 的 `skos:definition`。这只证明字段存在、非空且没有重复文字。26 条定义均为作者写的教学初稿，**没有业务专家签字或形式语义完整性证明**。
+[术语检查报告](quality-results.json)把分母限定为当前本体、本地命名空间中显式声明的 11 个类、9 个对象属性和 6 个数据属性；列出全部 26 个 IRI、检查口径、本体与脚本文件的 SHA-256。每个术语恰有一条带 `@zh` 的 `rdfs:label` 和一条带 `@zh` 的 `skos:definition`。运行 `--check` 会复算并比较保存报告；修订本体或脚本后，经审查可用 `--write` 更新报告。字节指纹只用来识别输入，不证明内容正确或发布者身份。此检查只证明字段存在、非空且没有重复文字；未显式声明的术语不在分母中。26 条定义均为作者写的教学初稿，仓库**没有逐项业务专家审校记录或形式语义完整性证明**，因此报告把专家审校覆盖率标为 `not_evaluated`。
+
+报告还检查已合并本体中出现的本地 IRI 是否在这 26 个类或属性中声明，当前缺口为零。内存拼写反例只把 `targetsAsset` 的值域从 `Equipment` 改为 `Equipmnt`，原 26 条定义仍在，旧的覆盖数不变，新检查则报告一个未声明本地 IRI。它不写回本体、不检查外部词汇或导入闭包，也不是完整的 OWL 2 DL 声明一致性或语义正确性测试。
 
 [变更影响实验](change-impact-results.json)完全在内存中运行，不改动发布文件。对错误样例 `WO-BAD-TYPE → CMP-17`：原本体会推得 `CMP-17` 为 `Equipment`；只把 `targetsAsset` 的值域从 `Equipment` 放宽到 `Asset`，仍会推得 `Equipment`，因为逆属性 `hasWorkOrder` 的定义域仍是 `Equipment`；再连逆属性定义域也放宽，才不再推得 `Equipment`，但仍推得 `Asset`。独立的 SHACL `sh:class Equipment` 检查没有因公理变化而取消。此实验展示变更影响链，**不建议实际放宽这些语义来掩盖错误数据**。
 

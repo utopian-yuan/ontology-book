@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "baseline_current_approved_claim_ids": [
+    "CL-002",
+    "CL-003",
+    "CL-005",
+    "CL-006",
+    "CL-007",
+    "CL-008",
+    "CL-009",
+    "CL-010",
+    "CL-011"
+  ],
+  "valid_future_retraction_states": {
+    "current": "approved",
+    "after_retraction": "retracted"
+  },
+  "invalid_future_suffixes_rejected_at_current_snapshot": [
+    {
+      "case": "reapprove_after_retraction",
+      "reason": "Invalid review transition: CL-002"
+    },
+    {
+      "case": "out_of_order",
+      "reason": "Decisions out of order: CL-002"
+    },
+    {
+      "case": "missing_reviewer",
+      "reason": "Review needs reviewer and reason: CL-002"
+    }
+  ],
+  "saved_inputs_changed": false
+}

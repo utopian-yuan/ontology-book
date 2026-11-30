@@ -20,6 +20,10 @@ SAVED = HERE / "validation-mode-results.json"
 OB = Namespace("https://example.org/ontology-book/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 INFERRED_TYPE = (OB["CMP-17"], RDF.type, OB.Equipment)
+TARGET_QUERY = """
+PREFIX ob: <https://example.org/ontology-book/>
+SELECT ?target WHERE { ob:WO-BAD-TYPE ob:targetsAsset ?target }
+"""
 
 
 def load_data() -> Graph:
@@ -55,6 +59,9 @@ def validate_mode(mode: str) -> dict:
 
 def report() -> dict:
     data = load_data()
+    direct_targets = [str(row.target).removeprefix(str(OB)) for row in data.query(TARGET_QUERY)]
+    if direct_targets != ["CMP-17"]:
+        raise ValueError("The direct query did not return the authored wrong target")
     if INFERRED_TYPE in data:
         raise ValueError("The wrong component is already explicitly typed as Equipment")
     combined = Graph()
@@ -81,6 +88,7 @@ def report() -> dict:
     return {
         "synthetic": True,
         "fixture": "wrong-target-type.ttl",
+        "direct_query_targets": direct_targets,
         "explicit_CMP-17_is_Equipment": False,
         "rdfs_entails_CMP-17_is_Equipment": True,
         "without_inference": without,

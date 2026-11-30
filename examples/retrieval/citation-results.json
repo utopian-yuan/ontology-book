@@ -49,10 +49,34 @@
       "text_hash_matches": true,
       "marked_current": false,
       "mechanical_status": "marked_not_current"
+    },
+    {
+      "id": "P7",
+      "citation_id": "K03",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
+    },
+    {
+      "id": "P8",
+      "citation_id": "K03",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
+    },
+    {
+      "id": "P9",
+      "citation_id": "K07",
+      "id_exists": true,
+      "text_hash_matches": true,
+      "marked_current": true,
+      "mechanical_status": "valid_pointer_only"
     }
   ],
   "counts": {
-    "valid_pointer_only": 3,
+    "valid_pointer_only": 6,
     "missing_id": 1,
     "changed_text": 1,
     "marked_not_current": 1

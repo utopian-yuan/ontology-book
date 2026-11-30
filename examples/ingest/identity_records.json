@@ -2,6 +2,7 @@
   "synthetic": true,
   "local": {
     "id": "EQ-17",
+    "denotes": "physical_equipment",
     "label": "主泵 A",
     "project_id": "PRJ-01",
     "serial_number": "SN-410"
@@ -9,17 +10,27 @@
   "external_candidates": [
     {
       "id": "PUMP-A-17",
+      "denotes": "physical_equipment",
       "label": "主泵 A",
       "project_id": "PRJ-01",
       "serial_number": "SN-410"
     },
     {
       "id": "PUMP-A-99",
+      "denotes": "physical_equipment",
       "label": "主泵 A",
       "project_id": "PRJ-99",
       "serial_number": "SN-990"
     }
   ],
+  "source_record": {
+    "id": "ASSET-ROW-17",
+    "denotes": "source_record",
+    "source_file": "examples/case/records.json",
+    "source_array": "assets",
+    "source_array_index": 0,
+    "describes_asset_id": "EQ-17"
+  },
   "authored_review_decisions": [
     {
       "external_id": "PUMP-A-17",

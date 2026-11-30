@@ -1,0 +1,256 @@
+{
+  "synthetic": true,
+  "source_file": "examples/case/records.json",
+  "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
+  "snapshot_date": "2026-03-05",
+  "questions": {
+    "CQ-01": {
+      "project_id": "PRJ-01",
+      "scanned_collection": "assets",
+      "rows": [
+        {
+          "source_ref": "records.json#/assets/0",
+          "asset_id": "EQ-17",
+          "source_fields": {
+            "project_id": "PRJ-01"
+          },
+          "checks": {
+            "project_matches": true
+          },
+          "selected": true,
+          "exclusion_reasons": []
+        },
+        {
+          "source_ref": "records.json#/assets/1",
+          "asset_id": "EQ-18",
+          "source_fields": {
+            "project_id": "PRJ-01"
+          },
+          "checks": {
+            "project_matches": true
+          },
+          "selected": true,
+          "exclusion_reasons": []
+        }
+      ],
+      "answer": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "limit": "本题只扫描教学快照的设备数组，不把部件数组当作设备清单"
+    },
+    "CQ-02": {
+      "synthetic": true,
+      "question": "CQ-02",
+      "source_file": "examples/case/records.json",
+      "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
+      "asset_id": "EQ-17",
+      "on_date": "2026-03-05",
+      "date_policy": "effective_from inclusive, effective_until exclusive",
+      "unused_for_selection": [
+        "approved_at"
+      ],
+      "rows": [
+        {
+          "source_ref": "records.json#/document_revisions/0",
+          "revision_id": "PROC-07@r1",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17",
+            "status": "approved",
+            "approved_at": "2025-01-10",
+            "effective_from": "2025-01-10",
+            "effective_until": "2026-03-01"
+          },
+          "checks": {
+            "asset_matches": true,
+            "status_is_approved": true,
+            "effective_from_reached": true,
+            "before_effective_until": false
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "effective_until_reached"
+          ]
+        },
+        {
+          "source_ref": "records.json#/document_revisions/1",
+          "revision_id": "PROC-07@r2",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17",
+            "status": "approved",
+            "approved_at": "2026-02-27",
+            "effective_from": "2026-03-01",
+            "effective_until": null
+          },
+          "checks": {
+            "asset_matches": true,
+            "status_is_approved": true,
+            "effective_from_reached": true,
+            "before_effective_until": true
+          },
+          "selected": true,
+          "exclusion_reasons": []
+        },
+        {
+          "source_ref": "records.json#/document_revisions/2",
+          "revision_id": "PROC-07@r3",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17",
+            "status": "draft",
+            "approved_at": null,
+            "effective_from": null,
+            "effective_until": null
+          },
+          "checks": {
+            "asset_matches": true,
+            "status_is_approved": false,
+            "effective_from_reached": false,
+            "before_effective_until": true
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "status_not_approved",
+            "effective_from_missing"
+          ]
+        }
+      ],
+      "answer": [
+        "PROC-07@r2"
+      ],
+      "evidence_limit": "JSON 记录位置仅指向教学输入，不构成原始业务来源或真实批准证明"
+    },
+    "CQ-03": {
+      "asset_id": "EQ-17",
+      "status_policy": "当前快照只有 open 和 closed，暂以 open 表示未关闭",
+      "rows": [
+        {
+          "source_ref": "records.json#/work_orders/0",
+          "work_order_id": "WO-04",
+          "source_fields": {
+            "asset_id": "EQ-17",
+            "status": "open",
+            "assignee_id": "PER-01"
+          },
+          "checks": {
+            "asset_matches": true,
+            "status_is_open": true
+          },
+          "selected": true,
+          "exclusion_reasons": []
+        },
+        {
+          "source_ref": "records.json#/work_orders/1",
+          "work_order_id": "WO-05",
+          "source_fields": {
+            "asset_id": "EQ-17",
+            "status": "closed",
+            "assignee_id": "PER-01"
+          },
+          "checks": {
+            "asset_matches": true,
+            "status_is_open": false
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "status_is_open=false"
+          ]
+        }
+      ],
+      "answer": [
+        {
+          "id": "WO-04",
+          "assignee_id": "PER-01"
+        }
+      ],
+      "unchecked": [
+        "负责人身份与任务授权尚未核验"
+      ]
+    },
+    "CQ-04": {
+      "asset_id": "EQ-18",
+      "question_scope": "只检查当前快照是否记录修订版指向目标设备的关系，不筛状态和日期",
+      "unused_for_selection": [
+        "status",
+        "effective_from",
+        "effective_until"
+      ],
+      "rows": [
+        {
+          "source_ref": "records.json#/document_revisions/0",
+          "revision_id": "PROC-07@r1",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17"
+          },
+          "checks": {
+            "asset_matches": false
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "asset_matches=false"
+          ]
+        },
+        {
+          "source_ref": "records.json#/document_revisions/1",
+          "revision_id": "PROC-07@r2",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17"
+          },
+          "checks": {
+            "asset_matches": false
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "asset_matches=false"
+          ]
+        },
+        {
+          "source_ref": "records.json#/document_revisions/2",
+          "revision_id": "PROC-07@r3",
+          "source_fields": {
+            "applies_to_asset_id": "EQ-17"
+          },
+          "checks": {
+            "asset_matches": false
+          },
+          "selected": false,
+          "exclusion_reasons": [
+            "asset_matches=false"
+          ]
+        }
+      ],
+      "answer": [],
+      "limit": "空答案不能证明现实中不存在规程；非空答案也不能证明已批准且在查询日生效"
+    },
+    "CQ-05": {
+      "asset_id": "EQ-17",
+      "component_id": "CMP-17",
+      "occurred_on": "2026-03-04",
+      "required_event_type": "component_replacement",
+      "rows": [
+        {
+          "source_ref": "records.json#/events/0",
+          "event_id": "EVT-04",
+          "source_fields": {
+            "type": "component_replacement",
+            "asset_id": "EQ-17",
+            "component_id": "CMP-17",
+            "occurred_on": "2026-03-04"
+          },
+          "checks": {
+            "type_is_component_replacement": true,
+            "asset_matches": true,
+            "component_matches": true,
+            "date_matches": true
+          },
+          "selected": true,
+          "exclusion_reasons": []
+        }
+      ],
+      "answer": [
+        "EVT-04"
+      ],
+      "limit": "本题只问记录了哪个部件更换事件，不判断是否获准创建复核任务"
+    }
+  },
+  "evidence_limit": "JSON 记录位置只指向作者编写的教学资料，不构成原始业务来源"
+}

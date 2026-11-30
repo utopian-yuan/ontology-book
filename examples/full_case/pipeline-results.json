@@ -1,6 +1,9 @@
 {
   "synthetic": true,
+  "proposal_replayed_at": "2026-03-05T09:25:00+00:00",
+  "approval_issued_at": "2026-03-05T09:30:00Z",
   "review_time": "2026-03-05T10:00:00+00:00",
+  "review_ledger_content_sha256": "d0bd1e75e5302f7eb10430e65d79835971ee3b9bdd773456a9a8b762549406e3",
   "reviewed_claim_ids": [
     "CL-002",
     "CL-003",
@@ -61,6 +64,7 @@
   },
   "without_applicability_claim": {
     "cq02_answer": [],
+    "shacl_conforms": true,
     "action": "blocked_before_proposal"
   },
   "without_work_order_target_claim": {
@@ -69,12 +73,74 @@
   "without_revision_status_claim": {
     "cq02_answer": []
   },
+  "without_effective_start_claim": {
+    "cq02_answer": [],
+    "shacl_conforms": false,
+    "shacl_violations": [
+      {
+        "focus_node": "PROC-07@r2",
+        "path": "effectiveFrom",
+        "constraint": "MinCountConstraintComponent"
+      }
+    ]
+  },
   "without_event_type_claim": {
     "cq05_answer": []
   },
   "without_event_evidence_in_proposal": {
     "action": "insufficient_evidence",
     "tasks_after": 0
+  },
+  "after_approval_before_action_retraction": {
+    "claim_id": "CL-003",
+    "retracted_at": "2026-03-05T09:45:00Z",
+    "action_checked_at": "2026-03-05T10:00:00+00:00",
+    "review_ledger_content_sha256": "4ef6142904f921f713ac31b922ec73b10c6f34281bfb2b0e300e6374162cbb3d",
+    "same_time_original_ledger_cq02_answer": [
+      "PROC-07@r2"
+    ],
+    "current_graph_cq02_answer": [],
+    "unchanged_text_exact_weighted_top1": [
+      "K03"
+    ],
+    "current_graph_guided_top1": [],
+    "proposal_digest_unchanged": true,
+    "action": "insufficient_evidence",
+    "tasks_after": 0,
+    "scope": "Only the in-memory CL-003 review decision changes; the authored chunks, preloaded approval and proposal stay unchanged. No real index, cache or external task system is updated."
+  },
+  "document_date_claim_retraction": {
+    "claim_id": "CL-007",
+    "retracted_at": "2026-03-05T09:45:00Z",
+    "action_checked_at": "2026-03-05T10:00:00+00:00",
+    "review_ledger_content_sha256": "8616c2db4e4221275c5516d2ba3aa58a21d23364370925f0134d75874c84672c",
+    "current_graph_approved_at_values": [],
+    "current_graph_cq02_answer": [
+      "PROC-07@r2"
+    ],
+    "shacl_conforms": true,
+    "current_graph_guided_top1": [
+      "K03"
+    ],
+    "proposal_digest_unchanged": true,
+    "action": "insufficient_evidence",
+    "tasks_after": 0,
+    "scope": "A separate in-memory timeline retracts only CL-007. The authored K03 text, preloaded approval and proposal stay unchanged; no external action or index is run."
+  },
+  "authored_end_date_counterfactual": {
+    "added_statement": "PROC-07@r2 effectiveUntil 2026-03-05",
+    "review_ledger_content_sha256": "d0bd1e75e5302f7eb10430e65d79835971ee3b9bdd773456a9a8b762549406e3",
+    "reviewed_positive_condition_claim_ids": [
+      "CL-003",
+      "CL-005",
+      "CL-006"
+    ],
+    "baseline_cq02_answer": [
+      "PROC-07@r2"
+    ],
+    "changed_cq02_answer": [],
+    "shacl_conforms": true,
+    "scope": "Only a separate in-memory copy of the authored RDF view gains an exclusive closing date. The review ledger and its three positive CQ-02 claims are unchanged; no source decision, real document or action is modified."
   },
   "unreviewed_inputs": [
     "九条来源声明只来自作者编写的合成资料和虚构审核，不能证明真实来源权威性",

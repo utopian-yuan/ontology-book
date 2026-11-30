@@ -1,10 +1,56 @@
 {
+  "metric": "one nonempty unique @zh label and definition per explicitly declared class or property in the local namespace",
+  "term_namespace": "https://example.org/ontology-book/",
+  "ontology_path": "examples/ontology/ontology.ttl",
+  "ontology_sha256": "e02da0466d1677b4407da4f8ddbb037d155243bf0426c9cdc920e8a60c0cd1a6",
+  "checker_path": "examples/governance/check_quality.py",
+  "checker_sha256": "f7d756456e094151e59da86628a5f39ef3acae2790116bd17ba317f92b03a535",
+  "checked_term_iris": [
+    "https://example.org/ontology-book/ApprovedRevision",
+    "https://example.org/ontology-book/Asset",
+    "https://example.org/ontology-book/Component",
+    "https://example.org/ontology-book/ComponentReplacement",
+    "https://example.org/ontology-book/Equipment",
+    "https://example.org/ontology-book/MaintenanceEvent",
+    "https://example.org/ontology-book/Person",
+    "https://example.org/ontology-book/Procedure",
+    "https://example.org/ontology-book/ProcedureRevision",
+    "https://example.org/ontology-book/Project",
+    "https://example.org/ontology-book/WorkOrder",
+    "https://example.org/ontology-book/affectsAsset",
+    "https://example.org/ontology-book/appliesToAsset",
+    "https://example.org/ontology-book/approvedAt",
+    "https://example.org/ontology-book/assignedTo",
+    "https://example.org/ontology-book/effectiveFrom",
+    "https://example.org/ontology-book/effectiveUntil",
+    "https://example.org/ontology-book/hasWorkOrder",
+    "https://example.org/ontology-book/inProject",
+    "https://example.org/ontology-book/installedOn",
+    "https://example.org/ontology-book/involvesComponent",
+    "https://example.org/ontology-book/occurredOn",
+    "https://example.org/ontology-book/recordId",
+    "https://example.org/ontology-book/revisionOf",
+    "https://example.org/ontology-book/status",
+    "https://example.org/ontology-book/targetsAsset"
+  ],
+  "local_reference_check": {
+    "referenced_local_iris": 26,
+    "undeclared_local_iris": [],
+    "range_typo_probe": {
+      "changed_axiom": "targetsAsset rdfs:range Equipment -> Equipmnt",
+      "declared_terms_unchanged": 26,
+      "undeclared_local_iris": [
+        "https://example.org/ontology-book/Equipmnt"
+      ],
+      "note": "In-memory RDF reference check, not a full OWL 2 DL profile validation"
+    }
+  },
   "explicit_triples": 109,
   "classes": 11,
   "object_properties": 9,
   "datatype_properties": 6,
   "chinese_labels": 26,
   "chinese_definitions": 26,
-  "human_reviewed_definitions": 0,
-  "note": "Machine-readable presence check, not expert validation of semantic correctness"
+  "expert_review_coverage": "not_evaluated",
+  "note": "Machine-readable documentation and local reference checks, not expert validation of semantic correctness"
 }

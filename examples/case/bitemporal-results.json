@@ -3,6 +3,9 @@
   "main_snapshot_date": "2026-03-05",
   "revision_id": "PROC-07@r2",
   "recorded_versions": 2,
+  "changed_business_field": "effective_until",
+  "approval_status_unchanged": true,
+  "approval_withdrawal_simulated": false,
   "answers": [
     {
       "business_on": "2026-03-05",
@@ -34,5 +37,5 @@
       "applicable_revisions": []
     }
   ],
-  "boundary": "All record dates and the retroactive withdrawal are author-written teaching assumptions, not a source-system audit history."
+  "boundary": "All record dates and the retroactive effective-until correction are author-written teaching assumptions; approval status stays approved, and this is not a source-system audit history."
 }

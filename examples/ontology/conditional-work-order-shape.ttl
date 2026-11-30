@@ -1,0 +1,35 @@
+@prefix ob: <https://example.org/ontology-book/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Teaching alternative only. The published shapes.ttl remains unconditional.
+# This hypothetical policy requires a target only for orders with status "open".
+ob:ConditionalWorkOrderShape a sh:NodeShape ;
+    sh:targetClass ob:WorkOrder ;
+    sh:property [
+        sh:path ob:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "open" "closed" )
+    ] ;
+    sh:property [
+        sh:path ob:targetsAsset ;
+        sh:maxCount 1 ;
+        sh:class ob:Equipment
+    ] ;
+    sh:property [
+        sh:path ob:assignedTo ;
+        sh:minCount 1 ;
+        sh:class ob:Person
+    ] ;
+    sh:or (
+        [ sh:not [
+            sh:property [
+                sh:path ob:status ;
+                sh:hasValue "open"
+            ]
+        ] ]
+        [ sh:property [
+            sh:path ob:targetsAsset ;
+            sh:minCount 1
+        ] ]
+    ) .

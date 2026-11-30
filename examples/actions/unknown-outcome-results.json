@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "external_service_contacted": false,
+  "main_action_preconditions_rechecked": false,
+  "request_key": "REQ-001",
+  "proposal_digest": "b77ab5859bd02bb449ef1026c955ffcefbf4d4d2170fd2fba8d3b9fa9d6424f6",
+  "indistinguishable_to_caller": [
+    {
+      "failure_point": "before_commit",
+      "caller_result": {
+        "outcome": "no_response",
+        "task_id": null
+      },
+      "test_harness_task_count": 0
+    },
+    {
+      "failure_point": "after_commit",
+      "caller_result": {
+        "outcome": "no_response",
+        "task_id": null
+      },
+      "test_harness_task_count": 1
+    }
+  ],
+  "blind_retry_without_service_contract": {
+    "retry_result": {
+      "outcome": "created",
+      "task_id": "TASK-EXT-002"
+    },
+    "test_harness_task_ids": [
+      "TASK-EXT-001",
+      "TASK-EXT-002"
+    ]
+  },
+  "pause_without_service_contract": {
+    "caller_result": {
+      "outcome": "no_response",
+      "task_id": null
+    },
+    "retry_sent": false,
+    "caller_knows_commit_state": false,
+    "test_harness_task_ids": [
+      "TASK-EXT-001"
+    ]
+  },
+  "service_contract_with_stable_key": {
+    "first_caller_result": {
+      "outcome": "no_response",
+      "task_id": null
+    },
+    "retry_result": {
+      "outcome": "replayed_result",
+      "task_id": "TASK-EXT-001"
+    },
+    "changed_payload_result": {
+      "outcome": "parameter_conflict",
+      "task_id": null
+    },
+    "test_harness_task_ids": [
+      "TASK-EXT-001"
+    ]
+  }
+}

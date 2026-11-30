@@ -2,9 +2,124 @@
   "synthetic": true,
   "book": {
     "chapters": 15,
-    "outline_headings_checked": 189,
-    "markdown_files_checked": 49,
+    "outline_headings_checked": 196,
+    "markdown_files_checked": 51,
     "broken_local_links": 0
+  },
+  "cq_explanations": {
+    "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
+    "questions": [
+      "CQ-01",
+      "CQ-02",
+      "CQ-03",
+      "CQ-04",
+      "CQ-05"
+    ],
+    "rows_checked": {
+      "CQ-01": 2,
+      "CQ-02": 3,
+      "CQ-03": 2,
+      "CQ-04": 3,
+      "CQ-05": 1
+    },
+    "answers": {
+      "CQ-01": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "CQ-02": [
+        "PROC-07@r2"
+      ],
+      "CQ-03": [
+        {
+          "id": "WO-04",
+          "assignee_id": "PER-01"
+        }
+      ],
+      "CQ-04": [],
+      "CQ-05": [
+        "EVT-04"
+      ]
+    }
+  },
+  "cq02_explanation": {
+    "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
+    "answer": [
+      "PROC-07@r2"
+    ],
+    "excluded": {
+      "PROC-07@r1": [
+        "effective_until_reached"
+      ],
+      "PROC-07@r3": [
+        "status_not_approved",
+        "effective_from_missing"
+      ]
+    }
+  },
+  "cq02_input_sensitivity": {
+    "actual_answers": {
+      "original_EQ-17": [
+        "PROC-07@r2"
+      ],
+      "earlier_date_EQ-17": [
+        "PROC-07@r1"
+      ],
+      "other_asset_EQ-18": [],
+      "r2_draft_in_memory_EQ-17": []
+    },
+    "fixed_r2_answer_passes": {
+      "original_EQ-17": true,
+      "earlier_date_EQ-17": false,
+      "other_asset_EQ-18": false,
+      "r2_draft_in_memory_EQ-17": false
+    },
+    "fixed_empty_answer_passes": {
+      "original_EQ-17": false,
+      "earlier_date_EQ-17": false,
+      "other_asset_EQ-18": true,
+      "r2_draft_in_memory_EQ-17": true
+    }
+  },
+  "cq04_record_scope": {
+    "baseline": {
+      "recorded": [],
+      "approved_effective": []
+    },
+    "draft": {
+      "recorded": [
+        "PROC-18@r1"
+      ],
+      "approved_effective": []
+    },
+    "approved_future": {
+      "recorded": [
+        "PROC-18@r1"
+      ],
+      "approved_effective": []
+    },
+    "approved_current": {
+      "recorded": [
+        "PROC-18@r1"
+      ],
+      "approved_effective": [
+        "PROC-18@r1"
+      ]
+    }
+  },
+  "cq05_event_type_contrast": {
+    "original_answers": {
+      "json": [
+        "EVT-04"
+      ],
+      "sparql": [
+        "EVT-04"
+      ]
+    },
+    "type_changed_answers": {
+      "json": [],
+      "sparql": []
+    }
   },
   "effective_time_boundary_days": {
     "2026-02-28": [
@@ -19,6 +134,9 @@
   },
   "two_time_counterfactual": {
     "recorded_versions": 2,
+    "changed_business_field": "effective_until",
+    "approval_status_unchanged": true,
+    "approval_withdrawal_simulated": false,
     "answers": [
       {
         "business_on": "2026-03-05",
@@ -50,6 +168,40 @@
         "applicable_revisions": []
       }
     ]
+  },
+  "rule_version_counterfactual": {
+    "cases": [
+      {
+        "id": "EVT-LATE-01",
+        "occurred_on": "2026-03-31",
+        "evaluated_on": "2026-04-02",
+        "by_event_date": {
+          "rule_version": "R-REVIEW-EXAMPLE@v1",
+          "candidate_output": "show_review_hint"
+        },
+        "by_evaluation_date": {
+          "rule_version": "R-REVIEW-EXAMPLE@v2",
+          "candidate_output": "prepare_approval_proposal"
+        },
+        "versions_differ": true
+      },
+      {
+        "id": "EVT-BOUNDARY-01",
+        "occurred_on": "2026-04-01",
+        "evaluated_on": "2026-04-02",
+        "by_event_date": {
+          "rule_version": "R-REVIEW-EXAMPLE@v2",
+          "candidate_output": "prepare_approval_proposal"
+        },
+        "by_evaluation_date": {
+          "rule_version": "R-REVIEW-EXAMPLE@v2",
+          "candidate_output": "prepare_approval_proposal"
+        },
+        "versions_differ": false
+      }
+    ],
+    "selection_policy_approved": false,
+    "action_executed": false
   },
   "review_publication_timeline": {
     "candidate_ingestion_time_recorded": false,
@@ -117,15 +269,24 @@
     "Five local modules match ontology.ttl: 109 triples",
     "RDF mapping matches JSON: 64 triples",
     "SPARQL queries: 5/5",
+    "CQ-01 identity projection: same local ID hides two node IRIs; DISTINCT hides the repeated row",
+    "CQ-02 parameters: fixed query ignores new inputs; bound query follows asset and date",
+    "CQ-02 endpoints: two dates can leave one answer or duplicate it; temporary maxCount detects both",
+    "Snapshot context: changed source date leaves graph and fixed query unchanged",
     "OWL-RL entailments: 2/2",
+    "Retraction/materialization: stale inverse persists; clean rebuild follows current supports",
+    "Relation path: component is found by query; false direct edge changes its type and CQ-01",
     "Negative assertion contrast: missing, rejected, explicit, and same-pair cases differ",
     "CQ/model contrast: instance answers stay 5/5; Asset entailment disappears",
     "Qualified applicability: direct dates mispair; relation records select correctly",
     "Class mapping strength: subclass is one-way; equivalence also types review as maintenance",
+    "Separate witnesses: split processes satisfy the demo OWL class, not a shared witness",
     "SKOS topic path finds both resources; OWL subclass types only the revision",
     "Local OWL import closure: 3 documents; missing import rejected",
     "Local OWL import lock: 3 documents; same-version content drift rejected",
     "SHACL scenarios: 4/4",
+    "SHACL status scope: open and closed orders without targets both fail",
+    "SHACL conditional policy: six isolated status and target cases match",
     "Functional-property contrast: OWL entails sameAs; raw SHACL flags two values",
     "SHACL subclass paths: data-graph edges apply without pre-inference",
     "SHACL inference-mode contrast: no inference rejects; RDFS inference passes",
@@ -156,6 +317,119 @@
     "retracted_publications": 1,
     "unasserted_candidate_triples": 11
   },
+  "source_locator_bounds": {
+    "synthetic": true,
+    "baseline_valid": true,
+    "valid_locators": {
+      "CL-002": {
+        "row": 2
+      },
+      "CL-007": {
+        "line": 6,
+        "quote": "批准日期：2026-02-27。"
+      }
+    },
+    "negative_index_alias_if_unchecked": {
+      "csv_row_1": -1,
+      "text_line_0": -1
+    },
+    "invalid_locators_rejected": [
+      {
+        "case": "csv_header_row",
+        "claim_id": "CL-002",
+        "reason": "CSV locator must identify an existing data row: CL-002"
+      },
+      {
+        "case": "csv_zero_row",
+        "claim_id": "CL-002",
+        "reason": "CSV locator must identify an existing data row: CL-002"
+      },
+      {
+        "case": "csv_past_last_row",
+        "claim_id": "CL-002",
+        "reason": "CSV locator must identify an existing data row: CL-002"
+      },
+      {
+        "case": "csv_boolean_row",
+        "claim_id": "CL-002",
+        "reason": "CSV locator must identify an existing data row: CL-002"
+      },
+      {
+        "case": "text_zero_line",
+        "claim_id": "CL-007",
+        "reason": "Text locator must identify an existing line: CL-007"
+      },
+      {
+        "case": "text_negative_line",
+        "claim_id": "CL-007",
+        "reason": "Text locator must identify an existing line: CL-007"
+      },
+      {
+        "case": "text_past_last_line",
+        "claim_id": "CL-007",
+        "reason": "Text locator must identify an existing line: CL-007"
+      },
+      {
+        "case": "text_boolean_line",
+        "claim_id": "CL-007",
+        "reason": "Text locator must identify an existing line: CL-007"
+      }
+    ],
+    "saved_inputs_changed": false
+  },
+  "review_suffix_integrity": {
+    "synthetic": true,
+    "baseline_current_approved_claim_ids": [
+      "CL-002",
+      "CL-003",
+      "CL-005",
+      "CL-006",
+      "CL-007",
+      "CL-008",
+      "CL-009",
+      "CL-010",
+      "CL-011"
+    ],
+    "valid_future_retraction_states": {
+      "current": "approved",
+      "after_retraction": "retracted"
+    },
+    "invalid_future_suffixes_rejected_at_current_snapshot": [
+      {
+        "case": "reapprove_after_retraction",
+        "reason": "Invalid review transition: CL-002"
+      },
+      {
+        "case": "out_of_order",
+        "reason": "Decisions out of order: CL-002"
+      },
+      {
+        "case": "missing_reviewer",
+        "reason": "Review needs reviewer and reason: CL-002"
+      }
+    ],
+    "saved_inputs_changed": false
+  },
+  "source_polarity_counterexample": {
+    "synthetic": true,
+    "positive_source": {
+      "source_line": "适用设备：EQ-18。",
+      "source_anchor_check_passed": true,
+      "preloaded_review_state": "approved",
+      "positive_triple_published": true,
+      "published_triple_count": 1
+    },
+    "negated_source": {
+      "source_line": "不适用设备：EQ-18。",
+      "source_anchor_check_passed": true,
+      "preloaded_review_state": "approved",
+      "positive_triple_published": true,
+      "published_triple_count": 1
+    },
+    "both_published_with_preloaded_approval": true,
+    "semantic_review_performed_by_script": false,
+    "main_case_unchanged": true
+  },
   "identity_counterexample": {
     "same_name_candidates": [
       "PUMP-A-17",
@@ -175,7 +449,16 @@
     "false_link_other_project_assets": [
       "EQ-17",
       "PUMP-A-99"
-    ]
+    ],
+    "source_record_id": "ASSET-ROW-17",
+    "distinct_record_targets": [
+      "EQ-17"
+    ],
+    "conflated_record_targets": [
+      "ASSET-ROW-17",
+      "EQ-17"
+    ],
+    "conflated_equipment_is_source_record": true
   },
   "measurement_context": {
     "normalized_pascal": "2500000",
@@ -184,6 +467,27 @@
     "later_time_candidate": false,
     "unitless_status": "missing_or_unrecognized_unit",
     "same_record_identity_proven": false
+  },
+  "reviewed_relational_view": {
+    "raw_targets": [
+      "EQ-18",
+      "EQ-17"
+    ],
+    "unfiltered_view_targets": [
+      "EQ-18",
+      "EQ-17"
+    ],
+    "early_targets": [
+      "EQ-18"
+    ],
+    "gap_targets": [],
+    "current_targets": [
+      "EQ-17"
+    ],
+    "published_current_targets": [
+      "EQ-17"
+    ],
+    "ontop_tested": false
   },
   "dataset_scope": {
     "default_targets": [],
@@ -228,6 +532,11 @@
     "post_write_violation_remains": true,
     "pre_publish_bad_rejected": true,
     "pre_publish_good_accepted": true,
+    "interleaved_blind_merge_targets": [
+      "EQ-17",
+      "EQ-18"
+    ],
+    "interleaved_blind_merge_conforms": false,
     "persistent_transaction_tested": false
   },
   "revision_overlap_counterfactual": {
@@ -251,14 +560,60 @@
     },
     "answer_status": "conflict_requires_review"
   },
+  "cq02_endpoint_multivalue_counterfactual": {
+    "raw_answers": [
+      [
+        "PROC-07@r2"
+      ],
+      [
+        "PROC-07@r2"
+      ],
+      [
+        "PROC-07@r2",
+        "PROC-07@r2"
+      ]
+    ],
+    "published_shapes_conform": [
+      true,
+      true,
+      true
+    ],
+    "temporary_max_count_conform": [
+      true,
+      false,
+      false
+    ],
+    "candidate_policy_approved": false
+  },
   "retrieval_positive_questions": 4,
   "generation_prompt_plan": {
     "paired_jobs": 10,
     "model_called": false
   },
+  "empty_query_reference_counterexample": {
+    "query_rows": [],
+    "mechanical_pointer_valid": [
+      true,
+      true,
+      false
+    ],
+    "semantic_support_checked": false,
+    "model_called": false
+  },
   "retrieval_text_hits": 3,
   "retrieval_text_exact_weighted_hits": 4,
   "retrieval_structured_hits": 4,
+  "retrieval_graph_projection_counterfactual": {
+    "edge_rows": 3,
+    "baseline_cq02_answer": [
+      "PROC-07@r2"
+    ],
+    "postponed_start_same_edges": true,
+    "postponed_start_cq02_answer": [],
+    "draft_same_edges": true,
+    "draft_cq02_answer": [],
+    "graphrag_run": false
+  },
   "retrieval_link_counterfactual": {
     "baseline_structured_top1": [
       "K03"
@@ -285,6 +640,11 @@
     "real_permissions_tested": false
   },
   "retrieval_index_freshness_counterfactual": {
+    "k03_required_claim_ids": [
+      "CL-003",
+      "CL-005",
+      "CL-006"
+    ],
     "baseline_graph_answer": [
       "PROC-07@r2"
     ],
@@ -295,22 +655,100 @@
     "missing_k03_dependencies": [
       "CL-003"
     ],
+    "approval_date_only_graph_answer": [
+      "PROC-07@r2"
+    ],
+    "approval_date_only_structured_top1": [
+      "K03"
+    ],
+    "approval_date_only_k03_eligible": [
+      "K03"
+    ],
     "real_index_sync_tested": false
   },
-  "citation_pointer_scenarios": 6,
+  "citation_pointer_scenarios": 9,
   "action_scenarios": 12,
+  "lost_acknowledgement_counterfactual": {
+    "caller_observation": "no_response",
+    "possible_first_attempt_task_counts": [
+      0,
+      1
+    ],
+    "blind_retry_task_count": 2,
+    "stable_key_recovered_task_id": "TASK-EXT-001",
+    "external_service_contacted": false
+  },
   "overlapping_revision_action_outcome": "ambiguous_revision",
   "retracted_source_before_action_outcome": "insufficient_evidence",
   "retry_after_source_retraction_outcome": "idempotent_replay",
+  "retry_after_source_retraction_task_id": "TASK-REV-001",
   "simulated_review_tasks": 1,
   "reviewed_claim_pipeline": {
     "applicability_claim": "CL-003",
     "cq02_revision": "PROC-07@r2",
     "teaching_chunk": "K03",
     "simulated_task": "TASK-REV-001",
-    "claim_exclusion_blocks_answer": true
+    "claim_exclusion_blocks_answer": true,
+    "same_empty_answer_shacl_contrast": {
+      "without_CL-003_conforms": true,
+      "without_CL-006_conforms": false
+    },
+    "same_review_time_ledger_comparison": {
+      "review_as_of": "2026-03-05T10:00:00+00:00",
+      "original_ledger_content_sha256": "d0bd1e75e5302f7eb10430e65d79835971ee3b9bdd773456a9a8b762549406e3",
+      "original_cq02_answer": [
+        "PROC-07@r2"
+      ],
+      "retracted_ledger_content_sha256": "4ef6142904f921f713ac31b922ec73b10c6f34281bfb2b0e300e6374162cbb3d",
+      "retracted_cq02_answer": [],
+      "document_date_retracted_ledger_content_sha256": "8616c2db4e4221275c5516d2ba3aa58a21d23364370925f0134d75874c84672c",
+      "document_date_retracted_cq02_answer": [
+        "PROC-07@r2"
+      ]
+    },
+    "post_approval_retraction": {
+      "current_graph_answer": [],
+      "unchanged_text_top1": [
+        "K03"
+      ],
+      "action": "insufficient_evidence",
+      "tasks_after": 0
+    },
+    "document_date_claim_retraction": {
+      "current_graph_answer": [
+        "PROC-07@r2"
+      ],
+      "graph_guided_top1": [
+        "K03"
+      ],
+      "action": "insufficient_evidence",
+      "tasks_after": 0
+    },
+    "authored_end_date_counterfactual": {
+      "reviewed_positive_condition_claim_ids": [
+        "CL-003",
+        "CL-005",
+        "CL-006"
+      ],
+      "baseline_answer": [
+        "PROC-07@r2"
+      ],
+      "changed_answer": [],
+      "shacl_conforms": true
+    }
   },
   "machine_readable_chinese_definitions": 26,
+  "term_documentation_measurement": {
+    "term_namespace": "https://example.org/ontology-book/",
+    "terms_checked": 26,
+    "ontology_sha256": "e02da0466d1677b4407da4f8ddbb037d155243bf0426c9cdc920e8a60c0cd1a6",
+    "checker_sha256": "f7d756456e094151e59da86628a5f39ef3acae2790116bd17ba317f92b03a535",
+    "undeclared_local_iris": [],
+    "range_typo_probe_undeclared_iris": [
+      "https://example.org/ontology-book/Equipmnt"
+    ],
+    "expert_review_coverage": "not_evaluated"
+  },
   "revision_mapping_contract": {
     "cases": 5,
     "approved_type_gap_escapes_current_shacl": true,
@@ -330,7 +768,9 @@
   },
   "unverified": [
     "external database synchronization",
+    "Ontop and R2RML virtual RDF query over an audited SQL view",
     "real enterprise sources",
+    "semantic review of Chinese negation and exceptions",
     "authentic enterprise provenance and independent review of synthetic status, dates, and event",
     "external ontology imports",
     "external client compatibility after ontology term retirement",
@@ -338,6 +778,8 @@
     "LLM answer generation",
     "automated claim-citation semantic support and attribution faithfulness",
     "authenticated approvals",
+    "durable unattended approval queue and resume",
+    "external task service idempotency and lost-acknowledgement recovery",
     "server-side validation-before-commit gate",
     "production permissions and concurrency",
     "production index freshness and cache invalidation",

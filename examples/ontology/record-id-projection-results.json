@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "entailment_used": false,
+  "published_graph_triples": 64,
+  "in_memory_graph_triples": 67,
+  "published_cq01_ids": [
+    "EQ-17",
+    "EQ-18"
+  ],
+  "added_node_iri": "https://example.org/source-b/equipment/EQ-17",
+  "added_node_local_record_id": "EQ-17",
+  "cq01_ids_after_addition": [
+    "EQ-17",
+    "EQ-17",
+    "EQ-18"
+  ],
+  "distinct_ids_after_addition": [
+    "EQ-17",
+    "EQ-18"
+  ],
+  "identity_preserving_rows": [
+    {
+      "node_iri": "https://example.org/ontology-book/EQ-17",
+      "source_record_id": "EQ-17"
+    },
+    {
+      "node_iri": "https://example.org/source-b/equipment/EQ-17",
+      "source_record_id": "EQ-17"
+    },
+    {
+      "node_iri": "https://example.org/ontology-book/EQ-18",
+      "source_record_id": "EQ-18"
+    }
+  ],
+  "published_files_changed": false,
+  "boundary": "Two RDF node IRIs share one source-record ID string in an isolated graph. DISTINCT removes a repeated projected row but does not reconcile the IRIs. Different IRIs alone do not prove that the nodes denote different real-world equipment; source scope and evidence must be reviewed before a sameAs or differentFrom decision."
+}

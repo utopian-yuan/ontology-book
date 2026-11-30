@@ -1,0 +1,103 @@
+{
+  "synthetic": true,
+  "scope": "RDF data.ttl plus two separate in-memory counterfactuals; not a GraphRAG import",
+  "query_date": "2026-03-05",
+  "teaching_edge_projection": [
+    {
+      "source": "PROC-07@r1",
+      "predicate": "appliesToAsset",
+      "target": "EQ-17"
+    },
+    {
+      "source": "PROC-07@r2",
+      "predicate": "appliesToAsset",
+      "target": "EQ-17"
+    },
+    {
+      "source": "PROC-07@r3",
+      "predicate": "appliesToAsset",
+      "target": "EQ-17"
+    }
+  ],
+  "baseline": {
+    "business_fields": [
+      {
+        "revision": "PROC-07@r1",
+        "status": "approved",
+        "effective_from": "2025-01-10",
+        "effective_until": "2026-03-01"
+      },
+      {
+        "revision": "PROC-07@r2",
+        "status": "approved",
+        "effective_from": "2026-03-01",
+        "effective_until": null
+      },
+      {
+        "revision": "PROC-07@r3",
+        "status": "draft",
+        "effective_from": null,
+        "effective_until": null
+      }
+    ],
+    "cq02_answer": [
+      "PROC-07@r2"
+    ]
+  },
+  "postpone_r2_start": {
+    "changed_field": "PROC-07@r2 effectiveFrom: 2026-03-01 -> 2026-04-01",
+    "same_edge_projection": true,
+    "business_fields": [
+      {
+        "revision": "PROC-07@r1",
+        "status": "approved",
+        "effective_from": "2025-01-10",
+        "effective_until": "2026-03-01"
+      },
+      {
+        "revision": "PROC-07@r2",
+        "status": "approved",
+        "effective_from": "2026-04-01",
+        "effective_until": null
+      },
+      {
+        "revision": "PROC-07@r3",
+        "status": "draft",
+        "effective_from": null,
+        "effective_until": null
+      }
+    ],
+    "cq02_answer": []
+  },
+  "make_r2_draft": {
+    "changed_field": "PROC-07@r2 status: approved -> draft; remove ApprovedRevision type and approvedAt",
+    "same_edge_projection": true,
+    "business_fields": [
+      {
+        "revision": "PROC-07@r1",
+        "status": "approved",
+        "effective_from": "2025-01-10",
+        "effective_until": "2026-03-01"
+      },
+      {
+        "revision": "PROC-07@r2",
+        "status": "draft",
+        "effective_from": "2026-03-01",
+        "effective_until": null
+      },
+      {
+        "revision": "PROC-07@r3",
+        "status": "draft",
+        "effective_from": null,
+        "effective_until": null
+      }
+    ],
+    "cq02_answer": []
+  },
+  "projection_omits": [
+    "status",
+    "effectiveFrom",
+    "effectiveUntil"
+  ],
+  "real_graph_index_or_model_run": false
+}

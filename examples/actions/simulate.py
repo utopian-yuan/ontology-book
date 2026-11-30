@@ -154,6 +154,11 @@ def result(
         state, proposal, approval,
         case_records=case_records, source_fixture=source_fixture, as_of=as_of,
     )
+    task_id = None
+    if outcome in {"applied", "idempotent_replay"}:
+        task_id = state["idempotency_records"][proposal["idempotency_key"]]["task_id"]
+        if task_id not in {task["id"] for task in state["review_tasks"]}:
+            raise ValueError("The idempotency record does not identify an existing task")
     return {
         "scenario": name,
         "simulated_at": as_of.isoformat(),
@@ -162,6 +167,7 @@ def result(
         "version_after": state["version"],
         "tasks_before": before_count,
         "tasks_after": len(state["review_tasks"]),
+        "task_id": task_id,
         "proposal_digest": digest(proposal),
         "approval_id": approval["approval_id"] if approval else None,
     }
