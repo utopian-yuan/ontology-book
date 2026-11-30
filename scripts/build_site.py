@@ -1,10 +1,10 @@
-"""Build a small static Chinese reading site from the repository Markdown."""
+"""Build the static Chinese reading site from tracked Markdown and book manifests."""
 
 from __future__ import annotations
 
 import html
+import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -17,11 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site"
 FILTER = ROOT / "scripts" / "rewrite_links.lua"
 BOOK = ROOT / "book"
-BOOK_TITLE = "本体驱动智能"
 
 
 def tracked_files() -> list[Path]:
-    """Build only from versioned files, never from local drafts or run output."""
     raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
     paths = []
     for item in raw.split(b"\0"):
@@ -32,6 +30,20 @@ def tracked_files() -> list[Path]:
             raise ValueError(f"Tracked site input needs review: {path.relative_to(ROOT)}")
         paths.append(path)
     return paths
+
+
+def book_manifest() -> tuple[str, list[dict], list[dict]]:
+    manifest = json.loads((BOOK / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("schema_version") != 1:
+        raise ValueError("Unsupported book manifest schema")
+    items = manifest["items"]
+    if sum(item["kind"] == "chapter" for item in items) != 24:
+        raise ValueError("Expected exactly 24 chapters")
+    if sum(item["kind"] == "project" for item in items) != 2:
+        raise ValueError("Expected exactly 2 projects")
+    if sum(item["kind"] == "appendix" for item in items) != 6:
+        raise ValueError("Expected exactly 6 appendices")
+    return manifest["title"], manifest["parts"], items
 
 
 class Links(HTMLParser):
@@ -61,32 +73,55 @@ def relative_link(current: Path, target: Path) -> str:
     return os.path.relpath(target, current.parent).replace(os.sep, "/")
 
 
-def navigation(current: Path, chapters: list[Path]) -> str:
-    parts = [
+def item_label(item: dict) -> str:
+    title = item["title"]
+    if item["kind"] in {"chapter", "project", "appendix"}:
+        return title.split("　", 1)[-1]
+    return title
+
+
+def navigation(current: Path, book_title: str, parts: list[dict], items: list[dict]) -> str:
+    part_titles = {part["id"]: part["title"] for part in parts}
+    group_titles = {
+        "part-00": "卷首",
+        **part_titles,
+        "part-99": "卷末",
+    }
+    output = [
         '<a class="nav-home" href="{}">{}<span>中文开源书初稿</span></a>'.format(
-            html.escape(relative_link(current, OUT / "index.html"), quote=True), BOOK_TITLE
+            html.escape(relative_link(current, OUT / "index.html"), quote=True),
+            html.escape(book_title),
         ),
         '<a href="{}">目录</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
         ),
     ]
-    for chapter in chapters:
-        label = re.sub(r"^第\s*\d+\s*章[：　\s]*", "", title_of(chapter))
-        number = chapter.name[:2]
-        target = OUT / "book" / f"{chapter.stem}.html"
-        active = ' aria-current="page"' if target == current else ""
-        parts.append(
-            '<a href="{}"{}><span class="nav-number">{}</span>{}</a>'.format(
-                html.escape(relative_link(current, target), quote=True),
-                active,
-                number,
-                html.escape(label),
+    grouped: dict[str, list[dict]] = {}
+    for item in items:
+        if item["part"] == 0:
+            group = "part-00"
+        elif item["part"] == 8:
+            group = "part-99"
+        else:
+            group = f"part-{item['part']:02d}"
+        grouped.setdefault(group, []).append(item)
+    for group, group_items in grouped.items():
+        output.append(f'<span class="nav-group">{html.escape(group_titles[group])}</span>')
+        for item in group_items:
+            target = OUT / "book" / Path(item["path"]).with_suffix(".html")
+            active = ' aria-current="page"' if target == current else ""
+            output.append(
+                '<a href="{}"{}><span class="nav-number">{}</span>{}</a>'.format(
+                    html.escape(relative_link(current, target), quote=True),
+                    active,
+                    html.escape(str(item["number"])),
+                    html.escape(item_label(item)),
+                )
             )
-        )
-    return "\n".join(parts)
+    return "\n".join(output)
 
 
-def render(source: Path, destination: Path, chapters: list[Path]) -> None:
+def render(source: Path, destination: Path, book_title: str, parts: list[dict], items: list[dict]) -> None:
     process = subprocess.run(
         ["pandoc", "--from=gfm", "--to=html5", "--lua-filter", str(FILTER)],
         input=source.read_text(encoding="utf-8"),
@@ -97,14 +132,14 @@ def render(source: Path, destination: Path, chapters: list[Path]) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     title = title_of(source)
     css = relative_link(destination, OUT / "style.css")
-    nav = navigation(destination, chapters)
+    nav = navigation(destination, book_title, parts, items)
     document = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="本体驱动智能：中文开源书初稿与可复现实验">
-  <title>{html.escape(title)} · {BOOK_TITLE}</title>
+  <meta name="description" content="{html.escape(book_title)}；中文开源书初稿与可复现实验">
+  <title>{html.escape(title)} · {html.escape(book_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
 </head>
 <body>
@@ -147,6 +182,24 @@ def validate_links(html_files: list[Path]) -> None:
         raise ValueError("Broken site links: " + "; ".join(broken))
 
 
+def copy_assets(tracked: list[Path]) -> list[Path]:
+    asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
+    root_files = {"LICENSE", "NOTICE", "requirements-ontology.txt"}
+    html_files = []
+    for source in tracked:
+        relative = source.relative_to(ROOT)
+        if source.suffix == ".md":
+            continue
+        if relative.parts[0] not in asset_roots and relative.as_posix() not in root_files:
+            continue
+        destination = OUT / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+        if source.suffix == ".html":
+            html_files.append(destination)
+    return html_files
+
+
 def main() -> None:
     if shutil.which("pandoc") is None:
         raise SystemExit("pandoc is required to build the reading site")
@@ -155,64 +208,51 @@ def main() -> None:
         check=True,
         stdout=subprocess.DEVNULL,
     )
+    book_title, parts, items = book_manifest()
     tracked = tracked_files()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    chapters = sorted(path for path in tracked if path.parent == BOOK and re.fullmatch(r"[0-9]{2}-.*\.md", path.name))
-    if len(chapters) != 15:
-        raise ValueError("Expected exactly 15 chapter Markdown files")
-    sources = [ROOT / "README.md", ROOT / "写作与开源方案.md", ROOT / "BOOK_PLAN.md", ROOT / "CONTRIBUTING.md"]
+    sources = [ROOT / name for name in (
+        "README.md", "写作与开源方案.md", "BOOK_PLAN.md", "CONTRIBUTING.md", "仓库重构计划.md"
+    )]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
-    sources += sorted(path for path in tracked if path.suffix == ".md" and path.parent == BOOK)
-    sources += sorted(path for path in tracked if path.suffix == ".md" and path.parent == ROOT / "references")
+    sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(BOOK))
+    sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(ROOT / "references"))
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(ROOT / "examples"))
+    for item in items:
+        if BOOK / item["path"] not in sources:
+            raise ValueError(f"Book source is not tracked: {item['path']}")
     html_files = []
     for source in sources:
-        relative = source.relative_to(ROOT)
-        destination = OUT / relative.with_suffix(".html")
-        render(source, destination, chapters)
+        destination = OUT / source.relative_to(ROOT).with_suffix(".html")
+        render(source, destination, book_title, parts, items)
         html_files.append(destination)
     shutil.copy2(OUT / "README.html", OUT / "index.html")
     html_files.append(OUT / "index.html")
-    shutil.copy2(ROOT / "requirements-ontology.txt", OUT / "requirements-ontology.txt")
-    for path in tracked:
-        if path.is_relative_to(ROOT / "examples") and path.suffix in {".py", ".json", ".ttl", ".rq", ".csv", ".txt"}:
-            destination = OUT / path.relative_to(ROOT)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, destination)
-        elif path.parent == ROOT / "figures" and path.suffix == ".html":
-            destination = OUT / path.relative_to(ROOT)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, destination)
-            html_files.append(destination)
-        elif path.parent == ROOT / "images" and path.suffix == ".svg":
-            destination = OUT / path.relative_to(ROOT)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, destination)
+    html_files.extend(copy_assets(tracked))
     for directory in sorted(path for path in OUT.rglob("*") if path.is_dir()):
         page = directory / "index.html"
         if page.exists():
             continue
-        items = []
+        items_html = []
         for child in sorted(directory.iterdir()):
             if child.name == "index.html" or child.name.startswith("."):
                 continue
             label = child.name + ("/" if child.is_dir() else "")
-            target = child.name + ("/" if child.is_dir() else "")
-            items.append(f'<li><a href="{html.escape(target, quote=True)}">{html.escape(label)}</a></li>')
+            items_html.append(f'<li><a href="{html.escape(child.name, quote=True)}">{html.escape(label)}</a></li>')
         css = relative_link(page, OUT / "style.css")
         home = relative_link(page, OUT / "index.html")
         page.write_text(
             '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>资料目录 · {BOOK_TITLE}</title><link rel="stylesheet" href="{html.escape(css, quote=True)}">'
+            f'<title>资料目录 · {html.escape(book_title)}</title><link rel="stylesheet" href="{html.escape(css, quote=True)}">'
             '</head><body><main><article>'
             f'<p><a href="{html.escape(home, quote=True)}">返回全书首页</a></p>'
-            f'<h1>{html.escape(directory.relative_to(OUT).as_posix())}</h1><ul>{"".join(items)}</ul>'
+            f'<h1>{html.escape(directory.relative_to(OUT).as_posix())}</h1><ul>{"".join(items_html)}</ul>'
             '</article></main></body></html>',
             encoding="utf-8",
         )

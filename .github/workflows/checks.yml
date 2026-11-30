@@ -24,8 +24,10 @@ jobs:
           python -m pip install -r requirements-ontology.txt
           sudo apt-get update
           sudo apt-get install -y pandoc
-      - name: Verify teaching examples and links
-        run: python examples/full_case/verify_end_to_end.py --check
+      - name: Verify book structure and teaching examples
+        run: |
+          python scripts/check_book_structure.py
+          python examples/verify_all.py --check
       - name: Build static reading site
         run: python scripts/build_site.py
       - name: Reject private or generated files in tracked files

@@ -1,0 +1,80 @@
+{
+  "synthetic": true,
+  "question": "CQ-02",
+  "source_file": "examples/shared/case/records.json",
+  "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
+  "asset_id": "EQ-17",
+  "on_date": "2026-03-05",
+  "date_policy": "effective_from inclusive, effective_until exclusive",
+  "unused_for_selection": [
+    "approved_at"
+  ],
+  "rows": [
+    {
+      "source_ref": "records.json#/document_revisions/0",
+      "revision_id": "PROC-07@r1",
+      "source_fields": {
+        "applies_to_asset_id": "EQ-17",
+        "status": "approved",
+        "approved_at": "2025-01-10",
+        "effective_from": "2025-01-10",
+        "effective_until": "2026-03-01"
+      },
+      "checks": {
+        "asset_matches": true,
+        "status_is_approved": true,
+        "effective_from_reached": true,
+        "before_effective_until": false
+      },
+      "selected": false,
+      "exclusion_reasons": [
+        "effective_until_reached"
+      ]
+    },
+    {
+      "source_ref": "records.json#/document_revisions/1",
+      "revision_id": "PROC-07@r2",
+      "source_fields": {
+        "applies_to_asset_id": "EQ-17",
+        "status": "approved",
+        "approved_at": "2026-02-27",
+        "effective_from": "2026-03-01",
+        "effective_until": null
+      },
+      "checks": {
+        "asset_matches": true,
+        "status_is_approved": true,
+        "effective_from_reached": true,
+        "before_effective_until": true
+      },
+      "selected": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "records.json#/document_revisions/2",
+      "revision_id": "PROC-07@r3",
+      "source_fields": {
+        "applies_to_asset_id": "EQ-17",
+        "status": "draft",
+        "approved_at": null,
+        "effective_from": null,
+        "effective_until": null
+      },
+      "checks": {
+        "asset_matches": true,
+        "status_is_approved": false,
+        "effective_from_reached": false,
+        "before_effective_until": true
+      },
+      "selected": false,
+      "exclusion_reasons": [
+        "status_not_approved",
+        "effective_from_missing"
+      ]
+    }
+  ],
+  "answer": [
+    "PROC-07@r2"
+  ],
+  "evidence_limit": "JSON 记录位置仅指向教学输入，不构成原始业务来源或真实批准证明"
+}

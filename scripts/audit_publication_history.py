@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_TEXT_BLOB_BYTES = 2_000_000
 PRIVATE_SUFFIXES = {".doc", ".docm", ".docx", ".dotm", ".dotx", ".key", ".p12", ".pem", ".pfx"}
 GENERATED_PARTS = {".venv", "__pycache__", "dist", "site"}
-LOCAL_RUN_PREFIX = ("examples", "retrieval", "runs")
+LOCAL_RUN_PREFIX = ("examples", "04-applications", "ch18-rag", "runs")
 CONTENT_PATTERNS = {
     "email": re.compile(rb"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I),
     "cn_mobile": re.compile(rb"(?<!\d)1[3-9]\d{9}(?!\d)"),
@@ -46,7 +46,7 @@ def flagged_path(name: str) -> bool:
         or path.name == ".env"
         or path.name.startswith(".env.")
         or any(part in GENERATED_PARTS for part in path.parts)
-        or path.parts[:3] == LOCAL_RUN_PREFIX
+        or path.parts[:4] == LOCAL_RUN_PREFIX
     )
 
 

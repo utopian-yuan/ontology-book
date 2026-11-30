@@ -5,7 +5,7 @@
 __pycache__/
 site/
 dist/
-examples/retrieval/runs/
+examples/04-applications/ch18-rag/runs/
 *.doc
 *.docm
 *.docx

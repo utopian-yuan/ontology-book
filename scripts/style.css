@@ -20,6 +20,7 @@ a:hover { color: #0b443e; }
 .sidebar .nav-home { font-size: 1.35rem; font-weight: 700; line-height: 1.35; margin-bottom: .7rem; }
 .nav-home span { display: block; color: var(--muted); font-size: .72rem; font-weight: 400; margin-top: .25rem; }
 .nav-number { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; margin-right: .65rem; }
+.sidebar .nav-group { margin: 1rem .5rem .2rem; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
 main { min-width: 0; padding: 3.5rem clamp(1.2rem, 5vw, 6rem); }
 article { max-width: 54rem; margin: 0 auto; }
 h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -.015em; }

@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "title": "本体工程：从业务语义到可信智能系统",
+  "parts": [
+    {
+      "id": "part-01",
+      "number": 1,
+      "title": "理解问题：本体到底是什么"
+    },
+    {
+      "id": "part-02",
+      "number": 2,
+      "title": "建立模型：从业务语义到本体结构"
+    },
+    {
+      "id": "part-03",
+      "number": 3,
+      "title": "形式化与验证：让模型可计算、可检验"
+    },
+    {
+      "id": "part-04",
+      "number": 4,
+      "title": "知识与智能应用：从知识图谱到 AI 与 Agent"
+    },
+    {
+      "id": "part-05",
+      "number": 5,
+      "title": "工程化与治理：让系统长期可信"
+    },
+    {
+      "id": "part-06",
+      "number": 6,
+      "title": "实战项目"
+    },
+    {
+      "id": "part-07",
+      "number": 7,
+      "title": "附录"
+    }
+  ],
+  "items": [
+    {
+      "id": "preface",
+      "kind": "front",
+      "part": 0,
+      "number": "00",
+      "title": "前言",
+      "path": "00-前言.md",
+      "status": "迁移初稿",
+      "source": "旧前言",
+      "deliverable": "读者与案例说明"
+    },
+    {
+      "id": "guide",
+      "kind": "front",
+      "part": 0,
+      "number": "00",
+      "title": "如何使用本书",
+      "path": "00-如何使用本书.md",
+      "status": "迁移初稿",
+      "source": "旧阅读与动手指南",
+      "deliverable": "阅读路径与实验地图"
+    },
+    {
+      "id": "ch01",
+      "kind": "chapter",
+      "part": 1,
+      "number": 1,
+      "title": "第 1 章　从信息孤岛到可计算语义",
+      "path": "01-理解问题/01-从信息孤岛到可计算语义.md",
+      "status": "迁移初稿",
+      "source": "旧第 1 章",
+      "deliverable": "问题—技术选型判断图"
+    },
+    {
+      "id": "ch02",
+      "kind": "chapter",
+      "part": 1,
+      "number": 2,
+      "title": "第 2 章　本体的核心概念与工程价值",
+      "path": "01-理解问题/02-本体的核心概念与工程价值.md",
+      "status": "迁移初稿",
+      "source": "旧第 2 章",
+      "deliverable": "核心术语表与技术地图"
+    },
+    {
+      "id": "ch03",
+      "kind": "chapter",
+      "part": 1,
+      "number": 3,
+      "title": "第 3 章　用业务问题定义项目范围",
+      "path": "01-理解问题/03-用业务问题定义项目范围.md",
+      "status": "迁移初稿",
+      "source": "旧第 3 章",
+      "deliverable": "项目范围、能力问题与成功标准"
+    },
+    {
+      "id": "ch04",
+      "kind": "chapter",
+      "part": 1,
+      "number": 4,
+      "title": "第 4 章　本体工程的生命周期",
+      "path": "01-理解问题/04-本体工程的生命周期.md",
+      "status": "重构初稿，待补图",
+      "source": "旧第 3、14 章与方法资料",
+      "deliverable": "生命周期图与迭代计划"
+    },
+    {
+      "id": "ch05",
+      "kind": "chapter",
+      "part": 2,
+      "number": 5,
+      "title": "第 5 章　领域分析与术语体系",
+      "path": "02-建立模型/05-领域分析与术语体系.md",
+      "status": "重构初稿，待补图",
+      "source": "旧第 3、4、13 章",
+      "deliverable": "领域术语表与概念分类框架"
+    },
+    {
+      "id": "ch06",
+      "kind": "chapter",
+      "part": 2,
+      "number": 6,
+      "title": "第 6 章　概念模型：类、个体与关系",
+      "path": "02-建立模型/06-概念模型：类、个体与关系.md",
+      "status": "迁移初稿",
+      "source": "旧第 4 章",
+      "deliverable": "概念模型、关系说明表与约束清单"
+    },
+    {
+      "id": "ch07",
+      "kind": "chapter",
+      "part": 2,
+      "number": 7,
+      "title": "第 7 章　身份、标识与实体消歧",
+      "path": "02-建立模型/07-身份、标识与实体消歧.md",
+      "status": "迁移初稿",
+      "source": "旧第 4、9 章",
+      "deliverable": "实体身份策略与消歧规则"
+    },
+    {
+      "id": "ch08",
+      "kind": "chapter",
+      "part": 2,
+      "number": 8,
+      "title": "第 8 章　事件、时间、状态与变化",
+      "path": "02-建立模型/08-事件、时间、状态与变化.md",
+      "status": "迁移初稿",
+      "source": "旧第 5 章",
+      "deliverable": "时间与状态建模规范"
+    },
+    {
+      "id": "ch09",
+      "kind": "chapter",
+      "part": 2,
+      "number": 9,
+      "title": "第 9 章　规则、约束与业务逻辑边界",
+      "path": "02-建立模型/09-规则、约束与业务逻辑边界.md",
+      "status": "重构初稿",
+      "source": "旧第 2、5 章",
+      "deliverable": "本体—规则—应用—流程职责边界表"
+    },
+    {
+      "id": "ch10",
+      "kind": "chapter",
+      "part": 2,
+      "number": 10,
+      "title": "第 10 章　复用、模式与模块化",
+      "path": "02-建立模型/10-复用、模式与模块化.md",
+      "status": "迁移初稿",
+      "source": "旧第 8 章",
+      "deliverable": "复用评估、模块依赖图与映射说明"
+    },
+    {
+      "id": "ch11",
+      "kind": "chapter",
+      "part": 3,
+      "number": 11,
+      "title": "第 11 章　RDF：用三元组表达知识",
+      "path": "03-形式化与验证/11-RDF：用三元组表达知识.md",
+      "status": "迁移初稿",
+      "source": "旧第 6 章",
+      "deliverable": "最小 RDF 数据集与知识图谱"
+    },
+    {
+      "id": "ch12",
+      "kind": "chapter",
+      "part": 3,
+      "number": 12,
+      "title": "第 12 章　RDFS 与 OWL：表达类、关系和语义约束",
+      "path": "03-形式化与验证/12-RDFS与OWL：表达类、关系和语义约束.md",
+      "status": "迁移初稿",
+      "source": "旧第 6 章",
+      "deliverable": "可加载、可推理的 OWL 本体"
+    },
+    {
+      "id": "ch13",
+      "kind": "chapter",
+      "part": 3,
+      "number": 13,
+      "title": "第 13 章　SPARQL：查询知识与发现关系",
+      "path": "03-形式化与验证/13-SPARQL：查询知识与发现关系.md",
+      "status": "迁移初稿",
+      "source": "旧第 6 章",
+      "deliverable": "能力问题查询与测试结果"
+    },
+    {
+      "id": "ch14",
+      "kind": "chapter",
+      "part": 3,
+      "number": 14,
+      "title": "第 14 章　推理、校验与本体测试",
+      "path": "03-形式化与验证/14-推理、校验与本体测试.md",
+      "status": "迁移初稿",
+      "source": "旧第 7 章",
+      "deliverable": "推理、SHACL 与查询测试集"
+    },
+    {
+      "id": "ch15",
+      "kind": "chapter",
+      "part": 3,
+      "number": 15,
+      "title": "第 15 章　评价模型质量",
+      "path": "03-形式化与验证/15-评价模型质量.md",
+      "status": "迁移初稿",
+      "source": "旧第 7、13 章",
+      "deliverable": "模型质量评价报告"
+    },
+    {
+      "id": "ch16",
+      "kind": "chapter",
+      "part": 4,
+      "number": 16,
+      "title": "第 16 章　从文档与数据库构建可信知识",
+      "path": "04-知识与智能应用/16-从文档与数据库构建可信知识.md",
+      "status": "迁移初稿",
+      "source": "旧第 9 章",
+      "deliverable": "可追溯知识构建流水线"
+    },
+    {
+      "id": "ch17",
+      "kind": "chapter",
+      "part": 4,
+      "number": 17,
+      "title": "第 17 章　知识图谱的存储、查询与服务化",
+      "path": "04-知识与智能应用/17-知识图谱的存储、查询与服务化.md",
+      "status": "迁移初稿",
+      "source": "旧第 12 章",
+      "deliverable": "最小知识服务与部署架构"
+    },
+    {
+      "id": "ch18",
+      "kind": "chapter",
+      "part": 4,
+      "number": 18,
+      "title": "第 18 章　本体与大模型 RAG 的协作",
+      "path": "04-知识与智能应用/18-本体与大模型RAG的协作.md",
+      "status": "迁移初稿",
+      "source": "旧第 10 章",
+      "deliverable": "本体增强检索与证据追溯实验"
+    },
+    {
+      "id": "ch19",
+      "kind": "chapter",
+      "part": 4,
+      "number": 19,
+      "title": "第 19 章　本体驱动的 Agent 与受控业务行动",
+      "path": "04-知识与智能应用/19-本体驱动的Agent与受控业务行动.md",
+      "status": "迁移初稿",
+      "source": "旧第 11 章",
+      "deliverable": "受控行动模拟器"
+    },
+    {
+      "id": "ch20",
+      "kind": "chapter",
+      "part": 4,
+      "number": 20,
+      "title": "第 20 章　典型应用模式与反模式",
+      "path": "04-知识与智能应用/20-典型应用模式与反模式.md",
+      "status": "重构初稿",
+      "source": "旧第 1、9—12、15 章综合",
+      "deliverable": "应用模式选型矩阵"
+    },
+    {
+      "id": "ch21",
+      "kind": "chapter",
+      "part": 5,
+      "number": 21,
+      "title": "第 21 章　企业本体系统的架构与技术选型",
+      "path": "05-工程化与治理/21-企业本体系统的架构与技术选型.md",
+      "status": "迁移初稿",
+      "source": "旧第 12 章",
+      "deliverable": "参考架构与选型评分表"
+    },
+    {
+      "id": "ch22",
+      "kind": "chapter",
+      "part": 5,
+      "number": 22,
+      "title": "第 22 章　质量、版本、变更与协同治理",
+      "path": "05-工程化与治理/22-质量、版本、变更与协同治理.md",
+      "status": "迁移初稿",
+      "source": "旧第 13 章",
+      "deliverable": "版本规范、变更流程与责任表"
+    },
+    {
+      "id": "ch23",
+      "kind": "chapter",
+      "part": 5,
+      "number": 23,
+      "title": "第 23 章　从试点走向生产",
+      "path": "05-工程化与治理/23-从试点走向生产.md",
+      "status": "重构初稿",
+      "source": "旧第 12、13 章综合",
+      "deliverable": "生产化检查清单与落地路线图"
+    },
+    {
+      "id": "ch24",
+      "kind": "chapter",
+      "part": 5,
+      "number": 24,
+      "title": "第 24 章　行业迁移与复用方法",
+      "path": "05-工程化与治理/24-行业迁移与复用方法.md",
+      "status": "迁移初稿",
+      "source": "旧第 15 章",
+      "deliverable": "行业迁移评估模板"
+    },
+    {
+      "id": "project-a",
+      "kind": "project",
+      "part": 6,
+      "number": "A",
+      "title": "实战项目 A　从小型案例走完本体工程闭环",
+      "path": "06-实战项目/A-从小型案例走完本体工程闭环.md",
+      "status": "迁移初稿",
+      "source": "旧第 14 章",
+      "deliverable": "可复现的小型本体系统"
+    },
+    {
+      "id": "project-b",
+      "kind": "project",
+      "part": 6,
+      "number": "B",
+      "title": "实战项目 B　从业务文档构建可追溯的知识系统",
+      "path": "06-实战项目/B-从业务文档构建可追溯的知识系统.md",
+      "status": "重构初稿",
+      "source": "旧第 9、10、14、15 章综合",
+      "deliverable": "可追溯知识系统原型"
+    },
+    {
+      "id": "appendix-a",
+      "kind": "appendix",
+      "part": 7,
+      "number": "A",
+      "title": "附录 A　中英术语表",
+      "path": "07-附录/A-中英术语表.md",
+      "status": "迁移初稿",
+      "source": "旧附录 A",
+      "deliverable": "统一术语表"
+    },
+    {
+      "id": "appendix-b",
+      "kind": "appendix",
+      "part": 7,
+      "number": "B",
+      "title": "附录 B　本体建模规范",
+      "path": "07-附录/B-本体建模规范.md",
+      "status": "重构初稿",
+      "source": "旧附录 B 拆分",
+      "deliverable": "建模规范"
+    },
+    {
+      "id": "appendix-c",
+      "kind": "appendix",
+      "part": 7,
+      "number": "C",
+      "title": "附录 C　建模与发布检查清单",
+      "path": "07-附录/C-建模与发布检查清单.md",
+      "status": "迁移初稿",
+      "source": "旧附录 B",
+      "deliverable": "检查清单"
+    },
+    {
+      "id": "appendix-d",
+      "kind": "appendix",
+      "part": 7,
+      "number": "D",
+      "title": "附录 D　练习参考答案",
+      "path": "07-附录/D-练习参考答案.md",
+      "status": "迁移初稿",
+      "source": "旧附录 D 拆分",
+      "deliverable": "练习答案"
+    },
+    {
+      "id": "appendix-e",
+      "kind": "appendix",
+      "part": 7,
+      "number": "E",
+      "title": "附录 E　实验环境与复现指南",
+      "path": "07-附录/E-实验环境与复现指南.md",
+      "status": "迁移初稿",
+      "source": "旧附录 C",
+      "deliverable": "复现指南"
+    },
+    {
+      "id": "appendix-f",
+      "kind": "appendix",
+      "part": 7,
+      "number": "F",
+      "title": "附录 F　资料索引与延伸阅读",
+      "path": "07-附录/F-资料索引与延伸阅读.md",
+      "status": "迁移初稿",
+      "source": "旧附录 D 拆分",
+      "deliverable": "资料索引"
+    },
+    {
+      "id": "afterword",
+      "kind": "back",
+      "part": 8,
+      "number": "99",
+      "title": "后记",
+      "path": "99-后记.md",
+      "status": "迁移初稿",
+      "source": "旧后记",
+      "deliverable": "后续方向"
+    }
+  ]
+}

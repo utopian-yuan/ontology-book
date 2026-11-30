@@ -26,7 +26,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y pandoc
       - name: Verify book before publication
-        run: python examples/full_case/verify_end_to_end.py --check
+        run: |
+          python scripts/check_book_structure.py
+          python examples/verify_all.py --check
       - name: Build static reading site
         run: python scripts/build_site.py
       - uses: actions/configure-pages@v5
