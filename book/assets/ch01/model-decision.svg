@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-labelledby="model-decision-title model-decision-desc">
+  <title id="model-decision-title">按用途选择建模方式</title>
+  <desc id="model-decision-desc">每行从需求读到做法。局部查询、术语映射、共享领域模型、验证公理的推断作用对应不同用途，可以并用。</desc>
+  <rect width="640" height="236" fill="white"/>
+  <g stroke="#a9bdb8" stroke-width="1">
+    <path d="M14 39 H626 M14 87 H626 M14 135 H626 M14 183 H626 M14 231 H626"/>
+  </g>
+  <g fill="none" stroke="#47706a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 63 h38 m-8 -6 8 6 -8 6"/>
+    <path d="M290 111 h38 m-8 -6 8 6 -8 6"/>
+    <path d="M290 159 h38 m-8 -6 8 6 -8 6"/>
+    <path d="M290 207 h38 m-8 -6 8 6 -8 6"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#1d292d">
+    <g font-weight="bold" fill="#315953">
+      <text x="24" y="27">要解决的问题</text>
+      <text x="350" y="27">可以采取的做法</text>
+    </g>
+    <text x="24" y="70">在一处按固定口径查询</text>
+    <text x="350" y="70">保存查询条件和边界样例</text>
+    <text x="24" y="118">在多个系统之间对齐词义</text>
+    <text x="350" y="118">维护术语表与映射</text>
+    <text x="24" y="166">共同维护概念与关系的含义</text>
+    <text x="350" y="166">用领域本体表达共享定义</text>
+    <text x="24" y="214">检验一条公理能推出什么</text>
+    <text x="350" y="214">固定数据，比较有无公理的答案</text>
+  </g>
+</svg>

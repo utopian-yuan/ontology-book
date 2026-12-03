@@ -1,0 +1,19 @@
+PREFIX bid: <https://example.org/tender-response/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?asOf ?project ?lotNumber ?topic ?requirement ?material ?source ?locator
+WHERE {
+  ?review a bid:Review ; bid:asOf ?asOf ; bid:lot ?lot .
+  ?lot bid:projectId ?project ; bid:lotId ?lotNumber .
+  ?clause bid:lot ?lot ; rdfs:label ?topic ; bid:material ?material .
+  ?version bid:clause ?clause ; bid:requirement ?requirement ;
+           bid:source ?source ; bid:locator ?locator .
+  ?source bid:publishedOn ?published .
+  FILTER (?published <= ?asOf)
+  FILTER NOT EXISTS {
+    ?replacement bid:clause ?clause ; bid:replaces+ ?version ;
+                 bid:source/bid:publishedOn ?replacementDay .
+    FILTER (?replacementDay <= ?asOf)
+  }
+}
+ORDER BY ?asOf ?project ?lotNumber ?topic

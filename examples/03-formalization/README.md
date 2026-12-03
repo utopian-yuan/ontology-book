@@ -1,6 +1,8 @@
 # 第 11—15 章：RDF、OWL、SPARQL、校验、质量与模块化实验
 
-> 已于 2026-09-24 在 macOS、Python 3.12.14、[固定依赖](../../requirements-ontology.txt)下复核。使用[合成案例](../shared/case/README.md)，不连接真实企业系统。
+> 设备检修实验已于 2026-09-24 在 macOS 和 Python 3.12.14 下复核。[固定依赖](../../requirements.txt) · [合成样本](../shared/case/README.md)
+
+第 13 章还收录了两份采购公告的版本对照，可单独复算同一采购包在两个日期的有效条款。[广州公告案例、查询与预期结果](ch13-sparql/notice-versions/README.md)
 
 ## 安装与运行
 
@@ -8,10 +10,10 @@
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-ontology.txt
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-本书验证时使用固定版本：RDFLib 7.6.0、OWL-RL 7.6.2、pySHACL 0.40.1。`requirements-ontology.txt` 还固定了当前解析出的传递依赖。若系统有多个 Python，请用 `.venv/bin/python` 执行，避免不知情地使用另一套库。
+本书验证时使用固定版本：RDFLib 7.6.0、OWL-RL 7.6.2、pySHACL 0.40.1。`requirements.txt` 还固定了当前解析出的传递依赖。若系统有多个 Python，请用 `.venv/bin/python` 执行，避免不知情地使用另一套库。
 
 首次进入[第 11—15 章](../../book/00-如何使用本书.md)时，先分别看实例查询、指定蕴含和基础形状校验：
 

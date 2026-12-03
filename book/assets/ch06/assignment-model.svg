@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="211" viewBox="0 0 730 211" role="img" aria-labelledby="title desc">
+  <title id="title">同一工单的当前负责人和两次历史分配</title>
+  <desc id="desc">当前快照中，工单指向乙。历史模型中，分配一从周一至周四交接点之前由甲负责；分配二从交接点起由乙负责。</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44695f"/></marker></defs>
+  <g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" fill="#233e37" text-anchor="middle">
+    <g fill="#f6f8f7" stroke="#9cada4"><rect x="2" y="3" width="252" height="204" rx="8"/><rect x="265" y="3" width="463" height="204" rx="8"/></g>
+    <g font-size="19" font-weight="bold"><text x="128" y="35">周五的当前快照</text><text x="497" y="35">同一工单的分配历史</text></g>
+    <g fill="white" stroke="#6a877b"><rect x="13" y="103" width="80" height="43" rx="5"/><rect x="190" y="103" width="49" height="43" rx="5"/><rect x="279" y="103" width="76" height="43" rx="5"/><rect x="381" y="55" width="232" height="56" rx="5"/><rect x="381" y="141" width="232" height="56" rx="5"/><rect x="656" y="63" width="54" height="42" rx="5"/><rect x="656" y="148" width="54" height="42" rx="5"/></g>
+    <g fill="none" stroke="#44695f" stroke-width="2" marker-end="url(#a)"><path d="M94 125H186"/><path d="M355 124L378 86"/><path d="M355 125L378 167"/><path d="M614 84H652"/><path d="M614 169H652"/></g>
+    <g font-size="17"><text x="53" y="131">工单</text><text x="214" y="131">乙</text><text x="316" y="131">工单</text><text x="684" y="90">甲</text><text x="684" y="175">乙</text><text x="497" y="79">第一次分配</text><text x="497" y="165">第二次分配</text></g>
+    <g font-size="14"><text x="141" y="113">分配给</text><text x="497" y="101">周一零时起，至周四零时前</text><text x="497" y="187">周四零时起，本快照中仍有效</text></g>
+  </g>
+</svg>

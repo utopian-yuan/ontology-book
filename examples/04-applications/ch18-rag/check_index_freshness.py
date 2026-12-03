@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(__file__).resolve().parents[3]
 EXAMPLES = ROOT / "examples"
 for directory in (
-    "projects/project-a",
+    "shared/maintenance-review",
     "04-applications/ch16-ingest",
     "03-formalization/ch13-sparql",
 ):

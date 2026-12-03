@@ -1,0 +1,40 @@
+@prefix bid: <https://example.org/tender-response/> .
+@prefix gz:  <https://example.org/tender-response/guangzhou/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 公告日期和条款取自两份公开公告。材料名称、标识和观察日由教材指定。
+gz:lot1 a bid:Lot ; bid:projectId "M4400000707532610001" ; bid:lotId "1" .
+gz:before a bid:Review ; bid:lot gz:lot1 ; bid:asOf "2025-09-29"^^xsd:date .
+gz:after  a bid:Review ; bid:lot gz:lot1 ; bid:asOf "2025-10-01"^^xsd:date .
+
+<https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm>
+    a bid:Notice ; bid:publishedOn "2025-09-10"^^xsd:date .
+<https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm>
+    a bid:Notice ; bid:publishedOn "2025-09-30"^^xsd:date .
+
+gz:deadline a bid:Clause ; bid:lot gz:lot1 ; rdfs:label "投标截止" ; bid:material "投标日历" .
+gz:jointBid a bid:Clause ; bid:lot gz:lot1 ; rdfs:label "联合体投标" ; bid:material "参与方式核对表" .
+gz:demo     a bid:Clause ; bid:lot gz:lot1 ; rdfs:label "AI 对话功能演示" ; bid:material "演示材料清单" .
+gz:delivery a bid:Clause ; bid:lot gz:lot1 ; rdfs:label "交付期限" ; bid:material "分阶段实施计划" .
+
+gz:deadline1 a bid:ClauseVersion ; bid:clause gz:deadline ;
+    bid:requirement "2025-10-09 09:30（北京时间）" ;
+    bid:source <https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm> ;
+    bid:locator "四、提交投标文件截止时间、开标时间和地点" .
+gz:jointBid1 a bid:ClauseVersion ; bid:clause gz:jointBid ;
+    bid:requirement "本采购包不接受联合体投标" ;
+    bid:source <https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm> ;
+    bid:locator "一、项目基本情况，采购包 1 的采购需求表后" .
+gz:deadline2 a bid:ClauseVersion ; bid:clause gz:deadline ; bid:replaces gz:deadline1 ;
+    bid:requirement "2025-10-16 09:30（北京时间）" ;
+    bid:source <https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm> ;
+    bid:locator "二、更正信息，投标文件提交截止时间" .
+gz:demo2 a bid:ClauseVersion ; bid:clause gz:demo ;
+    bid:requirement "为 AI 对话功能提供视频演示" ;
+    bid:source <https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm> ;
+    bid:locator "二、更正信息，技术标准与要求附表一，AI 对话更正后段落" .
+gz:delivery2 a bid:ClauseVersion ; bid:clause gz:delivery ;
+    bid:requirement "以合同签订日为起点，90 个日历日内完成开发至验收" ;
+    bid:source <https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm> ;
+    bid:locator "二、更正信息，第 1 项，项目交付计划" .

@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: '3.12.14'
           cache: pip
-          cache-dependency-path: requirements-ontology.txt
+          cache-dependency-path: requirements.txt
       - name: Install experiment dependencies, Pandoc, and XeLaTeX
         run: |
-          python -m pip install -r requirements-ontology.txt
+          python -m pip install -r requirements.txt
           sudo apt-get update
           sudo apt-get install -y pandoc texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk librsvg2-bin poppler-utils
       - name: Verify book structure and teaching examples

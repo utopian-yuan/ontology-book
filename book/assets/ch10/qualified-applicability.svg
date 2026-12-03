@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="218" viewBox="0 0 820 218" role="img" aria-labelledby="t d">
+<title id="t">修订版与两个设备之间各有一项适用安排</title><desc id="d">记录甲关联共同修订版 r2 和设备甲，起日为3月1日。记录乙关联同一修订版和设备乙，起日为3月10日。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#306658"/></marker></defs>
+<g font-family="PingFang SC,Noto Sans CJK SC,sans-serif" fill="#1b4139" text-anchor="middle"><g font-size="18"><text x="218" y="29">所属修订版</text><text x="571" y="29">适用对象</text></g>
+<g stroke="#306658" stroke-width="2" fill="white"><rect x="14" y="81" width="142" height="57" rx="8"/><rect x="286" y="42" width="218" height="63" rx="8" fill="#edf5f1"/><rect x="286" y="137" width="218" height="63" rx="8" fill="#edf5f1"/><rect x="678" y="45" width="126" height="54" rx="8"/><rect x="678" y="140" width="126" height="54" rx="8"/></g>
+<g fill="none" stroke="#306658" stroke-width="2.5" marker-end="url(#arrow)"><path d="M285 73L160 102"/><path d="M285 168L160 120"/><path d="M505 73H673"/><path d="M505 168H673"/></g>
+<g font-size="21"><text x="85" y="116">修订版 r2</text><text x="395" y="69">适用记录甲</text><text x="395" y="164">适用记录乙</text><text x="741" y="80">设备甲</text><text x="741" y="175">设备乙</text></g>
+<g font-size="17"><text x="395" y="93">起日 3 月 1 日</text><text x="395" y="188">起日 3 月 10 日</text></g></g></svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文技术书写作"
+  short_description: "编写中文技术书的章节，组织图文、代码和实验，并核对每项关键判断的资料出处"
+  default_prompt: "用 $write-technical-book 为本章编排读者问题、讲解顺序、图表和需要查证的原始资料。"

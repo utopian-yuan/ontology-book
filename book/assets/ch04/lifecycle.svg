@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="240" viewBox="0 0 740 240" role="img" aria-labelledby="title desc">
+  <title id="title">本体工程生命周期中的交付与反馈</title>
+  <desc id="desc">需求、实现与验证、发布、使用与维护依次交接。业务含义变化时回到需求，映射或代码错误时回到实现。</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#385b56"/></marker></defs>
+  <g stroke="#385b56" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M167 58H192"/><path d="M354 58H379"/><path d="M541 58H566"/>
+    <path d="M644 98V145H275V101"/><path d="M689 98V211H88V101"/>
+  </g>
+  <g fill="#edf3f1" stroke="#637c75" stroke-width="1.5">
+    <rect x="6" y="19" width="160" height="78" rx="6"/><rect x="193" y="19" width="160" height="78" rx="6"/>
+    <rect x="380" y="19" width="160" height="78" rx="6"/><rect x="567" y="19" width="167" height="78" rx="6"/>
+  </g>
+  <g fill="#1c3734" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" text-anchor="middle">
+    <g font-size="20" font-weight="bold"><text x="86" y="52">确定需求</text><text x="273" y="52">实现与验证</text><text x="460" y="52">发布</text><text x="650" y="52">使用与维护</text></g>
+    <g font-size="16"><text x="86" y="79">范围、问句、反例</text><text x="273" y="79">模型、映射、测试</text><text x="460" y="79">版本与使用说明</text><text x="650" y="79">观察到的实际结果</text>
+    <text x="458" y="134">既定含义下的实现偏差</text><text x="367" y="199">业务含义或用途发生变化</text></g>
+  </g>
+</svg>

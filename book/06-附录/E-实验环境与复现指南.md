@@ -1,14 +1,14 @@
 # 附录 E　实验环境与复现指南
 
-本附录把实验入口放在一起。所有示例均为合成数据，默认只在本地读写书中示例文件；第 19 章动作是内存模拟，不会连接真实办公或工单系统。
+本附录按章节列出实验入口。设备检修实验使用合成数据，第 13 章的公告版本案例读取两份公开公告的本地摘编，第 19 章的审批和动作在内存中模拟。
 
 ## E.1　运行环境
 
-本书已在 Python 3.12.14 和[固定依赖](../../requirements-ontology.txt)下运行。请在仓库根目录执行：
+本书已在 Python 3.12.14 和[固定依赖](../../requirements.txt)下运行。请在仓库根目录执行：
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-ontology.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python examples/verify_all.py --check
 ```
 
@@ -18,9 +18,9 @@ python3.12 -m venv .venv
 
 ### 作者本机隔离环境复现记录：2026-09-24
 
-在 Darwin 27.0.0 arm64 上，作者用已有的 Python 3.12.14 在仓库外 `/tmp` 新建虚拟环境；`sys.prefix != sys.base_prefix`，且 `include-system-site-packages = false`。全新环境只含 `pip 25.0.1` 和[锁定清单](../../requirements-ontology.txt)中的八个包。Python 官方[虚拟环境说明](https://docs.python.org/3.12/library/venv.html)支持这种独立 `site-packages` 的检查方法，但它本身不证明另一台机器能取得相同依赖。
+在 Darwin 27.0.0 arm64 上，作者用已有的 Python 3.12.14 在仓库外 `/tmp` 新建虚拟环境；`sys.prefix != sys.base_prefix`，且 `include-system-site-packages = false`。全新环境只含 `pip 25.0.1` 和[锁定清单](../../requirements.txt)中的八个包。Python 官方[虚拟环境说明](https://docs.python.org/3.12/library/venv.html)支持这种独立 `site-packages` 的检查方法，但它本身不证明另一台机器能取得相同依赖。
 
-该次运行时，所在 shell 的 `python3` 是 3.9.6、没有 `python3.12` 命令；实际使用已安装的 3.12.14 解释器绝对路径创建环境。执行环境无法解析 PyPI，uv 的原缓存目录又不能由当次沙箱直接初始化；为检查**新环境中的运行行为**，作者把本机 uv 缓存里八个已解包版本临时重新封装成 wheel，再以 `pip install --no-index --find-links <临时目录> -r requirements-ontology.txt` 安装。这里的 `--no-index` 与 `--find-links` 含义见[pip 官方安装说明](https://pip.pypa.io/en/stable/cli/pip_install/)。这一过程没有核验原始发行包的签名、下载可用性或软件供应链来源，临时 wheel 也不随仓库分发。
+该次运行时，所在 shell 的 `python3` 是 3.9.6、没有 `python3.12` 命令；实际使用已安装的 3.12.14 解释器绝对路径创建环境。执行环境无法解析 PyPI，uv 的原缓存目录又不能由当次沙箱直接初始化；为检查**新环境中的运行行为**，作者把本机 uv 缓存里八个已解包版本临时重新封装成 wheel，再以 `pip install --no-index --find-links <临时目录> -r requirements-ontology.txt` 安装（当时的清单文件名）。这里的 `--no-index` 与 `--find-links` 含义见[pip 官方安装说明](https://pip.pypa.io/en/stable/cli/pip_install/)。这一过程没有核验原始发行包的签名、下载可用性或软件供应链来源，临时 wheel 也不随仓库分发。
 
 随后用该新环境的解释器运行当时的 `examples/verify_all.py --check`，退出码为 0；**当时**的报告核对了 15 章、194 个编号标题、49 份 Markdown 的本地链接、JSON/SPARQL 各 5/5、两条指定蕴含、四种基础 SHACL 输入、九条合成审核声明和十二种动作情形。当时的依赖清单 SHA-256 为 `15cfe0c6bad87d589cf8739d616d7641ebff35876c5c97964b96ca2a46058c8d`；后来只改动说明注释、八个版本未变时，清单文本 SHA-256 为 `fcb52e05816bcb4fd50eb67e6dc901d76be2859a01dd86e904b22457000a77c1`。这两个摘要都只是文件文本指纹，不是八个安装包各自的哈希。之后第 12、11 章各增一节，保存的[总报告](../../examples/results.json)在原锁定 `.venv` 中重算为 196 个标题；这些后续改动没有进入**当时**的临时新环境复现。
 
@@ -35,6 +35,13 @@ python3.12 -m venv .venv
 在上述副本检查之后，作者又针对**当时含第 1、2、4 章文字校对的工作树**新建一套 Python 3.12.14 虚拟环境，检查 `sys.prefix != sys.base_prefix` 且 `include-system-site-packages = false`；该环境只含 `pip 25.0.1` 与清单中的八个固定版本。由于该次仍未取得官方源下载安装证据，依赖由前述本机缓存临时 wheel 通过 `pip --no-index --find-links` 安装。在该次工作树运行总入口 `--check` 退出 0：15 章、196 个编号标题、49 份 Markdown、0 个失效本地链接，十二种模拟动作仍通过；运行站点构建生成 67 个 HTML 页面，所有本地链接和标题锚点通过。报告当时暂存于仓库外临时目录，不是发布物。此次验证了**该次工作树在新依赖环境中运行**；此前的 214 文件副本验证了**更早快照在独立目录运行**。两次证据都不自动覆盖后续改稿，也不能合并称作在另一台机器或官方源安装后复现。最新状态以重新运行总入口与站点构建所得报告为准；未验证项仍见总报告的 `unverified` 列表。
 
 ## E.2　按章节拆开检查
+
+第 13 章的公告版本案例使用 RDFLib 自带的查询工具。从仓库根目录运行即可比较两个观察日的结果。两天查到的投标截止时间不同，联合体要求应当相同。[数据、查询与预期](../../examples/03-formalization/ch13-sparql/notice-versions/README.md)
+
+```bash
+.venv/bin/sparqlquery examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl \
+  -qf examples/03-formalization/ch13-sparql/notice-versions/as-of.rq -f csv
+```
 
 | 章节 | 命令 | 正常应看到什么 |
 | --- | --- | --- |
@@ -52,7 +59,7 @@ python3.12 -m venv .venv
 | 第 12 章主题词与类层级 | `.venv/bin/python examples/03-formalization/ch12-owl/check_skos_boundary.py --check` | 两条资源都被主题路径检索到；只有有独立类断言与子类公理的修订版得到工程文档类型 |
 | 第 8 章双时间反事实 | `python3 examples/shared/case/bitemporal_revisions.py --check` | 同一个业务日 3 月 5 日：按 3 月 5 日所知返回 `r2`，按 3 月 6 日迟录截止日更正后的所知返回空；脚本锁定仅 `effective_until` 变化、两段 `status=approved`，没有模拟撤销批准 |
 | 第 9 章规则选版反例 | `python3 examples/shared/case/rule_version_contrast.py --check` | 3 月 31 日发生、4 月 2 日评估的事件按两种日期分别选 v1、v2；4 月 1 日边界事件都选 v2。选版政策未获批准，也没有业务动作 |
-| 第 16 章审核时点对照 | `.venv/bin/python examples/projects/project-a/check_review_timeline.py --check` | 固定业务查询日，09:15:30 缺已审核生效起日故 CQ-02 为空，09:16:30 出现 `r2`；09:17:30 才有批准日期声明。账本无候选入库或数据库系统时间 |
+| 第 16 章审核时点对照 | `.venv/bin/python examples/shared/maintenance-review/check_review_timeline.py --check` | 固定业务查询日，09:15:30 缺已审核生效起日故 CQ-02 为空，09:16:30 出现 `r2`；09:17:30 才有批准日期声明。账本无候选入库或数据库系统时间 |
 | 第 16 章来源定位边界 | `.venv/bin/python examples/04-applications/ch16-ingest/check_locator_bounds.py --check` | 原始 CSV 源行 2、文本行 6 通过；表头行 1、文本行 0、越界和布尔值等八种错误定位被拒绝。只检查本例简化 CSV 和逐字文本锚点，不检查业务语义 |
 | 第 16 章审核后缀 | `.venv/bin/python examples/04-applications/ch16-ingest/check_review_suffix.py --check` | 3 月 6 日合法撤回不改变 3 月 5 日的历史视图；更后的非法再次批准、倒序决定和缺审核员使整份账本在当前时点查询时被拒绝。只检查本书状态机，不验证真实审批或全部 PROV 约束 |
 | 第 14 章推理配置对照 | `.venv/bin/python examples/03-formalization/ch14-validation/compare_validation_modes.py --check` | 相同输入、本体和形状下：无推理时 1 条 `sh:class` 违规；RDFS 预推理后 0 条；显式类型仍不存在 |
@@ -72,7 +79,7 @@ python3.12 -m venv .venv
 | 第 19 章响应丢失反例 | `.venv/bin/python examples/04-applications/ch19-agent/check_unknown_outcome.py --check` | 同一 `no_response` 对应提交前 0 张或提交后 1 张；无服务端契约的盲重试使后者变 2 张；假服务按稳定键去重时回到原任务 ID，同键改内容报冲突。它不连接外部系统，也不重跑主动作前置检查 |
 | 第 17 章 | `.venv/bin/python examples/04-applications/ch17-services/dataset_scope.py --check`、`.venv/bin/python examples/04-applications/ch17-services/validation_gate.py --check` 和 `.venv/bin/python examples/04-applications/ch17-services/check_reviewed_relational_view.py --check` | 当前图只返回 `EQ-17`，扫描所有命名图还会看到旧图的 `EQ-18`；空默认图的 SHACL 合格但焦点为零，并集因混入旧关系而违规；先写后验留下错误工单，先验后发布拒绝它并接受另一份已补目标工单；`WO-RACE` 两份候选各自合格、盲目并入旧增量后违规；临时 SQLite 的审核时点视图从原始两行中分别选出旧值、空档、新值；没有测试真实 Fuseki、Ontop、R2RML、身份权限、事务或并发线程 |
 | 第 15、22 章 | `.venv/bin/python examples/03-formalization/ch15-quality/check_quality.py --check`、`.venv/bin/python examples/05-engineering/ch22-governance/check_revision_contract.py --check`、`.venv/bin/python examples/05-engineering/ch22-governance/change_impact.py --check` 和 `.venv/bin/python examples/05-engineering/ch22-governance/class_migration.py --check` | 26 条定义存在；状态—类型映射、公理变更和删类迁移的隔离反事实与保存结果一致 |
-| 实战项目 A 数据流 | `.venv/bin/python examples/projects/project-a/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案；`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
+| 设备检修实验的数据流 | `.venv/bin/python examples/shared/maintenance-review/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案；`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
 
 所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../../examples/shared/case/README.md)、[本体](../../examples/03-formalization/README.md)、[来源](../../examples/04-applications/ch16-ingest/README.md)、[架构](../../examples/05-engineering/ch21-architecture/README.md)、[检索](../../examples/04-applications/ch18-rag/README.md)、[动作](../../examples/04-applications/ch19-agent/README.md)和[治理](../../examples/05-engineering/ch22-governance/README.md)目录。两时间反事实的系统所知日期全由作者设定，只能教读者区分提问，不能还原真实系统历史。第 24 章的[迁移卡](../../examples/05-engineering/ch24-migration/nuclear-design.md)没有可执行行业实验。
 
@@ -84,7 +91,7 @@ python3.12 -m venv .venv
 
 若物化撤回对照与保存结果不一致，先确认 `ontology.ttl` 的逆属性公理、`data.ttl` 的正向边，以及实验是否从未展开的显式图重新开始。不能把旧展开图里剩下的逆向边当作独立审核来源；反过来，新图缺边也不是现实中的否定证明。该实验没有测试推理服务的增量撤回机制。
 
-检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。边表投影反例若不同，检查 `data.ttl` 中三条适用关系、`r2` 生效起日和状态，以及固定 `cq02.rq`；该脚本不运行 GraphRAG。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查两份独立内存撤回的时点、`CL-003` 与 `CL-007` 的状态，以及手写的 `K03` 三条必要依赖；前者撤回应使本题的 `K03` 失去资格，后者撤回不应误伤它。该脚本没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。实战项目 A 的流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 manifest 下 24 章、2 个项目、6 个附录的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。边表投影反例若不同，检查 `data.ttl` 中三条适用关系、`r2` 生效起日和状态，以及固定 `cq02.rq`；该脚本不运行 GraphRAG。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查两份独立内存撤回的时点、`CL-003` 与 `CL-007` 的状态，以及手写的 `K03` 三条必要依赖；前者撤回应使本题的 `K03` 失去资格，后者撤回不应误伤它。该脚本没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。设备检修实验的流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 书稿清单中 24 章和六个附录的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 
 可选模型运行另见[第 18 章实验说明](../../examples/04-applications/ch18-rag/README.md)。它需要读者另行安装本地模型；`--check` 通过只能证明输入计划按当前合成资料生成，不能证明 Ollama 通信或模型表现。真实运行后先检查模型 digest、结束原因、输出 JSON 以及是否有未在 `claims` 中列出的实质断言，再按人工复核表审读语义支持。作者当前尚无真实模型运行记录。
 
@@ -101,4 +108,4 @@ HTML 与 PDF 都从 Markdown 源生成，不分别维护正文。站点构建使
 
 站点输出到 `site/`，PDF 输出到 `dist/ontology-book.pdf`，两者都被 Git 忽略。macOS 可安装 Homebrew 的 `pandoc`、`texlive` 与 `poppler`；Ubuntu 可安装 `pandoc`、`texlive-xetex`、`texlive-lang-chinese`、`texlive-latex-extra`、`texlive-fonts-recommended`、`fonts-noto-cjk` 和 `poppler-utils`。构建器会从可用字体中选择中文宋体、黑体和等宽字体；也可用 `--cjk-font`、`--sans-font`、`--mono-font` 等参数指定本机字体名。
 
-章节图片统一放在 `book/assets/chXX/`，正文用相对路径引用。SVG 需要 `rsvg-convert`，PNG、JPEG 和 PDF 图片可直接使用。PDF 构建会按[书稿清单](../manifest.json)合并全部章节、项目和附录，将本地文件链接转为 GitHub 源码链接，并在编译后检查文件头与页数。命令成功只说明当前环境能生成文件；仍需人工查看中文字体、目录、代码换行、表格跨页、图片比例、链接和页眉页脚，不能把自动编译称为完整排版验收。
+章节图片统一放在 `book/assets/chXX/`，正文用相对路径引用。SVG 需要 `rsvg-convert`，PNG、JPEG 和 PDF 图片可直接使用。PDF 构建会按[书稿清单](../manifest.json)按顺序合并卷首、五篇正文、附录和后言，将本地文件链接转为 GitHub 源码链接，并在编译后检查文件头与页数。命令成功只说明当前环境能生成文件；仍需人工查看中文字体、目录、代码换行、表格跨页、图片比例、链接和页眉页脚，不能把自动编译称为完整排版验收。

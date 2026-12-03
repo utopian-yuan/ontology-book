@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="402" viewBox="0 0 640 402" role="img" aria-labelledby="title desc">
+  <title id="title">规程查询、资产归类与工单检查分别使用什么输入</title>
+  <desc id="desc">第一行只对实例图做日期与审批查询。第二行从实例与本体出发，先展开再查询资产。第三行独立加载实例、错误工单和形状，不预推理，报一处类型违规。</desc>
+  <rect width="640" height="402" fill="white"/>
+  <g stroke="#51756f" stroke-width="1.5">
+    <rect x="8" y="8" width="624" height="119" rx="7" fill="#f2f7f5"/>
+    <rect x="8" y="141" width="624" height="119" rx="7" fill="white"/>
+    <rect x="8" y="274" width="624" height="119" rx="7" fill="#f2f7f5"/>
+    <path d="M334 74h34m-9-7 9 7-9 7m-25 126h34m-9-7 9 7-9 7m-25 126h34m-9-7 9 7-9 7" fill="none" stroke-width="2.2"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" fill="#203337">
+    <g font-size="22" font-weight="bold" fill="#185c55">
+      <text x="26" y="38">查规程</text><text x="26" y="171">推导资产类型</text><text x="26" y="304">验工单目标</text>
+    </g>
+    <g font-size="18.5">
+      <text x="26" y="71">实例图与指定作业日</text><text x="26" y="100">按设备、审批和生效期查询</text>
+      <text x="26" y="204">实例图与本体公理</text><text x="26" y="233">OWL-RL 展开后查资产</text>
+      <text x="26" y="337">实例图、错误工单与形状</text><text x="26" y="366">关闭预推理，检查目标类型</text>
+      <text x="386" y="71">主泵适用的修订版</text><text x="386" y="100" font-weight="bold">PROC-07@r2</text>
+      <text x="386" y="204">展开前无匹配，展开后</text><text x="386" y="233" font-weight="bold">EQ-17、EQ-18</text>
+      <text x="386" y="337">WO-BAD-TYPE</text><text x="386" y="366" font-weight="bold">1 条类型违规</text>
+    </g>
+  </g>
+</svg>

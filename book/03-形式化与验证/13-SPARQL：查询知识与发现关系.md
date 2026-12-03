@@ -1,135 +1,127 @@
 # 第 13 章　SPARQL：查询知识与发现关系
 
-> 状态：迁移初稿
+一张采购公告更正了投标截止时间，原公告里另有一项未改的联合体要求。如果把问题写成“找发布日期最新的公告”，可以答对截止时间，却会找不到仍然适用的那一条要求。写查询以前，先要确定究竟在找什么：一份文件、一条规定，还是在给定日期能够引用的条款版本？
 
-第 11—12 章建立了 RDF 实例图和本体定义。本章从同一份[概念模型 v0.1](../../examples/shared/case/conceptual-model-v0.1.md)出发，用 SPARQL 把第 3 章的五道能力问题写成可运行查询。查询能够匹配图中显式记录，但不会自动获得语义蕴含、来源审核或业务授权；本章会分别说明这些边界。
+**SPARQL** 是查询 RDF 数据的标准语言。它让读者把问题写成图上必须同时成立的条件，从匹配中取出所需的变量。在第十二章，同一条查询对原始图和展开图得到了不同的资产名单。本章再往前走一步，读者要能解释一行答案是怎样形成的，怎样发现看似重复的行来自不同对象，以及何时需要保留一项尚无取值的记录。[W3C SPARQL 1.1 查询语言](https://www.w3.org/TR/sparql11-query/)
 
-这里的关键词是**与业务问句一致**，不是“查询越复杂越可靠”。普通 JSON 与 SPARQL 得到相同答案，只说明这两条指定实现没有改变固定样本的结果；参数变化、空结果、证据范围和权限仍需单独检查。引入本体的价值不能从五题全部通过中自动推出。
+## 13.1　图模式与变量绑定
 
-## 13.1　用 SPARQL 回答五个能力问题
+读查询最有效的起点是把变量当成待填的位置。常量规定什么已有确定值，变量前的问号表示可以从图中取值。**变量绑定**就是给一个变量填入一个 RDF 项。如果同一个变量出现在两项条件里，它必须在这一行解中取同一个值。这是把“资料中分别出现了这两件事”收紧成“同一个对象同时满足两项条件”的关键。
 
-### 13.1.1　读懂一个最简单的图模式
+下面给出一张用于手算的小图。甲、乙是两个数据源，各自管理设备编号。项目 p 下有三个具名节点。两处使用了相同的本地编号 17。其中乙还有一个备注。先不合并任何身份。
 
-[SPARQL 1.1 查询语言规范](https://www.w3.org/TR/sparql11-query/)定义了对 RDF 图作模式匹配、过滤等操作。CQ-01 的查询在[queries/cq01.rq](../../examples/03-formalization/ch13-sparql/queries/cq01.rq)中，核心是找同时满足“是设备”和“位于 `PRJ-01`”的节点，再取它的源记录 ID：
+```turtle
+@prefix ex: <https://example.org/inventory/> .
+ex:a17 ex:project ex:p ; ex:id "17" .
+ex:b17 ex:project ex:p ; ex:id "17" ; ex:note "借入" .
+ex:a18 ex:project ex:p ; ex:id "18" .
+```
+
+若问“项目 p 中的记录节点和它们的编号分别是什么”，把项目作为给定值，给节点和编号各留一个位置。两行图模式共享变量 `?item`。可以先在纸上列出项目 p 的三个候选，再从每个候选出发找它自己的编号。成功时每一份绑定包含一对值。[基本图模式](https://www.w3.org/TR/sparql11-query/#BasicGraphPatterns)
 
 ```sparql
-PREFIX ob: <https://example.org/ontology-book/>
-SELECT ?id WHERE {
-  ?asset a ob:Equipment ;
-         ob:inProject ob:PRJ-01 ;
-         ob:recordId ?id .
+PREFIX ex: <https://example.org/inventory/>
+SELECT ?item ?id WHERE {
+  ?item ex:project ex:p .
+  ?item ex:id ?id .
 }
-ORDER BY ?id
+ORDER BY ?id ?item
 ```
 
-它返回 `EQ-17`、`EQ-18`。`CMP-17` 不会出现，因为当前实例图把它写成 `Component`，且“安装于设备”与“位于项目”是两条不同关系。这也说明，概念模型中区分类和关系的决定，最后会直接影响查询答案。
+随书实现的输出依次为 (a17, 17)、(b17, 17)、(a18, 18)。括号里把 IRI 写为局部名、字符串省去引号以便阅读。若第二行误写为 `?other ex:id ?id`，两项条件就失去了共用的变量。每个项目候选都可以与任何一条编号记录配对，总共得到九行。其中 a18 也会配上编号 17。两行看起来只差一个单词，答案却混入了图中没有的配对。一个能暴露错误的测试是核对 (a18, 17) 应当不存在，而不只查看第一个返回值。
 
-还要留意这条查询**只投影 `?id`，没有返回匹配到的节点 `?asset`**。在本书单一来源、每台设备恰有一个不同 `recordId` 的固定样本中，这样做便于与 JSON 基线比较；它不是跨源身份查询。运行[来源编号与节点 IRI 的隔离对照](../../examples/03-formalization/ch11-rdf/check_record_id_projection.py)：
+第十二章的作业单也可以用同一办法判断。“单据描述哪项作业，它又被哪项作业用作输入”允许两个变量不同。“哪项作业既被这份单据描述，又使用它作为输入”则要让两个宾语位置复用同一变量。这项查询只找图中已经能匹配的共同对象；若使用原始图，即使某项公理容许未具名对象存在，也不意味着查询能替它填出一个具名答案。
 
-```bash
-.venv/bin/python examples/03-formalization/ch11-rdf/check_record_id_projection.py --check
-```
+## 13.2　投影、重复行与计数
 
-脚本只在内存副本里增加另一个来源命名空间的设备节点 `https://example.org/source-b/equipment/EQ-17`，给它同一个项目关系和字面量 `recordId "EQ-17"`。原样 CQ-01 于是返回 `EQ-17`、`EQ-17`、`EQ-18`；若改成 `SELECT DISTINCT ?id`，只剩 `EQ-17`、`EQ-18`，**重复行消失，但来源冲突没有解决**。把投影改为 `SELECT ?asset ?id`，才能同时看到 `ob:EQ-17` 与新节点两个不同 IRI 共用一个局部编号。[逐项结果](../../examples/03-formalization/ch11-rdf/record-id-projection-results.json)保留了三种输出，主图仍是原来的 64 条三元组。[SPARQL 1.1](https://www.w3.org/TR/sparql11-query/#mod-projection)说明投影会丢弃未选变量，[`DISTINCT`](https://www.w3.org/TR/sparql11-query/#mod-distinct)只处理结果行重复。
+`WHERE` 得到的是变量取值的组合，`SELECT` 决定结果展示哪些列。把部分变量从输出里拿掉称为**投影**。RDF 图本身是三元组的集合，SPARQL 查询的结果却可以有重复行。原因可以很简单，两组原本不同的匹配在留下的列上完全一样。重复的输出因此不一定来自重复的输入三元组。[投影与重复解](https://www.w3.org/TR/sparql11-query/#modResultDistinct)
 
-这也**不能反向断定它们是两台现实设备**：[OWL 2 Primer](https://www.w3.org/TR/owl2-primer/#IndividualEquality)明确不假定不同名称必指不同个体。两个 IRI 可能是同一设备的跨源称呼，也可能是两个来源分别复用 `EQ-17`；本实验没有足够证据决定。接入真实系统时，应同时保留节点 IRI、编号的分配方与作用域、来源记录和有效时间，再按第 6—7 章的身份规则及第 16 章的审核流程核对；不能仅凭同一个字面量写 `owl:sameAs`，也不能靠 `DISTINCT` 当作已完成对齐。[OpenRefine 的协调文档](https://openrefine.org/docs/manual/reconciling)也把匹配结果交给人复核，并指出“直接把现有值用作标识符”不会向目标服务核验该 ID 是否存在；这里引用的是其工具行为与审核启示，不表示本书运行了 OpenRefine。
+表 13-1 对同一张小图保留不同的输出。读到第二行时先问：第二个 17 是不是多余的？只有明确“想数的是不同编号文字”以后，第三行的去重才符合这个问题。如果读者要联系数据提供方核实是哪一条记录，反而要保留第一行里的节点。
 
-若问题换成“当前样本中，哪些组件安装在 `PRJ-01` 的设备上”，可以沿两条已有关系作一次查询，而不新增领域事实。[SPARQL 1.1 属性路径](https://www.w3.org/TR/sparql11-query/#propertypaths)用 `/` 连接依次经过的谓词；在此图上，`?component ob:installedOn/ob:inProject ob:PRJ-01` 找到 `CMP-17`。这只能说明**按当前两条记录可导航到它**，并不等于图里已有 `CMP-17 ob:inProject ob:PRJ-01`，更不能确认该组件在真实企业已进入项目任务范围。安装关系和项目范围若随时间变化，查询还要取得同一业务时点的两条有效记录。
+表 13-1　同一组匹配在不同输出口径下的结果
 
-运行[关系路径与错误直连对照](../../examples/03-formalization/ch14-validation/check_relation_path.py)：
+| 查询目标 | 输出 | 可以据此判断什么 |
+| --- | --- | --- |
+| `SELECT ?item ?id` | (a17, 17)、(b17, 17)、(a18, 18) | 有三个记录节点，各自的编号可追查 |
+| `SELECT ?id` | 17、17、18 | 一共三行，其中两行有相同的编号文字 |
+| `SELECT DISTINCT ?id` | 17、18 | 有两种编号文字 |
 
-```bash
-.venv/bin/python examples/03-formalization/ch14-validation/check_relation_path.py --check
-```
+若按编号分组，`GROUP BY ?id` 形成两组。在 `SELECT ?id (COUNT(?item) AS ?n)` 中，17 这一组的 n 是 2，18 这一组是 1。换成“有多少台真实设备”，刚才三种查询都没有足够的身份依据。两个来源可能各登记了同一台，也可能两台正好重号。应保留来源与节点标识，再按第七章的规则核对实物身份。随书的设备图也做了同样的改动，加入另一来源的 EQ-17 后，直接投影有三行，按编号去重剩两行。[来源编号投影实验](../../examples/03-formalization/ch11-rdf/record-id-projection-results.json)
 
-在原图上，路径查到 `CMP-17`，直接查组件的 `inProject` 却为空；即使先运行本书锁定的 OWL-RL，CQ-01 仍只有两台设备。脚本随后**只在内存副本**误加 `CMP-17 ob:inProject ob:PRJ-01`：未推理时 CQ-01 仍按显式设备类型返回两台；展开后多出 `CMP-17`。原因是当前本体把 `inProject` 的 `rdfs:domain` 定为 `Equipment`；[RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/#ch_domain)规定使用这个谓词的主语会被推为该类。[逐项结果](../../examples/03-formalization/ch14-validation/relation-path-results.json)显示 `CMP-17` 因错误直连得到设备类型，并被原样的 CQ-01 查出。这里没有声明 `Component` 与 `Equipment` 互斥，因而不能把它写成已发现逻辑冲突；问题是作者设定的类型边界和能力问题被错误断言污染。查询路径、受控发布的新关系、推理后的类型是三种不同产物，不能为方便导航就混写成同一条边。
+查询形式也要配合问题。`ASK` 返回有无匹配，`SELECT` 交回绑定，`CONSTRUCT` 按模板生成结果图。想核对重号应返回两条记录；用 `LIMIT 1` 取一条会藏起另一候选。[SPARQL 查询形式](https://www.w3.org/TR/sparql11-query/#QueryForms)
 
-CQ-03 的查询要求工单是 `WorkOrder`、目标为 `EQ-17`、状态为 `open`，并从负责人节点取人员 ID。第 3 章已经说明，在当前样本中 `open` 暂作为“未关闭”的操作化定义；若加入更多状态，查询和预期样例都要改变。SPARQL 能忠实执行写下的条件，但不会自己判断新状态属于哪一组。
+## 13.3　可选关系、过滤与时间参数
 
-### 13.1.2　用日期与状态排除“修订号最新”的错误答案
+在 13.1 节的小图上给查询加一行 `?item ex:note ?note`，会只剩下 b17。甲方两个节点没有备注关系，无法完成新增的匹配。若用户要的是完整项目清单，想顺便看备注，可以把这行写进 `OPTIONAL { ?item ex:note ?note }`，并在输出里加上 `?note`。三个节点就都保留，只有 b17 的备注变量绑定到“借入”。其余两行的变量**未绑定**。空字符串则是一种有值的 RDF 字面量，两者的含义不同。此时对三行作 `COUNT(*)` 得 3，对备注作 `COUNT(?note)` 得 1。[可选图模式](https://www.w3.org/TR/sparql11-query/#optionals) · [聚合](https://www.w3.org/TR/sparql11-query/#aggregates)
 
-CQ-02 的[实际查询](../../examples/03-formalization/ch13-sparql/queries/cq02.rq)要求修订版适用于 `EQ-17`、状态为 `approved`、有生效日，并对 2026-03-05 作区间比较。它把截止日作为可选字段，若没有截止日，按本案例约定暂不排除；若有截止日，查询日必须早于它。
+过滤条件放在哪里也会改变答案。设只关心备注“已复核”，而数据里只有“借入”。把 `FILTER(?note = "已复核")` 放进可选块，三个节点仍然保留，均无符合条件的备注值。把同一过滤放到可选块外，已绑定的“借入”不能通过，另外两行的未绑定变量也不能使过滤为真，结果为零行。区别在于到底想筛选一项附加信息，还是筛掉整条记录。
+
+有效期查询经常要同时处理**必需的开始日**和**可以省略的截止日**。下例实现第八章使用的左闭右开区间。在这份教学数据中，缺截止按持续有效处理。查询只读显式实例图，检查设备、批准状态、生效区间和可回查的版本编号。为了能更换设备及日期，用 `VALUES` 交付一行参数，后面的图模式与过滤都明确使用这两个变量。
+
+本章两个日期查询均在 RDFLib 7.6.0 实测。SPARQL 1.1 规定了 `xsd:dateTime` 的大小比较；使用 `xsd:date` 时应先核验所用引擎支持。[SPARQL 1.1 §17.3](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
 
 ```sparql
 PREFIX ob: <https://example.org/ontology-book/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?id WHERE {
-  ?revision a ob:ProcedureRevision ;
-            ob:appliesToAsset ob:EQ-17 ;
-            ob:status "approved" ;
-            ob:effectiveFrom ?start ;
-            ob:recordId ?id .
-  OPTIONAL { ?revision ob:effectiveUntil ?end . }
-  FILTER (?start <= "2026-03-05"^^xsd:date)
-  FILTER (!BOUND(?end) || "2026-03-05"^^xsd:date < ?end)
+  VALUES (?asset ?onDate) { (ob:EQ-17 "2026-03-05"^^xsd:date) }
+  ?r a ob:ProcedureRevision ; ob:appliesToAsset ?asset ;
+     ob:status "approved" ; ob:effectiveFrom ?start ; ob:recordId ?id .
+  OPTIONAL { ?r ob:effectiveUntil ?end }
+  FILTER (?start <= ?onDate && (!BOUND(?end) || ?onDate < ?end))
 }
 ORDER BY ?id
 ```
 
-结果只有 `PROC-07@r2`。`r1` 的截止日已到，`r3` 仍是草稿。这里的比较是 SPARQL 对显式日期字面量的查询行为，不是 OWL 推理。对 `r2` 而言，“没有截止日”只指**本次选定图没有该三元组**，不能据此断言受控规程永久有效；第 17、21 章用[只补一条截止日的隔离反例](../../examples/projects/project-a/pipeline-results.json)检验这一点。若数据出现两个已批准且同时生效的修订版，查询会把两者都返回；它不会偷偷挑编号大的版本。后续应由校验规则或业务负责人处理重叠是否允许的问题。
+这组参数返回 PROC-07@r2。只将设备改成 EQ-18，结果为空；把设备还原、日期改为 2 月 28 日，得到 PROC-07@r1。若把设备和日期直接写死在条件里，再从程序外部向根本没有出现的变量传值，第一组恰好答对，后两组却仍会给出 r2。数据版本、参数和查询文本是一组共同决定结果的输入。[参数对照及保存结果](../../examples/03-formalization/ch13-sparql/cq02-parameter-results.json)
 
-这条查询还暗含另一项**单条记录的输入前提**：源 JSON 为每个修订版只留一个 `effective_until` 字段，但 RDF 图允许同一修订版出现多个不同的截止日。运行[双截止日独立对照](../../examples/03-formalization/ch13-sparql/check_cq02_endpoint_multivalue.py)可观察：在 `r2` 上同时写 3 月 4 日与 3 月 10 日，3 月 5 日查询仍只返回一次 `r2`，较早的绑定被过滤、较晚的绑定留下；若写 3 月 10 日与 3 月 20 日，原样查询返回两行相同的 `r2`。两组日期均晚于 `r2` 的 3 月 1 日生效起日，因此该反例不依赖起止日倒置。本书现有 SHACL 形状在两种输入上都通过。[SPARQL 1.1 的 OPTIONAL 示例](https://www.w3.org/TR/sparql11-query/#optionals)表明一个可选模式可产生多组绑定，[`DISTINCT` 说明](https://www.w3.org/TR/sparql11-query/#mod-distinct)则区分原样与去重结果。给查询加 `DISTINCT` 只能隐藏重复行，不能判定两个截止日哪个有效。
+这个写法还依赖数据约定。若同一版本误有 3 月 4 日与 3 月 10 日两个截止日，查询会形成两组绑定。对 3 月 5 日，后者通过，版本仍出现一次；两个截止日都在 3 月 5 日以后，就会出现两行同一编号。去重虽能让结果看起来整齐，却修不好来源之间的冲突。若业务规定每版最多一个截止日，应另查数据是否符合这项要求。第十四章将说明怎样检查这类约定。[多截止日期实测](../../examples/03-formalization/ch13-sparql/cq02-endpoint-multivalue-results.json)
 
-对照脚本还**仅在内存中的形状副本**为已标为 `ApprovedRevision` 的记录增加 `effectiveUntil sh:maxCount 1`：两个双日期输入各报一条数量违规，原主图仍通过。[SHACL 的最大数量约束](https://www.w3.org/TR/shacl/#MaxCountConstraintComponent)支持这种检查方式，但这条候选规则尚未经业务责任人确认，也没有写入本书发布的 `shapes.ttl`。它只检查所选图中该属性的值数；日期先后、跨修订版区间重叠、来源真实性和审批有效性仍是其他问题。[保存的逐项结果](../../examples/03-formalization/ch13-sparql/cq02-endpoint-multivalue-results.json)与主案例文件分离。
+## 13.4　沿关系寻找答案与依据
 
-这条查询为**固定验收快照**而写，设备和日期都是查询文本中的常量。第 3 章已经发现固定答案可能掩盖写死实现；这里也一样：调用方即使另传 `EQ-18` 或 2026-02-28，旧查询仍只会问 `EQ-17` 在 2026-03-05 的情况。为展示可复用的问句模板，[参数化版本](../../examples/03-formalization/ch13-sparql/queries/cq02-parameterized.rq)把设备写为 `?asset`，查询日写为 `?onDate`；[对照脚本](../../examples/03-formalization/ch13-sparql/check_cq02_parameters.py)使用 RDFLib 7.6.0 的 `Graph.query(initBindings=...)` 给这两个变量绑定 IRI 与 `xsd:date` 字面量。运行：
+SPARQL 的**属性路径**可以把连续的几步连接写在一起。比如“从版本到来源，再到发布日期”可以写作 `bid:source/bid:publishedOn`。`bid:replaces+` 则表示沿替代关系至少走一步，可以找到被直接或经多次更正替代的旧版。若只要求起点和终点，路径初步回答了“能不能到达”。要说明经过哪份原公告，还应在模式中为中间节点留出变量，把它与定位段落一同返回。沿“部件安装于设备／设备属于项目”找到项目，也没有在输入图里增加一条“部件直属项目”的事实。[属性路径](https://www.w3.org/TR/sparql11-query/#propertypaths)
 
-```bash
-.venv/bin/python examples/03-formalization/ch13-sparql/check_cq02_parameters.py --check
+回到开头的问题。广州中医药大学一项采购在 2025 年 9 月 10 日发布招标公告，9 月 30 日发布更正。把采购包、条款、条款版本和公告各自分开，先选择观察日结束前已公开的条款版本，再排除当时已经出现后继更正的版本。这里用 `FILTER NOT EXISTS` 检查同一条款的替代路径，内层沿用外层已绑定的条款和旧版本。只有找不到截至观察日已公布的后继，旧版本才留下。这里的“找不到”始终以摘编收录的公告为范围。按发布日期可以重建当时已有的公开依据；若要证明某个用户当时实际看过哪版，还需要系统收录时间和那一次查看记录。[原招标公告](https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm) · [更正公告](https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm)
+
+图 13-1 画出只读两份公告时可见的三条版本记录。9 月 29 日回看时，画在右边的新版本还不能参与判断。10 月 1 日再问，替代关系已可用，但它只作用于截止事项。联合体要求仍要沿自己的来源指针回到原公告。
+
+![截止事项有一条从新版本指向旧版本的替代边，联合体事项的版本独立保留](../assets/ch13/clause-versions.svg)\
+图 13-1　替代关系连接同一事项的新旧版本。发布日期决定何时可使用这条证据。
+
+下面是一条可在随书公告摘编上直接运行的查询。固定采购包 1 的截止事项 `gz:deadline`，先将观察日设为 9 月 29 日。外层保证候选版本本身已经公布，内层保证用来将它排除的更新也已经公布。若漏掉内层的第二个日期比较，9 月 30 日的更正会使 9 月 29 日的原条款提前消失。去掉其中一行再手算，是发现这个时间错误的简便办法。
+
+```sparql
+PREFIX bid: <https://example.org/tender-response/>
+PREFIX gz: <https://example.org/tender-response/guangzhou/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?version ?value WHERE {
+  VALUES ?day { "2025-09-29"^^xsd:date }
+  ?version bid:clause gz:deadline ; bid:requirement ?value ;
+           bid:source/bid:publishedOn ?pub .
+  FILTER (?pub <= ?day)
+  FILTER NOT EXISTS {
+    ?new bid:clause gz:deadline ; bid:replaces+ ?version ;
+         bid:source/bid:publishedOn ?later .
+    FILTER (?later <= ?day)
+  }
+}
 ```
 
-| 提问设备、日期 | 人工预期与 JSON 基线 | 原固定查询即使收到新绑定 | 参数化查询 |
-| --- | --- | --- | --- |
-| `EQ-17`，2026-03-05 | `r2` | `r2` | `r2` |
-| `EQ-18`，2026-03-05 | 空 | `r2` | 空 |
-| `EQ-17`，2026-02-28 | `r1` | `r2` | `r1` |
+表 13-2 只列两个可以在原公告独立核对的事项。试着按“只取日期最新的公告”重算第二行：它可以选对新截止日，却会漏掉更正中并未重写的联合体要求。若进一步在数据副本里去掉截止条款的新旧替代关系，截止日又会同时出现两个值。两个反例各自检验一项前提，前者看筛选范围，后者看替代链是否完整。
 
-完整 ID 与输入在[保存结果](../../examples/03-formalization/ch13-sparql/cq02-parameter-results.json)中。这三次只换查询参数，始终查询同一份 64 条显式三元组的图，没有重写 `data.ttl`，也没有启用推理。原固定查询根本未引用 `?asset` 和 `?onDate`，所以传入这两个绑定不会改变它的含义；新查询才实际使用它们。[RDFLib 7.6.0 的 API](https://rdflib.readthedocs.io/en/7.6.0/apidocs/rdflib.graph/)说明了 `initBindings`，但这只是**本地库调用方式**；对标准 SPARQL 查询或远端端点传值时，可按 [SPARQL 1.1 的 `VALUES` 语法](https://www.w3.org/TR/sparql11-query/#inline-data)构造等价输入，并在目标引擎重跑预期。三例只检验设备和日期两个参数，不能证明其他状态、来源或时间历史都正确。
+表 13-2　采购包 1 在两个观察日结束时已公布的要求（北京时间）
 
-另一个反事实专门检验**源文件中的提问日期会不会自行传到图和查询**。[脚本](../../examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py)只在内存副本中把顶层 `snapshot_date` 从 2026-03-05 改为 2026-02-28，实体和修订版记录一字不改：
+| 观察日 | 投标截止时间及依据 | 联合体要求及依据 |
+| --- | --- | --- |
+| 2025 年 9 月 29 日 | 10 月 9 日 09:30，原公告第四节 | 不接受，原公告第一节 |
+| 2025 年 10 月 1 日 | 10 月 16 日 09:30，更正公告第二节 | 不接受，仍来自原公告第一节 |
 
-```bash
-.venv/bin/python examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py --check
-```
+完整查询在两个观察日分别返回两行和四行。多出的两项是更正中给出的功能演示和交付期限，摘编没有收入原招标文件附件。这两个数只表示这张图能回答多少项，不能据此断言原文件只有两个条款。读者可以从输出中的来源网址和段落位置逐项回读，再改变一条替代边观察后果。[数据、可运行查询与结果说明](../../examples/03-formalization/ch13-sparql/notice-versions/README.md)
 
-[保存的逐项结果](../../examples/03-formalization/ch13-sparql/snapshot-context-gap-results.json)显示，普通 JSON 基线因读取新日期，从 `PROC-07@r2` 变为 `PROC-07@r1`；两次映射出的 RDF 图却仍是同一组 64 条三元组，固定 `cq02.rq` 也仍返回 `r2`。只有把 2026-02-28 **明确绑定给**参数化查询的 `?onDate`，RDF 路径才返回 `r1`。脚本不改源文件或 `data.ttl`，也不运行蕴含。本例的映射没有携带顶层日期，固定查询又明确询问 3 月 5 日，所以它不会随源文件的提问日期自动改变；RDF 本身可以表示这类元数据。实际发布时，应明确提问日期由谁传入、属于哪版输入，并决定是否把案例或数据集层元数据另行发布；即使把日期写入图，查询仍须明确读取它。
+**思考题**
 
-CQ-04 只查询哪些修订版记录把 `EQ-18` 列为适用对象，当前结果为空。它只说明实例图中没有匹配三元组；查询本身不检验状态和有效期。[独立内存对照](../../examples/shared/case/cq04-scope-results.json)中加入指向 `EQ-18` 的草稿版后，CQ-04 由空变为该版，2026-03-05 的参数化 CQ-02 却仍为空。缺少记录不能从空结果升级为“现实中没有规程”，存在指向关系也不能升级为“当天有效”；这一点在从 JSON 换成 RDF 后没有变。CQ-05 则匹配事件类型、设备、部件和发生日期，得到 `EVT-04`；它不产生复核工单。
+1. 在 13.1 节的小图上再给 a17 加备注“在库”。按项目取全部节点，备注可选。现在 `COUNT(*)`、`COUNT(?note)` 和 `COUNT(DISTINCT ?id)` 各是多少？若 b17 又多一个备注“待还”，三个数如何变化？
+2. 一份已批准且适用于 EQ-17 的修订版，开始日为 3 月 1 日，结束日为 3 月 5 日。另一份同条件修订版从 3 月 5 日开始且未写截止。比较 3 月 4 日与 3 月 5 日的结果。若把右端比较改为“小于或等于”，哪一天会多出什么？
+3. 某条款原版 A 在 9 月 1 日公布，B 在 9 月 20 日公布并替代 A，C 在 10 月 2 日公布并替代 B。另一条独立条款 D 在 9 月 1 日公布且未更正。假设资料完整，9 月 25 日和 10 月 3 日，各应保留哪两条？如果删掉 B 替代 A 的边，第二个观察日会多出现哪一条？
 
-截至本书核查时，[SPARQL 1.2 查询语言](https://www.w3.org/TR/sparql12-query/)仍是 W3C 工作草案；本实验使用已发布的 SPARQL 1.1 功能与 RDFLib 7.6.0。若后续加入 1.2 的新功能，必须重新检查标准状态与运行库支持。
-
-### 13.1.3　把五题结果与普通数据基线逐项比对
-
-运行：
-
-```bash
-.venv/bin/python examples/03-formalization/ch13-sparql/run_queries.py --check
-```
-
-脚本加载 `data.ttl`，**不加载本体文件，也不启用推理**，运行五个 `.rq` 文件，再与[人工预期答案](../../examples/shared/case/expected-answers.json)逐项比较。本章编写时，五题全部一致：项目设备为 `EQ-17`、`EQ-18`；当前规程版为 `PROC-07@r2`；未关闭工单为 `WO-04`、负责人 `PER-01`；`EQ-18` 的适用规程记录为空；更换事件为 `EVT-04`。[实验说明](../../examples/03-formalization/README.md)也给出一条运行全部检查的命令。第 14—15 章另用**同一条资产类型查询**比较 OWL-RL 展开前后的内存图，说明查询能看到哪些类型取决于所查图及推理配置；那项对照不改变本节五题的输入。
-
-这一步只验证“当前 JSON → RDF 映射 → SPARQL 查询”的教学链条对五题保留了预期答案。若真实数据来自三个系统，还需要实体对齐、来源与版本检查。若查询正确但源记录错了，实验仍会给出错误的业务结论。第 16 章处理来源和质量；第 18 章才在相同数据和任务条件下比较应用效果。
-
-## 13.2　组合查询
-
-可选匹配、联合查询和过滤器用于表达复杂条件。使用可选匹配时要特别检查空结果和未绑定变量的业务含义。
-
-## 13.3　路径查询
-
-属性路径可以表达反向、序列、替代和重复关系，但路径越长，越需要确认它是否对应真实业务关系。
-
-## 13.4　聚合与子查询
-
-聚合、分组、排序和构造查询适用于统计、报表和数据转换。复杂查询应拆成可测试的步骤。
-
-## 13.5　从能力问题到 SPARQL
-
-先把业务问句拆成图模式和过滤条件，再决定是否需要推理结果，最后用预期答案验证查询。
-
-## 13.6　性能与可维护性
-
-明确数据范围、减少不必要扫描、使用清晰变量名，并为关键查询保存测试。
-
-## 13.7　本章产物与练习
-
-本章产物是由能力问题驱动的 SPARQL 查询及测试结果。练习要求读者把五个能力问题改写成可运行查询，并制造一个错误直连反例。
+查询能找出当前图里哪些绑定满足条件。要知道公理与数据规则是否经得起删掉一条边、填错一种类型这样的扰动，还要让推理与校验各自接受独立的测试。[练习参考答案](../06-附录/D-练习参考答案.md) · [第 14 章](14-推理、校验与本体测试.md)

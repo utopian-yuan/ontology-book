@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="214" viewBox="0 0 740 214" role="img" aria-labelledby="title desc">
+  <title id="title">三类请求各自所需的证据</title>
+  <desc id="desc">把项目设备列出来，需要登记记录。把设备归为资产，需要类型与分类公理。办理移交则需要规则、授权和完成记录。</desc>
+  <g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" fill="#193c39" font-size="17">
+    <rect x="1" y="1" width="738" height="212" rx="8" fill="white" stroke="#728983"/>
+    <rect x="2" y="2" width="736" height="47" rx="7" fill="#e9f1ef"/>
+    <g font-weight="bold"><text x="18" y="32">承诺</text><text x="132" y="32">使用者要知道什么</text><text x="434" y="32">凭什么给出答案</text></g>
+    <g stroke="#c5d3ce"><path d="M1 49H739 M1 103H739 M1 157H739 M113 1V213 M416 1V213"/></g>
+    <g font-weight="bold"><text x="18" y="82">记录查询</text><text x="18" y="136">模型核对</text><text x="18" y="190">业务行动</text></g>
+    <text x="132" y="82">本项目登记了哪些设备？</text><text x="434" y="82">项目标识、设备登记记录</text>
+    <text x="132" y="136">仅登记为设备，能归入资产吗？</text><text x="434" y="136">已知类型、设备与资产的分类约定</text>
+    <text x="132" y="190">可以移交吗？移交完成了吗？</text><text x="434" y="190">移交规则与授权、对应的办理回执</text>
+  </g>
+</svg>

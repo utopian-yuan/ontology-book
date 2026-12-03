@@ -1,4 +1,4 @@
-"""Run every fixed synthetic example and check the book's local navigation."""
+"""Verify the book and its chapter examples on synthetic data and public notices."""
 
 from __future__ import annotations
 
@@ -26,22 +26,33 @@ def run(script: str, *args: str) -> str:
 
 def check_examples_manifest() -> dict:
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("schema_version") != 1 or manifest.get("synthetic_data_only") is not True:
-        raise ValueError("The examples manifest must declare version 1 and synthetic-only data")
+    if manifest.get("schema_version") != 1:
+        raise ValueError("Unsupported examples manifest schema")
+    datasets = [item for item in manifest["items"] if item["kind"] != "verification"]
+    for dataset in datasets:
+        if type(dataset.get("synthetic")) is not bool:
+            raise ValueError(f"Missing data provenance: {dataset['id']}")
+        if not dataset["synthetic"] and not dataset.get("sources"):
+            raise ValueError(f"Public example needs source links: {dataset['id']}")
+    if manifest.get("synthetic_data_only") is not all(item["synthetic"] for item in datasets):
+        raise ValueError("Manifest provenance disagrees with its datasets")
     ids = set()
     for item in manifest["items"]:
         if item["id"] in ids:
             raise ValueError(f"Duplicate example manifest ID: {item['id']}")
         ids.add(item["id"])
-        if item.get("synthetic") is not True:
-            raise ValueError(f"Example must be explicitly synthetic: {item['id']}")
         if not (ROOT / item["path"]).exists():
             raise ValueError(f"Example manifest target is missing: {item['path']}")
         for command in item["commands"]:
-            if not command or command[0] != "python" or len(command) < 2:
+            if command[:1] == ["python"] and len(command) >= 2:
+                inputs = [command[1]]
+            elif command[:1] == ["sparqlquery"] and len(command) == 6 and command[2] == "-qf":
+                inputs = [command[1], command[3]]
+            else:
                 raise ValueError(f"Invalid example command: {item['id']}")
-            if not (ROOT / command[1]).is_file():
-                raise ValueError(f"Example command script is missing: {command[1]}")
+            for source in inputs:
+                if not (ROOT / source).is_file():
+                    raise ValueError(f"Example command input is missing: {source}")
     return {"example_groups": len(manifest["items"])}
 
 
@@ -56,9 +67,10 @@ def check_book_files() -> dict:
         4: range(16, 21),
         5: range(21, 25),
     }
+    if [part["number"] for part in manifest["parts"]] != list(range(1, 7)):
+        raise ValueError("Expected five chapter parts followed by the appendices")
     examples = check_examples_manifest()
     chapters = {}
-    projects = {}
     appendices = {}
     item_ids = set()
     item_paths = set()
@@ -76,19 +88,33 @@ def check_book_files() -> dict:
         if item["kind"] == "chapter":
             if item["number"] not in expected_parts.get(item["part"], ()):
                 raise ValueError(f"Chapter is assigned to the wrong part: {item['id']}")
+            if item["number"] in chapters:
+                raise ValueError(f"Duplicate chapter number: {item['number']}")
             chapters[item["number"]] = path
-        elif item["kind"] == "project":
-            if item["part"] != 6:
-                raise ValueError(f"Project is assigned to the wrong part: {item['id']}")
-            projects[item["number"]] = path
         elif item["kind"] == "appendix":
-            if item["part"] != 7:
+            if item["part"] != 6:
                 raise ValueError(f"Appendix is assigned to the wrong part: {item['id']}")
+            if item["number"] in appendices:
+                raise ValueError(f"Duplicate appendix letter: {item['number']}")
             appendices[item["number"]] = path
+        elif (item["kind"], item["part"]) not in {("front", 0), ("back", 7)}:
+            raise ValueError(f"Unexpected book section or part: {item['id']}")
     if list(chapters) != list(range(1, 25)):
         raise ValueError("The book manifest must define chapters 1 through 24 in order")
-    if list(projects) != ["A", "B"] or list(appendices) != list("ABCDEF"):
-        raise ValueError("The book manifest must define two projects and six appendices")
+    if list(appendices) != list("ABCDEF"):
+        raise ValueError("The book manifest must define appendices A through F in order")
+    outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
+    part_titles = [part["title"] for part in manifest["parts"]]
+    if re.findall(r"^## (.+)$", outline, re.MULTILINE) != [*part_titles, "前置与后置内容"]:
+        raise ValueError("Outline part titles or order differ from the manifest")
+    listed_items = re.findall(r"^### \[([^\]]+)\]\(([^)]+)\)$", outline, re.MULTILINE)
+    numbered_items = [
+        (item["title"], item["path"])
+        for item in manifest["items"]
+        if item["kind"] in {"chapter", "appendix"}
+    ]
+    if listed_items != numbered_items:
+        raise ValueError("Outline chapter or appendix links differ from the manifest")
     actual_headings = {}
     for chapter_number, path in chapters.items():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -100,7 +126,7 @@ def check_book_files() -> dict:
                 raise ValueError(f"Duplicate or misplaced chapter heading: {heading_number}")
             actual_headings[heading_number] = title.strip()
     outline_headings = {}
-    for line in (ROOT / "book" / "目录.md").read_text(encoding="utf-8").splitlines():
+    for line in outline.splitlines():
         match = re.match(r"^\s*-\s+(\d+(?:\.\d+){1,2})\s+(.+)$", line)
         if match:
             number, title = match.groups()
@@ -116,7 +142,7 @@ def check_book_files() -> dict:
         raise ValueError(f"Outline differs from chapter headings: {mismatched[:10]}")
     letter_headings = Counter()
     for item in manifest["items"]:
-        if item["kind"] not in {"project", "appendix"}:
+        if item["kind"] != "appendix":
             continue
         path = ROOT / "book" / item["path"]
         seen = set()
@@ -133,15 +159,15 @@ def check_book_files() -> dict:
             letter_headings[(number, title.strip())] += 1
         h2 = [int(number.split(".")[1]) for level, number in sections if level == "##"]
         if h2 != list(range(1, len(h2) + 1)):
-            raise ValueError(f"Project/appendix H2 sequence differs: {item['id']}")
+            raise ValueError(f"Appendix H2 sequence differs: {item['id']}")
     outline_letters = Counter()
-    for line in (ROOT / "book" / "目录.md").read_text(encoding="utf-8").splitlines():
+    for line in outline.splitlines():
         match = re.match(r"^\s*-\s+([A-F]\.\d+(?:\.\d+)?)\s+(.+)$", line)
         if match:
             number, title = match.groups()
             outline_letters[(number, title.strip())] += 1
     if outline_letters != letter_headings:
-        raise ValueError("Outline differs from project/appendix headings")
+        raise ValueError("Outline differs from appendix headings")
     bad_links = []
     markdown_files = [path for path in ROOT.rglob("*.md") if ".venv" not in path.parts]
     for path in markdown_files:
@@ -158,14 +184,24 @@ def check_book_files() -> dict:
     for fixture in ROOT.glob("examples/**/*.json"):
         json.loads(fixture.read_text(encoding="utf-8"))
     return {
+        "parts": len(manifest["parts"]),
         "chapters": len(chapters),
-        "projects": len(projects),
+        "projects": sum(item["kind"] == "project" for item in manifest["items"]),
         "appendices": len(appendices),
         **examples,
         "outline_headings_checked": len(actual_headings) + sum(letter_headings.values()),
         "markdown_files_checked": len(markdown_files),
         "broken_local_links": 0,
     }
+
+
+def public_tender_rows() -> list[dict]:
+    from rdflib import Graph
+
+    directory = HERE / "03-formalization" / "ch13-sparql" / "notice-versions"
+    graph = Graph().parse(directory / "guangzhou.ttl", format="turtle")
+    query = (directory / "as-of.rq").read_text(encoding="utf-8")
+    return [{key: str(value) for key, value in row.asdict().items()} for row in graph.query(query)]
 
 
 def report() -> dict:
@@ -306,7 +342,7 @@ def report() -> dict:
         or rule_version["action_executed"] is not False
     ):
         raise ValueError("The rule-version date contrast differs")
-    review_time = json.loads(run("examples/projects/project-a/check_review_timeline.py", "--check"))
+    review_time = json.loads(run("examples/shared/maintenance-review/check_review_timeline.py", "--check"))
     if (
         review_time["candidate_ingestion_time_recorded"] is not False
         or review_time["database_system_time_recorded"] is not False
@@ -709,7 +745,7 @@ def report() -> dict:
         != ["TASK-EXT-001"]
     ):
         raise ValueError("Lost acknowledgement / retry contrast differs")
-    pipeline = json.loads(run("examples/projects/project-a/run_pipeline.py", "--check"))
+    pipeline = json.loads(run("examples/shared/maintenance-review/run_pipeline.py", "--check"))
     post_approval_retraction = pipeline["after_approval_before_action_retraction"]
     date_claim_retraction = pipeline["document_date_claim_retraction"]
     authored_end_date = pipeline["authored_end_date_counterfactual"]
@@ -810,8 +846,9 @@ def report() -> dict:
     ):
         raise ValueError("Class removal / validation-target migration differs")
     return {
-        "synthetic": True,
+        "synthetic_data_only": False,
         "book": book,
+        "public_tender_review": public_tender_rows(),
         "cq_explanations": {
             "source_sha256": cq_explanations["source_sha256"],
             "questions": list(questions),

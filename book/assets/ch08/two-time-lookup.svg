@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="235" viewBox="0 0 860 235" role="img" aria-labelledby="t d">
+<title id="t">记录视角与业务有效期</title><desc id="d">3月1日至5日所见，r2 的业务有效期从1日开始、没有已知止日。3月6日起所见，r2 的业务有效期为1日起至3日前。业务日5日在第一行内，在第二行外。</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#327263"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#193c36">
+<text x="20" y="28" font-size="22" font-weight="bold">按记录日选择一行</text><text x="330" y="28" font-size="22" font-weight="bold">在所选行内检查业务日期</text>
+<g font-size="19" text-anchor="middle"><text x="342" y="72">3 月 1 日</text><text x="498" y="72">3 月 3 日</text><text x="655" y="72" font-weight="bold">3 月 5 日</text></g>
+<path d="M342 81V195M498 81V195" fill="none" stroke="#c9d4cf" stroke-dasharray="4 5"/><path d="M655 80V195" stroke="#4c6561" stroke-dasharray="5 4" stroke-width="2"/>
+<rect x="15" y="98" width="271" height="38" rx="5" fill="#eff4f2"/><rect x="15" y="154" width="271" height="38" rx="5" fill="#eff4f2"/>
+<g font-size="21"><text x="29" y="124">3 月 1 日至 5 日所见</text><text x="29" y="181">3 月 6 日起所见</text></g>
+<path d="M342 118H800" stroke="#327263" stroke-width="5" marker-end="url(#a)"/><circle cx="342" cy="118" r="6" fill="#327263"/>
+<path d="M342 174H498" stroke="#327263" stroke-width="5"/><circle cx="342" cy="174" r="6" fill="#327263"/><circle cx="498" cy="174" r="7" fill="white" stroke="#327263" stroke-width="3"/>
+<text x="340" y="224" font-size="17">实点计入起日，空圈不计止日，箭头表示当时未记止日。</text>
+</g></svg>

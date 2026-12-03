@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" role="img" aria-labelledby="title desc">
+  <title id="title">开关预推理，工单没改，类型违规从一条变为零条</title>
+  <desc id="desc">两组都加载同一张把组件写为设备目标的工单、同一基础图、本体和形状。左边直接检查，只能找到部件类型，报一条违规。右边按值域补出设备类型，当前检查通过。两组都没有独立核对受控设备名册。</desc>
+  <rect width="640" height="364" fill="white"/>
+  <g stroke="#52796f" stroke-width="1.6">
+    <rect x="10" y="8" width="620" height="65" rx="6" fill="#f1f6f4"/>
+    <path d="M320 73v12H161v17m159-17h159v17" fill="none"/>
+    <rect x="10" y="102" width="302" height="190" rx="6" fill="white"/>
+    <rect x="328" y="102" width="302" height="190" rx="6" fill="#f1f6f4"/>
+    <path d="M28 153h266m53 0h265" stroke="#a4b9b3"/>
+    <rect x="10" y="309" width="620" height="45" rx="4" fill="white"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" text-anchor="middle" fill="#19332f">
+    <text x="320" y="35" font-size="20" font-weight="bold">同一张工单，目标栏始终是 CMP-17</text>
+    <text x="320" y="60" font-size="17">基础数据、值域声明、工单形状均保持相同</text>
+    <g font-size="20" font-weight="bold"><text x="161" y="136">关闭 RDFS 预推理</text><text x="479" y="136">开启 RDFS 预推理</text></g>
+    <g font-size="18"><text x="161" y="186">原图记录「部件」</text><text x="161" y="217">找不到设备类型依据</text>
+    <text x="479" y="186">原图仍记录「部件」</text><text x="479" y="217">值域另推出「设备」</text></g>
+    <g font-size="23" font-weight="bold"><text x="161" y="267">1 条类型违规</text><text x="479" y="267">0 条类型违规</text></g>
+    <text x="320" y="338" font-size="18">两次检查都未独立核对受控设备名册</text>
+  </g>
+</svg>

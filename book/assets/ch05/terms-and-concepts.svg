@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 202" width="700" height="202" role="img" aria-labelledby="a b">
+  <title id="a">名称、来源与概念如何对应</title>
+  <desc id="b">甲库两个不同说法指向到货签收，两个仓库中相同的已收货指向两个不同概念。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#43645d"/></marker></defs>
+  <g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" fill="#233e37">
+    <g font-weight="bold" fill="#4c6861"><text x="16" y="22">原材料中的用语</text><text x="430" y="22">在该来源中的概念</text></g>
+    <g fill="white" stroke="#758b83"><rect x="8" y="33" width="302" height="43" rx="5"/><rect x="8" y="90" width="302" height="43" rx="5"/><rect x="8" y="147" width="302" height="43" rx="5"/></g>
+    <text x="22" y="61">甲库 · 进货表　“已收货”</text><text x="22" y="118">甲库 · 班组手册　“签收登记”</text><text x="22" y="175">乙库 · 质检界面　“已收货”</text>
+    <g fill="#ecf3f0" stroke="#607a70"><rect x="424" y="55" width="262" height="56" rx="6"/><rect x="424" y="141" width="262" height="55" rx="6"/></g>
+    <g text-anchor="middle" font-size="19" font-weight="bold"><text x="555" y="90">到货已签收</text><text x="555" y="176">质检已通过</text></g>
+    <g fill="none" stroke="#43645d" stroke-width="2.1" marker-end="url(#arrow)"><path d="M310 54 L418 75"/><path d="M310 111 L418 92"/><path d="M310 169 H418"/></g>
+  </g>
+</svg>

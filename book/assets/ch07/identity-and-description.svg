@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="145" viewBox="0 65 780 145" role="img" aria-labelledby="title desc">
+<title id="title">台账行、设备和可指同一设备的两个标识</title><desc id="desc">台账行 ASSET-ROW-17 描述 EQ-17。审核后的外部标识 PUMP-A-17 和 EQ-17 都指一台物理设备。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#325e56"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#173c37">
+<rect x="10" y="89" width="196" height="74" rx="8" fill="#fff" stroke="#54736d" stroke-width="2"/>
+<rect x="304" y="89" width="170" height="74" rx="8" fill="#eaf3ef" stroke="#315c51" stroke-width="2"/>
+<rect x="580" y="89" width="190" height="74" rx="8" fill="#eaf3ef" stroke="#315c51" stroke-width="2"/>
+<g text-anchor="middle" font-size="19"><text x="108" y="118">本地台账行</text><text x="389" y="118">本地设备标识</text><text x="675" y="118">外部设备标识</text></g>
+<g text-anchor="middle" font-family="monospace" font-size="20"><text x="108" y="147">ASSET-ROW-17</text><text x="389" y="147">EQ-17</text><text x="675" y="147">PUMP-A-17</text></g>
+<path d="M206 127H299" stroke="#325e56" stroke-width="2.5" marker-end="url(#arr)"/><text x="254" y="109" text-anchor="middle" font-size="18">描述</text>
+<path d="M475 128H579" stroke="#325e56" stroke-dasharray="5 4" stroke-width="2.5"/><text x="527" y="109" text-anchor="middle" font-size="18">经确认同指</text>
+<g text-anchor="middle" font-size="18"><text x="108" y="192">可被更正的记录</text><text x="539" y="192">可被维修的同一台设备</text></g>
+</g></svg>

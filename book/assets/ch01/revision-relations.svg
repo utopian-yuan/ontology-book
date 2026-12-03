@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="272" viewBox="0 0 640 272" role="img" aria-labelledby="revision-relations-title revision-relations-desc">
+  <title id="revision-relations-title">主泵检修规程、修订版与设备</title>
+  <desc id="revision-relations-desc">修订版 r2 属于规程 PROC-07，适用于设备 EQ-17。已批准状态和三月一日生效的日期都记录在修订版上。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#315953"/></marker>
+  </defs>
+  <rect width="640" height="272" fill="white"/>
+  <g fill="none" stroke="#315953" stroke-width="2.3" marker-end="url(#arrow)">
+    <path d="M256 163 V124 H146 V91"/>
+    <path d="M384 163 V124 H494 V91"/>
+  </g>
+  <g stroke="#51756f" stroke-width="1.8" fill="#f4f8f7">
+    <rect x="20" y="14" width="252" height="73" rx="8"/>
+    <rect x="368" y="14" width="252" height="73" rx="8"/>
+    <rect x="111" y="163" width="418" height="95" rx="8" fill="#deeee9"/>
+  </g>
+  <g text-anchor="middle" font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" fill="#1d292d" font-size="21">
+    <text x="146" y="45" font-weight="bold">主泵 A 检修规程</text>
+    <text x="146" y="72">PROC-07</text>
+    <text x="494" y="45" font-weight="bold">主泵 A</text>
+    <text x="494" y="72">EQ-17</text>
+    <text x="192" y="150" font-size="19">属于规程</text>
+    <text x="447" y="150" font-size="19">适用于设备</text>
+    <text x="320" y="201" font-size="24" font-weight="bold">修订版　PROC-07@r2</text>
+    <text x="320" y="237">已批准 · 2026-03-01 起生效</text>
+  </g>
+</svg>

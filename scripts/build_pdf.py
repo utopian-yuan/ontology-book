@@ -28,7 +28,6 @@ PART_NUMBERS = {
     4: "四",
     5: "五",
     6: "六",
-    7: "七",
 }
 
 
@@ -151,6 +150,37 @@ def raw_latex(value: str) -> dict:
     return {"t": "RawBlock", "c": ["latex", value]}
 
 
+def keep_captions_with_content(blocks: list[dict]) -> list[dict]:
+    result = []
+    for index, block in enumerate(blocks):
+        if block["t"] == "Header" and block["c"][0] == 1:
+            title = block["c"][2]
+            if title and title[-1]["t"] == "Str":
+                # Keep a short Chinese title ending together on wrapped headings.
+                ending = re.search(r"^与[一-鿿]{2,8}$|[一-鿿]{2,4}$", title[-1]["c"])
+                if ending:
+                    word = ending.group()
+                    prefix = title[-1]["c"][:ending.start()]
+                    title[-1:] = ([{"t": "Str", "c": prefix}] if prefix else [])
+                    title.extend([
+                        {"t": "RawInline", "c": ["latex", r"\mbox{"]},
+                        {"t": "Str", "c": word},
+                        {"t": "RawInline", "c": ["latex", "}"]},
+                    ])
+        if block["t"] == "Para":
+            inlines = block["c"]
+            if (len(inlines) >= 3 and inlines[0]["t"] == "Image"
+                    and inlines[1]["t"] == "LineBreak" and inlines[2].get("c") == "图"):
+                result.extend([raw_latex(r"\begin{minipage}{\linewidth}"), block,
+                               raw_latex(r"\end{minipage}\par")])
+                continue
+            if inlines and inlines[0].get("c") == "表" and index + 1 < len(blocks):
+                if blocks[index + 1]["t"] == "Table":
+                    result.append(raw_latex(r"\Needspace{6\baselineskip}"))
+        result.append(block)
+    return result
+
+
 def combine_book(title: str, parts: list[dict], items: list[dict], temporary: Path) -> Path:
     part_titles = {part["number"]: part["title"] for part in parts}
     blocks: list[dict] = []
@@ -173,7 +203,7 @@ def combine_book(title: str, parts: list[dict], items: list[dict], temporary: Pa
             api_version = ast["pandoc-api-version"]
         scope_identifiers(ast, item["id"])
         rewrite_resources(ast, source, temporary)
-        blocks.extend(ast["blocks"])
+        blocks.extend(keep_captions_with_content(ast["blocks"]))
     document = {
         "pandoc-api-version": api_version,
         "meta": {},
@@ -284,7 +314,7 @@ def build(args: argparse.Namespace) -> None:
             "--metadata",
             f"title={title}",
             "--metadata",
-            "subtitle=中文开源书初稿 · 合成案例与可复现实验",
+            "subtitle=中文开源书初稿 · 业务建模与章节实验",
             "--metadata",
             f"author={args.author}",
             "--metadata",

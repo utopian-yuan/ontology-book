@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "purpose": "可运行教学实验的稳定清单；命令从仓库根目录执行，Python 使用已安装 requirements-ontology.txt 的环境。",
-  "synthetic_data_only": true,
+  "purpose": "各章实验可从仓库根目录单独运行。设备检修使用合成记录，第 13 章另附公开采购公告的条款版本案例。依赖见 requirements.txt。",
+  "synthetic_data_only": false,
   "external_effects": "全部固定检查仅在本地内存、临时数据库或仓库内已审阅的合成文件上运行；不调用真实业务系统。",
   "items": [
     {
@@ -79,6 +79,23 @@
         ["python", "examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py", "--check"]
       ],
       "expected": "五道 SPARQL 问题为 5/5；参数、端点、快照上下文与修订重叠反例通过。"
+    },
+    {
+      "id": "ch13-notice-versions",
+      "kind": "chapter",
+      "part": 3,
+      "chapter": 13,
+      "path": "examples/03-formalization/ch13-sparql/notice-versions",
+      "status": "verified",
+      "synthetic": false,
+      "sources": [
+        "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm",
+        "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm"
+      ],
+      "commands": [
+        ["sparqlquery", "examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl", "-qf", "examples/03-formalization/ch13-sparql/notice-versions/as-of.rq", "-f", "csv"]
+      ],
+      "expected": "广州采购包 1 在 9 月 29 日有两行，在 10 月 1 日有四行。两天的截止时间不同，联合体要求继续引自原公告。"
     },
     {
       "id": "ch14-validation",
@@ -209,27 +226,18 @@
       "expected": "核电与办公迁移设计笔记；不是可运行系统或真实行业验收。"
     },
     {
-      "id": "project-a",
-      "kind": "project",
-      "part": 6,
-      "path": "examples/projects/project-a",
+      "id": "maintenance-review",
+      "kind": "shared",
+      "part": 0,
+      "chapters": [3, 13, 14, 16, 18, 19],
+      "path": "examples/shared/maintenance-review",
       "status": "verified",
       "synthetic": true,
       "commands": [
-        ["python", "examples/projects/project-a/run_pipeline.py", "--check"],
-        ["python", "examples/projects/project-a/check_review_timeline.py", "--check"]
+        ["python", "examples/shared/maintenance-review/run_pipeline.py", "--check"],
+        ["python", "examples/shared/maintenance-review/check_review_timeline.py", "--check"]
       ],
       "expected": "CQ-02 返回 PROC-07@r2；审核视图通过 SHACL；模拟动作生成一张 pending_human_review 任务。"
-    },
-    {
-      "id": "project-b",
-      "kind": "project",
-      "part": 6,
-      "path": "examples/projects/project-b",
-      "status": "planned",
-      "synthetic": true,
-      "commands": [],
-      "expected": "项目骨架与边界说明；尚无独立数据集或实现。"
     },
     {
       "id": "verify-all",
@@ -238,11 +246,11 @@
       "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
       "path": "examples/verify_all.py",
       "status": "verified",
-      "synthetic": true,
+      "input_scope": "合成检修实验与公开公告摘编",
       "commands": [
         ["python", "examples/verify_all.py", "--check"]
       ],
-      "expected": "24 章、2 个项目、6 个附录、目录标题与本地链接通过；全部固定实验与 examples/results.json 一致。"
+      "expected": "五篇正文的 24 章和附录 A—F 均与目录相符，本地链接可达，各章固定实验与 examples/results.json 一致。"
     }
   ]
 }

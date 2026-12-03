@@ -1,14 +1,77 @@
 {
-  "synthetic": true,
+  "synthetic_data_only": false,
   "book": {
+    "parts": 6,
     "chapters": 24,
-    "projects": 2,
+    "projects": 0,
     "appendices": 6,
     "example_groups": 17,
-    "outline_headings_checked": 304,
+    "outline_headings_checked": 113,
     "markdown_files_checked": 66,
     "broken_local_links": 0
   },
+  "public_tender_review": [
+    {
+      "asOf": "2025-09-29",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "投标截止",
+      "requirement": "2025-10-09 09:30（北京时间）",
+      "material": "投标日历",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm",
+      "locator": "四、提交投标文件截止时间、开标时间和地点"
+    },
+    {
+      "asOf": "2025-09-29",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "联合体投标",
+      "requirement": "本采购包不接受联合体投标",
+      "material": "参与方式核对表",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm",
+      "locator": "一、项目基本情况，采购包 1 的采购需求表后"
+    },
+    {
+      "asOf": "2025-10-01",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "AI 对话功能演示",
+      "requirement": "为 AI 对话功能提供视频演示",
+      "material": "演示材料清单",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm",
+      "locator": "二、更正信息，技术标准与要求附表一，AI 对话更正后段落"
+    },
+    {
+      "asOf": "2025-10-01",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "交付期限",
+      "requirement": "以合同签订日为起点，90 个日历日内完成开发至验收",
+      "material": "分阶段实施计划",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm",
+      "locator": "二、更正信息，第 1 项，项目交付计划"
+    },
+    {
+      "asOf": "2025-10-01",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "投标截止",
+      "requirement": "2025-10-16 09:30（北京时间）",
+      "material": "投标日历",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm",
+      "locator": "二、更正信息，投标文件提交截止时间"
+    },
+    {
+      "asOf": "2025-10-01",
+      "project": "M4400000707532610001",
+      "lotNumber": "1",
+      "topic": "联合体投标",
+      "requirement": "本采购包不接受联合体投标",
+      "material": "参与方式核对表",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm",
+      "locator": "一、项目基本情况，采购包 1 的采购需求表后"
+    }
+  ],
   "cq_explanations": {
     "source_sha256": "b19761e8046531e0bc3feb5fccd3fb7f0a9ce0a9a995dd2417cf267fb483a3de",
     "questions": [

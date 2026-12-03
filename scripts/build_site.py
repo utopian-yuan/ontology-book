@@ -37,10 +37,10 @@ def book_manifest() -> tuple[str, list[dict], list[dict]]:
     if manifest.get("schema_version") != 1:
         raise ValueError("Unsupported book manifest schema")
     items = manifest["items"]
+    if any(item["kind"] not in {"front", "chapter", "appendix", "back"} for item in items):
+        raise ValueError("Unsupported book section in manifest")
     if sum(item["kind"] == "chapter" for item in items) != 24:
         raise ValueError("Expected exactly 24 chapters")
-    if sum(item["kind"] == "project" for item in items) != 2:
-        raise ValueError("Expected exactly 2 projects")
     if sum(item["kind"] == "appendix" for item in items) != 6:
         raise ValueError("Expected exactly 6 appendices")
     return manifest["title"], manifest["parts"], items
@@ -75,7 +75,7 @@ def relative_link(current: Path, target: Path) -> str:
 
 def item_label(item: dict) -> str:
     title = item["title"]
-    if item["kind"] in {"chapter", "project", "appendix"}:
+    if item["kind"] in {"chapter", "appendix"}:
         return title.split("　", 1)[-1]
     return title
 
@@ -98,9 +98,9 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     ]
     grouped: dict[str, list[dict]] = {}
     for item in items:
-        if item["part"] == 0:
+        if item["kind"] == "front":
             group = "part-00"
-        elif item["part"] == 8:
+        elif item["kind"] == "back":
             group = "part-99"
         else:
             group = f"part-{item['part']:02d}"
@@ -147,7 +147,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
   <div class="layout">
     <nav aria-label="全书章节" class="sidebar">{nav}</nav>
     <main id="content"><article>{process.stdout}</article>
-      <footer>教学初稿 · 案例数据完全合成 · 技术与行业结论以正文所列证据范围为准</footer>
+      <footer>作者自测初稿 · 章节实验使用合成检修记录和公开公告摘编</footer>
     </main>
   </div>
 </body>
@@ -184,7 +184,7 @@ def validate_links(html_files: list[Path]) -> None:
 
 def copy_assets(tracked: list[Path]) -> list[Path]:
     asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
-    root_files = {"LICENSE", "NOTICE", "requirements-ontology.txt"}
+    root_files = {"LICENSE", "NOTICE", "requirements.txt"}
     html_files = []
     for source in tracked:
         relative = source.relative_to(ROOT)
@@ -215,9 +215,7 @@ def main() -> None:
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    sources = [ROOT / name for name in (
-        "README.md", "写作与开源方案.md", "BOOK_PLAN.md", "CONTRIBUTING.md", "仓库重构计划.md"
-    )]
+    sources = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(BOOK))

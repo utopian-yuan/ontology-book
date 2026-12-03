@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="252" viewBox="0 0 640 252" role="img" aria-labelledby="title desc">
+  <title id="title">三种陈述的连接方式</title>
+  <desc id="desc">三条实线分别给出教材的上位类、讲义的已登记类型和标题。斜向虚线从讲义指向学习资源，表示结合前两条实线可以推得的类型。</desc>
+  <defs>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#345c54"/></marker>
+  </defs>
+  <rect width="640" height="252" fill="#fff"/>
+  <g stroke="#51756f" stroke-width="1.8" fill="#f2f7f5">
+    <rect x="10" y="10" width="197" height="62" rx="8"/>
+    <rect x="412" y="10" width="218" height="62" rx="8"/>
+    <rect x="10" y="178" width="197" height="61" rx="8" fill="white"/>
+    <rect x="412" y="178" width="218" height="61" rx="8" fill="white" stroke-dasharray="5 3"/>
+  </g>
+  <g stroke="#345c54" stroke-width="2" fill="none" marker-end="url(#end)">
+    <path d="M207 50H409"/><path d="M109 178V75"/><path d="M207 219H409"/>
+    <path d="M195 178L434 75" stroke-dasharray="6 5"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" text-anchor="middle" fill="#203337">
+    <g font-weight="bold" font-size="22">
+      <text x="109" y="49">教材</text><text x="521" y="49">学习资源</text>
+      <text x="109" y="216">一份具体讲义</text><text x="521" y="216">“统计学讲义”</text>
+    </g>
+    <g font-size="19">
+      <text x="309" y="36">是……的子类</text><text x="120" y="110" text-anchor="start">是……的一个实例</text><text x="309" y="205">标题是</text>
+      <text x="367" y="147">可推出的类型</text>
+    </g>
+  </g>
+</svg>
