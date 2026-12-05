@@ -88,7 +88,9 @@ def svg_to_pdf(source: Path, temporary: Path) -> Path:
     return destination
 
 
-def rewrite_resources(ast: dict, source: Path, temporary: Path) -> None:
+def rewrite_resources(
+    ast: dict, source: Path, temporary: Path, book_targets: dict[Path, dict[str, str]]
+) -> None:
     for node in walk(ast):
         if node.get("t") == "Image":
             target = node["c"][2]
@@ -108,10 +110,11 @@ def rewrite_resources(ast: dict, source: Path, temporary: Path) -> None:
             local = local_target(target[0], source)
             if local is not None:
                 target_path, parsed = local
-                target[0] = github_url(target_path, parsed, target[0])
+                destination = book_targets.get(target_path, {}).get(unquote(parsed.fragment))
+                target[0] = "#" + destination if destination else github_url(target_path, parsed, target[0])
 
 
-def scope_identifiers(ast: dict, prefix: str) -> None:
+def scope_identifiers(ast: dict, prefix: str) -> dict[str, str]:
     identifiers: dict[str, str] = {}
     for node in walk(ast):
         if node.get("t") == "Header":
@@ -121,6 +124,8 @@ def scope_identifiers(ast: dict, prefix: str) -> None:
                 new = f"{prefix}-{old}"
                 identifiers[old] = new
                 attribute[0] = new
+                if node["c"][0] == 1:
+                    identifiers.setdefault("", new)
     for node in walk(ast):
         if node.get("t") == "Link":
             target = node["c"][2]
@@ -128,6 +133,7 @@ def scope_identifiers(ast: dict, prefix: str) -> None:
                 fragment = unquote(target[0][1:])
                 if fragment in identifiers:
                     target[0] = "#" + identifiers[fragment]
+    return identifiers
 
 
 def latex_escape(value: str) -> str:
@@ -186,6 +192,15 @@ def combine_book(title: str, parts: list[dict], items: list[dict], temporary: Pa
     blocks: list[dict] = []
     current_part = None
     api_version = None
+    documents = {}
+    book_targets = {}
+    for item in items:
+        source = ROOT / "book" / item["path"]
+        if not source.is_file():
+            raise ValueError(f"Missing book source: {source.relative_to(ROOT)}")
+        ast = read_ast(source)
+        documents[source] = ast
+        book_targets[source] = scope_identifiers(ast, item["id"])
     for item in items:
         part = item["part"]
         if part in part_titles and part != current_part:
@@ -196,14 +211,15 @@ def combine_book(title: str, parts: list[dict], items: list[dict], temporary: Pa
         elif blocks:
             blocks.append(raw_latex("\\clearpage"))
         source = ROOT / "book" / item["path"]
-        if not source.is_file():
-            raise ValueError(f"Missing book source: {source.relative_to(ROOT)}")
-        ast = read_ast(source)
+        ast = documents[source]
         if api_version is None:
             api_version = ast["pandoc-api-version"]
-        scope_identifiers(ast, item["id"])
-        rewrite_resources(ast, source, temporary)
-        blocks.extend(keep_captions_with_content(ast["blocks"]))
+        rewrite_resources(ast, source, temporary, book_targets)
+        formatted = keep_captions_with_content(ast["blocks"])
+        # Chapter extracts link back to these names when the full book is repaginated.
+        heading_index = next(i for i, block in enumerate(formatted) if block["t"] == "Header")
+        formatted.insert(heading_index + 1, raw_latex(r"\hypertarget{book-entry-" + item["id"] + "}{}"))
+        blocks.extend(formatted)
     document = {
         "pandoc-api-version": api_version,
         "meta": {},

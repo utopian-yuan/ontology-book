@@ -7,18 +7,18 @@
 从仓库根目录、已安装[固定依赖](../../03-formalization/README.md)的环境第一次进入本章时，先只运行检索对照：
 
 ```bash
-.venv/bin/python examples/04-applications/ch18-rag/evaluate.py --check
+python examples/04-applications/ch18-rag/evaluate.py --check
 ```
 
 先核对四道有指定证据的题与一道空答案题各自如何计数，再按感兴趣的失败原因运行独立反例：
 
 ```bash
-.venv/bin/python examples/04-applications/ch18-rag/check_graph_projection.py --check
-.venv/bin/python examples/04-applications/ch18-rag/check_link_errors.py --check
-.venv/bin/python examples/04-applications/ch18-rag/check_access_scope.py --check
-.venv/bin/python examples/04-applications/ch18-rag/check_index_freshness.py --check
-.venv/bin/python examples/04-applications/ch18-rag/check_citations.py --check
-.venv/bin/python examples/04-applications/ch18-rag/check_query_evidence_ref.py --check
+python examples/04-applications/ch18-rag/check_graph_projection.py --check
+python examples/04-applications/ch18-rag/check_link_errors.py --check
+python examples/04-applications/ch18-rag/check_access_scope.py --check
+python examples/04-applications/ch18-rag/check_index_freshness.py --check
+python examples/04-applications/ch18-rag/check_citations.py --check
+python examples/04-applications/ch18-rag/check_query_evidence_ref.py --check
 ```
 
 `evaluate.py` 复算 [results.json](results.json) 并比对。固定设置是九段文本、五题、每题只取第一段；有明确答案的四题中，原始简易文本特征检索命中指定证据 3/4，先查图再按答案 ID 选片段的路径命中 4/4。作者**看过原始结果后**又作一项探索性敏感性对照：只把精确匹配且含数字的 ID／日期特征权重从 1 加到 2，文本路径在同一四题也得到 4/4。这是样本内调整，不能作为独立验证或普遍性能比较。第五题在当前样本中没有已记录的规程：两种文本排序仍返回 `K09`，结构化路径返回空集合。`K09` 讲的是另一台设备的草稿，不能回答第五题；这里单独报告“是否返回片段”，既不把它算进四题命中数，也不把结构化路径的空结果记成模型正确拒答。空集合的意思是“所查图中没有这条记录”，不是证明现实中没有规程。
@@ -50,10 +50,10 @@
 本书作者当前主机**没有安装或运行 Ollama，本仓库也没有保存模型答案**。以下命令供读者在自己愿意使用的本地模型上运行；先按 [Ollama 官方安装说明](https://docs.ollama.com/quickstart)准备服务和模型，再从[本地模型清单接口](https://docs.ollama.com/api/tags)取得完整名称与 digest。脚本只请求 `127.0.0.1:11434` 的[聊天接口](https://docs.ollama.com/api/chat)，不会自动安装模型，也不会向远程 API 上传资料。
 
 ```bash
-.venv/bin/python examples/04-applications/ch18-rag/generation_trial.py --check
-.venv/bin/python examples/04-applications/ch18-rag/generation_trial.py --prepare --output examples/04-applications/ch18-rag/runs/plan.json
+python examples/04-applications/ch18-rag/generation_trial.py --check
+python examples/04-applications/ch18-rag/generation_trial.py --prepare --output examples/04-applications/ch18-rag/runs/plan.json
 curl http://127.0.0.1:11434/api/tags
-.venv/bin/python examples/04-applications/ch18-rag/generation_trial.py --run --model '你实际安装的完整模型名' --output examples/04-applications/ch18-rag/runs/trial.json
+python examples/04-applications/ch18-rag/generation_trial.py --run --model '你实际安装的完整模型名' --output examples/04-applications/ch18-rag/runs/trial.json
 ```
 
 `runs/` 已被 Git 忽略，命令要求新文件名以免覆盖旧记录。准备阶段会核对当前检索结果并保存语料、问题、图数据和查询文件的 SHA-256；运行阶段用 Ollama 官方支持的 `stream=false`、JSON Schema `format` 和生成参数，记录模型 digest、返回正文、结束原因、耗时及可用的 token 数。输出中的 `checks` **只查结构和依据指针**，不自动判断回答正确、声明有无被原文支持或模型是否真的依赖引用；`Q` 只是该题在合成图上的查询结果标识。请用[人工复核表](generation-review.md)逐题核对后再讨论表现。`temperature=0` 也不保证不同机器或模型版本逐字一致。

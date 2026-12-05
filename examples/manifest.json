@@ -5,6 +5,19 @@
   "external_effects": "全部固定检查仅在本地内存、临时数据库或仓库内已审阅的合成文件上运行；不调用真实业务系统。",
   "items": [
     {
+      "id": "appendix-course-rooms",
+      "kind": "shared",
+      "part": 6,
+      "appendices": ["B", "E"],
+      "path": "examples/shared/course",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["sparqlquery", "examples/shared/course/course.ttl", "-qf", "examples/shared/course/room.rq", "-f", "csv"]
+      ],
+      "expected": "09:05 现行图有三条事实。S01 的查询返回 R204；改问 S02 得 R201，改问 S03 仅有 room 表头。"
+    },
+    {
       "id": "shared-case",
       "kind": "shared",
       "part": 0,
@@ -220,10 +233,12 @@
       "part": 5,
       "chapter": 24,
       "path": "examples/05-engineering/ch24-migration",
-      "status": "design_notes",
+      "status": "verified_example_and_design_notes",
       "synthetic": true,
-      "commands": [],
-      "expected": "核电与办公迁移设计笔记；不是可运行系统或真实行业验收。"
+      "commands": [
+        ["python", "examples/05-engineering/ch24-migration/check24.py"]
+      ],
+      "expected": "虚构的文化馆目录在 6 月 10 日排除 r1，命中 2000 B 的 r2。另附公开文件与办公流程的迁移设计卡。"
     },
     {
       "id": "maintenance-review",

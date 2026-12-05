@@ -5,7 +5,7 @@
 从仓库根目录，在第 11—15 章的[固定 Python 环境](../../03-formalization/README.md)中运行：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/verify_ingest.py --check
+python examples/04-applications/ch16-ingest/verify_ingest.py --check
 ```
 
 来源审核预期输出：
@@ -21,7 +21,7 @@ Current published facts match reviewed claims: 9 triples
 来源定位的边界可单独复现：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/check_locator_bounds.py --check
+python examples/04-applications/ch16-ingest/check_locator_bounds.py --check
 ```
 
 [保存结果](locator-bounds-results.json)显示，原始 `CL-002` 的 CSV 源行 2 与 `CL-007` 的文本行 6 通过；在内存副本中改成 CSV 表头行 1、文本行 0、越界值或布尔值等八种错误定位均被拒绝。修复前这两个特殊错误值会产生 Python `-1` 索引，误取末记录／末行，因此即使内容刚好相同，也不能作为正确来源锚点。脚本只处理本例“一行表头、每条数据记录占一行”的合成 CSV；它不是通用 CSVW 解析器。定位得到原文不等于审核原文支持候选的业务关系，下面的否定句反例专门检查这个更深的边界。
@@ -29,17 +29,17 @@ Current published facts match reviewed claims: 9 triples
 审核历史的完整性与“某时点的发布视图”分开检查：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/check_review_suffix.py --check
+python examples/04-applications/ch16-ingest/check_review_suffix.py --check
 ```
 
 [保存结果](review-suffix-results.json)在不改主账本的副本里给 `CL-002` 增加 3 月 6 日的合法撤回：3 月 5 日视图仍为 `approved`，撤回后为 `retracted`。再在这个未来后缀中附加非法再次批准、倒序时间或缺审核员，当前时点查询也会拒绝账本。旧快照函数在第一条未来决定处停止，原会漏掉更后面的错误；现在它扫描全序列验证，只用截至提问时点的决定计算状态。这里是本书自己的审核规则，不是通用 PROV 一致性验证或持久化事件存储。
 
-若要观察两次快照之间的发布资格变化，运行 `.venv/bin/python examples/shared/maintenance-review/check_review_timeline.py --check`。它在五个审核时点重建教学查询图：业务查询日固定为 3 月 5 日，09:16:30 前 CQ-02 为空，此后才返回 `r2`；`CL-007` 所记的 2 月 27 日是规程文本中的批准日期，直到 09:17 才作为本书的已审声明发布。账本没有候选生成／入库时间或数据库系统时间，故该实验不能回答候选第一次被系统看见的时刻。
+若要观察两次快照之间的发布资格变化，运行 `python examples/shared/maintenance-review/check_review_timeline.py --check`。它在五个审核时点重建教学查询图：业务查询日固定为 3 月 5 日，09:16:30 前 CQ-02 为空，此后才返回 `r2`；`CL-007` 所记的 2 月 27 日是规程文本中的批准日期，直到 09:17 才作为本书的已审声明发布。账本没有候选生成／入库时间或数据库系统时间，故该实验不能回答候选第一次被系统看见的时刻。
 
 再运行数据库行映射：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/sqlite_mapping.py
+python examples/04-applications/ch16-ingest/sqlite_mapping.py
 ```
 
 SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，以及当前发布目标 `EQ-17`。表的复合主键是 `(source_version, work_order_id)`；同一工单在两个来源快照中的不同 `asset_id` 不代表它真实地转移了设备。脚本只把数据库行映射为候选，仍按审核账本确定当前发布事实。数据库是每次运行时从 CSV 重建的 `:memory:`，退出后消失，不是业务系统的持久库或同步链路。
@@ -47,7 +47,7 @@ SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，
 再检查来源图投影：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/prov_projection.py --check
+python examples/04-applications/ch16-ingest/prov_projection.py --check
 ```
 
 结果应为四个来源版本、十个源行/文本行片段、十一条候选、十二次审核、三名虚构审核员、历史曾发布十条、其中撤回一条、当前九条。脚本同时比较[来源图](provenance.ttl)与 JSON 账本、[当前事实图](accepted-facts.ttl)与当前审核快照；十一条被 `rdf:Statement` 描述的候选业务三元组，**一条也不在来源图中直接断言**。`CL-004` 的错误候选仍可审计，却没有发布实体；`CL-001` 的旧发布实体被撤回活动失效。用“没有看到失效关系”筛选当前项只在本例**审核账本完整**的约定下成立，不是开放世界中的通用真值判断。
@@ -66,7 +66,7 @@ SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，
 可以用一份**与主案例隔离**的反例直接检验上述边界：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/check_negated_source.py --check
+python examples/04-applications/ch16-ingest/check_negated_source.py --check
 ```
 
 [脚本](check_negated_source.py)在临时目录分别写入 `适用设备：EQ-18。` 和 `不适用设备：EQ-18。`，给同一条正向适用候选**人为预置** `approved` 审核状态，再复用本目录的来源校验、状态筛选和事实图生成函数。[保存结果](negated-source-results.json)显示两行都通过逐字锚点与对象 ID 检查，且各自生成正向 `PROC-07@r2 → EQ-18`；否定句的发布结果与原文意思相反。脚本没有执行自然语言语义审核，也没有证明人工审核在真实业务中会这样出错。它不修改 `claims.json`、`accepted-facts.ttl` 或 `provenance.ttl`，更不向主案例发布负断言；若要避免这类错误，必须在批准前核对候选关系与原文的肯定、否定、条件和时间范围。
@@ -78,7 +78,7 @@ SQLite 脚本返回 `source_rows: 2`、两条带 `source_key` 的候选映射，
 [identity_records.json](identity_records.json)另设三条**约定为物理设备**的同名身份、一个**约定为源记录**的教学 IRI 及两项**作者预置**的审核决定，不计入上述十一条候选声明或九条当前发布事实。先按显示名称形成两个设备候选，再由预置决定选中 `PUMP-A-17`；[identity_reconciliation.py](identity_reconciliation.py)分别运行“未发布同一性”“发布预置审核的 `owl:sameAs`”和“故意错连另一项目的 `PUMP-A-99`”三张内存图，另以两张独立图对照源记录与物理设备。运行：
 
 ```bash
-.venv/bin/python examples/04-applications/ch16-ingest/identity_reconciliation.py --check
+python examples/04-applications/ch16-ingest/identity_reconciliation.py --check
 ```
 
 [保存的结果](identity-results.json)显示：未连时 `WO-04` 的目标仅有 `EQ-17`；加入审核设定的链接后，还能以 `PUMP-A-17` 读到工单；若错连 `PUMP-A-99`，`WO-04` 的目标和 `PRJ-99` 的资产查询都会多出错误别名。另一个反例把作者为 `examples/shared/case/records.json#/assets/0` 分配的 `ASSET-ROW-17` 当作 `EQ-17` 本身：错误 `sameAs` 让源行进入工单目标，并让设备获得 `SourceRecord` 类型。正常对照只保留“源行描述设备”关系。这两个局部词汇不属于主案例本体。候选产生规则只比较显示名称；相同项目和铭牌是虚构审核理由，不是本程序自动判断同一性的规则。这里没有独立的两套设备台账、真实审核人或撤回后的缓存检查，也没有声称错误链接在缺少额外公理时会导致逻辑不一致。

@@ -6,24 +6,23 @@
 
 ## 安装与运行
 
-从仓库根目录开始，准备 Python 3.12 环境。以下命令适用于 macOS/Linux；Windows 请使用对应的虚拟环境 Python 路径。
+在仓库根目录使用自己准备好的 Python 3.12 环境。
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-本书验证时使用固定版本：RDFLib 7.6.0、OWL-RL 7.6.2、pySHACL 0.40.1。`requirements.txt` 还固定了当前解析出的传递依赖。若系统有多个 Python，请用 `.venv/bin/python` 执行，避免不知情地使用另一套库。
+本书验证时使用固定版本：RDFLib 7.6.0、OWL-RL 7.6.2、pySHACL 0.40.1。`requirements.txt` 还固定了当前解析出的传递依赖。若系统有多个 Python，请用 `python` 执行，避免不知情地使用另一套库。
 
 首次进入[第 11—15 章](../../book/00-如何使用本书.md)时，先分别看实例查询、指定蕴含和基础形状校验：
 
 ```bash
-.venv/bin/python examples/03-formalization/ch13-sparql/run_queries.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/show_inference.py
-.venv/bin/python examples/03-formalization/ch14-validation/validate_shapes.py
+python examples/03-formalization/ch13-sparql/run_queries.py --check
+python examples/03-formalization/ch12-owl/show_inference.py
+python examples/03-formalization/ch14-validation/validate_shapes.py
 ```
 
-完成基础阅读后，再运行 `.venv/bin/python examples/03-formalization/verify_all.py` 检查本目录的进阶对照。它不能用一个通过的退出码代替逐项解释结果。
+完成基础阅读后，再运行 `python examples/03-formalization/verify_all.py` 检查本目录的进阶对照。它不能用一个通过的退出码代替逐项解释结果。
 
 第 3 章另有[只改内存输入的 CQ-04 范围对照](../shared/case/check_cq04_scope.py)：新增指向 `EQ-18` 的草稿或未来生效修订版，当前 `cq04.rq` 会返回该记录，按日期绑定的 `cq02-parameterized.rq` 仍为空；详见[保存结果](../shared/case/cq04-scope-results.json)。它检验问句与查询条件是否一致，不改本目录的 `data.ttl`。
 
@@ -63,36 +62,36 @@ Disjointness contrast: only wrong target plus temporary axiom reports a conflict
 `verify_all.py` 是一条集成检查，不隐藏每个步骤。可分别运行：
 
 ```bash
-.venv/bin/python examples/03-formalization/ch11-rdf/build_graph.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/assemble_modules.py --check
-.venv/bin/python examples/03-formalization/ch13-sparql/run_queries.py --check
-.venv/bin/python examples/03-formalization/ch11-rdf/check_record_id_projection.py --check
-.venv/bin/python examples/03-formalization/ch13-sparql/check_cq02_parameters.py --check
-.venv/bin/python examples/03-formalization/ch13-sparql/check_cq02_endpoint_multivalue.py --check
-.venv/bin/python examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/show_inference.py
-.venv/bin/python examples/03-formalization/ch14-validation/check_retraction_materialization.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_relation_path.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_negative_assertion.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_cq_model_gap.py --check
-.venv/bin/python examples/03-formalization/ch11-rdf/check_revision_link_gap.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_applicability_pattern.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/check_mapping_strength.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/check_separate_witnesses.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/check_skos_boundary.py --check
-.venv/bin/python examples/03-formalization/ch12-owl/import_demo/verify_imports.py
-.venv/bin/python examples/03-formalization/ch12-owl/import_demo/verify_import_lock.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/validate_shapes.py
-.venv/bin/python examples/03-formalization/ch14-validation/check_work_order_status_scope.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_conditional_work_order.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_shacl_subclass.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/compare_validation_modes.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_ontology_instance_scope.py --check
-.venv/bin/python examples/03-formalization/ch14-validation/check_disjointness_contrast.py --check
-.venv/bin/python examples/03-formalization/ch13-sparql/check_revision_conflict.py --check
+python examples/03-formalization/ch11-rdf/build_graph.py --check
+python examples/03-formalization/ch12-owl/assemble_modules.py --check
+python examples/03-formalization/ch13-sparql/run_queries.py --check
+python examples/03-formalization/ch11-rdf/check_record_id_projection.py --check
+python examples/03-formalization/ch13-sparql/check_cq02_parameters.py --check
+python examples/03-formalization/ch13-sparql/check_cq02_endpoint_multivalue.py --check
+python examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py --check
+python examples/03-formalization/ch12-owl/show_inference.py
+python examples/03-formalization/ch14-validation/check_retraction_materialization.py --check
+python examples/03-formalization/ch14-validation/check_relation_path.py --check
+python examples/03-formalization/ch14-validation/check_negative_assertion.py --check
+python examples/03-formalization/ch14-validation/check_cq_model_gap.py --check
+python examples/03-formalization/ch11-rdf/check_revision_link_gap.py --check
+python examples/03-formalization/ch14-validation/check_applicability_pattern.py --check
+python examples/03-formalization/ch12-owl/check_mapping_strength.py --check
+python examples/03-formalization/ch12-owl/check_separate_witnesses.py --check
+python examples/03-formalization/ch12-owl/check_skos_boundary.py --check
+python examples/03-formalization/ch12-owl/import_demo/verify_imports.py
+python examples/03-formalization/ch12-owl/import_demo/verify_import_lock.py --check
+python examples/03-formalization/ch14-validation/validate_shapes.py
+python examples/03-formalization/ch14-validation/check_work_order_status_scope.py --check
+python examples/03-formalization/ch14-validation/check_conditional_work_order.py --check
+python examples/03-formalization/ch14-validation/check_shacl_subclass.py --check
+python examples/03-formalization/ch14-validation/compare_validation_modes.py --check
+python examples/03-formalization/ch14-validation/check_ontology_instance_scope.py --check
+python examples/03-formalization/ch14-validation/check_disjointness_contrast.py --check
+python examples/03-formalization/ch13-sparql/check_revision_conflict.py --check
 ```
 
-如果修改了 `examples/shared/case/records.json`，先运行 `.venv/bin/python examples/03-formalization/ch11-rdf/build_graph.py` 重新生成 `data.ttl`，再检查预期答案是否需要人工修订。脚本不会在 `--check` 模式下悄悄改写数据。
+如果修改了 `examples/shared/case/records.json`，先运行 `python examples/03-formalization/ch11-rdf/build_graph.py` 重新生成 `data.ttl`，再检查预期答案是否需要人工修订。脚本不会在 `--check` 模式下悄悄改写数据。
 
 ## 输入与文件分工
 
@@ -157,9 +156,9 @@ OWL-RL 展开前，图中没有显式三元组“`EQ-17` 是 `Asset`”或“`EQ
 
 SHACL 在**不启用推理**的配置中，基础图通过；缺少目标设备的 `WO-BAD-MISSING` 违反最小数量；指向部件的 `WO-BAD-TYPE` 违反 `sh:class`；把同一示例工单改为指向已登记设备后通过。验证报告只证明这些输入图对当前形状的符合情况。尤其 `EQ-18` 没有规程记录，但形状没有要求每台设备都必须有规程，因为当前案例尚未获得“资产清单和规程库完整”的承诺。
 
-[工单状态范围对照](ch14-validation/check_work_order_status_scope.py)另在两份隔离内存图中增加同一份缺目标的 `WO-STATUS-SCOPE`，只把状态分别写为 `open` 和 `closed`。运行 `.venv/bin/python examples/03-formalization/ch14-validation/check_work_order_status_scope.py --check`，两次都得到焦点为该工单的一条 `MinCount` 违规；[保存结果](ch14-validation/work-order-status-scope-results.json)说明当前 `sh:targetClass WorkOrder` 对所有输入图中的工单生效，没有按状态选择。“仅未关闭工单必须有目标”仍是一项待领域确认、未并入主形状的业务规则。这个实验没有改动发布的 `data.ttl` 或 `shapes.ttl`。
+[工单状态范围对照](ch14-validation/check_work_order_status_scope.py)另在两份隔离内存图中增加同一份缺目标的 `WO-STATUS-SCOPE`，只把状态分别写为 `open` 和 `closed`。运行 `python examples/03-formalization/ch14-validation/check_work_order_status_scope.py --check`，两次都得到焦点为该工单的一条 `MinCount` 违规；[保存结果](ch14-validation/work-order-status-scope-results.json)说明当前 `sh:targetClass WorkOrder` 对所有输入图中的工单生效，没有按状态选择。“仅未关闭工单必须有目标”仍是一项待领域确认、未并入主形状的业务规则。这个实验没有改动发布的 `data.ttl` 或 `shapes.ttl`。
 
-[另一份隔离的条件形状](ch14-validation/conditional-work-order-shape.ttl)只演示一项**假设政策**：状态须为 `open/closed`，只有 `open` 必须有目标；已填目标仍至多一个且须符合设备类。运行 `.venv/bin/python examples/03-formalization/ch14-validation/check_conditional_work_order.py --check` 并查看[六组结果](ch14-validation/conditional-work-order-results.json)，可比较 `closed` 缺目标通过、`closed` 指向部件失败、状态缺失或未知失败。它使用 2017 年 SHACL Core 的逻辑与属性约束，没有并入主 `shapes.ttl`，也没有领域负责人批准这项政策。
+[另一份隔离的条件形状](ch14-validation/conditional-work-order-shape.ttl)只演示一项**假设政策**：状态须为 `open/closed`，只有 `open` 必须有目标；已填目标仍至多一个且须符合设备类。运行 `python examples/03-formalization/ch14-validation/check_conditional_work_order.py --check` 并查看[六组结果](ch14-validation/conditional-work-order-results.json)，可比较 `closed` 缺目标通过、`closed` 指向部件失败、状态缺失或未知失败。它使用 2017 年 SHACL Core 的逻辑与属性约束，没有并入主 `shapes.ttl`，也没有领域负责人批准这项政策。
 
 关闭预推理不表示 `sh:class` 只承认直接父类类型。独立对照把 `EQ-17` 的直接类型换成 `Pump`：没有子类边时，`WO-04`、`WO-05` 各报一条类违规；`Pump rdfs:subClassOf Equipment` 在数据图中时两者通过，尽管 `EQ-17 rdf:type Equipment` 仍未出现；相同边只在形状图时仍报错。第二组把缺目标工单改为 `SpecialWorkOrder`：仅当 `SpecialWorkOrder rdfs:subClassOf WorkOrder` 在数据图中，`sh:targetClass WorkOrder` 才选中它并报告缺目标。两组都使用 `inference="none"`，不传 `ont_graph`；具体输入和六项结果见[脚本](ch14-validation/check_shacl_subclass.py)与[保存报告](ch14-validation/shacl-subclass-results.json)。这说明符合当前类形状不等于“权威台账直接登记为设备”，后者仍需另查来源和原始断言。[W3C SHACL 定义](https://www.w3.org/TR/shacl/#shacl-instance)要求用于判断的子类路径处于数据图中。
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="scope-title scope-desc">
+  <title id="scope-title">匿名登记点的作用域怎样影响查询结果</title>
+  <desc id="scope-desc">左边两份文件分别解析，甲点连批次甲和馆藏 c17，乙点连批次乙和馆藏 c52。右边错误地复用同一登记点，它同时连两个批次和两个馆藏，因而把批次甲与 c52 错配。两边各有四条陈述。</desc>
+  <defs>
+    <marker id="end" viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4.5L0 9z" fill="#356c61"/></marker>
+  </defs>
+  <g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#193c36">
+    <rect x="6" y="6" width="437" height="316" rx="10" fill="#f3f7f4" stroke="#9dbdb1"/>
+    <rect x="457" y="6" width="437" height="316" rx="10" fill="#fbf5ec" stroke="#c7b492"/>
+    <g font-size="22" font-weight="bold"><text x="25" y="42">两份文件分别解析</text><text x="476" y="42">误把同名节点粘在一起</text></g>
+    <g fill="white" stroke="#799b8e" stroke-width="1.4">
+      <rect x="23" y="100" width="89" height="43" rx="7"/><rect x="23" y="204" width="89" height="43" rx="7"/>
+      <rect x="471" y="150" width="103" height="43" rx="7"/>
+    </g>
+    <g font-size="20" text-anchor="middle" font-weight="bold"><text x="68" y="129">甲点</text><text x="68" y="233">乙点</text><text x="523" y="179">同一点</text></g>
+    <g stroke="#356c61" stroke-width="2.6" fill="none" marker-end="url(#end)">
+      <path d="M113 122 L149 94 H286"/><path d="M113 122 L149 146 H286"/>
+      <path d="M113 227 L149 197 H286"/><path d="M113 227 L149 249 H286"/>
+      <path d="M574 171 L620 94 H741"/><path d="M574 171 L620 146 H741"/>
+      <path d="M574 171 L620 197 H741"/><path d="M574 171 L620 249 H741"/>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="209" y="87">来源</text><text x="209" y="139">馆藏</text><text x="209" y="190">来源</text><text x="209" y="242">馆藏</text>
+      <text x="679" y="87">来源</text><text x="679" y="139">馆藏</text><text x="679" y="190">来源</text><text x="679" y="242">馆藏</text>
+    </g>
+    <g font-size="20"><text x="299" y="101">批次甲</text><text x="299" y="153">c17</text><text x="299" y="204">批次乙</text><text x="299" y="256">c52</text>
+      <text x="756" y="101">批次甲</text><text x="756" y="153">c17</text><text x="756" y="204">批次乙</text><text x="756" y="256">c52</text></g>
+    <g font-size="17"><text x="25" y="301">四条陈述，批次甲只登记 c17。</text><text x="476" y="301">仍有四条陈述，批次甲也会匹配 c52。</text></g>
+  </g>
+</svg>

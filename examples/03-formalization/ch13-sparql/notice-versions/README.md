@@ -14,7 +14,7 @@
 安装随书依赖后，在仓库根目录运行这条查询。
 
 ```bash
-.venv/bin/sparqlquery examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl \
+python -m rdflib.tools.sparqlquery examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl \
   -qf examples/03-formalization/ch13-sparql/notice-versions/as-of.rq -f csv
 ```
 

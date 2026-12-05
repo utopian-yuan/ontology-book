@@ -3,11 +3,11 @@
 本章对应第 22 章治理；术语质量检查同时服务第 15 章的质量评价。从仓库根目录，在[固定环境](../../03-formalization/README.md)中运行：
 
 ```bash
-.venv/bin/python examples/03-formalization/ch15-quality/check_quality.py --check
-.venv/bin/python examples/05-engineering/ch22-governance/change_impact.py --check
-.venv/bin/python examples/05-engineering/ch22-governance/check_revision_contract.py --check
-.venv/bin/python examples/05-engineering/ch22-governance/class_migration.py --check
-.venv/bin/python examples/03-formalization/verify_all.py
+python examples/03-formalization/ch15-quality/check_quality.py --check
+python examples/05-engineering/ch22-governance/change_impact.py --check
+python examples/05-engineering/ch22-governance/check_revision_contract.py --check
+python examples/05-engineering/ch22-governance/class_migration.py --check
+python examples/03-formalization/verify_all.py
 ```
 
 [术语检查报告](../../03-formalization/ch15-quality/quality-results.json)把分母限定为当前本体、本地命名空间中显式声明的 11 个类、9 个对象属性和 6 个数据属性；列出全部 26 个 IRI、检查口径、本体与脚本文件的 SHA-256。每个术语恰有一条带 `@zh` 的 `rdfs:label` 和一条带 `@zh` 的 `skos:definition`。运行 `--check` 会复算并比较保存报告；修订本体或脚本后，经审查可用 `--write` 更新报告。字节指纹只用来识别输入，不证明内容正确或发布者身份。此检查只证明字段存在、非空且没有重复文字；未显式声明的术语不在分母中。26 条定义均为作者写的教学初稿，仓库**没有逐项业务专家审校记录或形式语义完整性证明**，因此报告把专家审校覆盖率标为 `not_evaluated`。

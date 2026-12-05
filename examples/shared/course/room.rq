@@ -1,0 +1,2 @@
+PREFIX c: <https://example.org/course/>
+SELECT ?room WHERE { c:S01 c:heldIn ?room }

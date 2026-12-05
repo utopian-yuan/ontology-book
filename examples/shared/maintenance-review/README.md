@@ -41,15 +41,14 @@
 在 Python 3.12 环境从仓库根目录执行：
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python examples/verify_all.py --check
+python -m pip install -r requirements.txt
+python examples/verify_all.py --check
 ```
 
-单独观察这条数据流可运行 `.venv/bin/python examples/shared/maintenance-review/run_pipeline.py --check`。该命令不写入文件或外部系统；`--write` 只在审阅输入与预期后更新本目录保存的流水线报告。
+单独观察这条数据流可运行 `python examples/shared/maintenance-review/run_pipeline.py --check`。该命令不写入文件或外部系统；`--write` 只在审阅输入与预期后更新本目录保存的流水线报告。
 
-单独比较审核时点可运行 `.venv/bin/python examples/shared/maintenance-review/check_review_timeline.py --check` 并查看[保存结果](review-timeline-results.json)。它复用同一审核账本与查询图重建逻辑，显示固定业务查询日下，CQ-02 直到适用关系、批准状态和生效起日都获审才返回 `r2`；账本没有候选入库时间或数据库系统时间。它与第 8 章的独立迟录更正反事实不是同一条历史。
+单独比较审核时点可运行 `python examples/shared/maintenance-review/check_review_timeline.py --check` 并查看[保存结果](review-timeline-results.json)。它复用同一审核账本与查询图重建逻辑，显示固定业务查询日下，CQ-02 直到适用关系、批准状态和生效起日都获审才返回 `r2`；账本没有候选入库时间或数据库系统时间。它与第 8 章的独立迟录更正反事实不是同一条历史。
 
-若已经按第 11—15 章安装过虚拟环境，直接执行第三条即可。`--check` 只读输入并对比已保存的结果，不改写源文件。要查看完整报告，可省略 `--check`；在审查输入、预期和变化理由后，使用 `--write` 原子更新保存的 `results.json`，随后再跑 `--check`。
+若已安装随书依赖，直接运行全书核验命令即可。`--check` 只读输入并对比已保存的结果，不改写源文件。要查看完整报告，可省略 `--check`；在审查输入、预期和变化理由后，使用 `--write` 原子更新保存的 `results.json`，随后再跑 `--check`。
 
 实验数据全部是虚构教学资料。当前可以复现的只是：五个固定能力问题、主案例有效期边界日与另存的两时间及规则选版反事实、主案例两条指定蕴含、导入小例的一条指定蕴含及缺依赖负例、四种 SHACL 输入、无预推理时的子类路径对照、同一错误目标的两种推理配置对照及临时互斥公理四组对照、修订版状态与显式类型的五种映射检查、九条当前批准的合成来源事实及其在上述流水线中的局部传递、独立的两候选设备身份及源行／设备所指反例、独立的压力单位与观测上下文对照、两行临时 SQLite 映射及审核时点 SQL 视图、十一条候选与十二次审核的旁路来源图、早期与当前命名图的不同查询结果、错误工单在先写后验与先验后发布两种内存时序下的不同留存结果、九段文本上的证据选择、实体链接反事实与两份预置可见范围及一次撤权后旧索引列表反例、九个引用指针样例、十二种纯本地动作情形（包括两版现行规程与审批后来源撤回阻断原提案、成功后撤回仅保留历史重试结果）和 26 条机器可读中文术语定义。两时间反事实的“系统何时知道”由作者设定，规则选版反事实的追溯基准也未获批准；**它们没有接入主查询图或动作提案**。身份反例的所指契约与审核决定均由作者设定，**没有真实来源与责任人证明**。压力实验中的量值、时间和来源均为作者虚构，**没有进入主案例的 `records.json` 或 RDF 图**。规程状态、日期及事件已有教学文件、行锚点与虚构审核；**这不等于真实来源可信**，其他 RDF 实例、检索片段与审批凭据仍是作者预置样本。没有 Ontop/R2RML 查询、外部数据库同步、真实文档解析、真实大模型问答、引用语义支持的自动判断、第三方本体公理导入、登录权限、权限元数据同步、事务并发或生产业务动作。详细输入与负例请分别看 [案例与时间实验](../case/README.md)、[本体实验](../../03-formalization/README.md)、[来源审核与身份反例](../../04-applications/ch16-ingest/README.md)、[架构实验](../../05-engineering/ch21-architecture/README.md)、[检索与引用实验](../../04-applications/ch18-rag/README.md)、[动作模拟](../../04-applications/ch19-agent/README.md)和[质量检查](../../05-engineering/ch22-governance/README.md)。

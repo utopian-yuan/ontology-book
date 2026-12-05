@@ -1,0 +1,3 @@
+@prefix c: <https://example.org/course/> .
+c:S01 c:partOf c:Series7 ; c:heldIn c:R204 .
+c:S02 c:heldIn c:R201 .

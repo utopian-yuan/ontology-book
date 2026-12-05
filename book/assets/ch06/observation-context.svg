@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="755" height="227" viewBox="0 0 755 227" role="img" aria-labelledby="title desc">
+  <title id="title">观测甲的四条具名关系</title>
+  <desc id="desc">观测甲的测点是 EQ-17 的出口 P17，所测性质是出口表压，结果适用于三月五日九时 UTC 加八，读数是二点五兆帕。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#49695e"/></marker></defs>
+  <g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" text-anchor="middle">
+    <rect x="8" y="82" width="156" height="57" rx="5" fill="#eef5f1" stroke="#819e92"/>
+    <text x="86" y="118" font-size="22" fill="#203e34" font-weight="bold">现场观测甲</text>
+    <g fill="#f9faf9" stroke="#a1b3a9"><rect x="393" y="6" width="351" height="41" rx="5"/><rect x="393" y="62" width="351" height="41" rx="5"/><rect x="393" y="118" width="351" height="41" rx="5"/><rect x="393" y="174" width="351" height="41" rx="5"/></g>
+    <g fill="none" stroke="#49695e" stroke-width="2" stroke-linejoin="round">
+      <path d="M165 110H205M205 29V195"/>
+      <g marker-end="url(#arrow)"><path d="M205 30H387"/><path d="M205 86H387"/><path d="M205 142H387"/><path d="M205 198H387"/></g>
+    </g>
+    <g font-size="16" fill="#375447"><text x="295" y="23">测的是哪个位置</text><text x="295" y="79">测的是什么性质</text><text x="295" y="135">结果适用于何时</text><text x="295" y="191">得到什么读数</text></g>
+    <g font-size="19" fill="#203e34"><text x="568" y="34">EQ-17 的出口测点 P17</text><text x="568" y="90">出口表压</text><text x="568" y="146">3 月 5 日 09:00（UTC+8）</text><text x="568" y="202">2.5 MPa</text></g>
+  </g>
+</svg>

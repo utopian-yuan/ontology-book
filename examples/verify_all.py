@@ -204,6 +204,23 @@ def public_tender_rows() -> list[dict]:
     return [{key: str(value) for key, value in row.asdict().items()} for row in graph.query(query)]
 
 
+def course_room_answers() -> dict:
+    from rdflib import Graph
+
+    directory = HERE / "shared" / "course"
+    graph = Graph().parse(directory / "course.ttl", format="turtle")
+    query = (directory / "room.rq").read_text(encoding="utf-8")
+    if query.count("c:S01") != 1:
+        raise ValueError("Expected one session identifier in the appendix room query")
+    answers = {}
+    for session in ("S01", "S02", "S03"):
+        result = graph.query(query.replace("c:S01", f"c:{session}"))
+        if [str(name) for name in result.vars] != ["room"]:
+            raise ValueError("The appendix query must return a room column")
+        answers[session] = sorted(str(row.room) for row in result)
+    return {"triples": len(graph), "rooms_by_session": answers}
+
+
 def report() -> dict:
     book = check_book_files()
     cq02_sensitivity = json.loads(run("examples/shared/case/check_cq02_sensitivity.py", "--check"))
@@ -848,6 +865,11 @@ def report() -> dict:
     return {
         "synthetic_data_only": False,
         "book": book,
+        "appendix_course_rooms": course_room_answers(),
+        "catalog_migration_rows": [
+            list(ast.literal_eval(line))
+            for line in run("examples/05-engineering/ch24-migration/check24.py").splitlines()
+        ],
         "public_tender_review": public_tender_rows(),
         "cq_explanations": {
             "source_sha256": cq_explanations["source_sha256"],
