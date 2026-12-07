@@ -1,0 +1,5 @@
+@prefix b: <https://example.org/runtime/> .
+
+b:F17 a b:Feedback ; b:project b:P ; b:concerns b:D4 ; b:evidence b:E2 ; b:revision "r2" .
+b:D4 a b:Defect ; b:confirmedAgainst b:E2 ; b:confirmedRevision "v1" .
+b:E2 a b:Evidence ; b:revision "v1" ; b:source "研发复现记录 R2，版本 V2，导出 XLSX 时勾选空列" .

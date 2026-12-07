@@ -1,6 +1,6 @@
 # 练习卡：如果不再使用 `ApprovedRevision` 类
 
-这是第 22 章的**假设变更**，不是本书主本体的下一版。运行 `.venv/bin/python examples/05-engineering/ch22-governance/class_migration.py --check` 可重建七组内存对照；[保存结果](class-migration-results.json)与本卡一起用于审查。脚本不改写仓库中的本体、实例、形状或来源账本。
+这是第 24 章的**假设变更**，不是本书主本体的下一版。运行 `.venv/bin/python examples/05-engineering/ch22-governance/class_migration.py --check` 可重建七组内存对照；[保存结果](class-migration-results.json)与本卡一起用于审查。脚本不改写仓库中的本体、实例、形状或来源账本。
 
 ## 先点清依赖
 

@@ -64,8 +64,8 @@ def check_book_files() -> dict:
         1: range(1, 5),
         2: range(5, 11),
         3: range(11, 16),
-        4: range(16, 21),
-        5: range(21, 25),
+        4: range(16, 22),
+        5: range(22, 27),
     }
     if [part["number"] for part in manifest["parts"]] != list(range(1, 7)):
         raise ValueError("Expected five chapter parts followed by the appendices")
@@ -99,8 +99,8 @@ def check_book_files() -> dict:
             appendices[item["number"]] = path
         elif (item["kind"], item["part"]) not in {("front", 0), ("back", 7)}:
             raise ValueError(f"Unexpected book section or part: {item['id']}")
-    if list(chapters) != list(range(1, 25)):
-        raise ValueError("The book manifest must define chapters 1 through 24 in order")
+    if list(chapters) != list(range(1, 27)):
+        raise ValueError("The book manifest must define chapters 1 through 26 in order")
     if list(appendices) != list("ABCDEF"):
         raise ValueError("The book manifest must define appendices A through F in order")
     outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
@@ -223,6 +223,9 @@ def course_room_answers() -> dict:
 
 def report() -> dict:
     book = check_book_files()
+    inference_inputs = json.loads(run("examples/03-formalization/ch12-owl/show_inference.py", "--compare-inputs"))
+    runtime_replay = json.loads(run("examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"))
+    platform_mapping = json.loads(run("examples/05-engineering/ch23-platform/check_fields.py", "--check"))
     cq02_sensitivity = json.loads(run("examples/shared/case/check_cq02_sensitivity.py", "--check"))
     cq04_scope = json.loads(run("examples/shared/case/check_cq04_scope.py", "--check"))
     cq05_type = json.loads(run("examples/shared/case/check_cq05_type.py", "--check"))
@@ -865,6 +868,9 @@ def report() -> dict:
     return {
         "synthetic_data_only": False,
         "book": book,
+        "tbox_abox_inputs": inference_inputs,
+        "runtime_replay": runtime_replay,
+        "platform_mapping": platform_mapping,
         "appendix_course_rooms": course_room_answers(),
         "catalog_migration_rows": [
             list(ast.literal_eval(line))

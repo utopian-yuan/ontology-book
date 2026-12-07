@@ -1,6 +1,6 @@
-# 第 22 章：术语质量、修订版映射与公理变更影响
+# 第 24 章：术语质量、修订版映射与公理变更影响
 
-本章对应第 22 章治理；术语质量检查同时服务第 15 章的质量评价。从仓库根目录，在[固定环境](../../03-formalization/README.md)中运行：
+本章对应第 24 章治理；术语质量检查同时服务第 15 章的质量评价。从仓库根目录，在[固定环境](../../03-formalization/README.md)中运行：
 
 ```bash
 python examples/03-formalization/ch15-quality/check_quality.py --check

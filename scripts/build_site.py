@@ -39,8 +39,8 @@ def book_manifest() -> tuple[str, list[dict], list[dict]]:
     items = manifest["items"]
     if any(item["kind"] not in {"front", "chapter", "appendix", "back"} for item in items):
         raise ValueError("Unsupported book section in manifest")
-    if sum(item["kind"] == "chapter" for item in items) != 24:
-        raise ValueError("Expected exactly 24 chapters")
+    if sum(item["kind"] == "chapter" for item in items) != 26:
+        raise ValueError("Expected exactly 26 chapters")
     if sum(item["kind"] == "appendix" for item in items) != 6:
         raise ValueError("Expected exactly 6 appendices")
     return manifest["title"], manifest["parts"], items
@@ -184,7 +184,7 @@ def validate_links(html_files: list[Path]) -> None:
 
 def copy_assets(tracked: list[Path]) -> list[Path]:
     asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
-    root_files = {"LICENSE", "NOTICE", "requirements.txt"}
+    root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf"}
     html_files = []
     for source in tracked:
         relative = source.relative_to(ROOT)

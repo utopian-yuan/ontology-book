@@ -1,0 +1,9 @@
+@prefix b: <https://example.org/runtime/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+b:Feedback a owl:Class .
+b:Defect a owl:Class .
+b:Evidence a owl:Class .
+b:concerns a owl:ObjectProperty ; rdfs:domain b:Feedback ; rdfs:range b:Defect .
+b:confirmedAgainst a owl:ObjectProperty ; rdfs:domain b:Defect ; rdfs:range b:Evidence .

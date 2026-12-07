@@ -1,6 +1,6 @@
-# 第 24 章：核电知识工程迁移设计卡（未实施）
+# 第 26 章：核电知识工程迁移设计卡（未实施）
 
-本卡只讨论受控资料导航与变更影响的**人工审查准备**。没有真实设施数据、核设施权限、专家评审、运行实验或上线许可。不能据此给出操作步骤或安全判断。方法参考[第 24 章](../../../book/05-工程化与治理/24-行业迁移与复用方法.md)；行业背景核对 [IAEA 2006 知识管理指南](https://www.iaea.org/publications/7515/knowledge-management-for-nuclear-industry-operating-organizations)、[IAEA 2022 战略指南](https://www.iaea.org/publications/14698/guide-to-knowledge-management-strategies-and-approaches-in-nuclear-energy-organizations-and-facilities)、[IAEA 2010 配置管理资料](https://www.iaea.org/publications/8438/information-technology-for-nuclear-power-plant-configuration-management)及 [IAEA 2023 新建项目风险管理资料](https://www-pub.iaea.org/MTCD/Publications/PDF/P2047_web.pdf)。后者的情境是新建项目，不是本卡用途的验收标准。
+本卡只讨论受控资料导航与变更影响的**人工审查准备**。没有真实设施数据、核设施权限、专家评审、运行实验或上线许可。不能据此给出操作步骤或安全判断。方法参考[第 26 章](../../../book/05-工程化与治理/26-行业迁移与复用方法.md)；行业背景核对 [IAEA 2006 知识管理指南](https://www.iaea.org/publications/7515/knowledge-management-for-nuclear-industry-operating-organizations)、[IAEA 2022 战略指南](https://www.iaea.org/publications/14698/guide-to-knowledge-management-strategies-and-approaches-in-nuclear-energy-organizations-and-facilities)、[IAEA 2010 配置管理资料](https://www.iaea.org/publications/8438/information-technology-for-nuclear-power-plant-configuration-management)及 [IAEA 2023 新建项目风险管理资料](https://www-pub.iaea.org/MTCD/Publications/PDF/P2047_web.pdf)。后者的情境是新建项目，不是本卡用途的验收标准。
 
 | 项目 | 设计草案 | 需要谁确认 |
 | --- | --- | --- |
@@ -52,7 +52,7 @@
 
 这不是把运行配置提升为三要素之外的第四要素，也不要求所有仅按安装基线查找的请求先取得运行状态。试点需要由目标单位定义何种资料能够代表所问时点的状态、文件声明可能附带哪些适用条件，以及谁能最终裁定。本卡没有这些资料或裁定。
 
-复用候选也只能先登记为“待评估”：[DIAMOND 原仓库](https://github.com/idaholab/DIAMOND)自述为 alpha，且截至本书核查日已经归档；[NEO 原仓库](https://github.com/emmo-repo/domain-neo)自述处于早期并仅覆盖部分核能领域。第 24 章的[术语初筛表](../../../book/05-工程化与治理/24-行业迁移与复用方法.md)已点查两份公开文件中的少量定义：DIAMOND 的文件类、当前版本标志和字符串配置属性，以及 NEO 的空间包含和人员进入场所关系。它们提供可进一步核对的术语，尚不能组成“某文件在指定日获准适用于某配置”的声明，也不能替代文档阅读权限。DIAMOND 的仓库有 [BSD-3-Clause `LICENSE`](https://github.com/idaholab/DIAMOND/blob/27b3fe2dce735a603331e4d57b082000577ab47c/LICENSE)；NEO 的 [`neo.ttl` 文件头](https://github.com/emmo-repo/domain-neo/blob/5f4fd2ebf2629055bd069448449a6b734d57f298/neo.ttl)以 `dcterms:license` 字面量指向 CC BY 4.0 法律文本。两处许可线索都不能代替对实际复用文件、导入项及外部资料的权利范围核查。下一步完整文件审查应固定实际拟用的提交、文件内容与导入闭包，把本卡三道能力问题逐一映射到 IRI、定义、公理和导入依赖，再核对许可范围、维护状态及“同名不同配置”“来源撤回”反例。仓库未保存或导入任何一份候选本体，也未运行其推理；公开可读不构成适用于目标设施的证明。
+复用候选也只能先登记为“待评估”：[DIAMOND 原仓库](https://github.com/idaholab/DIAMOND)自述为 alpha，且截至本书核查日已经归档；[NEO 原仓库](https://github.com/emmo-repo/domain-neo)自述处于早期并仅覆盖部分核能领域。第 26 章的[术语初筛表](../../../book/05-工程化与治理/26-行业迁移与复用方法.md)已点查两份公开文件中的少量定义：DIAMOND 的文件类、当前版本标志和字符串配置属性，以及 NEO 的空间包含和人员进入场所关系。它们提供可进一步核对的术语，尚不能组成“某文件在指定日获准适用于某配置”的声明，也不能替代文档阅读权限。DIAMOND 的仓库有 [BSD-3-Clause `LICENSE`](https://github.com/idaholab/DIAMOND/blob/27b3fe2dce735a603331e4d57b082000577ab47c/LICENSE)；NEO 的 [`neo.ttl` 文件头](https://github.com/emmo-repo/domain-neo/blob/5f4fd2ebf2629055bd069448449a6b734d57f298/neo.ttl)以 `dcterms:license` 字面量指向 CC BY 4.0 法律文本。两处许可线索都不能代替对实际复用文件、导入项及外部资料的权利范围核查。下一步完整文件审查应固定实际拟用的提交、文件内容与导入闭包，把本卡三道能力问题逐一映射到 IRI、定义、公理和导入依赖，再核对许可范围、维护状态及“同名不同配置”“来源撤回”反例。仓库未保存或导入任何一份候选本体，也未运行其推理；公开可读不构成适用于目标设施的证明。
 
 ## 试点前的资料与验收门槛
 

@@ -28,4 +28,14 @@
 - **从词表条目回到原始字段。** 做第 5 章练习时，先在 Argo 的 R03 集合说明里寻找数据文件的变量命名约定，再进 TEMP 第 3 版核对观测对象、温标与替代标签。碰到同名字段时，这两页分别回答“文件如何用这个词”和“这个词指什么”。[R03 集合说明](https://vocab.nerc.ac.uk/collection/R03/current/) · [TEMP 第 3 版](https://vocab.nerc.ac.uk/collection/R03/current/TEMP/3/)
 - **身份、上下文与来源。** Hogan 等人的 *Knowledge Graphs* 在线版可按主题查阅 Identity 和 Context。需要描述谁生成、使用或修订了一份材料时，另看 W3C PROV-O 的起步词汇，用实体、活动和参与者逐项复述第 16 章的一条来源记录。此处也可作为主数据和实体解析的阅读起点。[Knowledge Graphs](https://kgbook.org/) · [PROV-O 起步词汇](https://www.w3.org/TR/2013/REC-prov-o-20130430/#description-starting-point-terms)
 - **检索、生成与引用评价。** Lewis 等人的 RAG 原论文解释检索器与生成模型怎样配合。ALCE 论文可用于继续追问生成句与引用之间的支持关系。GraphRAG 的维护者另有查询模式说明。读第 18 章时，先确认自己比较的是候选片段、生成句还是引文，再选择原文对照。[RAG 原论文](https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html) · [ALCE 原论文](https://aclanthology.org/2023.emnlp-main.398/) · [GraphRAG 查询文档](https://microsoft.github.io/graphrag/query/overview/)
-- **操作回执与上线观察。** 第 19 章的模拟 Agent 收到回执时，可查 RFC 9110 对 HTTP 202 的定义，分清受理与处理完成。第 23 章另问发布是否影响使用者，Google 的 SRE Workbook 给出候选与对照的比较方法。把一次请求的结果和一段观察期内的测量分开记录。[HTTP 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Canarying Releases](https://sre.google/workbook/canarying-releases/)
+- **操作回执与上线观察。** 第 19 章的模拟 Agent 收到回执时，可查 RFC 9110 对 HTTP 202 的定义，分清受理与处理完成。第 25 章另问发布是否影响使用者，Google 的 SRE Workbook 给出候选与对照的比较方法。把一次请求的结果和一段观察期内的测量分开记录。[HTTP 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Canarying Releases](https://sre.google/workbook/canarying-releases/)
+
+## F.5　TBox、ABox、MCP 与平台适配的一手资料
+
+读第 2 章的两张卡时，可先查描述逻辑入门的 TBox 和 ABox 示例。到了第 12 章，再用 OWL 2 的子类公理和个体断言核对哪条输入支持推理结果。[A Description Logic Primer，§§1.1–1.2](https://arxiv.org/pdf/1201.4089#page=2) · [W3C OWL 2 直接语义](https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/)
+
+第 20 章的两个本地进程使用 MCP 2025-06-18 版。在协议文档先找初始化，再找列工具和调工具的请求。将它们与自己的运行轨迹逐条比对，最后去工单台账查真正的写入结果。[MCP 生命周期](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle) · [MCP 工具](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+读第 23 章时，先用 Palantir 文档查对象、动作和提交条件，再查看 webhook 两种执行顺序，把平台端发生的事和目标端发生的事分别记在纸上。[Ontology 概览](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) · [动作提交条件](https://www.palantir.com/docs/foundry/action-types/submission-criteria) · [Webhook 执行顺序](https://www.palantir.com/docs/foundry/action-types/webhooks)
+
+最后查国内系统的两种回执。飞书的实例详情能查到这次审批的状态。禅道 v2 创建 Bug 的接口文档给出请求字段、成功状态和目标 ID。用同一行申请分别回答“批准了什么”和“实际创建了什么”。[飞书审批实例详情](https://open.feishu.cn/document/server-docs/approval-v4/instance/get) · [禅道 v2 创建 Bug](https://www.zentao.net/book/api/post-bugs-2192.html)

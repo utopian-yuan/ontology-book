@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+  <title id="title">反馈 F17 从交接到工单回执</title>
+  <desc id="desc">研发按证据 E2 确认后，反馈 F17 对应缺陷 D4，D4 影响版本 V2。客服、产品、研发依次接手。研发缺少复现步骤时退回客服，补证后重新分诊。查到工单且有权时关联，无法查清则待查，核实无单且符合写入条件时提交建单，以工单服务的结果为准。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#315c53"/>
+    </marker>
+  </defs>
+  <g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#213c36">
+    <g fill="#ecf4ee">
+      <rect x="2" y="2" width="796" height="103" rx="9"/>
+      <rect x="2" y="113" width="796" height="168" rx="9"/>
+      <rect x="2" y="289" width="796" height="189" rx="9"/>
+    </g>
+    <g font-size="20" font-weight="bold">
+      <text x="22" y="32">对象与关系</text>
+      <text x="22" y="143">流程与事件</text>
+      <text x="22" y="321">规则与行动</text>
+    </g>
+    <g font-size="18">
+      <text x="153" y="32">在研发确认后读这一行</text>
+      <text x="153" y="143">把 F17 交给下一位经办人</text>
+      <text x="153" y="321">研发确认 D4 后，请工单服务核对 P 项目的记录</text>
+    </g>
+    <g fill="white" stroke="#84a298" stroke-width="1.5">
+      <rect x="27" y="54" width="169" height="36" rx="5"/>
+      <rect x="316" y="54" width="168" height="36" rx="5"/>
+      <rect x="611" y="54" width="162" height="36" rx="5"/>
+      <rect x="27" y="162" width="199" height="61" rx="5"/>
+      <rect x="299" y="162" width="200" height="61" rx="5"/>
+      <rect x="573" y="162" width="200" height="61" rx="5"/>
+    </g>
+    <g fill="none" stroke="#315c53" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M200 76 H309"/><path d="M488 76 H604"/>
+      <path d="M229 193 H291"/><path d="M502 193 H566"/>
+      <path d="M672 225 V258 H127 V227" stroke-dasharray="6 4"/>
+    </g>
+    <g text-anchor="middle" font-size="19">
+      <text x="111" y="79">反馈 F17</text><text x="400" y="79">缺陷 D4</text><text x="692" y="79">版本 V2</text>
+      <text x="255" y="65" font-size="16">对应</text><text x="547" y="65" font-size="16">影响</text>
+      <text x="126" y="185" font-weight="bold">客服</text><text x="126" y="209" font-size="17">登记或补证</text>
+      <text x="399" y="185" font-weight="bold">产品</text><text x="399" y="209" font-size="17">分诊、交研发</text>
+      <text x="673" y="185" font-weight="bold">研发</text><text x="673" y="209" font-size="17">复现、记录结果</text>
+      <text x="400" y="249" font-size="17">缺复现步骤 → 退回客服补证 → 重新交产品</text>
+    </g>
+    <g font-size="18">
+      <text x="28" y="356">已有 T8</text><text x="202" y="356">有本项目关联权</text><text x="417" y="356">关联 T8，取关联回执</text>
+      <text x="28" y="393">无法查清</text><text x="202" y="393">拒绝或超时</text><text x="417" y="393">记录待查</text>
+      <text x="28" y="430">查实无单</text><text x="202" y="430">建单权和审批匹配</text><text x="417" y="430">提交 K17，等目标系统的回执</text>
+      <text x="417" y="459" font-size="17">已创建 T9 → 写回工单号</text>
+    </g>
+    <g fill="none" stroke="#315c53" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M144 350 H186 M367 350 H402"/><path d="M144 387 H186 M367 387 H402"/><path d="M144 424 H186 M367 424 H402"/>
+    </g>
+  </g>
+</svg>

@@ -2,13 +2,185 @@
   "synthetic_data_only": false,
   "book": {
     "parts": 6,
-    "chapters": 24,
+    "chapters": 26,
     "projects": 0,
     "appendices": 6,
-    "example_groups": 18,
-    "outline_headings_checked": 347,
-    "markdown_files_checked": 66,
+    "example_groups": 20,
+    "outline_headings_checked": 384,
+    "markdown_files_checked": 73,
     "broken_local_links": 0
+  },
+  "tbox_abox_inputs": {
+    "baseline": {
+      "raw": [],
+      "expanded": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "EQ-17_is_Equipment_after": true
+    },
+    "remove_tbox": {
+      "raw": [],
+      "expanded": [],
+      "EQ-17_is_Equipment_after": true
+    },
+    "remove_abox": {
+      "raw": [],
+      "expanded": [
+        "EQ-18"
+      ],
+      "EQ-17_is_Equipment_after": false
+    },
+    "full_remove_abox": {
+      "raw": [],
+      "expanded": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "EQ-17_is_Equipment_after": true
+    },
+    "explicit_asset_instead": {
+      "raw": [
+        "EQ-17"
+      ],
+      "expanded": [
+        "EQ-17",
+        "EQ-18"
+      ],
+      "EQ-17_is_Equipment_after": false
+    }
+  },
+  "runtime_replay": [
+    {
+      "scenario": "normal",
+      "events": [
+        "proposed",
+        "approved",
+        "created"
+      ],
+      "tickets_added": 1,
+      "receipt_count": 1,
+      "linked_tickets": [
+        "T9"
+      ]
+    },
+    {
+      "scenario": "denied",
+      "events": [
+        "proposed",
+        "approved",
+        "PERMISSION_DENIED"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 0,
+      "linked_tickets": []
+    },
+    {
+      "scenario": "lost",
+      "events": [
+        "proposed",
+        "approved",
+        "reply_missing",
+        "reconciled",
+        "same_receipt_on_retry"
+      ],
+      "tickets_added": 1,
+      "receipt_count": 1,
+      "linked_tickets": [
+        "T9"
+      ]
+    },
+    {
+      "scenario": "missing",
+      "events": [
+        "needs_evidence"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 0,
+      "linked_tickets": []
+    },
+    {
+      "scenario": "existing",
+      "events": [
+        "proposed",
+        "linked"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 1,
+      "linked_tickets": [
+        "T8"
+      ]
+    },
+    {
+      "scenario": "stale",
+      "events": [
+        "proposed",
+        "approved",
+        "STALE_PROPOSAL"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 0,
+      "linked_tickets": []
+    },
+    {
+      "scenario": "evidence_changed",
+      "events": [
+        "proposed",
+        "approved",
+        "STALE_PROPOSAL"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 0,
+      "linked_tickets": []
+    },
+    {
+      "scenario": "withdrawn",
+      "events": [
+        "proposed",
+        "approved",
+        "CONFIRMATION_MISSING"
+      ],
+      "tickets_added": 0,
+      "receipt_count": 0,
+      "linked_tickets": []
+    },
+    {
+      "scenario": "reused_key",
+      "events": [
+        "proposed",
+        "approved",
+        "created",
+        "KEY_CONFLICT"
+      ],
+      "tickets_added": 1,
+      "receipt_count": 1,
+      "linked_tickets": [
+        "T9"
+      ]
+    }
+  ],
+  "platform_mapping": {
+    "baseline_request": {
+      "outcome": "payload_ready",
+      "request_key": "K17",
+      "body": {
+        "productID": 12,
+        "project": 34,
+        "title": "V2 导出 XLSX 失败",
+        "openedBuild": [
+          55
+        ]
+      }
+    },
+    "pending_approval": "not_submitted",
+    "given_success_reply": "created:901",
+    "no_reply": "outcome_unknown",
+    "no_grant": "not_submitted",
+    "wrong_project_approval": "approval_mismatch",
+    "duplicate_name": {
+      "outcome": "ambiguous_project",
+      "candidate_count": 2
+    }
   },
   "appendix_course_rooms": {
     "triples": 3,

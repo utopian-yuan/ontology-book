@@ -130,7 +130,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 | 第 15、22 章 | `python examples/03-formalization/ch15-quality/check_quality.py --check`、`python examples/05-engineering/ch22-governance/check_revision_contract.py --check`、`python examples/05-engineering/ch22-governance/change_impact.py --check` 和 `python examples/05-engineering/ch22-governance/class_migration.py --check` | 26 条定义存在；状态—类型映射、公理变更和删类迁移的隔离反事实与保存结果一致 |
 | 设备检修实验的数据流 | `python examples/shared/maintenance-review/run_pipeline.py --check` | 九条审核声明进入查询图；CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案；`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
 
-所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../../examples/shared/case/README.md)、[本体](../../examples/03-formalization/README.md)、[来源](../../examples/04-applications/ch16-ingest/README.md)、[架构](../../examples/05-engineering/ch21-architecture/README.md)、[检索](../../examples/04-applications/ch18-rag/README.md)、[动作](../../examples/04-applications/ch19-agent/README.md)和[治理](../../examples/05-engineering/ch22-governance/README.md)目录。两时间反事实的系统所知日期全由作者设定，只能教读者区分提问，不能还原真实系统历史。第 24 章的[迁移卡](../../examples/05-engineering/ch24-migration/nuclear-design.md)没有可执行行业实验。
+所有 `--check` 命令将新算结果与仓库保存的预期比较；对应输出文件与输入解释在[案例](../../examples/shared/case/README.md)、[本体](../../examples/03-formalization/README.md)、[来源](../../examples/04-applications/ch16-ingest/README.md)、[架构](../../examples/05-engineering/ch21-architecture/README.md)、[检索](../../examples/04-applications/ch18-rag/README.md)、[动作](../../examples/04-applications/ch19-agent/README.md)和[治理](../../examples/05-engineering/ch22-governance/README.md)目录。两时间反事实的系统所知日期全由作者设定，只能教读者区分提问，不能还原真实系统历史。第 26 章的[迁移卡](../../examples/05-engineering/ch24-migration/nuclear-design.md)没有可执行行业实验。
 
 **读者复现、固定题集回归和本体发布是三档不同证据。** 本书的短练习让读者看见一处输入变化怎样改变答案；总入口核对作者预置输入与预期是否仍一致，但题目、数据和预期均由作者选定。[OWLunit 原项目](https://github.com/luigi-asprino/owl-unit)把能力问题、SPARQL 查询、可选的教学输入数据和预期结果组织成可运行的单元测试；[ODK 原项目](https://github.com/INCATools/ontology-development-kit)还把质量控制、持续集成和发布组织成生命周期工作流。它们为扩大测试范围提供工程参照，本书没有运行这些工具，也没有因此完成术语审校、跨平台复现或正式本体发布。读者若要移植实验，应保留输入类别、查询和预期三者的绑定，并在目标平台重新检查推理、校验、导入及权限。
 
@@ -140,7 +140,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 
 若物化撤回对照与保存结果不一致，先确认 `ontology.ttl` 的逆属性公理、`data.ttl` 的正向边，以及实验是否从未展开的显式图重新开始。不能把旧展开图里剩下的逆向边当作独立审核来源；反过来，新图缺边也不是现实中的否定证明。该实验没有测试推理服务的增量撤回机制。
 
-检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。边表投影反例若不同，检查 `data.ttl` 中三条适用关系、`r2` 生效起日和状态，以及固定 `cq02.rq`；该脚本不运行 GraphRAG。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查两份独立内存撤回的时点、`CL-003` 与 `CL-007` 的状态，以及手写的 `K03` 三条必要依赖；前者撤回应使本题的 `K03` 失去资格，后者撤回不应误伤它。该脚本没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。设备检修实验的流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与 书稿清单中 24 章和六个附录的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
+检索结果差异需先核对九段语料和人工标注是否被更改；单次命中率并不构成模型生成评估。边表投影反例若不同，检查 `data.ttl` 中三条适用关系、`r2` 生效起日和状态，以及固定 `cq02.rq`；该脚本不运行 GraphRAG。可见范围反例若不同，还需检查两份作者预置的片段列表及图查询许可；它不是登录或真实 ACL 测试。索引滞后反例若不同，检查两份独立内存撤回的时点、`CL-003` 与 `CL-007` 的状态，以及手写的 `K03` 三条必要依赖；前者撤回应使本题的 `K03` 失去资格，后者撤回不应误伤它。该脚本没有运行真实索引器。引用指针检查失败时，先分清 ID 不存在、文本指纹不符和作者标为非当前三种状态；即使机器检查通过，也需人工阅读声明与被引文字是否匹配。动作实验差异需查看审批摘要、过期时间、状态版本、证据 ID 与幂等键。设备检修实验的流水线若失败，先检查来源哈希、当前批准声明与发布图是否一致，再看 SHACL、查询、候选片段、由结果生成的提案摘要和模拟审批；不要改预期报告让断开的数据流“通过”。总入口还会比对目录与书稿清单中 26 章和六个附录的编号标题；发现 Markdown 链接错误时，按报出的本地路径修复。总入口只检查本地文件存在；阅读站点构建额外检查 HTML 锚点，二者都不验证外网链接仍可访问或内容仍正确。
 
 可选模型运行另见[第 18 章实验说明](../../examples/04-applications/ch18-rag/README.md)。它需要读者另行安装本地模型；`--check` 通过只能证明输入计划按当前合成资料生成，不能证明 Ollama 通信或模型表现。真实运行后先检查模型 digest、结束原因、输出 JSON 以及是否有未在 `claims` 中列出的实质断言，再按人工复核表审读语义支持。作者当前尚无真实模型运行记录。
 
@@ -148,7 +148,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 
 ## E.4　下载全书与离线阅读
 
-想离线阅读或打印时，从仓库首页下载全书 PDF。书签可以直接跳到各章和附录。动手练习时，从同一仓库的 `examples/` 目录取数据与程序。以第 24 章为例，进入 `examples/05-engineering/ch24-migration/` 就能找到书页上的目录查询程序。[下载全书 PDF](https://raw.githubusercontent.com/utopian-yuan/ontology-book/main/ontology-book.pdf) · [仓库首页](https://github.com/utopian-yuan/ontology-book)
+想离线阅读或打印时，从仓库首页下载全书 PDF。书签可以直接跳到各章和附录。动手练习时，从同一仓库的 `examples/` 目录取数据与程序。以第 26 章为例，进入 `examples/05-engineering/ch24-migration/` 就能找到书页上的目录查询程序。[下载全书 PDF](https://raw.githubusercontent.com/utopian-yuan/ontology-book/main/ontology-book.pdf) · [仓库首页](https://github.com/utopian-yuan/ontology-book)
 
 想在本机浏览章节网页，可以用 Git 克隆仓库，安装 Pandoc，然后在仓库根目录运行下面的命令。
 
@@ -157,3 +157,14 @@ python scripts/build_site.py
 ```
 
 用浏览器打开 `site/index.html`，从目录进入章节。章节配图和随书样本都在本地，链接到外部规范、论文和原公告时需要联网。
+
+## E.5　本地 Agent 运行时的环境、测试数据与回放方法
+
+在仓库根目录激活装有随书依赖的 Python 3.12 环境。第 20 章使用 RDFLib、Python 自带的 SQLite 和子进程管道。打开同目录的 `model.ttl` 与 `feedback.ttl`，分别找到 `concerns` 的定义域、F17 的证据与 D4 针对 E2 的确认。下面两条命令会为各用例创建临时数据库，打印结果后自动收起。默认固定选择器不需要账号或模型下载。[第 20 章本地程序](../../examples/04-applications/ch20-runtime/replay.py)
+
+```bash
+python examples/04-applications/ch20-runtime/replay.py normal --check
+python examples/04-applications/ch20-runtime/replay.py all --check --brief
+```
+
+第一条看 `selector`、`context`、`proposal_candidate`、`first_session_requests` 与 `receipt`。第二条比较新增工单、成功回执与最终关联。单独把 `normal` 换成 `lost` 可观察服务断线后，第二个进程在同一份数据库中读回原请求 K17 的 T9。若要从已运行的本地 Ollama 取提案，用 `--ollama` 指定已安装的完整模型名，结果中的选择器会变为模型名。记录运行环境和候选原文，便于解释同一工具和数据为何得到不同提案。

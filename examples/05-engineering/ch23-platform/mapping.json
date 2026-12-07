@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "projects": [
+    {"source": "P", "name": "运维一期", "productID": 12, "project": 34, "builds": {"V2": 55}},
+    {"source": "Q", "name": "运维一期", "productID": 19, "project": 78, "builds": {"V2": 81}}
+  ],
+  "case": {"feedback": "F17", "revision": "r2", "defect": "D4", "evidence": "E2",
+           "evidenceRevision": "v1", "project": "P", "version": "V2", "actor": "U17",
+           "operation": "create", "key": "K17", "title": "V2 导出 XLSX 失败"},
+  "approval": {"instance": "A17", "status": "APPROVED", "actor": "U17",
+               "feedback": "F17", "revision": "r2", "defect": "D4", "evidence": "E2",
+               "evidenceRevision": "v1", "project": "P", "operation": "create", "key": "K17"}
+}
