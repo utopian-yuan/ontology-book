@@ -20,18 +20,6 @@
 
 全书有 159 道章末练习。可以先遮住答案，把自己的名单、算式或判断依据写下来，再到附录 D 按章核对。遇到陌生术语时，可以查附录 A 的中英文对照。[中英术语表](book/06-附录/A-中英术语表.md) · [练习参考答案](book/06-附录/D-练习参考答案.md)
 
-## 第一次动手，查一台泵适用的规程
-
-在仓库根目录，用 Python 3.12 运行下面的命令。这个例子只用标准库。
-
-```bash
-python examples/shared/case/answer_baseline.py --explain-cq02 --check
-```
-
-问题是“2026 年 3 月 5 日，设备 EQ-17 适用哪一版检修规程？”程序会把三个候选逐条列出来。旧版 `r1` 已到截止日，`r3` 仍是草稿且缺少生效日，只有 `PROC-07@r2` 同时满足条件。把查询日改为 2 月 28 日，先写下你预期的版本，再用样本说明中的日期变式核对。[样本与日期变式](examples/shared/case/README.md) · [核对逐条结果](examples/shared/case/cq02-explanation.json)
-
-想用公开原文练习，可以读第 13 章的广州采购公告案例。原公告和更正公告都在，试着分别回答两个观察日的投标截止时间，再检查没有被更正的条款是否还在。其他实验的安装方法、运行命令和预期输出集中在附录 E。[采购公告案例](examples/03-formalization/ch13-sparql/notice-versions/README.md) · [实验环境与复现指南](book/06-附录/E-实验环境与复现指南.md)
-
 ## 资料、勘误与许可
 
 书中区分了公开原文、作者编写的教学样本和本地运行结果。想核实某处说法，可以顺着章内引用查到原始规范或公告。反馈勘误时，请附章号、页码或题号，以及你看到的原句或运行结果。[资料核查记录](references/research-notes.md) · [提交勘误](https://github.com/utopian-yuan/ontology-book/issues)
