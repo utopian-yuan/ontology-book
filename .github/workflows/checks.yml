@@ -19,25 +19,18 @@ jobs:
           python-version: '3.12.14'
           cache: pip
           cache-dependency-path: requirements.txt
-      - name: Install experiment dependencies, Pandoc, and XeLaTeX
+      - name: Install experiment dependencies, Pandoc, and Poppler
         run: |
           python -m pip install -r requirements.txt
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk librsvg2-bin poppler-utils
+          sudo apt-get install -y pandoc poppler-utils
       - name: Verify book structure and teaching examples
         run: |
           python scripts/check_book_structure.py
           python examples/verify_all.py --check
       - name: Build static reading site
         run: python scripts/build_site.py
-      - name: Build PDF book
-        run: python scripts/build_pdf.py
-      - name: Upload PDF book
-        uses: actions/upload-artifact@v4
-        with:
-          name: ontology-book-pdf
-          path: dist/ontology-book.pdf
-          if-no-files-found: error
-          retention-days: 14
+      - name: Check the published PDF
+        run: pdfinfo ontology-book.pdf
       - name: Reject private or generated files in tracked files
         run: python scripts/check_publication_files.py

@@ -5,6 +5,10 @@
 __pycache__/
 site/
 dist/
+/scripts/build_pdf.py
+/scripts/pdf_header.tex
+*.pdf
+!/ontology-book.pdf
 examples/04-applications/ch18-rag/runs/
 *.doc
 *.docm

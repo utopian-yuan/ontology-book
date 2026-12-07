@@ -13,9 +13,11 @@ import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parent.parent
+BOOK_PDF = "ontology-book.pdf"
 MAX_TEXT_BLOB_BYTES = 2_000_000
 PRIVATE_SUFFIXES = {".doc", ".docm", ".docx", ".dotm", ".dotx", ".key", ".p12", ".pem", ".pfx"}
 GENERATED_PARTS = {".venv", "__pycache__", "dist", "site"}
@@ -59,8 +61,8 @@ def reachable_objects() -> list[str]:
     ]
 
 
-def indexed_blobs() -> list[str]:
-    raw = git("ls-files", "-s", "-z")
+def indexed_blobs(*paths: str) -> list[str]:
+    raw = git("ls-files", "-s", "-z", "--", *paths)
     return sorted({
         entry.partition(b"\t")[0].split(b" ")[1].decode("ascii")
         for entry in raw.split(b"\0") if entry
@@ -69,6 +71,21 @@ def indexed_blobs() -> list[str]:
 
 def tracked_paths() -> list[str]:
     return [os.fsdecode(item) for item in git("ls-files", "-z").split(b"\0") if item]
+
+
+def published_pdf_text(data: bytes) -> bytes:
+    if not data.startswith(b"%PDF-"):
+        raise ValueError(f"{BOOK_PDF} is not a PDF")
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / BOOK_PDF
+        path.write_bytes(data)
+        attachments = subprocess.check_output(["pdfdetach", "-list", path])
+        if attachments.strip() != b"0 embedded files":
+            raise ValueError(f"Review embedded files in {BOOK_PDF}")
+        text = subprocess.check_output(["pdftotext", "-enc", "UTF-8", path, "-"])
+    if not text.strip():
+        raise ValueError(f"No text to audit in {BOOK_PDF}")
+    return text
 
 
 def content_hits(data: bytes) -> tuple[list[str], int]:
@@ -95,6 +112,11 @@ def report() -> dict:
 
     history_object_ids = set(reachable_objects())
     index_object_ids = set(indexed_blobs())
+    pdf_object_ids = set(indexed_blobs(BOOK_PDF))
+    for entry in git("rev-list", "--objects", "--all", "--", BOOK_PDF).splitlines():
+        oid, _, path = entry.partition(b" ")
+        if path == os.fsencode(BOOK_PDF):
+            pdf_object_ids.add(oid.decode("ascii"))
     object_ids = sorted(history_object_ids | index_object_ids)
     metadata = git(
         "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)",
@@ -108,10 +130,12 @@ def report() -> dict:
         if kind != "blob":
             continue
         size = int(size_text)
-        if size > MAX_TEXT_BLOB_BYTES:
+        if size > MAX_TEXT_BLOB_BYTES and oid not in pdf_object_ids:
             large_count += 1
             continue
         data = git("cat-file", "blob", oid)
+        if oid in pdf_object_ids:
+            data = published_pdf_text(data)
         if b"\0" in data:
             binary_count += 1
             continue
@@ -128,10 +152,12 @@ def report() -> dict:
     worktree_scanned = 0
     for name in tracked_paths():
         path = ROOT / name
-        if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_TEXT_BLOB_BYTES:
+        if not path.is_file() or path.is_symlink() or (name != BOOK_PDF and path.stat().st_size > MAX_TEXT_BLOB_BYTES):
             worktree_skipped.append(name)
             continue
         data = path.read_bytes()
+        if name == BOOK_PDF:
+            data = published_pdf_text(data)
         if b"\0" in data:
             worktree_skipped.append(name)
             continue
@@ -149,6 +175,7 @@ def report() -> dict:
         "history_path_records": len(paths),
         "flagged_history_paths": path_flags,
         "indexed_blobs_included": len(index_object_ids),
+        "published_pdf_versions_scanned": len(pdf_object_ids),
         "text_blobs_scanned": text_count,
         "binary_blobs_skipped": binary_count,
         "large_blobs_skipped": large_count,

@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "title": "本体工程：从业务语义到可信智能系统",
+  "authors": ["广州启明致远", "袁梦伟"],
   "parts": [
     {
       "id": "part-01",
