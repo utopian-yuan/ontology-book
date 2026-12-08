@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="276" viewBox="0 0 900 276" role="img" aria-labelledby="proxy-identity-title proxy-identity-desc"><title id="proxy-identity-title">查同一册的漏收时，对照依次经过的记录可以缩小排查范围</title><desc id="proxy-identity-desc">若来源缺预约单，查批次覆盖；若转换字段与来源不一致，查映射；候选名单正确而服务台仍为旧结果，查入口使用的版本。</desc><rect width="900" height="276" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">同一册在服务台漏收，先查哪一份材料？</text>
+<rect x="22" y="118" width="190" height="47" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="117" y="149" text-anchor="middle" font-size="23" font-weight="700" fill="#176658">服务台漏收册丁</text>
+<path d="M212,141 L239,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L239,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L267,81" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="81" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="89" text-anchor="start" font-size="22" font-weight="400" fill="#203733">来源没有返回预约单</text>
+<path d="M560,81 L595,81" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,75 L600,81 L591,87" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="59" width="261" height="45" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="746" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">查读取结果和批次覆盖</text>
+<path d="M239,141 L267,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="141" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="149" text-anchor="start" font-size="22" font-weight="400" fill="#203733">转换后字段与原记录不符</text>
+<path d="M560,141 L595,141" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,135 L600,141 L591,147" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="119" width="261" height="45" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="746" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">查取值映射</text>
+<path d="M239,201 L267,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="201" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="209" text-anchor="start" font-size="22" font-weight="400" fill="#203733">候选正确，入口仍显示旧版</text>
+<path d="M560,201 L595,201" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,195 L600,201 L591,207" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="179" width="261" height="45" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="746" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#465b67">查服务台版本和缓存</text>
+<text x="23" y="257" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">沿实际读取路径比对相邻两步，固定同一册与同一观察时刻。</text>
+</g></svg>

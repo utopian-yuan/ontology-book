@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="239" viewBox="0 0 900 239" role="img" aria-labelledby="subject-hierarchy-title subject-hierarchy-desc"><title id="subject-hierarchy-title">从 H 往上查祖先，或从 W 往下找主题文档，走的是同一层级的两个方向</title><desc id="subject-hierarchy-desc">H 的直接上位为 S，S 的直接上位为 W。文档 D1、D2、D3 分别标为 H、S、W，主题 R 与 W 的相关边不参与下位扩展。</desc><rect width="900" height="239" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从各文档的主题向右读直接上位关系</text>
+<rect x="22" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="131.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">H  手持扫码器</text>
+<text x="131.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">D1 使用说明</text>
+<path d="M245,114 L330,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M326.0,108 L335.0,114 L326.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="290.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">直接上位</text>
+<rect x="340" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="449.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">S  扫码设备</text>
+<text x="449.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">D2 选购指南</text>
+<path d="M563,114 L648,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M644.0,108 L653.0,114 L644.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="608.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">直接上位</text>
+<rect x="658" y="86" width="219" height="58" rx="7" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="767.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#92501d">W  仓储器材</text>
+<text x="767.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">D3 器材目录</text>
+<path d="M22,194 L877,194" stroke="#a7bbb0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="225" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">检索 W 及其下位主题的文档，先取 W，再反向走到 S、H。结果为 D3、D2、D1。</text>
+</g></svg>

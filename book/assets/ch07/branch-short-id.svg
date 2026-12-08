@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="239" viewBox="0 0 900 239" role="img" aria-labelledby="branch-short-id-title branch-short-id-desc"><title id="branch-short-id-title">同一个河西馆短号在三个日期落到不同结果</title><desc id="branch-short-id-desc">河西 342 在三月三十一日指 C17，四月十五日未分配，五月二日指 C58。</desc><rect width="900" height="239" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">沿河西馆短号 342 的分配历史向右读</text>
+<rect x="22" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="131.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">3 月 31 日</text>
+<text x="131.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">河西 342 指 C17</text>
+<path d="M245,114 L330,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M326.0,108 L335.0,114 L326.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="290.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">调出</text>
+<rect x="340" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="449.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">4 月 15 日</text>
+<text x="449.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">河西 342 未分配</text>
+<path d="M563,114 L648,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M644.0,108 L653.0,114 L644.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="608.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">重新分配</text>
+<rect x="658" y="86" width="219" height="58" rx="7" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="767.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#92501d">5 月 2 日</text>
+<text x="767.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">河西 342 指 C58</text>
+<path d="M22,194 L877,194" stroke="#a7bbb0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="225" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">教学清单在该窗口完整。C17 调往河东后使用 085，不能用河西的空档注销它。</text>
+</g></svg>

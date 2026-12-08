@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="two-dates-grid-title two-dates-grid-desc"><title id="two-dates-grid-title">换记录日与换业务日是两种不同的动作</title><desc id="two-dates-grid-desc">三月五日按 H1 查询两个业务日都得到 r2；三月六日按 H2 查询三月二日得 r2，查询三月五日为空。</desc><rect width="900" height="220" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">行看记录日，列看所问的业务日</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">业务日 3 月 2 日</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">业务日 3 月 5 日</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">3 月 5 日 · H1</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">r2</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">r2</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">3 月 6 日 · H2</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">r2</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">超出区间</text>
+<text x="25" y="205" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">同问 3 月 5 日，往下读能看到对同一业务日的认识发生了变化。</text>
+</g></svg>

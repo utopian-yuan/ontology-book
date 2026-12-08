@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="threshold-affected-title threshold-affected-desc"><title id="threshold-affected-title">重放两版制度时，提醒名单差在 P2；P3 用来测试新阈值恰好取等的那一天</title><desc id="threshold-affected-desc">P2 在旧提醒名单独有，P3 为两版共同提醒，新版没有新增提醒；P4 在两版都应人工复核。</desc><rect width="900" height="245" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="25" font-weight="700" fill="#203733">此次换阈值，哪些单据的提醒判断改变？</text>
+<rect x="23" y="61" width="426" height="126" rx="12" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<rect x="451" y="61" width="426" height="126" rx="12" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<rect x="306" y="60" width="288" height="128" rx="12" fill="#e2e9df" stroke="#176658" stroke-width="1.6"/>
+<text x="163.5" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">仅旧版提醒</text>
+<text x="163.5" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">P2 · 8 天</text>
+<text x="450" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#203733">两版都提醒</text>
+<text x="450" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">P3 · 10 天</text>
+<text x="734.5" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">仅新版提醒</text>
+<text x="734.5" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">无</text>
+<text x="23" y="227" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">P4 为 14 天且有待处理申请，留在两版的人工复核名单。</text>
+</g></svg>

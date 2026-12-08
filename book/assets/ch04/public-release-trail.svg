@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="239" viewBox="0 0 900 239" role="img" aria-labelledby="public-release-trail-title public-release-trail-desc"><title id="public-release-trail-title">公共交通公里数从一项待定字段走到发布属性，三份公开工件分别说明提出、决定与进入版本</title><desc id="public-release-trail-desc">ePO 问题单 788 提出映射困难，九月二十五日纪要选择合同条款层，十月十日 v5.2.0 的对象属性表给出合同条款到数量的关系。</desc><rect width="900" height="239" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">查一条真实的映射决定，三份材料各回答哪一步？</text>
+<rect x="22" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="131.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">问题单 #788</text>
+<text x="131.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">运输字段怎样映射</text>
+<path d="M245,114 L330,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M326.0,108 L335.0,114 L326.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="290.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">讨论</text>
+<rect x="340" y="86" width="219" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="449.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">9 月 25 日纪要</text>
+<text x="449.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">工作组选择合同条款</text>
+<path d="M563,114 L648,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M644.0,108 L653.0,114 L644.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="608.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">进入版本</text>
+<rect x="658" y="86" width="219" height="58" rx="7" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="767.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#92501d">v5.2.0 发布</text>
+<text x="767.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">合同条款连向数量</text>
+<path d="M22,194 L877,194" stroke="#a7bbb0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="225" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">字段 OPP-080-Tender，工作组讨论与发布均在 2025 年。出处在本节相邻引文。</text>
+</g></svg>

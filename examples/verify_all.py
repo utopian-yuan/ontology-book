@@ -8,7 +8,6 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter
 from pathlib import Path
 
 
@@ -54,6 +53,59 @@ def check_examples_manifest() -> dict:
                 if not (ROOT / source).is_file():
                     raise ValueError(f"Example command input is missing: {source}")
     return {"example_groups": len(manifest["items"])}
+
+
+def check_outline(manifest: dict) -> int:
+    outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
+    expected = []
+    section_count = 0
+    for group in range(8):
+        members = [item for item in manifest["items"] if item["part"] == group]
+        if group == 0:
+            title = "卷首"
+        elif group == 7:
+            title = "卷末"
+        else:
+            title = manifest["parts"][group - 1]["title"]
+            if group <= 5:
+                title = f"第{'一二三四五'[group - 1]}篇　{title}"
+                first, last = members[0]["number"], members[-1]["number"]
+                question = rf"^## {re.escape(title)}\n\n第 {first}—{last} 章。[^\n]+？$"
+                if not re.search(question, outline, re.MULTILINE):
+                    raise ValueError(f"Missing chapter range or reading question for {title}")
+        expected.append("## " + title)
+        for item in members:
+            path = item["path"]
+            expected.append(f"### [{item['title']}]({path})")
+            if item["kind"] not in {"chapter", "appendix"}:
+                continue
+            content = (ROOT / "book" / path).read_text(encoding="utf-8")
+            headings = re.findall(r"^(#{2,3}) (([\dA-F]+(?:\.\d+){1,2})[ 　]+.+)$", content, re.MULTILINE)
+            numbers = [number for _, _, number in headings]
+            if len(numbers) != len(set(numbers)) or any(n.split(".")[0] != str(item["number"]) for n in numbers):
+                raise ValueError(f"Duplicate or misplaced numbered heading in {path}")
+            sections = [int(n.split(".")[1]) for level, _, n in headings if level == "##"]
+            if sections != list(range(1, len(sections) + 1)):
+                raise ValueError(f"Unexpected section order in {path}")
+            for level, heading, number in headings:
+                # GitHub removes the ideographic space and punctuation in these titles.
+                anchor = re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
+                indent = "  " if level == "###" else ""
+                expected.append(f"{indent}- [{heading}]({path}#{anchor})")
+            section_count += len(headings)
+            if item["kind"] == "appendix" and item["number"] == "D":
+                answers = re.findall(r"^### 第 (\d+) 章$", content, re.MULTILINE)
+                index = content.split("### 第 1 章", 1)[0]
+                links = re.findall(r"\[(\d+)\]\(#第-(\d+)-章\)", index)
+                if answers != [str(n) for n in range(1, 27)] or links != [(n, n) for n in answers]:
+                    raise ValueError("Appendix D chapter links and answer headings differ")
+    actual = [line for line in outline.splitlines() if re.match(r"^## |^### |^\s*- ", line)]
+    if actual != expected:
+        for position, wanted in enumerate(expected):
+            if position >= len(actual) or actual[position] != wanted:
+                raise ValueError(f"Outline entry {position + 1} should be {wanted!r}")
+        raise ValueError("Outline contains extra entries")
+    return section_count
 
 
 def check_book_files() -> dict:
@@ -103,71 +155,7 @@ def check_book_files() -> dict:
         raise ValueError("The book manifest must define chapters 1 through 26 in order")
     if list(appendices) != list("ABCDEF"):
         raise ValueError("The book manifest must define appendices A through F in order")
-    outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
-    part_titles = [part["title"] for part in manifest["parts"]]
-    if re.findall(r"^## (.+)$", outline, re.MULTILINE) != [*part_titles, "前置与后置内容"]:
-        raise ValueError("Outline part titles or order differ from the manifest")
-    listed_items = re.findall(r"^### \[([^\]]+)\]\(([^)]+)\)$", outline, re.MULTILINE)
-    numbered_items = [
-        (item["title"], item["path"])
-        for item in manifest["items"]
-        if item["kind"] in {"chapter", "appendix"}
-    ]
-    if listed_items != numbered_items:
-        raise ValueError("Outline chapter or appendix links differ from the manifest")
-    actual_headings = {}
-    for chapter_number, path in chapters.items():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            match = re.match(r"^#{2,3}\s+(\d+(?:\.\d+){1,2})[\s　]+(.+)$", line)
-            if not match:
-                continue
-            heading_number, title = match.groups()
-            if int(heading_number.split(".")[0]) != chapter_number or heading_number in actual_headings:
-                raise ValueError(f"Duplicate or misplaced chapter heading: {heading_number}")
-            actual_headings[heading_number] = title.strip()
-    outline_headings = {}
-    for line in outline.splitlines():
-        match = re.match(r"^\s*-\s+(\d+(?:\.\d+){1,2})\s+(.+)$", line)
-        if match:
-            number, title = match.groups()
-            if number in outline_headings:
-                raise ValueError(f"Duplicate outline heading: {number}")
-            outline_headings[number] = title.strip()
-    if outline_headings != actual_headings:
-        mismatched = [
-            number
-            for number in sorted(set(outline_headings) | set(actual_headings))
-            if outline_headings.get(number) != actual_headings.get(number)
-        ]
-        raise ValueError(f"Outline differs from chapter headings: {mismatched[:10]}")
-    letter_headings = Counter()
-    for item in manifest["items"]:
-        if item["kind"] != "appendix":
-            continue
-        path = ROOT / "book" / item["path"]
-        seen = set()
-        sections = []
-        for line in path.read_text(encoding="utf-8").splitlines():
-            match = re.match(r"^(#{2,3})\s+([A-F]\.\d+(?:\.\d+)?)[\s　]+(.+)$", line)
-            if not match:
-                continue
-            level, number, title = match.groups()
-            if not number.startswith(f"{item['number']}.") or number in seen:
-                raise ValueError(f"Duplicate or misplaced letter heading: {number}")
-            seen.add(number)
-            sections.append((level, number))
-            letter_headings[(number, title.strip())] += 1
-        h2 = [int(number.split(".")[1]) for level, number in sections if level == "##"]
-        if h2 != list(range(1, len(h2) + 1)):
-            raise ValueError(f"Appendix H2 sequence differs: {item['id']}")
-    outline_letters = Counter()
-    for line in outline.splitlines():
-        match = re.match(r"^\s*-\s+([A-F]\.\d+(?:\.\d+)?)\s+(.+)$", line)
-        if match:
-            number, title = match.groups()
-            outline_letters[(number, title.strip())] += 1
-    if outline_letters != letter_headings:
-        raise ValueError("Outline differs from appendix headings")
+    outline_count = check_outline(manifest)
     bad_links = []
     markdown_files = [path for path in ROOT.rglob("*.md") if ".venv" not in path.parts]
     for path in markdown_files:
@@ -189,7 +177,7 @@ def check_book_files() -> dict:
         "projects": sum(item["kind"] == "project" for item in manifest["items"]),
         "appendices": len(appendices),
         **examples,
-        "outline_headings_checked": len(actual_headings) + sum(letter_headings.values()),
+        "outline_headings_checked": outline_count,
         "markdown_files_checked": len(markdown_files),
         "broken_local_links": 0,
     }

@@ -6,7 +6,7 @@
 
 仓库的正文、案例和实验为本书新写；署名与第三方素材的复核范围见[发布核查记录](../../references/publication-readiness.md)。原始 Word 选题稿不属于公开材料。当前附录不把建议中的许可方案写成已生效许可。
 
-## F.2　本体工程方法
+## F.2　本体工程方法与 NeOn
 
 - **第一次划定范围。** Noy 和 McGuinness 的 *Ontology Development 101* 在 Step 1 先问用途、范围和使用者，Step 2 再考察可复用的现有本体。可拿第 3 章的一道合同问题对照阅读，记下哪项区别会改变名单，以及哪项资料虽在合同里出现、却与问题无关。[Stanford 原文 PDF](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf#page=5)
 - **把项目拆成可以交接的活动。** 先在 LOT 的方法图上找到需求、实现、发布和维护，再看欧盟电子采购本体如何安排领域专家确认与候选发布。回到第 4 章，分别指出预约政策、来源记录和服务台回读由谁提供。两份材料可以对照通用活动与具体项目的分工。[LOT 方法](https://lot.linkeddata.es/) · [欧洲联盟出版局的 ePO 方法](https://docs.ted.europa.eu/epo-home/methodology2024.html)
@@ -23,6 +23,8 @@
 | 哪些变量在查询的这一步有值？ | 拿第 13 章一个图模式，先在纸上列候选绑定，再读 SPARQL 1.1 的基本图模式和可选匹配。若可选的一段配不上，检查原来的哪行仍应保留。[基本图模式](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#BasicGraphPatterns) · [可选匹配](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#optionals) |
 | 为什么缺少一个值会出现在校验报告里？ | 第 14 章先给出焦点节点和属性路径。再读 SHACL §4.2.1，数沿路径找到的值节点，与形状规定的下限比较。换了焦点或数据图，要重新计数。[SHACL 最少值数](https://www.w3.org/TR/2017/REC-shacl-20170720/#MinCountConstraintComponent) |
 
+**RDF 版本。** 第 16 章的来源实验使用 RDF 1.1 重述词汇。RDF 1.2 Concepts 在 2026 年 11 月 16 日发布为候选推荐草案（Candidate Recommendation Draft），其中用三元组项和 `rdf:reifies` 表达相关区别。核对日为 2026 年 12 月 8 日。复现实验时按数据实际采用的版本选择语法和工具。[RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF 1.2 Concepts 固定版本](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)
+
 ## F.4　知识图谱、数据治理与智能应用
 
 - **从词表条目回到原始字段。** 做第 5 章练习时，先在 Argo 的 R03 集合说明里寻找数据文件的变量命名约定，再进 TEMP 第 3 版核对观测对象、温标与替代标签。碰到同名字段时，这两页分别回答“文件如何用这个词”和“这个词指什么”。[R03 集合说明](https://vocab.nerc.ac.uk/collection/R03/current/) · [TEMP 第 3 版](https://vocab.nerc.ac.uk/collection/R03/current/TEMP/3/)
@@ -35,6 +37,8 @@
 读第 2 章的两张卡时，可先查描述逻辑入门的 TBox 和 ABox 示例。到了第 12 章，再用 OWL 2 的子类公理和个体断言核对哪条输入支持推理结果。[A Description Logic Primer，§§1.1–1.2](https://arxiv.org/pdf/1201.4089#page=2) · [W3C OWL 2 直接语义](https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/)
 
 第 20 章的两个本地进程使用 MCP 2025-06-18 版。在协议文档先找初始化，再找列工具和调工具的请求。将它们与自己的运行轨迹逐条比对，最后去工单台账查真正的写入结果。[MCP 生命周期](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle) · [MCP 工具](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+核对服务端对参数错误的处理时，请同时记下协议版本。随书服务固定协商 2025-06-18。对已知工具传入缺少必填字段的参数，本地实现返回 JSON-RPC 错误 `-32602`。2025-11-25 版澄清此类输入校验错误应作为工具执行错误返回，结果带 `isError: true`。升级实现时可用同一份输入检验返回的层次。[本地服务](../../examples/04-applications/ch20-runtime/server.py) · [2025-11-25 协议变更](https://modelcontextprotocol.io/specification/2025-11-25/changelog)
 
 读第 23 章时，先用 Palantir 文档查对象、动作和提交条件，再查看 webhook 两种执行顺序，把平台端发生的事和目标端发生的事分别记在纸上。[Ontology 概览](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) · [动作提交条件](https://www.palantir.com/docs/foundry/action-types/submission-criteria) · [Webhook 执行顺序](https://www.palantir.com/docs/foundry/action-types/webhooks)
 

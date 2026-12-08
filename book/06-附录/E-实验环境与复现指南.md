@@ -168,3 +168,120 @@ python examples/04-applications/ch20-runtime/replay.py all --check --brief
 ```
 
 第一条看 `selector`、`context`、`proposal_candidate`、`first_session_requests` 与 `receipt`。第二条比较新增工单、成功回执与最终关联。单独把 `normal` 换成 `lost` 可观察服务断线后，第二个进程在同一份数据库中读回原请求 K17 的 T9。若要从已运行的本地 Ollama 取提案，用 `--ollama` 指定已安装的完整模型名，结果中的选择器会变为模型名。记录运行环境和候选原文，便于解释同一工具和数据为何得到不同提案。
+
+## E.6　样本编号与四轮动手实验
+
+把首读题和完整实验分开放置的做法，参考了李博杰开源书的学习入口。本节的材料、命令和输出对应本书自己的样本。[参考书的学习指南](https://github.com/bojieli/ai-agent-book/blob/main/docs/zh-CN/LEARNING.md) · [斯坦福《Ontology Development 101》](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf)
+
+书中反复出现的编号各指向不同层次，不是同一种“知识节点”：
+
+| 看到的编号 | 在本书合成案例中指什么 | 不要读成什么 |
+| --- | --- | --- |
+| `PRJ-01`、`EQ-17`、`CMP-17`、`WO-04`、`EVT-04`、`PER-01` | 项目、设备、组件记录、工单、更换事件和人员的样本 ID；原始值见[案例记录](../../examples/shared/case/records.json) | 真实项目、设备或人员档案 |
+| `PROC-07`、`PROC-07@r2` | 规程身份与它的一次具体修订；`r2` 的批准状态和生效期属于修订版 | “编号较大就必然当前适用” |
+| `CL-003`、`K03`、`CQ-02` | 一条候选／审核声明、一个作者编写的检索片段、一道能力问题；它们分别见[审核账本](../../examples/04-applications/ch16-ingest/claims.json)、[教学语料](../../examples/04-applications/ch18-rag/corpus.json)与[问题表](../../examples/shared/case/README.md) | 三者是同一证据；`K03` 已通过用户阅读权限检查 |
+| `R-01`、`APP-001`、`TASK-REV-001` | 作者设定的复核策略、预置模拟审批和内存中的待人工复核任务；见[动作说明](../../examples/04-applications/ch19-agent/README.md) | 行业规程、真实签字或外部任务系统回执 |
+
+第一次阅读只需记住一条链：**样本记录提出问题，获审声明参与构图，查询返回修订版，文本片段供读者核对措辞，模拟动作另过审批关口。** 后面的实验会逐项展示哪些连接已经运行、哪些仍是作者假设。
+
+### 最小实验地图
+
+下面每行只给**第一次进入该主题**时的一个命令。从仓库根目录运行；除普通 JSON 基线外，先按[附录 E](E-实验环境与复现指南.md)安装固定依赖。`--check` 会重新计算并比对仓库中保存的教学结果，不表示检查了真实业务系统。每个入口的输入、反例和局限见对应说明；下方四次动手则给出适合连读的顺序。
+
+| 主题与详细说明 | 第一次只跑 | 先核对什么 |
+| --- | --- | --- |
+| [普通数据基线](../../examples/shared/case/README.md) | `python examples/shared/case/answer_baseline.py` | CQ-02 为 `PROC-07@r2`，CQ-04 为空；还没有本体推理。 |
+| [显式图查询](../../examples/03-formalization/README.md) | `python examples/03-formalization/ch13-sparql/run_queries.py --check` | 同一合成样本的五题仍是 5/5；要看新增的蕴含与约束，再运行下方第二次动手的另两条命令。 |
+| [来源审核](../../examples/04-applications/ch16-ingest/README.md) | `python examples/04-applications/ch16-ingest/verify_ingest.py --check` | 当前视图有九条获审的**合成声明**；它们没有覆盖整张实例图。 |
+| [证据片段选择](../../examples/04-applications/ch18-rag/README.md) | `python examples/04-applications/ch18-rag/evaluate.py --check` | 四道有指定证据的题中，原始词面路径命中 3/4，图辅助路径命中 4/4；第五道空答案题另算，不能据此比较真实 RAG 性能。 |
+| [模拟行动](../../examples/04-applications/ch19-agent/README.md) | `python examples/04-applications/ch19-agent/simulate.py --check` | 正常路径在内存中生成 `TASK-REV-001`；还要看撤回、重试和拒绝情形，不能把 ID 当成外部回执。 |
+| [设备检修实验复盘](../../examples/shared/maintenance-review/README.md) | `python examples/shared/maintenance-review/run_pipeline.py --check` | 沿九条获审声明找到 CQ-02 的 `r2`、展示片段 `K03` 和模拟任务；`K03` 不进入行动提案。 |
+
+读完主线再检查维护问题：[命名图范围](../../examples/04-applications/ch17-services/dataset_scope.py)可先运行 `python examples/04-applications/ch17-services/dataset_scope.py --check`，比较空默认图、当前图与全部命名图；[术语质量](../../examples/05-engineering/ch22-governance/README.md)可先运行 `python examples/03-formalization/ch15-quality/check_quality.py --check`，查看 26 个术语的中文标签和定义是否齐备。这两项检查分别不能证明权限正确或定义已获专家认可。需要一次核对全部固定实验、目录和链接时，最后运行 `python examples/verify_all.py --check`；它是回归入口，不宜代替前述逐步观察。
+
+从网页或章节 Markdown 可以直接复制代码。PDF 适合在代码旁对照说明；有些阅读器在复制相邻的英文引号和汉字时会多出一个空格。第 13 章的小图中，备注值是两个字“借入”。若自己输入的查询意外返回空，先对照本地章稿检查引号内第一个字符，再核对命名空间。原材料中本来存在的空格应按原样保留。
+
+### 第一次动手：先用普通数据回答问题
+
+从仓库根目录打开[合成记录](../../examples/shared/case/records.json)与[五题预期](../../examples/shared/case/expected-answers.json)，先找到快照日 `2026-03-05`。然后运行只用 Python 标准库的基线，不必安装 RDF 工具：
+
+```bash
+python examples/shared/case/answer_baseline.py
+```
+
+本地实际输出中，`CQ-02_effective_procedures` 是 `["PROC-07@r2"]`；`CQ-04_recorded_procedures_for_EQ-18` 是空列表。前者只在这份记录和日期筛选规则下成立；后者只表示**当前快照未记录把备用泵列为适用对象的修订版关系**，没有检查批准与有效期。基线脚本没有加载本体、运行推理或核对真实审批。完整五题及边界见[案例说明](../../examples/shared/case/README.md)。
+
+再运行 `python examples/shared/case/answer_baseline.py --explain-all --check`：在[五题逐条报告](../../examples/shared/case/cq-explanations.json)中先找 CQ-01 的两个设备、CQ-03 被排除的已关闭工单、CQ-04 的三个非目标规程，以及 CQ-05 入选事件。单看 CQ-02 时，也可运行 `python examples/shared/case/answer_baseline.py --explain-cq02 --check`，在[单题报告](../../examples/shared/case/cq02-explanation.json)中核对 `r1` 的截止日、`r2` 的四项通过条件和 `r3` 的两个排除理由。记录位置和文件摘要只能让你复核**这份合成 JSON**，尚不能追到真实规程的批准来源。
+
+若想检查 CQ-02 是否只是碰巧答对固定样本，运行 `python examples/shared/case/check_cq02_sensitivity.py --check`。它保留原始正例，再分别改查询日、改提问设备、仅在内存中改动批准状态；四个预期结果和测试盲区见[第 3 章](../01-理解问题/03-用业务问题定义项目范围.md)。
+
+接着把 `r2` 的截止日改成查询当天。先预测当天是否还能命中，再做下面的实验。将这段 Python 保存为仓库根目录下的 `try_cutoff.py`，在同一目录运行 `python try_cutoff.py`。程序只改本次读进内存的副本。
+
+```python
+import json
+from datetime import date
+from pathlib import Path
+from examples.shared.case.answer_baseline import effective_procedures
+
+source = Path('examples/shared/case/records.json')
+records = json.loads(source.read_text(encoding='utf-8'))
+for revision in records['document_revisions']:
+    if revision['id'] == 'PROC-07@r2':
+        revision['effective_until'] = '2026-03-05'
+print(effective_procedures(records, 'EQ-17', date(2026, 3, 5)))
+```
+
+预期输出是 `[]`：`r2` 在截止日当天不再命中，`r1` 已过期，`r3` 仍是草稿。这个反例由读者可见的一处条件变化造成；它既不证明现实中没有别的规程，也不改变主案例文件。若结果不同，先核对所运行脚本、输入文件、查询日和筛选条件，再去改预期。
+
+### 第二次动手：只比较确实增加的能力
+
+使用 Python 3.12 和[固定依赖](../../requirements.txt)准备环境，命令与解释器路径的排查见[附录 E](E-实验环境与复现指南.md)。环境就绪后，从根目录运行：
+
+```bash
+python examples/03-formalization/ch13-sparql/run_queries.py --check
+python examples/03-formalization/ch12-owl/show_inference.py
+python examples/03-formalization/ch14-validation/validate_shapes.py
+```
+
+第一条将五条 SPARQL 答案与同一份人工预期比对；它们仍是 5/5，**没有比普通 JSON 基线多答出一道题**。第二条观察类层级和逆关系带来的两项指定蕴含，还对照同一条资产查询在展开前后的不同答案；被推出来的类型不能当作源台账事实。第三条分别给正确、缺目标、目标类型错误和修正数据运行 SHACL；报告的是给定图与形状、给定推理配置下的符合情况。具体输入、输出和另一个“启用 RDFS 反而放行错误目标”的反例见[本体实验说明](../../examples/03-formalization/README.md)。
+
+### 第三次动手：撤回一条依据后，答案是否一起失效
+
+前两步只处理同一份固定样本；真实资料却会更新、被纠错或撤回。先确认本书的合成审核账本目前发布了什么，再运行一个**不写回文件**的撤回反事实：
+
+```bash
+python examples/04-applications/ch16-ingest/verify_ingest.py --check
+python examples/04-applications/ch18-rag/check_index_freshness.py --check
+```
+
+第一条应列出九条当前批准并发布的合成声明，其中包括规程适用性 `CL-003`。第二条的报告以同一业务查询日 2026-03-05 为准：10:00 的审核视图中，CQ-02 返回 `PROC-07@r2`；在内存副本里于 10:15 撤回 `CL-003` 后，10:30 的图答案为空，**未更新的教学文本路径仍取 `K03`**，而作者手写的声明依赖检查不再允许它支持“现行适用”的回答。请在[保存的反事实报告](../../examples/04-applications/ch18-rag/index-freshness-results.json)中分别找到 `graph_answer`、`unchanged_index_exact_weighted_text_top1`、`missing_k03_dependencies` 和 `answer_policy`，解释它们为什么不能合并成一个“检索正确率”。
+
+这一步比较合成审核记录、内存图与九段自写文本。`current=true` 和文本摘要未变，只说明该片段本身没有改。它能否继续支持现行答案，仍要查上游声明的当前资格。第 19 章另从一条独立时间线观察模拟动作。执行前撤回能阻止新任务，成功后撤回时旧请求的模拟报告仍指向原任务 ID。接下来如想设计自己的评价题，可以查第 15 章；若想追踪撤回实际传到哪一层，可以查第 24、25 章。这几章分别给图、检索材料、最终答复和外部动作规定了所需证据。 [评价模型质量](../03-形式化与验证/15-评价模型质量.md) · [版本与变更](../05-工程化与治理/24-质量、版本、变更与协同治理.md) · [从试点走向生产](../05-工程化与治理/25-从试点走向生产.md)
+
+### 第四次动手：原任务 ID 能证明什么
+
+现在只看第 19 章独立的合成动作时间线。从仓库根目录运行 `python examples/04-applications/ch19-agent/simulate.py --check`，将重算的结果与保存报告对照。接着把下面这段程序保存为同一目录下的 `read_actions.py`，运行 `python read_actions.py`。每一行依次输出场景、处理结果、本次返回的任务标识，以及该场景结束后的任务总数。 [动作模拟](../../examples/04-applications/ch19-agent/README.md)
+
+```python
+import json
+from pathlib import Path
+
+source = Path('examples/04-applications/ch19-agent/results.json')
+report = json.loads(source.read_text(encoding='utf-8'))
+wanted = {
+    'source_retracted_before_action', 'approved_action', 'retry_same_request',
+    'retry_after_source_retraction', 'retry_changed_request',
+}
+for row in report['audit']:
+    if row['scenario'] in wanted:
+        print(row['scenario'], row['outcome'],
+              row['task_id'], row['tasks_after'])
+```
+
+预期依次看到：执行前撤回为 `insufficient_evidence / None / 0`；成功创建为 `applied / TASK-REV-001 / 1`；原样重试与成功后撤回再重试都为 `idempotent_replay / TASK-REV-001 / 1`；同键改参数为 `idempotency_conflict / None / 1`。最后一行的 `None` 只表示**这次被拒的请求不返回任务 ID**，已有任务仍留在合成状态中。请解释：为什么撤回前已创建的任务可以在历史请求记录里被找到，却不能因此断言它在撤回后仍有继续处理的当前依据？
+
+这里的 `task_id` 由本地报告从内存请求记录反查；执行函数只返回理由码。它不是外部工单服务的回执，脚本也没有读取任务的实时状态、暂停既有任务或实现持久化事务。第三次练习的 10:15／10:30 与此处出现相同钟点，只是两份隔离的反事实，不能合并为一次端到端撤回测试。[AWS 关于安全重试的原始说明](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)可帮助理解为何“不重复创建”还不足以说明重试者收到了什么；本书只观察到固定合成输入下的上述报告。
+
+若还想检查**创建成功但回执丢失**，再运行 `python examples/04-applications/ch19-agent/check_unknown_outcome.py --check`。它是另一份独立内存实验：同一个 `no_response` 在提交前代表 0 张任务、在提交后代表 1 张；调用者看不到这项差别。请先预测盲重试和服务端按键去重各会留下几张，再对照[保存结果](../../examples/04-applications/ch19-agent/unknown-outcome-results.json)。这不改变上面十二种主动作场景，也不构成真实外部接口的幂等验收。
+
+以后读任何一章，都可以对照四个问题：**本次问题是什么；输入是哪一版；运行了哪种机制；什么反例或缺失资料会推翻结论？** [设备检修实验](../../examples/shared/maintenance-review/设备检修实验复盘.md)把这四个问题沿来源、查询、检索和模拟动作走一遍。总入口检查通过说明固定教学样本与保存结果一致，不能替代对真实组织的资料、权限、审批或行动验收。

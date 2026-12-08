@@ -24,14 +24,15 @@
 | RDF 图 | RDF graph | 三元组的集合；图中有边不说明边已被外部审核。 |
 | 默认图、命名图 | default graph, named graph | RDF 数据集有一张默认图和零或多张有名称的图。查询可用 GRAPH 指定在哪张命名图匹配。要复算一份名单，还须知道服务为该次请求选了什么数据集。[SPARQL 1.1 §13](https://www.w3.org/TR/sparql11-query/#rdfDataset) |
 | 三元组项 | triple term | RDF 1.2 提出的可作另一条三元组宾语的 RDF 项，用 `<<( :s :p :o )>>` 表示一个主谓宾命题；出现这个项本身不使 `:s :p :o` 成为图中事实。它不同于 Turtle 1.2 的 `<< :s :p :o >>` 重述简写。见[第 16 章](../04-知识与智能应用/16-从文档与数据库构建可信知识.md)。本书实验未运行新语法。 |
-| 重述 | reification | 用另一组 RDF 语句描述一条主谓宾命题；描述本身不蕴含该命题。[第 16 章的来源实验](../../examples/04-applications/ch16-ingest/README.md)使用 RDF 1.1 的 `rdf:subject/rdf:predicate/rdf:object` 词汇；RDF 1.2 草案改以 `rdf:reifies` 把重述者与三元组项相连，两者不能靠改写标点直接互换。 |
+| 重述 | reification | 用另一组 RDF 语句描述一条主谓宾命题；描述本身不蕴含该命题。[第 16 章的来源实验](../../examples/04-applications/ch16-ingest/README.md)使用 RDF 1.1 的 `rdf:subject/rdf:predicate/rdf:object` 词汇；[RDF 1.2 Concepts 2026-11-16 候选推荐草案](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)（2026-12-08 核对）以 `rdf:reifies` 把重述者与三元组项相连，两者不能靠改写标点直接互换。 |
 | RDFS | RDF Schema | 为类层级、属性定义域和值域等提供基础语义的 RDF 词汇。 |
 | OWL | Web Ontology Language | 表达更丰富逻辑语义的 W3C 本体语言；其公理通常用于蕴含或一致性推理。见 [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/)。 |
 | 开放世界假设 | open-world assumption | 未知的声明不自动判为假；图里没有规程记录不能推出现实中无规程。 |
 | SPARQL | SPARQL Query Language | 查询 RDF 图的语言；查询自身不核实来源事实。 |
 | 查询解映射 | solution mapping | 一行查询解把部分变量绑定到具体 RDF 项。例如教材编号已匹配、备注缺失时，保留下来的行仍能给出编号。[SPARQL 1.1 §18.1.8](https://www.w3.org/TR/sparql11-query/#defn_SolutionMapping) |
 | 未绑定 | unbound | 这一行没有给某个变量赋值。可选备注未匹配时，保留编号的行可以让备注变量未绑定；输入中明确写入的空字符串本身则是一个值。[第 13 章](../03-形式化与验证/13-SPARQL：查询知识与发现关系.md) |
-| SHACL | Shapes Constraint Language | 本书用 2017 年推荐规范中的形状约束检查指定数据图；通过不等于现实真实性。SHACL 1.2 的推理规则仍为工作草案，本书未运行。 |
+| SHACL | Shapes Constraint Language | 本书用 2017 年推荐规范中的形状约束检查指定数据图；通过不等于现实真实性。SHACL 1.2 的推理规则仍为工作草案，本书未运行。 [第 14 章的形状与报告](../03-形式化与验证/14-推理、校验与本体测试.md#142shacl-的形状焦点节点与校验报告) |
+| SKOS | Simple Knowledge Organization System | 用概念及其标签表达知识组织体系。比较两个首选标签时，须先确定概念和语言标签。 [第 5 章的标签检查](../02-建立模型/05-领域分析与术语体系.md#524skos-首选标签与语言标签) |
 | 显式断言 | asserted triple | 直接出现在所查 RDF 图中的三元组；它不同于只由公理推出的蕴含结论，且仍须核对图范围与来源才能判断是否为当前获批事实。见[第 2 章](../01-理解问题/02-本体的核心概念与工程价值.md)。 |
 | 逻辑蕴含 | entailment | 在指定形式语义下，由公理和事实支持的逻辑结论；本书主案例验证两条指定 OWL-RL 结果，另在第 10 章的导入小例中验证一条。中文产品讨论中的“本体推理”还可能指检索、工具编排或模型规划，见[第 2 章](../01-理解问题/02-本体的核心概念与工程价值.md)。 |
 | 导入闭包 | import closure | 某 OWL 本体自身及经直接或传递导入取得的全部本体；`owl:imports` 声明本身不等于目标文档已经装入当前 RDF 图。见 [OWL 2 结构规范](https://www.w3.org/TR/owl2-syntax/#Imports)及[第 10 章](../02-建立模型/10-复用、模式与模块化.md)。 |

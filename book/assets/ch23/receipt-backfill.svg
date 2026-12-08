@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="receipt-backfill-title receipt-backfill-desc"><title id="receipt-backfill-title">丙、戊都发出过一次建单请求</title><desc id="receipt-backfill-desc">丙能提供同标题线索，戊能提供含项目 34、请求键 K17 与号码 901 的成功答复。右侧两个回填格均留给读者填写。</desc><rect width="900" height="220" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从这两份目标端证据中，交接记录能填什么？</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">能回查的目标证据</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">读者填写回填内容</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">丙 · 发送后断线</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">仅同标题线索</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="165" text-anchor="start" font-size="20" font-weight="700" fill="#203733">戊 · 已取成功答复</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">项目 34、K17、901</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="205" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">这是两份独立的教学记录。请用每一行自己的证据完成交接。</text>
+</g></svg>

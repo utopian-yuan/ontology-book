@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="same-count-members-title same-count-members-desc"><title id="same-count-members-title">两份乙馆名单都有两册，相等关系的错误终点替换了其中一册</title><desc id="same-count-members-desc">正确名单独有 b88，两份名单共有 b52，错把 g 指向 b17 的名单独有 b17。</desc><rect width="900" height="245" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="25" font-weight="700" fill="#203733">把两份乙馆修复名单摊开比成员</text>
+<rect x="23" y="61" width="426" height="126" rx="12" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<rect x="451" y="61" width="426" height="126" rx="12" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<rect x="306" y="60" width="288" height="128" rx="12" fill="#e2e9df" stroke="#176658" stroke-width="1.6"/>
+<text x="163.5" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">正确映射独有</text>
+<text x="163.5" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">b88</text>
+<text x="450" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#203733">两份名单共有</text>
+<text x="450" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">b52</text>
+<text x="734.5" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">误指 b17 后独有</text>
+<text x="734.5" y="154" text-anchor="middle" font-size="28" font-weight="700" fill="#203733">b17</text>
+<text x="23" y="227" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">两种输入都返回两册。误指后多了 b17，漏了 b88。</text>
+</g></svg>

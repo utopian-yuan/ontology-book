@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="325" viewBox="0 0 900 325" role="img" aria-labelledby="messages-events-title messages-events-desc"><title id="messages-events-title">四条投递经事件号归并为三次业务事件，其中两次是借出</title><desc id="messages-events-desc">M1、M2 都关联借出事件 E17；M3 关联收回 E18；M4 关联借出 E19。</desc><rect width="900" height="325" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="26" font-weight="700" fill="#203733">每条消息指的是哪个业务事件？</text>
+<text x="115" y="75" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">投递消息</text>
+<text x="782" y="75" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">业务事件</text>
+<path d="M220 106.0 C390 106.0 500 131.5 680 131.5" stroke="#176658" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="131.5" r="3.7" fill="#176658" stroke="none" stroke-width="2"/>
+<path d="M220 157.0 C390 157.0 500 131.5 680 131.5" stroke="#176658" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="131.5" r="3.7" fill="#176658" stroke="none" stroke-width="2"/>
+<rect x="504" y="126.261" width="72" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="540" y="145.261" text-anchor="middle" font-size="18" font-weight="700" fill="#176658">重发</text>
+<path d="M220 208.0 C390 208.0 500 182.5 680 182.5" stroke="#92501d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="182.5" r="3.7" fill="#92501d" stroke="none" stroke-width="2"/>
+<path d="M220 259.0 C390 259.0 500 233.5 680 233.5" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="233.5" r="3.7" fill="#465b67" stroke="none" stroke-width="2"/>
+<rect x="22" y="88" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">M1 · 10:00</text>
+<rect x="22" y="139" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">M2 · 10:01</text>
+<rect x="22" y="190" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">M3 · 10:47</text>
+<rect x="22" y="241" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="267" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">M4 · 11:16</text>
+<rect x="681" y="113.5" width="197" height="37" rx="3" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="779" y="139.5" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">E17  借出 J4</text>
+<rect x="681" y="164.5" width="197" height="37" rx="3" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="779" y="190.5" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">E18  收回 J4</text>
+<rect x="681" y="215.5" width="197" height="37" rx="3" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="779" y="241.5" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">E19  借出 J5</text>
+<text x="24" y="312" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">左侧写送达时刻。右侧三个事件中，E17 与 E19 是借出。</text>
+</g></svg>

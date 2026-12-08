@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="314" viewBox="0 0 900 314" role="img" aria-labelledby="lot-evidence-title lot-evidence-desc"><title id="lot-evidence-title">四个签收批次沿同一组条件留下不同的证据</title><desc id="lot-evidence-desc">B01 缺外观检查，B02 检查全且签合格，B03 检查全但签不合格，B04 检查全而签署待核。</desc><rect width="900" height="314" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从批次号横读，哪一步把四批分开？</text>
+<text x="329.167" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">已签收</text>
+<text x="547.5" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">必检项齐全</text>
+<text x="765.833" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">授权签署状态</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">B01</text>
+<rect x="223" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已签收</text>
+<rect x="441.333" y="93" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">1／2</text>
+<rect x="659.667" y="93" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">尚未签署</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">B02</text>
+<rect x="223" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已签收</text>
+<rect x="441.333" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">2／2</text>
+<rect x="659.667" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已签合格</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">B03</text>
+<rect x="223" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已签收</text>
+<rect x="441.333" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">2／2</text>
+<rect x="659.667" y="187" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">已签不合格</text>
+<text x="25" y="259" text-anchor="start" font-size="22" font-weight="700" fill="#203733">B04</text>
+<rect x="223" y="234" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已签收</text>
+<rect x="441.333" y="234" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">2／2</text>
+<rect x="659.667" y="234" width="212.333" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">签署待核</text>
+<text x="25" y="299" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">查“待检”用中栏；查“可确认验收合格”还要读右栏。</text>
+</g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="history-pairs-title history-pairs-desc"><title id="history-pairs-title">把两段分配的先后盖住，就再也无法凭人员集合重建周三的负责人</title><desc id="history-pairs-desc">两份历史的前后段分别为甲乙和乙甲，两份人员集合都是甲乙，周三负责人却不同。</desc><rect width="900" height="220" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">交换两人的分配时段，什么会一起改变？</text>
+<text x="329.167" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">前段（含周三）</text>
+<text x="547.5" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">后段</text>
+<text x="765.833" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">只留人员集合</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">历史一</text>
+<rect x="223" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">甲</text>
+<rect x="441.333" y="93" width="212.333" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">乙</text>
+<rect x="659.667" y="93" width="212.333" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">甲、乙</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">历史二</text>
+<rect x="223" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">乙</text>
+<rect x="441.333" y="140" width="212.333" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">甲</text>
+<rect x="659.667" y="140" width="212.333" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">甲、乙</text>
+<text x="25" y="205" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">逐行保存分配关系才能保住时段和人员的配对。</text>
+</g></svg>

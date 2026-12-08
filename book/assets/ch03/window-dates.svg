@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="253" viewBox="0 0 900 253" role="img" aria-labelledby="window-dates-title window-dates-desc"><title id="window-dates-title">两端均计入的七天间隔覆盖八个日期</title><desc id="window-dates-desc">自四月十日起，七天间隔含十七日，共七个自然日则止于十六日。</desc><rect width="900" height="253" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从 4 月 10 日起，两种算法在哪一天分开？</text>
+<text x="244" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">10 日</text>
+<text x="316" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">11 日</text>
+<text x="388" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">12 日</text>
+<text x="460" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">13 日</text>
+<text x="532" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">14 日</text>
+<text x="604" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">15 日</text>
+<text x="676" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">16 日</text>
+<text x="748" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">17 日</text>
+<text x="820" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#435b54">18 日</text>
+<text x="23" y="127" text-anchor="start" font-size="23" font-weight="700" fill="#203733">两端计入</text>
+<rect x="214" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="244" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="286" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="316" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="358" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="388" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="430" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="460" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="502" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="532" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="574" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="604" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="646" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="676" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="718" y="97" width="60" height="43" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="748" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">入</text>
+<rect x="790" y="97" width="60" height="43" rx="4" fill="#ffffff" stroke="#a7bbb0" stroke-width="1.7"/>
+<text x="820" y="126" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">外</text>
+<text x="23" y="190" text-anchor="start" font-size="23" font-weight="700" fill="#203733">含今天共七日</text>
+<rect x="214" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="244" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="286" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="316" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="358" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="388" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="430" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="460" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="502" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="532" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="574" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="604" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="646" y="160" width="60" height="43" rx="4" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="676" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#92501d">入</text>
+<rect x="718" y="160" width="60" height="43" rx="4" fill="#ffffff" stroke="#a7bbb0" stroke-width="1.7"/>
+<text x="748" y="189" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">外</text>
+<rect x="790" y="160" width="60" height="43" rx="4" fill="#ffffff" stroke="#a7bbb0" stroke-width="1.7"/>
+<text x="820" y="189" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">外</text>
+<text x="23" y="237" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">第 17 日落在第一行的上端。第 18 日在两行之外。</text>
+</g></svg>
