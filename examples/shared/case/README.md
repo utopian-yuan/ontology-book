@@ -32,6 +32,8 @@
 
 若要专门核对 CQ-02 为什么选 `r2`，运行 `python examples/shared/case/answer_baseline.py --explain-cq02 --check`，可对照[单题逐条判定](cq02-explanation.json)：它列出三个修订版在目标设备、状态、生效起日和截止日四项条件上的结果；`r1` 已到截止日，`r3` 是草稿且无生效起日。`approved_at` 展示但不参与当前筛选。这两份报告都不是源系统审计记录，也不能证明真实规程获批。
 
+第 1 章图 1-5 的[日期对照程序](check_revision_dates.py)复用同一个选版函数。用 Python 3 在仓库根目录运行 `python examples/shared/case/check_revision_dates.py --check`，对照[预期结果](revision-dates-results.json)。从原记录分别复制两份，一份只把 r2 开始日推迟到 3 月 2 日，另一份只把 r1 截止日推迟到 3 月 2 日。3 月 1 日，原记录、第一份和第二份依次选出 r2、空列表、r1 与 r2。3 月 5 日，三者都只选出 r2。程序另取一份副本给 r3 补上开始日，确认 3 月 5 日排除它的原因只剩未获批准。所有变式均在内存中运行，保留原始样本和 CQ-02 报告。
+
 第 3 章另用[输入变化脚本](check_cq02_sensitivity.py)检查 CQ-02 的测试是否只会识别固定答案。在仓库根目录运行 `python examples/shared/case/check_cq02_sensitivity.py --check`，可将[保存结果](cq02-sensitivity-results.json)中的原始 `r2`，与改问 2 月 28 日得到的另一非空答案 `r1`、更换提问设备和只在内存中把 `r2` 改为草稿所得的两个空结果对照。报告逐项显示“永远返回 `r2`”与“永远返回空”能否碰巧通过；二者都无法通过全部四项。该脚本没有改写主快照，不测试真实审批来源、全部日期边界或 OWL 模型。
 
 第 6 章另有一组**不属于主快照**的[压力记录](measurement-records.json)和[数量值对照脚本](measurement_semantics.py)。在仓库根目录运行 `python examples/shared/case/measurement_semantics.py --check`；[保存结果](measurement-results.json)显示 `2.5 MPa` 与 `2500 kPa` 均为 `2 500 000 Pa`，带时区的两个观测时间也指向同一时刻，但只形成可能重复的候选。设计压力是另一种记录角色，较晚的读数是另一时刻，缺单位的记录无法折算。所有值、来源标识和时间均为作者虚构；脚本没有仪表接入、物理量本体导入或真实测量身份确认。

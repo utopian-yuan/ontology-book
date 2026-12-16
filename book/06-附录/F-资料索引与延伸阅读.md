@@ -1,10 +1,21 @@
 # 附录 F　资料索引与延伸阅读
 
+遇到一个拿不准的说法，先把它写成一句能查证的话。例如，“对方回了 202，这张单就已经建好。”接下来要查两件事。协议怎样解释 202？这一次请求在对方系统里留下了什么？两件事各有自己的出处。
+
 ## F.1　资料索引与许可状态
 
-[资料核查记录](../../references/research-notes.md)按原始规范、开源项目、产品文档和中文讨论登记来源及局限；具体章节也在文末或相邻段落给出链接。正式引用时应回到所列原文，并检查产品或草案是否已有新版本。第三方链接只用于阅读，不代表其正文、图片或代码已获转载许可。
+| 你要核对的事 | 第一份材料 | 还要补的一步 |
+| --- | --- | --- |
+| 规范怎样定义一个词 | F.3 列出的固定版本和小节 | 用书里的正例和反例各读一次，核对适用前提 |
+| 某个程序在这批输入上怎样做 | [附录 E](E-实验环境与复现指南.md)的命令、输入和预期 | 运行后留住实际输出，注明用的版本 |
+| 一项要求在哪天改过 | [原公告](https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm)与[更正公告](https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm) | 查第 13 章的采购包、条款和观察日。沿用的要求也要能指回原文 |
+| 一项操作是否完成 | F.4 的协议语义、F.5 的目标接口 | 还要找到这次请求对应的结果和目标编号 |
 
-仓库的正文、案例和实验为本书新写；署名与第三方素材的复核范围见[发布核查记录](../../references/publication-readiness.md)。原始 Word 选题稿不属于公开材料。当前附录不把建议中的许可方案写成已生效许可。
+表 F-1　从要核对的说法选择材料
+
+[资料核查记录](../../references/research-notes.md)收有规范、论文、项目和产品资料的出处。查阅更新中的产品说明时，记下所见版本和日期。若要解释以前的一次运行，还应找回当时的输入及记录。
+
+随书仓库采用 [MIT 许可](../../LICENSE)。规范、公告、论文和第三方图片各有自己的使用条件。引用或转载时，回到原始出处核对署名和许可范围。[发布核查记录](../../references/publication-readiness.md)列出书稿核过的范围。
 
 ## F.2　本体工程方法与 NeOn
 
@@ -14,7 +25,7 @@
 
 ## F.3　RDF、OWL、SPARQL 与 SHACL 标准
 
-查 W3C 标准时，先从书里选一句需要验证的话，再去读相应小节。同一份工单可以提出下面四种问题，每一种都有不同的查阅入口。
+查 W3C 标准时，先从书里选一句需要验证的话，再去读相应小节。下面四个问题分别涉及登记、推理、查询和校验。读到一段定义时，试着指出它在书中的哪一行数据上起作用。
 
 | 想弄清的问题 | 打开原文后看哪里 |
 | --- | --- |
@@ -23,7 +34,9 @@
 | 哪些变量在查询的这一步有值？ | 拿第 13 章一个图模式，先在纸上列候选绑定，再读 SPARQL 1.1 的基本图模式和可选匹配。若可选的一段配不上，检查原来的哪行仍应保留。[基本图模式](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#BasicGraphPatterns) · [可选匹配](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#optionals) |
 | 为什么缺少一个值会出现在校验报告里？ | 第 14 章先给出焦点节点和属性路径。再读 SHACL §4.2.1，数沿路径找到的值节点，与形状规定的下限比较。换了焦点或数据图，要重新计数。[SHACL 最少值数](https://www.w3.org/TR/2017/REC-shacl-20170720/#MinCountConstraintComponent) |
 
-**RDF 版本。** 第 16 章的来源实验使用 RDF 1.1 重述词汇。RDF 1.2 Concepts 在 2026 年 11 月 16 日发布为候选推荐草案（Candidate Recommendation Draft），其中用三元组项和 `rdf:reifies` 表达相关区别。核对日为 2026 年 12 月 8 日。复现实验时按数据实际采用的版本选择语法和工具。[RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF 1.2 Concepts 固定版本](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)
+表 F-2　把书中的疑问带到标准的相应小节
+
+**复算时用哪个版本。** 第 16 章的来源实验使用 RDF 1.1 重述词汇。RDF 1.2 Concepts 在 2026 年 11 月 16 日发布为候选推荐草案（Candidate Recommendation Draft），其中用三元组项和 `rdf:reifies` 表达相关区别。复现实验时按数据实际采用的版本选择语法和工具。[RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF 1.2 Concepts 固定版本](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)
 
 ## F.4　知识图谱、数据治理与智能应用
 
@@ -43,3 +56,9 @@
 读第 23 章时，先用 Palantir 文档查对象、动作和提交条件，再查看 webhook 两种执行顺序，把平台端发生的事和目标端发生的事分别记在纸上。[Ontology 概览](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) · [动作提交条件](https://www.palantir.com/docs/foundry/action-types/submission-criteria) · [Webhook 执行顺序](https://www.palantir.com/docs/foundry/action-types/webhooks)
 
 最后查国内系统的两种回执。飞书的实例详情能查到这次审批的状态。禅道 v2 创建 Bug 的接口文档给出请求字段、成功状态和目标 ID。用同一行申请分别回答“批准了什么”和“实际创建了什么”。[飞书审批实例详情](https://open.feishu.cn/document/server-docs/approval-v4/instance/get) · [禅道 v2 创建 Bug](https://www.zentao.net/book/api/post-bugs-2192.html)
+
+### 回到那张只有 202 的回执
+
+在 [RFC 9110 第 15.3.3 节](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)找到 202 的定义。服务器已经接受请求，处理还没有完成。协议说明到这里就够了。要给客户报出工单号，还得按接口约定查询原请求的结果。
+
+再回到[第 9 章](../02-建立模型/09-规则、约束与业务逻辑边界.md)表 9-9 后的例子。把“已受理”那条消息留在桌上，暂时拿走后来那张写着 T9 的回执。读完一份规范，你现在知道这条消息能证明什么。把回执放回来，核对它属于 K17，才知道这一次具体办成了什么。

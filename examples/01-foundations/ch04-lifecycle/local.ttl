@@ -1,0 +1,6 @@
+@prefix ex: <https://example.org/ch04/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:guide a ex:LabGuide .
+ex:manual a ex:MaintenanceManual .
+ex:LabGuide rdfs:subClassOf ex:LearningResource .

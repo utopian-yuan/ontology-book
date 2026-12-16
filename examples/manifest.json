@@ -21,17 +21,163 @@
       "id": "shared-case",
       "kind": "shared",
       "part": 0,
-      "chapters": [3, 7, 8, 16],
+      "chapters": [1, 3, 7, 8, 16],
       "path": "examples/shared/case",
       "status": "verified",
       "synthetic": true,
       "commands": [
+        ["python", "examples/shared/case/answer_baseline.py", "--explain-cq02", "--check"],
+        ["python", "examples/shared/case/check_revision_dates.py", "--check"],
         ["python", "examples/shared/case/answer_baseline.py", "--explain-all", "--check"],
         ["python", "examples/shared/case/check_cq02_sensitivity.py", "--check"],
         ["python", "examples/shared/case/check_cq04_scope.py", "--check"],
         ["python", "examples/shared/case/check_cq05_type.py", "--check"]
       ],
-      "expected": "五道固定问题为 5/5；日期、状态、类型与记录范围反例保持保存结果。"
+      "expected": "图 1-5 的三种情形在 3 月 1 日分别选出 1、0、2 版，3 月 5 日都只选 r2。r3 补上开始日后仍因未获批被排除。五道固定问题为 5/5，状态、类型与记录范围的对照符合预期。"
+    },
+    {
+      "id": "ch02-core",
+      "kind": "chapter",
+      "part": 1,
+      "chapter": 2,
+      "path": "examples/01-foundations/ch02-core",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/01-foundations/ch02-core/check.py", "library", "--check"],
+        ["python", "examples/01-foundations/ch02-core/check.py", "orders", "--check"],
+        ["python", "examples/03-formalization/ch14-validation/compare_validation_modes.py", "--check"],
+        ["python", "examples/01-foundations/ch02-core/check.py", "sharing", "--check"],
+        ["python", "examples/01-foundations/ch02-core/check.py", "hours", "--check"]
+      ],
+      "expected": "讲义删标题后查询仍得一行并报缺项。只撤子类公理则两项均为零。工单去掉目标后只报数量违规。教学名单新增乙，去掉代码映射又失去乙。每处复核 1 或 2 人时，分别从第 7 或第 11 次开始省工。"
+    },
+    {
+      "id": "ch03-scope",
+      "kind": "chapter",
+      "part": 1,
+      "chapter": 3,
+      "path": "examples/01-foundations/ch03-scope",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/01-foundations/ch03-scope/check.py", "list", "--check"],
+        ["python", "examples/01-foundations/ch03-scope/check.py", "zero", "--check"],
+        ["python", "examples/shared/case/answer_baseline.py", "--explain-all", "--check"],
+        ["python", "examples/shared/case/check_cq02_sensitivity.py", "--check"],
+        ["python", "examples/shared/case/check_cq04_scope.py", "--check"],
+        ["python", "examples/shared/case/check_cq05_type.py", "--check"],
+        ["python", "examples/03-formalization/ch11-rdf/check_revision_link_gap.py", "--check"],
+        ["python", "examples/03-formalization/ch14-validation/check_cq_model_gap.py", "--check"],
+        ["python", "examples/01-foundations/ch03-scope/check.py", "change", "--check"]
+      ],
+      "expected": "七份合同中甲、丁入选，己、庚待核。乙、丙均不入选，能报告的范围取决于交接说明。缩短日期范围与漏送甲都会只剩丁。检修题中，草稿能改变适用对象查询的结果，在指定日期仍无效。撤去修订版归属关系或设备分类公理，五题仍全对。"
+    },
+    {
+      "id": "ch04-lifecycle",
+      "kind": "chapter",
+      "part": 1,
+      "chapter": 4,
+      "path": "examples/01-foundations/ch04-lifecycle",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/01-foundations/ch04-lifecycle/check.py", "rounds", "--check"],
+        ["python", "examples/01-foundations/ch04-lifecycle/check.py", "noon", "--check"],
+        ["python", "examples/01-foundations/ch04-lifecycle/catalog.py", "--check"],
+        ["python", "examples/01-foundations/ch04-lifecycle/check.py", "release", "--check"],
+        ["python", "examples/01-foundations/ch04-lifecycle/check.py", "identity", "--check"],
+        ["python", "examples/01-foundations/ch04-lifecycle/check.py", "restore", "--check"]
+      ],
+      "expected": "四次查阅都只显示 C11，11:05 服务台错把经办人当成预约人。修正后 C14 归小林，归还登记独立改变 C12 的去向。正午保留结束后仍需核对流通状态。增加技术资料到学习资源的上位关系才会多选维修手册。"
+    },
+    {
+      "id": "ch05-terms",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 5,
+      "path": "examples/02-modeling/ch05-terms",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch05-terms/check.py", "lots", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/check.py", "history", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/check.py", "temperature", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/vocabulary.py", "labels", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/check.py", "review", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/check.py", "dates", "--check"],
+        ["python", "examples/02-modeling/ch05-terms/vocabulary.py", "topics", "--check"]
+      ],
+      "expected": "四批均签收，B02 确认合格，B04 待核。旧表三批的合格数由零至三批缩至一至两批。按采样对象、写入动作和语言标签核对字段和叫法。改一条上位联系后，展开 W 只找到 D3。"
+    },
+    {
+      "id": "ch06",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 6,
+      "path": "examples/02-modeling/ch06",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch06/check.py", "--check"]
+      ],
+      "expected": "W9 的正常交接没有空档。推迟或提前十五分钟，分别出现无主责和双主责。"
+    },
+    {
+      "id": "ch07",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 7,
+      "path": "examples/02-modeling/ch07",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch07/check.py", "candidates", "--check"],
+        ["python", "examples/02-modeling/ch07/check.py", "repairs", "--check"]
+      ],
+      "expected": "同名或同码共五对，去掉 B2 条码漏一对。撤去 f 仍能经 g 和 h 找到 b17。"
+    },
+    {
+      "id": "ch08",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 8,
+      "path": "examples/02-modeling/ch08",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch08/check.py", "deliveries", "--check"],
+        ["python", "examples/02-modeling/ch08/check.py", "history", "--check"]
+      ],
+      "expected": "四条送达记录还原为三个事件。H1 止日改为七日或五日，分别造成重叠或空档。"
+    },
+    {
+      "id": "ch09",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 9,
+      "path": "examples/02-modeling/ch09",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch09/check.py", "decisions", "--check"],
+        ["python", "examples/02-modeling/ch09/check.py", "handoff", "--check"]
+      ],
+      "expected": "改门槛后只有 P2 离开提醒名单。两个请求分别处理同一缺陷，加一次重试仍只新增一张工单。"
+    },
+    {
+      "id": "ch10",
+      "kind": "chapter",
+      "part": 2,
+      "chapter": 10,
+      "path": "examples/02-modeling/ch10",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/02-modeling/ch10/check.py", "units", "--check"],
+        ["python", "examples/02-modeling/ch10/check.py", "changes", "--check"]
+      ],
+      "expected": "同基准的两份读数均为 650000 帕。替换一条公理后，撤去 r，添入 s。"
     },
     {
       "id": "shared-ontology",
@@ -88,11 +234,12 @@
       "synthetic": true,
       "commands": [
         ["python", "examples/03-formalization/ch13-sparql/run_queries.py", "--check"],
+        ["python", "examples/03-formalization/ch13-sparql/check_receipts.py", "--check"],
         ["python", "examples/03-formalization/ch13-sparql/check_cq02_parameters.py", "--check"],
         ["python", "examples/03-formalization/ch13-sparql/check_revision_conflict.py", "--check"],
         ["python", "examples/03-formalization/ch13-sparql/check_snapshot_context_gap.py", "--check"]
       ],
-      "expected": "五道 SPARQL 问题为 5/5；参数、端点、快照上下文与修订重叠反例通过。"
+      "expected": "五道 SPARQL 问题为 5/5。两张收货单逐照片相加为 30，按单验照片为 20。参数、端点、快照上下文与修订重叠反例通过。"
     },
     {
       "id": "ch13-notice-versions",
@@ -107,7 +254,8 @@
         "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm"
       ],
       "commands": [
-        ["sparqlquery", "examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl", "-qf", "examples/03-formalization/ch13-sparql/notice-versions/as-of.rq", "-f", "csv"]
+        ["sparqlquery", "examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl", "-qf", "examples/03-formalization/ch13-sparql/notice-versions/as-of.rq", "-f", "csv"],
+        ["python", "examples/03-formalization/ch13-sparql/check_notices.py", "--check"]
       ],
       "expected": "广州采购包 1 在 9 月 29 日有两行，在 10 月 1 日有四行。两天的截止时间不同，联合体要求继续引自原公告。"
     },
@@ -135,9 +283,10 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
-        ["python", "examples/03-formalization/ch15-quality/check_quality.py", "--check"]
+        ["python", "examples/03-formalization/ch15-quality/check_quality.py", "--check"],
+        ["python", "examples/03-formalization/ch15-quality/check_thresholds.py", "--check"]
       ],
-      "expected": "26 个本地术语各有一个非空且唯一的中文标签与定义；专家语义评审未评估。"
+      "expected": "26 个本地术语各有一个非空且唯一的中文标签与定义，专家语义评审未评估。漏项工时从 1 分钟变为 5 分钟时，四条候选线中最省时的一条从 0.60 变为 0.20。"
     },
     {
       "id": "ch16-ingest",
@@ -163,11 +312,12 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
+        ["python", "examples/04-applications/ch17-services/check_pages_and_writes.py", "--check"],
         ["python", "examples/04-applications/ch17-services/dataset_scope.py", "--check"],
         ["python", "examples/04-applications/ch17-services/validation_gate.py", "--check"],
         ["python", "examples/04-applications/ch17-services/check_reviewed_relational_view.py", "--check"]
       ],
-      "expected": "数据范围、写入校验时序与审核时点关系视图检查通过。"
+      "expected": "快照翻页、顺序条件写入、数据范围、写入校验时序与审核时点关系视图检查通过。"
     },
     {
       "id": "ch18-rag",
@@ -195,10 +345,11 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
+        ["python", "examples/04-applications/ch19-agent/check_read_and_write.py", "--check"],
         ["python", "examples/04-applications/ch19-agent/simulate.py", "--check"],
         ["python", "examples/04-applications/ch19-agent/check_unknown_outcome.py", "--check"]
       ],
-      "expected": "十二种动作场景与响应丢失反例通过；只生成内存任务，不触达外部系统。"
+      "expected": "四组读写对照、十二种动作场景与响应丢失反例通过；只生成内存任务，不触达外部系统。"
     },
     {
       "id": "ch20-runtime",
@@ -209,9 +360,23 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
+        ["python", "examples/04-applications/ch20-runtime/check_read.py", "--check"],
         ["python", "examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"]
       ],
-      "expected": "九个独立用例核对协议、事实、授权、反馈和证据版本、实际写入、关联与回执。"
+      "expected": "四次读取区分查无工单、缺参数、拒绝读取和缺类型。九个独立用例核对协议、事实、授权、反馈和证据版本、实际写入、关联与回执。"
+    },
+    {
+      "id": "ch21-patterns",
+      "kind": "chapter",
+      "part": 4,
+      "chapter": 21,
+      "path": "examples/04-applications/ch21-patterns",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/04-applications/ch21-patterns/check_lists.py", "--check"]
+      ],
+      "expected": "按申请金额和豁免记录区分送审、排除与待核，再比较标题命中和主题命中。"
     },
     {
       "id": "ch21-architecture",
@@ -222,9 +387,12 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
-        ["python", "examples/04-applications/ch17-services/dataset_scope.py", "--check"]
+        ["python", "examples/04-applications/ch17-services/check_reviewed_relational_view.py", "--check"],
+        ["python", "examples/04-applications/ch17-services/dataset_scope.py", "--check"],
+        ["python", "examples/04-applications/ch17-services/validation_gate.py", "--check"],
+        ["python", "examples/05-engineering/ch21-architecture/check_export.py", "--check"]
       ],
-      "expected": "架构决策引用第 17 章数据范围实验；本章没有独立运行入口。"
+      "expected": "比较审核视图、命名图范围和发布前校验。甲乙各三条三元组且同构，丙有四条。另核数量零与未登记。"
     },
     {
       "id": "ch23-platform",
@@ -235,9 +403,10 @@
       "status": "verified",
       "synthetic": true,
       "commands": [
-        ["python", "examples/05-engineering/ch23-platform/check_fields.py", "--check"]
+        ["python", "examples/05-engineering/ch23-platform/check_fields.py", "--check"],
+        ["python", "examples/05-engineering/ch23-platform/check_receipts.py", "--check"]
       ],
-      "expected": "本地分别核对审批中、权限撤回、同名项目、错项目批准、给定成功响应和回执未知。"
+      "expected": "核对字段、项目、证据版本和所发请求。只有属于本次调用且内容相符的成功答复才可回填 901。"
     },
     {
       "id": "ch22-governance",
@@ -253,6 +422,19 @@
         ["python", "examples/05-engineering/ch22-governance/class_migration.py", "--check"]
       ],
       "expected": "变更影响、修订映射合同与删类迁移检查通过。"
+    },
+    {
+      "id": "ch25-pilot",
+      "kind": "chapter",
+      "part": 5,
+      "chapter": 25,
+      "path": "examples/05-engineering/ch25-pilot",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/05-engineering/ch25-pilot/check_pilot.py", "--check"]
+      ],
+      "expected": "分别复算分组比例、六个原始请求、两窗暂停条件、时长和工时。改判前后月内余量为 6 和 7，合并 P95 为 2400 毫秒。"
     },
     {
       "id": "ch24-migration",

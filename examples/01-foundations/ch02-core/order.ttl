@@ -1,0 +1,6 @@
+@prefix ex:   <https://example.org/work/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:WO-BAD-TYPE ex:hasTarget ex:CMP-17 .
+ex:CMP-17 a ex:Component .
+ex:hasTarget rdfs:range ex:Equipment .

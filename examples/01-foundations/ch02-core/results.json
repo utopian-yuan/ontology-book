@@ -1,0 +1,305 @@
+{
+  "library": {
+    "chapter_one": {
+      "direct": [
+        "月相观察"
+      ],
+      "rdfs": [
+        "月相观察",
+        "观星入门"
+      ]
+    },
+    "original": {
+      "direct": [],
+      "rdfs": [
+        "notes"
+      ],
+      "titles": 1,
+      "title_violations": 0
+    },
+    "no_title": {
+      "direct": [],
+      "rdfs": [
+        "notes"
+      ],
+      "titles": 0,
+      "title_violations": 1
+    },
+    "typo": {
+      "direct": [],
+      "rdfs": [
+        "notes"
+      ],
+      "titles": 1,
+      "title_violations": 0
+    },
+    "bilingual": {
+      "direct": [],
+      "rdfs": [
+        "notes"
+      ],
+      "titles": 2,
+      "title_violations": 0
+    },
+    "no_subclass": {
+      "direct": [],
+      "rdfs": [],
+      "titles": 1,
+      "title_violations": 0
+    },
+    "explicit_resource": {
+      "direct": [
+        "notes"
+      ],
+      "rdfs": [
+        "notes"
+      ],
+      "titles": 1,
+      "title_violations": 0
+    },
+    "search_with_title": {
+      "required": [],
+      "optional": [
+        {
+          "item": "notes",
+          "title": null
+        }
+      ]
+    }
+  },
+  "orders": {
+    "direct": {
+      "targets": 1,
+      "equipment_type_in_graph": false,
+      "violations": {
+        "min": 0,
+        "max": 0,
+        "class": 1
+      }
+    },
+    "rdfs": {
+      "targets": 1,
+      "equipment_type_in_graph": true,
+      "violations": {
+        "min": 0,
+        "max": 0,
+        "class": 0
+      }
+    },
+    "subclass_only": {
+      "targets": 1,
+      "equipment_type_in_graph": false,
+      "violations": {
+        "min": 0,
+        "max": 0,
+        "class": 0
+      }
+    },
+    "no_target": {
+      "targets": 0,
+      "equipment_type_in_graph": false,
+      "violations": {
+        "min": 1,
+        "max": 0,
+        "class": 0
+      }
+    }
+  },
+  "sharing": {
+    "old": {
+      "teaching": [
+        "甲"
+      ],
+      "holdings": [
+        "甲",
+        "乙",
+        "丙"
+      ]
+    },
+    "new": {
+      "teaching": [
+        "甲",
+        "乙"
+      ],
+      "holdings": [
+        "甲",
+        "乙",
+        "丙"
+      ]
+    },
+    "missing_mapping": {
+      "teaching": [
+        "甲"
+      ],
+      "holdings": [
+        "甲",
+        "乙",
+        "丙"
+      ]
+    },
+    "same_count": {
+      "missing": [
+        "甲"
+      ],
+      "extra": [
+        "丙"
+      ]
+    }
+  },
+  "hours": {
+    "review_1h": {
+      "first_saving": 7,
+      "rows": [
+        {
+          "changes": 0,
+          "separate": 0,
+          "shared": 42,
+          "saved": -42
+        },
+        {
+          "changes": 1,
+          "separate": 12,
+          "shared": 47,
+          "saved": -35
+        },
+        {
+          "changes": 2,
+          "separate": 24,
+          "shared": 52,
+          "saved": -28
+        },
+        {
+          "changes": 3,
+          "separate": 36,
+          "shared": 57,
+          "saved": -21
+        },
+        {
+          "changes": 4,
+          "separate": 48,
+          "shared": 62,
+          "saved": -14
+        },
+        {
+          "changes": 5,
+          "separate": 60,
+          "shared": 67,
+          "saved": -7
+        },
+        {
+          "changes": 6,
+          "separate": 72,
+          "shared": 72,
+          "saved": 0
+        },
+        {
+          "changes": 7,
+          "separate": 84,
+          "shared": 77,
+          "saved": 7
+        },
+        {
+          "changes": 8,
+          "separate": 96,
+          "shared": 82,
+          "saved": 14
+        },
+        {
+          "changes": 9,
+          "separate": 108,
+          "shared": 87,
+          "saved": 21
+        },
+        {
+          "changes": 10,
+          "separate": 120,
+          "shared": 92,
+          "saved": 28
+        },
+        {
+          "changes": 11,
+          "separate": 132,
+          "shared": 97,
+          "saved": 35
+        }
+      ]
+    },
+    "review_2h": {
+      "first_saving": 11,
+      "rows": [
+        {
+          "changes": 0,
+          "separate": 0,
+          "shared": 42,
+          "saved": -42
+        },
+        {
+          "changes": 1,
+          "separate": 12,
+          "shared": 50,
+          "saved": -38
+        },
+        {
+          "changes": 2,
+          "separate": 24,
+          "shared": 58,
+          "saved": -34
+        },
+        {
+          "changes": 3,
+          "separate": 36,
+          "shared": 66,
+          "saved": -30
+        },
+        {
+          "changes": 4,
+          "separate": 48,
+          "shared": 74,
+          "saved": -26
+        },
+        {
+          "changes": 5,
+          "separate": 60,
+          "shared": 82,
+          "saved": -22
+        },
+        {
+          "changes": 6,
+          "separate": 72,
+          "shared": 90,
+          "saved": -18
+        },
+        {
+          "changes": 7,
+          "separate": 84,
+          "shared": 98,
+          "saved": -14
+        },
+        {
+          "changes": 8,
+          "separate": 96,
+          "shared": 106,
+          "saved": -10
+        },
+        {
+          "changes": 9,
+          "separate": 108,
+          "shared": 114,
+          "saved": -6
+        },
+        {
+          "changes": 10,
+          "separate": 120,
+          "shared": 122,
+          "saved": -2
+        },
+        {
+          "changes": 11,
+          "separate": 132,
+          "shared": 130,
+          "saved": 2
+        }
+      ]
+    }
+  }
+}

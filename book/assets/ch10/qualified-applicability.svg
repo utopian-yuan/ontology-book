@@ -1,7 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="218" viewBox="0 0 820 218" role="img" aria-labelledby="t d">
-<title id="t">修订版与两个设备之间各有一项适用安排</title><desc id="d">记录甲关联共同修订版 r2 和设备甲，起日为3月1日。记录乙关联同一修订版和设备乙，起日为3月10日。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#306658"/></marker></defs>
-<g font-family="PingFang SC,Noto Sans CJK SC,sans-serif" fill="#1b4139" text-anchor="middle"><g font-size="18"><text x="218" y="29">所属修订版</text><text x="571" y="29">适用对象</text></g>
-<g stroke="#306658" stroke-width="2" fill="white"><rect x="14" y="81" width="142" height="57" rx="8"/><rect x="286" y="42" width="218" height="63" rx="8" fill="#edf5f1"/><rect x="286" y="137" width="218" height="63" rx="8" fill="#edf5f1"/><rect x="678" y="45" width="126" height="54" rx="8"/><rect x="678" y="140" width="126" height="54" rx="8"/></g>
-<g fill="none" stroke="#306658" stroke-width="2.5" marker-end="url(#arrow)"><path d="M285 73L160 102"/><path d="M285 168L160 120"/><path d="M505 73H673"/><path d="M505 168H673"/></g>
-<g font-size="21"><text x="85" y="116">修订版 r2</text><text x="395" y="69">适用记录甲</text><text x="395" y="164">适用记录乙</text><text x="741" y="80">设备甲</text><text x="741" y="175">设备乙</text></g>
-<g font-size="17"><text x="395" y="93">起日 3 月 1 日</text><text x="395" y="188">起日 3 月 10 日</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="326" viewBox="0 0 900 326" role="img" aria-labelledby="qualified-applicability-title qualified-applicability-desc">
+<title id="qualified-applicability-title">日期究竟属于哪一项安排</title>
+<desc id="qualified-applicability-desc">安排甲指定修订版 r2、设备甲、三月一日。安排乙指定同一版、设备乙、三月十日。</desc>
+<rect width="900" height="326" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="10" y="106" width="164" height="82" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="92.0" y="154.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">修订版 r2</text>
+<rect x="380" y="28" width="162" height="96" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="461.0" y="84.84" text-anchor="middle" font-size="26" font-weight="700" fill="#116152">安排甲</text>
+<path d="M376 76 L225 76 L225 127 L179 127" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="191,120 179,127 191,134" fill="#116152"/>
+<rect x="247.0" y="60" width="106" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="300" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">所用版本</text>
+<rect x="724" y="18" width="166" height="52" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="807.0" y="51.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">设备甲</text>
+<path d="M547 44 L719 44" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="707,51 719,44 707,37" fill="#116152"/>
+<rect x="574.0" y="28" width="110" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="629" y="51" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">适用对象</text>
+<rect x="724" y="82" width="166" height="52" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="807.0" y="115.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">3 月 1 日</text>
+<path d="M547 108 L719 108" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="707,115 719,108 707,101" fill="#116152"/>
+<rect x="574.0" y="92" width="110" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="629" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">起日为</text>
+<rect x="380" y="170" width="162" height="96" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="461.0" y="226.84" text-anchor="middle" font-size="26" font-weight="700" fill="#844515">安排乙</text>
+<path d="M376 218 L225 218 L225 167 L179 167" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="191,160 179,167 191,174" fill="#844515"/>
+<rect x="247.0" y="202" width="106" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="300" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">所用版本</text>
+<rect x="724" y="160" width="166" height="52" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="807.0" y="193.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">设备乙</text>
+<path d="M547 186 L719 186" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="707,193 719,186 707,179" fill="#844515"/>
+<rect x="574.0" y="170" width="110" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="629" y="193" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">适用对象</text>
+<rect x="724" y="224" width="166" height="52" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="807.0" y="257.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">3 月 10 日</text>
+<path d="M547 250 L719 250" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="707,257 719,250 707,243" fill="#844515"/>
+<rect x="574.0" y="234" width="110" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="629" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">起日为</text>
+<text x="450" y="315" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">从每项安排分别查版本、设备和起日。两项安排都未设止日。</text>
+</g>
+</svg>

@@ -47,7 +47,8 @@ class Client:
         self.methods = []
         self.wire = []
 
-    def send(self, method, params, *, notify=False):
+    def exchange(self, method, params, *, notify=False):
+        """Return the envelope so the reading exercise can distinguish error from result."""
         message = {"jsonrpc": "2.0", "method": method, "params": params}
         if not notify:
             self.seq += 1
@@ -62,7 +63,15 @@ class Client:
         if not line:
             raise EOFError("No response reached the client")
         response = json.loads(line)
-        if response.get("id") != self.seq or "error" in response:
+        if response.get("id") != self.seq:
+            raise ValueError(f"Unexpected response id: {response}")
+        return response
+
+    def send(self, method, params, *, notify=False):
+        response = self.exchange(method, params, notify=notify)
+        if notify:
+            return
+        if "error" in response:
             raise ValueError(f"Protocol response: {response}")
         return response["result"]
 
@@ -238,6 +247,7 @@ def run_case(scenario, path, model=None):
             if repeated != final["receipt"]:
                 raise ValueError("Retry must return the original result")
             events.append("same_receipt_on_retry")
+        trace["second_session_requests"] = reader.wire
     trace["ticket_count"] = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     trace["tickets_added"] = trace["ticket_count"] - initial_tickets
     trace["receipt_count"] = db.execute("SELECT count(*) FROM receipts").fetchone()[0]

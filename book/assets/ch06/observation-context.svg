@@ -1,16 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="755" height="227" viewBox="0 0 755 227" role="img" aria-labelledby="title desc">
-  <title id="title">观测甲的四条具名关系</title>
-  <desc id="desc">观测甲的测点是 EQ-17 的出口 P17，所测性质是出口表压，结果适用于三月五日九时 UTC 加八，读数是二点五兆帕。</desc>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#49695e"/></marker></defs>
-  <g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" text-anchor="middle">
-    <rect x="8" y="82" width="156" height="57" rx="5" fill="#eef5f1" stroke="#819e92"/>
-    <text x="86" y="118" font-size="22" fill="#203e34" font-weight="bold">现场观测甲</text>
-    <g fill="#f9faf9" stroke="#a1b3a9"><rect x="393" y="6" width="351" height="41" rx="5"/><rect x="393" y="62" width="351" height="41" rx="5"/><rect x="393" y="118" width="351" height="41" rx="5"/><rect x="393" y="174" width="351" height="41" rx="5"/></g>
-    <g fill="none" stroke="#49695e" stroke-width="2" stroke-linejoin="round">
-      <path d="M165 110H205M205 29V195"/>
-      <g marker-end="url(#arrow)"><path d="M205 30H387"/><path d="M205 86H387"/><path d="M205 142H387"/><path d="M205 198H387"/></g>
-    </g>
-    <g font-size="16" fill="#375447"><text x="295" y="23">测的是哪个位置</text><text x="295" y="79">测的是什么性质</text><text x="295" y="135">结果适用于何时</text><text x="295" y="191">得到什么读数</text></g>
-    <g font-size="19" fill="#203e34"><text x="568" y="34">EQ-17 的出口测点 P17</text><text x="568" y="90">出口表压</text><text x="568" y="146">3 月 5 日 09:00（UTC+8）</text><text x="568" y="202">2.5 MPa</text></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="378" viewBox="0 0 900 378" role="img" aria-labelledby="observation-context-title observation-context-desc">
+<title id="observation-context-title">围绕同一次观测提问</title>
+<desc id="observation-context-desc">观测甲 测的是哪个位置 出口测点 P17。观测甲 测的是什么性质 出口表压。观测甲 读数适用于何时 3 月 5 日 09:00。观测甲 测得多少 2.5 MPa</desc>
+<rect width="900" height="378" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">观测甲</text>
+<rect x="630" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">出口测点 P17</text>
+<path d="M275 43 L625 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,50 625,43 613,36" fill="#116152"/>
+<rect x="366.5" y="27" width="167" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">测的是哪个位置</text>
+<rect x="12" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">观测甲</text>
+<rect x="630" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">出口表压</text>
+<path d="M275 124 L625 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,131 625,124 613,117" fill="#844515"/>
+<rect x="366.5" y="108" width="167" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">测的是什么性质</text>
+<rect x="12" y="176" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="212.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">观测甲</text>
+<rect x="630" y="176" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="211.8" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">3 月 5 日 09:00</text>
+<path d="M275 205 L625 205" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,212 625,205 613,198" fill="#116152"/>
+<rect x="366.5" y="189" width="167" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="212" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">读数适用于何时</text>
+<rect x="12" y="257" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="293.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">观测甲</text>
+<rect x="630" y="257" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="293.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">2.5 MPa</text>
+<path d="M275 286 L625 286" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,293 625,286 613,279" fill="#844515"/>
+<rect x="398.0" y="270" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="293" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">测得多少</text>
+<text x="450" y="358" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">四行里的观测甲指同一次采集。图中时刻按 UTC+8 表示。</text>
+</g>
 </svg>

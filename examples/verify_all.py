@@ -157,7 +157,11 @@ def check_book_files() -> dict:
         raise ValueError("The book manifest must define appendices A through F in order")
     outline_count = check_outline(manifest)
     bad_links = []
-    markdown_files = [path for path in ROOT.rglob("*.md") if ".venv" not in path.parts]
+    # A local review archive or site export must not change the source manifest.
+    markdown_files = [
+        path for path in ROOT.rglob("*.md")
+        if ".venv" not in path.parts and path.relative_to(ROOT).parts[0] not in {"dist", "site"}
+    ]
     for path in markdown_files:
         content = path.read_text(encoding="utf-8")
         for raw in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
@@ -212,7 +216,12 @@ def course_room_answers() -> dict:
 def report() -> dict:
     book = check_book_files()
     inference_inputs = json.loads(run("examples/03-formalization/ch12-owl/show_inference.py", "--compare-inputs"))
+    run("examples/04-applications/ch20-runtime/check_read.py", "--check")
     runtime_replay = json.loads(run("examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"))
+    application_lists = json.loads(run("examples/04-applications/ch21-patterns/check_lists.py", "--check"))
+    architecture_export = json.loads(run("examples/05-engineering/ch21-architecture/check_export.py", "--check"))
+    platform_receipts = json.loads(run("examples/05-engineering/ch23-platform/check_receipts.py", "--check"))
+    pilot_measures = json.loads(run("examples/05-engineering/ch25-pilot/check_pilot.py", "--check"))
     platform_mapping = json.loads(run("examples/05-engineering/ch23-platform/check_fields.py", "--check"))
     cq02_sensitivity = json.loads(run("examples/shared/case/check_cq02_sensitivity.py", "--check"))
     cq04_scope = json.loads(run("examples/shared/case/check_cq04_scope.py", "--check"))
@@ -310,6 +319,17 @@ def report() -> dict:
         or cq02_sensitivity["saved_snapshot_changed"] is not False
     ):
         raise ValueError("CQ-02 positive/negative input contrast differs")
+    revision_dates = json.loads(run("examples/shared/case/check_revision_dates.py", "--check"))
+    core = json.loads(run("examples/01-foundations/ch02-core/check.py", "--check"))
+    scope = json.loads(run("examples/01-foundations/ch03-scope/check.py", "--check"))
+    lifecycle = json.loads(run("examples/01-foundations/ch04-lifecycle/check.py", "--check"))
+    ch04_catalog = json.loads(run("examples/01-foundations/ch04-lifecycle/catalog.py", "--check"))
+    ch05_terms = json.loads(run("examples/02-modeling/ch05-terms/check.py", "--check"))
+    vocabulary = json.loads(run("examples/02-modeling/ch05-terms/vocabulary.py", "--check"))
+    modeling_chapters = {
+        f"ch{n:02}": json.loads(run(f"examples/02-modeling/ch{n:02}/check.py", "--check"))
+        for n in range(6, 11)
+    }
     temporal_baseline = json.loads(run("examples/shared/case/temporal_baseline.py"))
     if temporal_baseline != {
         "2026-02-28": ["PROC-07@r1"],
@@ -512,6 +532,7 @@ def report() -> dict:
         ))
     ):
         raise ValueError("As-of reviewed SQLite relation differs from the audited snapshots")
+    run("examples/04-applications/ch17-services/check_pages_and_writes.py", "--check")
     dataset_scope = json.loads(run("examples/04-applications/ch17-services/dataset_scope.py", "--check"))
     if (
         dataset_scope["default_targets"] != []
@@ -595,6 +616,7 @@ def report() -> dict:
     access_scope = json.loads(run("examples/04-applications/ch18-rag/check_access_scope.py", "--check"))
     index_freshness = json.loads(run("examples/04-applications/ch18-rag/check_index_freshness.py", "--check"))
     citations = json.loads(run("examples/04-applications/ch18-rag/check_citations.py", "--check"))
+    run("examples/04-applications/ch19-agent/check_read_and_write.py", "--check")
     actions = json.loads(run("examples/04-applications/ch19-agent/simulate.py", "--check"))
     unknown_outcome = json.loads(run("examples/04-applications/ch19-agent/check_unknown_outcome.py", "--check"))
     terms = json.loads(run("examples/03-formalization/ch15-quality/check_quality.py", "--check"))
@@ -858,6 +880,10 @@ def report() -> dict:
         "book": book,
         "tbox_abox_inputs": inference_inputs,
         "runtime_replay": runtime_replay,
+        "application_lists": application_lists,
+        "architecture_export": architecture_export,
+        "platform_receipts": platform_receipts,
+        "pilot_measures": pilot_measures,
         "platform_mapping": platform_mapping,
         "appendix_course_rooms": course_room_answers(),
         "catalog_migration_rows": [
@@ -880,6 +906,37 @@ def report() -> dict:
                 if not row["selected"]
             },
         },
+        "ch01_revision_dates": revision_dates,
+        "ch02_core": {
+            "notes": core["library"],
+            "target_violations": {name: row["violations"] for name, row in core["orders"].items()},
+            "members": core["sharing"],
+            "first_saving": {name: row["first_saving"] for name, row in core["hours"].items()},
+        },
+        "ch03_scope": {
+            "contract_lists": {key: scope["list"]["S1"][key] for key in ("候选", "待核", "排除")},
+            "coverage": scope["zero"],
+            "changes": scope["change"],
+        },
+        "ch04_lifecycle": {
+            "rounds": {key: answer["可借"] for key, answer in lifecycle["rounds"].items()},
+            "reservation_active": lifecycle["noon"]["预约有效"],
+            "resources": ch04_catalog["catalog"],
+            "desk": lifecycle["release"]["11:05 服务台"],
+            "proxy": lifecycle["identity"]["请人代办"],
+            "recovery": {key: answer["可借"] for key, answer in lifecycle["restore"].items()},
+        },
+        "ch05_terms": {
+            "accepted": ch05_terms["lots"]["确认合格"],
+            "unverified": ch05_terms["lots"]["合格与否待核"],
+            "after_signer_change": ch05_terms["review"]["B02 的签署人改为周工"]["确认合格"],
+            "historical_bounds": [s["合格批数范围"] for s in ch05_terms["history"].values()],
+            "temperature": ch05_terms["temperature"]["原表"],
+            "issued_by_cutoff": ch05_terms["dates"]["按正式发布日期列入"],
+            "labels": vocabulary["labels"],
+            "expanded_documents": [s["W 及下位"] for s in vocabulary["topics"].values()],
+        },
+        "modeling_06_10": modeling_chapters,
         "cq02_input_sensitivity": {
             "actual_answers": cq02_sensitivity["actual_answers"],
             "fixed_r2_answer_passes": cq02_sensitivity["fixed_r2_answer_passes"],

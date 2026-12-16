@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="208" viewBox="0 0 840 208" role="img" aria-labelledby="t d">
-<title id="t">在已提交延期申请时，提醒条款与复核条款在第十四天起相交</title><desc id="d">规则甲从第七天开始命中并建议提醒。规则乙从第十四天开始命中并建议人工复核。第十四天及以后两条都命中。</desc><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2c675b"/></marker></defs>
-<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#1d403a"><rect x="546" y="47" width="264" height="111" rx="8" fill="#eaf3ed"/><text x="18" y="31" font-size="21">有待处理的延期申请</text><text x="680" y="31" text-anchor="middle" font-size="20" font-weight="bold">两条都命中</text>
-<g stroke="#abbdb7" stroke-dasharray="4 5"><path d="M237 55V160M386 55V160M546 55V160"/></g><g font-size="20"><text x="18" y="88">甲条 · 建议提醒</text><text x="18" y="138">乙条 · 人工复核</text></g>
-<g stroke="#2c675b" stroke-width="5" marker-end="url(#a)"><path d="M386 82H790"/><path d="M546 131H790"/></g><g fill="#2c675b"><circle cx="386" cy="82" r="6"/><circle cx="546" cy="131" r="6"/></g>
-<path d="M237 162H806" stroke="#8da29c"/><g text-anchor="middle" font-size="18"><text x="237" y="189">0 天</text><text x="386" y="189">7 天</text><text x="546" y="189">14 天</text><text x="757" y="189">超期天数</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="231" viewBox="0 0 900 231" role="img" aria-labelledby="rule-overlap-title rule-overlap-desc">
+<title id="rule-overlap-title">有待处理申请时，两条各管哪些天</title>
+<desc id="rule-overlap-desc">甲从七天起提醒，乙从十四天起复核，十四天两条同时适用。</desc>
+<rect width="900" height="231" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="90" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">超期天数</text>
+<text x="292" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">0 至 6</text>
+<text x="505" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">7 至 13</text>
+<text x="745" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">14 及以上</text>
+<text x="90" y="96" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">甲条</text>
+<rect x="190" y="58" width="684" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<rect x="400" y="58" width="474" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="637.0" y="93.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">建议提醒</text>
+<text x="90" y="167" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">乙条</text>
+<rect x="190" y="129" width="684" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<rect x="618" y="129" width="256" height="55" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="746.0" y="164.32" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">人工复核</text>
+<text x="450" y="219" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">假定尚未归还，有待处理申请，未获准延期。</text>
+</g>
+</svg>

@@ -1,13 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="235" viewBox="0 0 860 235" role="img" aria-labelledby="t d">
-<title id="t">记录视角与业务有效期</title><desc id="d">记录日为3月1日至5日，选第一行，r2 的业务有效期从1日开始、未记止日。记录日从3月6日起，选第二行，业务有效期为1日起至3日前。业务日5日在第一行内，在第二行外。</desc>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#327263"/></marker></defs>
-<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#193c36">
-<text x="20" y="28" font-size="22" font-weight="bold">按记录日选择一行</text><text x="330" y="28" font-size="22" font-weight="bold">在所选行内检查业务日期</text>
-<g font-size="19" text-anchor="middle"><text x="342" y="72">3 月 1 日</text><text x="498" y="72">3 月 3 日</text><text x="655" y="72" font-weight="bold">3 月 5 日</text></g>
-<path d="M342 81V195M498 81V195" fill="none" stroke="#c9d4cf" stroke-dasharray="4 5"/><path d="M655 80V195" stroke="#4c6561" stroke-dasharray="5 4" stroke-width="2"/>
-<rect x="15" y="98" width="271" height="38" rx="5" fill="#eff4f2"/><rect x="15" y="154" width="271" height="38" rx="5" fill="#eff4f2"/>
-<g font-size="21"><text x="29" y="124">记录日 3 月 1 日至 5 日</text><text x="29" y="181">记录日自 3 月 6 日起</text></g>
-<path d="M342 118H800" stroke="#327263" stroke-width="5" marker-end="url(#a)"/><circle cx="342" cy="118" r="6" fill="#327263"/>
-<path d="M342 174H498" stroke="#327263" stroke-width="5"/><circle cx="342" cy="174" r="6" fill="#327263"/><circle cx="498" cy="174" r="7" fill="white" stroke="#327263" stroke-width="3"/>
-<text x="340" y="224" font-size="17">实点计入起日，空圈不计止日，箭头表示当时未记止日。</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="two-time-lookup-title two-time-lookup-desc">
+<title id="two-time-lookup-title">同一适用关系的两次登记</title>
+<desc id="two-time-lookup-desc">记录版本，什么时候查到这一行，这一行写的适用期。H1，3 月 1 日起，6 日前，3 月 1 日起，未记止日。H2，3 月 6 日起，3 月 1 日起，3 日前</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="87.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">记录版本</text>
+<text x="342.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">什么时候查到这一行</text>
+<text x="704.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">这一行写的适用期</text>
+<rect x="14" y="49" width="147" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="87.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">H1</text>
+<rect x="169" y="49" width="346" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="342.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">3 月 1 日起，6 日前</text>
+<rect x="523" y="49" width="363" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="704.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">3 月 1 日起，未记止日</text>
+<rect x="14" y="115" width="147" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="87.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">H2</text>
+<rect x="169" y="115" width="346" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="342.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">3 月 6 日起</text>
+<rect x="523" y="115" width="363" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="704.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">3 月 1 日起，3 日前</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">先在中栏选记录版本，再带着要问的业务日期读右栏。</text>
+</g>
+</svg>

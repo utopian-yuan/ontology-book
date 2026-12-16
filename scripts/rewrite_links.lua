@@ -33,3 +33,38 @@ function Link(link)
   end
   return link
 end
+
+-- Apply the reading layout to the whole book. Inspect top-level
+-- blocks so notes, exercises and table cells keep their own indentation.
+function Pandoc(doc)
+  local title = doc.blocks[1]
+  if not FORMAT:match("^html") or not title or title.t ~= "Header" then
+    return
+  end
+  local name = pandoc.utils.stringify(title)
+  local chapter = tonumber(name:match("^第 (%d+) 章　"))
+  local other = name == "前言" or name == "如何使用本书" or name == "后言"
+      or name:match("^附录 [A-F]　")
+  if not other and (not chapter or chapter < 1 or chapter > 26) then
+    return
+  end
+
+  local blocks = pandoc.Blocks({})
+  for _, block in ipairs(doc.blocks) do
+    if block.t == "Para" and #block.content > 0 then
+      local first, previous = block.content[1], blocks[#blocks]
+      if first.t == "Image" then
+        block = pandoc.Div({block}, {class = "chapter-display"})
+      elseif previous and previous.t == "Table"
+          and pandoc.utils.stringify(block):match("^表 [A-F%d]+%-%d+　") then
+        block = pandoc.Div({blocks:remove(), block}, {class = "chapter-display"})
+      elseif (#block.content == 1 and first.t == "Strong")
+          or (first.t == "Link" and block.content[#block.content].t == "Link") then
+        block = pandoc.Div({block}, {class = "chapter-aside"})
+      end
+    end
+    blocks:insert(block)
+  end
+  doc.blocks = {pandoc.Div(blocks, {class = "chapter-text"})}
+  return doc
+end

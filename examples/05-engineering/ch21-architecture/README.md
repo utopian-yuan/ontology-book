@@ -1,6 +1,6 @@
 # 第 22 章：查询范围、写入校验与架构决策
 
-这里仍只使用第 16 章原创的合成来源、审核账本和旁路来源图；没有启动 RDF 服务器或身份系统。[dataset_scope.py](../../04-applications/ch17-services/dataset_scope.py)把早期批准快照、当前批准快照和来源图装进三张不同的**内存命名图**，再用 SPARQL 1.1 `GRAPH` 比较查询范围，并用 SHACL 比较校验范围。运行：
+下面的命名图实验使用第 16 章原创的合成来源、审核账本和旁路来源图；没有启动 RDF 服务器或身份系统。[dataset_scope.py](../../04-applications/ch17-services/dataset_scope.py)把早期批准快照、当前批准快照和来源图装进三张不同的**内存命名图**，再用 SPARQL 1.1 `GRAPH` 比较查询范围，并用 SHACL 比较校验范围。运行：
 
 ```bash
 python examples/04-applications/ch17-services/dataset_scope.py --check
@@ -29,3 +29,13 @@ python examples/04-applications/ch17-services/check_reviewed_relational_view.py 
 [保存结果](../../04-applications/ch17-services/reviewed-relational-view-results.json)显示：原始源表始终含 `EQ-18` 和 `EQ-17` 两行，未加时点条件的批准区间视图同样含两行；3 月 4 日 10:00 的获审视图取 `CL-001 → EQ-18`，3 月 5 日 09:02 的撤回／更正间隙为空，3 月 5 日 10:00 取 `CL-002 → EQ-17`，最后与当前已发布 RDF 的 `EQ-17` 核对。实验确实执行了 SQLite 视图和时点 SQL 筛选，**没有运行 Ontop、R2RML、虚拟 SPARQL、外部数据库同步、缓存、权限或事务并发**。审核决定由教学 JSON 载入；真实系统必须另定审核身份、决定持久化、版本、事务边界和时点参数来源，并验证虚拟 RDF 映射如何取得这一筛选结果。
 
 [ADR-001](decision.md)记录了本书选择本地 RDFLib 教学路径的理由、待测的企业候选及退出条件。第 17 章另按[设备检修实验的贯通流水线报告](../../shared/maintenance-review/pipeline-results.json)写了两份回答包草案，明确业务查询日、审核视图时点、内部证据候选和撤回后无法确认的状态；它不是脚本输出或真实 API。报告还用同为 10:00、内容不同的两份合成审核账本得到 `r2`／空两种答案，提醒正式回答须绑定确切账本快照与查询规则；本地内容指纹不等于不可变发布版本。该决策记录不替任何组织作生产选型。
+
+## 第 22 章图 22-4 和表 22-11
+
+在仓库或本轮实验包的根目录运行。这里另用三份教室安排和两笔盘点登记。
+
+```bash
+python examples/05-engineering/ch21-architecture/check_export.py --check
+```
+
+[程序](check_export.py)分别读三份 Turtle。甲、乙各三条三元组，同构且查询结果相同。丙把同一教室拆开，图有四条三元组。再看[保存的结果](check_export.json)中的数量列，比较 0 和缺少数量。程序验证了这批输入上的差异，切换系统时仍须核对标识、时间和业务解释。

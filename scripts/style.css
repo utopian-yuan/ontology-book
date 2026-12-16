@@ -23,6 +23,11 @@ a:hover { color: #0b443e; }
 .sidebar .nav-group { margin: 1rem .5rem .2rem; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
 main { min-width: 0; padding: 3.5rem clamp(1.2rem, 5vw, 6rem); }
 article { max-width: 54rem; margin: 0 auto; }
+.chapter-text > p { text-indent: 2em; }
+.chapter-display { margin: 1.4rem 0; break-inside: avoid; }
+.chapter-display > p { text-align: center; text-wrap: balance; font-size: .92rem; margin: .45rem 0 0; }
+.chapter-display img { vertical-align: bottom; margin-bottom: .45rem; }
+.chapter-display > table { width: fit-content; max-width: 100%; margin: 0 auto; }
 h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -.015em; }
 h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1.9rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
 h2 { margin-top: 3.2rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: 1.6rem; }

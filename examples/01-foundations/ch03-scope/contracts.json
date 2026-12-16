@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "snapshot": "S1",
+  "on": "2026-04-10",
+  "rows": [
+    {"id": "甲", "status": "履行中", "notice_by": "2026-04-17", "access_through": "2026-06-30"},
+    {"id": "乙", "status": "履行中", "notice_by": "2026-04-18"},
+    {"id": "丙", "status": "已终止", "notice_by": "2026-04-17"},
+    {"id": "丁", "status": "履行中", "notice_by": "2026-04-10"},
+    {"id": "戊", "status": "履行中", "notice_by": "2026-04-09"},
+    {"id": "己", "status": "履行中", "notice_by": null},
+    {"id": "庚", "status": null, "notice_by": "2026-04-12"}
+  ],
+  "extra": {"id": "辛", "status": "履行中", "notice_by": "2026-04-17"}
+}

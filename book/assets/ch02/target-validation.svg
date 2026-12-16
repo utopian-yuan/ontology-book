@@ -1,22 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" role="img" aria-labelledby="title desc">
-  <title id="title">开关预推理，工单没改，类型违规从一条变为零条</title>
-  <desc id="desc">两组都加载同一张把组件写为设备目标的工单、同一基础图、本体和形状。左边直接检查，只能找到部件类型，报一条违规。右边按值域补出设备类型，当前检查通过。两组都没有独立核对受控设备名册。</desc>
-  <rect width="640" height="364" fill="white"/>
-  <g stroke="#52796f" stroke-width="1.6">
-    <rect x="10" y="8" width="620" height="65" rx="6" fill="#f1f6f4"/>
-    <path d="M320 73v12H161v17m159-17h159v17" fill="none"/>
-    <rect x="10" y="102" width="302" height="190" rx="6" fill="white"/>
-    <rect x="328" y="102" width="302" height="190" rx="6" fill="#f1f6f4"/>
-    <path d="M28 153h266m53 0h265" stroke="#a4b9b3"/>
-    <rect x="10" y="309" width="620" height="45" rx="4" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="351" viewBox="0 0 800 351" role="img" aria-labelledby="target-title target-desc">
+  <title id="target-title">只改变校验前是否做 RDFS 推理</title>
+  <desc id="target-desc">这张工单的检修目标是 CMP-17，它登记为部件。直接校验报告一条类型违规。先按值域推出设备类型再校验，类型违规为零。两次都没有核实设备名册。</desc>
+  <defs>
+    <marker id="order-tip" markerWidth="11" markerHeight="11" refX="10" refY="5.5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L11 5.5 L0 11 Z" fill="#476c62"/>
+    </marker>
+  </defs>
+  <rect width="800" height="351" fill="#fff"/>
+  <g fill="#f0f6f3" stroke="#54776c" stroke-width="2">
+    <rect x="16" y="17" width="168" height="62" rx="8"/>
+    <rect x="351" y="17" width="154" height="62" rx="8"/>
+    <rect x="641" y="17" width="143" height="62" rx="8"/>
   </g>
-  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" text-anchor="middle" fill="#19332f">
-    <text x="320" y="35" font-size="20" font-weight="bold">同一张工单，目标栏始终是 CMP-17</text>
-    <text x="320" y="60" font-size="17">基础数据、值域声明、工单形状均保持相同</text>
-    <g font-size="20" font-weight="bold"><text x="161" y="136">关闭 RDFS 预推理</text><text x="479" y="136">开启 RDFS 预推理</text></g>
-    <g font-size="18"><text x="161" y="186">原图记录「部件」</text><text x="161" y="217">找不到设备类型依据</text>
-    <text x="479" y="186">原图仍记录「部件」</text><text x="479" y="217">值域另推出「设备」</text></g>
-    <g font-size="23" font-weight="bold"><text x="161" y="267">1 条类型违规</text><text x="479" y="267">0 条类型违规</text></g>
-    <text x="320" y="338" font-size="18">两次检查都未独立核对受控设备名册</text>
+  <g stroke="#476c62" stroke-width="2.5" fill="none" marker-end="url(#order-tip)">
+    <path d="M184 49 H348"/>
+    <path d="M505 49 H638"/>
+  </g>
+  <g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#193b34">
+    <g font-size="25" font-weight="700">
+      <text x="100" y="57">这张工单</text>
+      <text x="428" y="57">CMP-17</text>
+      <text x="712" y="57">部件</text>
+    </g>
+    <g font-size="22">
+      <text x="267" y="35">检修目标是</text>
+      <text x="573" y="35">登记为</text>
+    </g>
+    <path d="M16 100 H784 M16 278 H784" stroke="#89a79c" stroke-width="1.8"/>
+    <path d="M400 113 V266" stroke="#bbd0c6" stroke-width="2"/>
+    <g font-weight="700" font-size="24">
+      <text x="208" y="138">直接校验</text>
+      <text x="592" y="138">先做 RDFS 推理，再校验</text>
+    </g>
+    <g font-size="22" fill="#324942">
+      <text x="208" y="180">只有部件类型</text>
+      <text x="208" y="212">缺少设备类型的依据</text>
+      <text x="592" y="180">仍有部件类型</text>
+      <text x="592" y="212">由目标关系的值域推出设备类型</text>
+    </g>
+    <g font-size="25" font-weight="700">
+      <text x="208" y="253" fill="#854317">1 条类型违规</text>
+      <text x="592" y="253" fill="#145f51">0 条类型违规</text>
+    </g>
+    <text x="400" y="322" font-size="23">两次检查都没有查阅设备名册</text>
   </g>
 </svg>

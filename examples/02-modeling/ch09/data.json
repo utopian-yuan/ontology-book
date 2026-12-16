@@ -1,0 +1,91 @@
+{
+  "decisions": {
+    "raw": [
+      [
+        6,
+        true
+      ],
+      [
+        7,
+        false
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        14,
+        false
+      ],
+      [
+        14,
+        true
+      ]
+    ],
+    "unknown": [
+      6,
+      13,
+      14
+    ],
+    "tickets": {
+      "P1": [
+        6,
+        false
+      ],
+      "P2": [
+        8,
+        false
+      ],
+      "P3": [
+        10,
+        false
+      ],
+      "P4": [
+        14,
+        true
+      ]
+    }
+  },
+  "handoff": {
+    "routes": [
+      [
+        "E1",
+        "E2"
+      ],
+      [
+        "E2"
+      ]
+    ],
+    "feedback": "F17",
+    "defect": "D4",
+    "project": "P",
+    "lookup": [
+      [
+        "T8",
+        "关联",
+        null
+      ],
+      [
+        "查全无单",
+        "建单",
+        "P"
+      ],
+      [
+        "查全无单",
+        "建单",
+        "Q"
+      ],
+      [
+        "未知",
+        "建单",
+        "P"
+      ]
+    ],
+    "requests": [
+      "K17",
+      "K18",
+      "K17"
+    ],
+    "nextTicket": 9
+  }
+}

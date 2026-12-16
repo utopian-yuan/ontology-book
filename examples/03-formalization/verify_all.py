@@ -15,6 +15,7 @@ CH11 = HERE / "ch11-rdf"
 CH12 = HERE / "ch12-owl"
 CH13 = HERE / "ch13-sparql"
 CH14 = HERE / "ch14-validation"
+CH15 = HERE / "ch15-quality"
 
 
 def run(script: Path, *args: str) -> str:
@@ -31,6 +32,9 @@ def main() -> None:
     print(run(CH12 / "assemble_modules.py", "--check").strip())
     print(run(CH11 / "build_graph.py", "--check").strip())
     query_output = run(CH13 / "run_queries.py", "--check")
+    run(CH13 / "check_receipts.py", "--check")
+    run(CH13 / "check_notices.py", "--check")
+    run(CH15 / "check_thresholds.py", "--check")
     if "All five SPARQL answers match" not in query_output:
         raise SystemExit("SPARQL query check did not confirm the fixture")
     print("SPARQL queries: 5/5")

@@ -1,0 +1,2 @@
+PREFIX ex: <https://example.org/learning/>
+SELECT ?item WHERE { ?item a ex:LearningResource . }

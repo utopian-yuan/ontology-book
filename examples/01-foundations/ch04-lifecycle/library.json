@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "date": "2026-04-10",
+  "eligible": ["R01", "R02", "R03"],
+  "snapshots": {
+    "上午": {
+      "as_of": "10:00",
+      "copies": [
+        {"id": "C11", "title": "观星入门", "status": "A"},
+        {"id": "C12", "title": "观星入门", "status": "O"},
+        {"id": "C13", "title": "月相观察", "status": "U"},
+        {"id": "C14", "title": "星图读法", "status": "H", "hold": "H77"}
+      ],
+      "reservation": {
+        "id": "H77", "copy": "C14", "reserved_for": "R01", "entered_by": "R03",
+        "start": "09:00", "end": "12:00"
+      }
+    },
+    "归还后": {"as_of": "11:25", "changes": [{"at": "11:10", "id": "C12", "status": "A"}]},
+    "正午独立试验": {"as_of": "12:00", "changes": [{"at": "12:00", "id": "C14", "status": "A"}]}
+  },
+  "boundary_status": [
+    {"at": "09:00", "id": "C14", "status": "H", "hold": "H77"},
+    {"at": "10:00", "id": "C14", "status": "H", "hold": "H77"}
+  ],
+  "versions": {
+    "1.0": {"question": "馆员", "map": null},
+    "2.0": {"question": "读者", "map": "entered_by"},
+    "2.1": {"question": "读者", "map": "reserved_for"}
+  },
+  "switch_plan": {"服务台": "2026-04-10 11:00", "手机": "2026-04-11 09:00"},
+  "observed": [
+    {"at": "10:30", "entry": "服务台", "version": "1.0"},
+    {"at": "10:30", "entry": "手机", "version": "1.0"},
+    {"at": "11:05", "entry": "服务台", "version": "2.0"},
+    {"at": "11:05", "entry": "手机", "version": "1.0"}
+  ]
+}

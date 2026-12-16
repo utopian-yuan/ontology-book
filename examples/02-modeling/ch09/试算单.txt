@@ -1,0 +1,19 @@
+# 第 9 章　把建议、审批和动作分开
+
+先在表里填下自己的判断。保留原件，另存副本试改一处，分别核对输入、理由和结果。
+
+| 试算 | 输入 | 命中条款或办理依据 | 输出及凭证 |
+| --- | --- | --- | --- |
+| 原草案 | 超期十四天且申请待处理 | | |
+| 新旧门槛 | P2 | | |
+| 按请求号查 | K17 重试 | | |
+| 按项目和缺陷查 | K18 首次提交 | | |
+
+在含 examples 的目录用 Python 3.12 运行，只需标准库。
+
+```bash
+python examples/02-modeling/ch09/check.py decisions --check
+python examples/02-modeling/ch09/check.py handoff --check
+```
+
+原始教学输入保存在 data.json。手动改过输入后去掉 --check 观察结果。预期答案在 expected.json，恢复原始输入后再作核对。

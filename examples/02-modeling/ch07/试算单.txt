@@ -1,0 +1,21 @@
+# 第 7 章　候选与撤回后的书单
+
+先在表里填下自己的判断。保留原件，另存副本试改一处，分别核对输入、理由和结果。
+
+| 试算条件 | 名单 | 多收谁 | 漏掉谁 | 依据 |
+| --- | --- | --- | --- | --- |
+| 同名或同码 | | | | |
+| B2 缺码 | | | | |
+| 只有 g | | | | |
+| g、f、h 都在 | | | | |
+| 撤去 f | | | | |
+| 再撤 h | | | | |
+
+在含 examples 的目录用 Python 3.12 运行，只需标准库。
+
+```bash
+python examples/02-modeling/ch07/check.py candidates --check
+python examples/02-modeling/ch07/check.py repairs --check
+```
+
+原始教学输入保存在 data.json。手动改过输入后去掉 --check 观察结果。预期答案在 expected.json，恢复原始输入后再作核对。

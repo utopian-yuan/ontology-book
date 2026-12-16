@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/work/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:WorkOrderShape a sh:NodeShape ;
+    sh:targetNode ex:WO-BAD-TYPE ;
+    sh:property [
+        sh:path ex:hasTarget ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:Equipment
+    ] .
