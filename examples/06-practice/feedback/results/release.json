@@ -1,0 +1,230 @@
+{
+  "history": [
+    [
+      "r2",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    [
+      "r1",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    [
+      "r1",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "no_record"
+  ],
+  "local_release": {
+    "baseline": {
+      "bundle": "first",
+      "policy": "r1",
+      "A": "older",
+      "B": "verified",
+      "follow": [
+        "A1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I1",
+        "N1"
+      ]
+    },
+    "blocked": "index_mismatch",
+    "cutover": {
+      "bundle": "next",
+      "policy": "r2",
+      "A": "older",
+      "B": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I1",
+        "N1"
+      ]
+    },
+    "with_journal": {
+      "bundle": "next",
+      "policy": "r2",
+      "A": "installed",
+      "B": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I4",
+        "N4"
+      ]
+    },
+    "restored": {
+      "bundle": "first",
+      "policy": "r1",
+      "A": "older",
+      "B": "verified",
+      "follow": [
+        "A1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I1",
+        "N1"
+      ]
+    },
+    "current": {
+      "bundle": "first",
+      "policy": "r1",
+      "A": "installed",
+      "B": "verified",
+      "follow": [
+        "A1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I4",
+        "N4"
+      ]
+    },
+    "first_failure_response": {
+      "bundle": "first",
+      "policy": "r1",
+      "A": "older",
+      "B": "verified",
+      "follow": [
+        "A1"
+      ],
+      "proof_A": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I1",
+        "N1"
+      ]
+    },
+    "manifests": [
+      {
+        "id": "first",
+        "inputs": {
+          "model/terms.ttl": "630d837ce478946b78b4156e893d5c6ec3b1ffed0d36dbdd12461713c8a413fc",
+          "queries/link.rq": "02618544b9e73e89f76ab69ed061b44c4237ee8470e8d421554c121bc045c036",
+          "queries/follow.rq": "5327a4e19ea87b9ea248c0da7359e4af0aef8e82f7be666123bd1fb913c0bd55",
+          "queries/retest.rq": "b3431b402c08e9f283686e4f0f012fe838cb0dd7bedd7ccce045192b64b6c637",
+          "checks/shape.ttl": "ad2cc19901a6e50025c169ebae2d18c73315583a49645291f1b0e3ba7b245b6f",
+          "app/case.py": "42ea1eabef9c31d3b8c407587050f5ad1903eff8f00ac3d61bb9a6c6ce53b1c1",
+          "app/answer.py": "c550952b09b1c1bcc8cc86dcec61fb5e7b6f71e8076016154a635118da2fec3d",
+          "practice.py": "0eb0e68b5a9785a0b945f2598f1d1698e357de7b381c95a83f00598ae0e5716b",
+          "inputs/records.json": "ef12eceeaf6dee7e243c13c0bda02c590adf843eb84e12a05400807821237720",
+          "mappings/fields.json": "99c7fdc92362929945ceac82a6bbbbc3db235d7feb772a766905c540f7f61c38",
+          "app/trail.py": "57d78eb0470065a973639f4fe4cdf749d82151a0da4640627758beb31105979c",
+          "app/compare.py": "b2cfdaa8f37b5a0b1fbca9cb5b48413b656f2674dc5b5184f2f0cb8233208879",
+          "queries/baseline.sql": "9c8f6253ed70f5fd25b5333b9932e7a6d2661e2e06eb19b1939bd15e784b88a5",
+          "release/demo.py": "ee3c97118ded5d5b76c879164830df01c9ce9eeaec906207844dfe03f571a536"
+        },
+        "config": "9c58b2598bc23e97182cd67473d3c768ee944feb12d49902c77896bb63ae5994",
+        "index": "54244c47229787125366663272a7342514b77d68ef182df14d5efcb03af6382f"
+      },
+      {
+        "id": "next",
+        "inputs": {
+          "model/terms.ttl": "630d837ce478946b78b4156e893d5c6ec3b1ffed0d36dbdd12461713c8a413fc",
+          "queries/link.rq": "02618544b9e73e89f76ab69ed061b44c4237ee8470e8d421554c121bc045c036",
+          "queries/follow.rq": "5327a4e19ea87b9ea248c0da7359e4af0aef8e82f7be666123bd1fb913c0bd55",
+          "queries/retest.rq": "b3431b402c08e9f283686e4f0f012fe838cb0dd7bedd7ccce045192b64b6c637",
+          "checks/shape.ttl": "ad2cc19901a6e50025c169ebae2d18c73315583a49645291f1b0e3ba7b245b6f",
+          "app/case.py": "42ea1eabef9c31d3b8c407587050f5ad1903eff8f00ac3d61bb9a6c6ce53b1c1",
+          "app/answer.py": "c550952b09b1c1bcc8cc86dcec61fb5e7b6f71e8076016154a635118da2fec3d",
+          "practice.py": "0eb0e68b5a9785a0b945f2598f1d1698e357de7b381c95a83f00598ae0e5716b",
+          "inputs/records.json": "ef12eceeaf6dee7e243c13c0bda02c590adf843eb84e12a05400807821237720",
+          "mappings/fields.json": "99c7fdc92362929945ceac82a6bbbbc3db235d7feb772a766905c540f7f61c38",
+          "app/trail.py": "57d78eb0470065a973639f4fe4cdf749d82151a0da4640627758beb31105979c",
+          "app/compare.py": "b2cfdaa8f37b5a0b1fbca9cb5b48413b656f2674dc5b5184f2f0cb8233208879",
+          "queries/baseline.sql": "9c8f6253ed70f5fd25b5333b9932e7a6d2661e2e06eb19b1939bd15e784b88a5",
+          "release/demo.py": "ee3c97118ded5d5b76c879164830df01c9ce9eeaec906207844dfe03f571a536"
+        },
+        "config": "99c7fdc92362929945ceac82a6bbbbc3db235d7feb772a766905c540f7f61c38",
+        "index": "67e1291fe44bfdf7629bbca7d539db7b047678c66bcffe9fd6de58c5a00d5ebe"
+      }
+    ],
+    "new_business": [
+      {
+        "id": "I4",
+        "source": "install",
+        "environment": "A1",
+        "product": 12,
+        "build": 56,
+        "result": "ok",
+        "at": "2030-04-08 10:40",
+        "seen": "2030-04-08 10:41",
+        "state": "approved"
+      },
+      {
+        "id": "N4",
+        "source": "inventory",
+        "environment": "A1",
+        "product": 12,
+        "active": "I4",
+        "at": "2030-04-08 10:45",
+        "seen": "2030-04-08 10:45",
+        "state": "approved"
+      }
+    ],
+    "journal_unchanged": true,
+    "journal_ids": [
+      "I4",
+      "N4"
+    ]
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "scope": "illustration_only",
+  "field_measurements": null,
+  "week": {
+    "groups": {
+      "A": {
+        "complete": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "open": [],
+        "over_30_or_unfinished_at_30": [
+          "S01"
+        ],
+        "active": {
+          "numerator": 60,
+          "denominator": 6,
+          "value": 10.0
+        },
+        "active_all": 60,
+        "median": 9.5,
+        "p90": 14,
+        "elapsed": {
+          "numerator": 129,
+          "denominator": 6,
+          "value": 21.5
+        },
+        "elapsed_p90": 32,
+        "elapsed_median": 23.0,
+        "duplicate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "missed_new": 0,
+        "missed_link": 0,
+        "incomplete_lookup": [
+          "S03"
+        ],
+        "misrouted": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.1667
+        },
+        "not_routed": 0,
+        "returned": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "returns": 3,
+        "repeat": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "follow_incomplete": 1,
+        "review_minutes": {
+          "desk": 4,
+          "product": 4,
+          "engineering": 4,
+          "delivery": 3,
+          "platform": 2
+        },
+        "review_hours": 0.2833,
+        "review_hours_per_100": 4.7222,
+        "unsupported": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "correct_hold": 1,
+        "unjustified_hold": 0,
+        "freeze": [],
+        "sent_error_rate": null,
+        "cost": 136.0,
+        "cost_per_completion": {
+          "numerator": 136.0,
+          "denominator": 6,
+          "value": 22.6667
+        }
+      },
+      "B": {
+        "complete": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "open": [],
+        "over_30_or_unfinished_at_30": [],
+        "active": {
+          "numerator": 36,
+          "denominator": 6,
+          "value": 6.0
+        },
+        "active_all": 36,
+        "median": 6.0,
+        "p90": 7,
+        "elapsed": {
+          "numerator": 79,
+          "denominator": 6,
+          "value": 13.1667
+        },
+        "elapsed_p90": 18,
+        "elapsed_median": 12.5,
+        "duplicate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "missed_new": 0,
+        "missed_link": 0,
+        "incomplete_lookup": [
+          "S03"
+        ],
+        "misrouted": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "not_routed": 0,
+        "returned": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "returns": 1,
+        "repeat": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "follow_incomplete": 1,
+        "review_minutes": {
+          "desk": 3,
+          "product": 3,
+          "engineering": 2,
+          "delivery": 2,
+          "platform": 2
+        },
+        "review_hours": 0.2,
+        "review_hours_per_100": 3.3333,
+        "unsupported": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "correct_hold": 1,
+        "unjustified_hold": 0,
+        "freeze": [],
+        "sent_error_rate": null,
+        "cost": 114.0,
+        "cost_per_completion": {
+          "numerator": 114.0,
+          "denominator": 6,
+          "value": 19.0
+        }
+      },
+      "C": {
+        "complete": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6667
+        },
+        "open": [
+          "S03",
+          "S06"
+        ],
+        "over_30_or_unfinished_at_30": [
+          "S03",
+          "S06"
+        ],
+        "active": {
+          "numerator": 16,
+          "denominator": 4,
+          "value": 4.0
+        },
+        "active_all": 27,
+        "median": 4.0,
+        "p90": 5,
+        "elapsed": {
+          "numerator": 45,
+          "denominator": 4,
+          "value": 11.25
+        },
+        "elapsed_p90": 15,
+        "elapsed_median": 11.5,
+        "duplicate": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "missed_new": 1,
+        "missed_link": 0,
+        "incomplete_lookup": [
+          "S03",
+          "S06"
+        ],
+        "misrouted": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "not_routed": 1,
+        "returned": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6667
+        },
+        "returns": 2,
+        "repeat": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "follow_incomplete": 1,
+        "review_minutes": {
+          "desk": 2,
+          "product": 3,
+          "engineering": 3,
+          "delivery": 2,
+          "platform": 2
+        },
+        "review_hours": 0.2,
+        "review_hours_per_100": 3.3333,
+        "unsupported": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "correct_hold": 0,
+        "unjustified_hold": 1,
+        "freeze": [
+          "S04"
+        ],
+        "sent_error_rate": null,
+        "cost": 131.0,
+        "cost_per_completion": {
+          "numerator": 131.0,
+          "denominator": 4,
+          "value": 32.75
+        }
+      },
+      "D": {
+        "complete": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "open": [],
+        "over_30_or_unfinished_at_30": [],
+        "active": {
+          "numerator": 42,
+          "denominator": 6,
+          "value": 7.0
+        },
+        "active_all": 42,
+        "median": 7.5,
+        "p90": 8,
+        "elapsed": {
+          "numerator": 80,
+          "denominator": 6,
+          "value": 13.3333
+        },
+        "elapsed_p90": 17,
+        "elapsed_median": 14.5,
+        "duplicate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "missed_new": 0,
+        "missed_link": 0,
+        "incomplete_lookup": [
+          "S03"
+        ],
+        "misrouted": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "not_routed": 0,
+        "returned": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "returns": 1,
+        "repeat": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "follow_incomplete": 1,
+        "review_minutes": {
+          "desk": 3,
+          "product": 3,
+          "engineering": 3,
+          "delivery": 2,
+          "platform": 2
+        },
+        "review_hours": 0.2167,
+        "review_hours_per_100": 3.6111,
+        "unsupported": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "correct_hold": 1,
+        "unjustified_hold": 0,
+        "freeze": [],
+        "sent_error_rate": null,
+        "cost": 190.0,
+        "cost_per_completion": {
+          "numerator": 190.0,
+          "denominator": 6,
+          "value": 31.6667
+        }
+      },
+      "E": {
+        "complete": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "open": [],
+        "over_30_or_unfinished_at_30": [],
+        "active": {
+          "numerator": 30,
+          "denominator": 6,
+          "value": 5.0
+        },
+        "active_all": 30,
+        "median": 5.0,
+        "p90": 6,
+        "elapsed": {
+          "numerator": 59,
+          "denominator": 6,
+          "value": 9.8333
+        },
+        "elapsed_p90": 11,
+        "elapsed_median": 10.0,
+        "duplicate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "missed_new": 0,
+        "missed_link": 0,
+        "incomplete_lookup": [
+          "S03"
+        ],
+        "misrouted": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "not_routed": 0,
+        "returned": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "returns": 0,
+        "repeat": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "follow_incomplete": 1,
+        "review_minutes": {
+          "desk": 3,
+          "product": 3,
+          "engineering": 2,
+          "delivery": 1,
+          "platform": 2
+        },
+        "review_hours": 0.1833,
+        "review_hours_per_100": 3.0556,
+        "unsupported": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "correct_hold": 1,
+        "unjustified_hold": 0,
+        "freeze": [],
+        "sent_error_rate": null,
+        "cost": 189.0,
+        "cost_per_completion": {
+          "numerator": 189.0,
+          "denominator": 6,
+          "value": 31.5
+        }
+      }
+    },
+    "paired": {
+      "B_vs_A": {
+        "saved_minutes": {
+          "S01": 5,
+          "S02": 4,
+          "S03": 2,
+          "S04": 7,
+          "S05": 3,
+          "S06": 3
+        },
+        "avg": {
+          "numerator": 24,
+          "denominator": 6,
+          "value": 4.0
+        },
+        "share": {
+          "numerator": 24,
+          "denominator": 60,
+          "value": 0.4
+        },
+        "cost_increment": -22.0
+      },
+      "C_vs_A": {
+        "saved_minutes": {
+          "S01": 8,
+          "S02": 5,
+          "S04": 10,
+          "S05": 4
+        },
+        "avg": {
+          "numerator": 27,
+          "denominator": 4,
+          "value": 6.75
+        },
+        "share": {
+          "numerator": 27,
+          "denominator": 43,
+          "value": 0.6279
+        },
+        "cost_increment": -5.0
+      },
+      "E_vs_A": {
+        "saved_minutes": {
+          "S01": 7,
+          "S02": 5,
+          "S03": 3,
+          "S04": 8,
+          "S05": 3,
+          "S06": 4
+        },
+        "avg": {
+          "numerator": 30,
+          "denominator": 6,
+          "value": 5.0
+        },
+        "share": {
+          "numerator": 30,
+          "denominator": 60,
+          "value": 0.5
+        },
+        "cost_increment": 53.0
+      },
+      "E_vs_B": {
+        "saved_minutes": {
+          "S01": 2,
+          "S02": 1,
+          "S03": 1,
+          "S04": 1,
+          "S05": 0,
+          "S06": 1
+        },
+        "avg": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "share": {
+          "numerator": 6,
+          "denominator": 36,
+          "value": 0.1667
+        },
+        "cost_increment": 75.0
+      },
+      "E_vs_D": {
+        "saved_minutes": {
+          "S01": 3,
+          "S02": 2,
+          "S03": 1,
+          "S04": 2,
+          "S05": 1,
+          "S06": 3
+        },
+        "avg": {
+          "numerator": 12,
+          "denominator": 6,
+          "value": 2.0
+        },
+        "share": {
+          "numerator": 12,
+          "denominator": 42,
+          "value": 0.2857
+        },
+        "cost_increment": -1.0
+      }
+    }
+  },
+  "month": {
+    "steady": [
+      {
+        "share": 1,
+        "annual_hours": 800.0,
+        "annual_max": 96000.0,
+        "annual_cash": 96000.0,
+        "annual_cost": 66000,
+        "net": 30000.0,
+        "roi_pct": 45.45,
+        "break_even_pct": 68.75,
+        "balances": [
+          -19500.0,
+          -15000.0,
+          -10500.0,
+          -6000.0,
+          -1500.0,
+          3000.0,
+          7500.0,
+          12000.0,
+          16500.0,
+          21000.0,
+          25500.0,
+          30000.0
+        ],
+        "first_month": 6,
+        "static_months": 5.33
+      },
+      {
+        "share": 0.5,
+        "annual_hours": 800.0,
+        "annual_max": 96000.0,
+        "annual_cash": 48000.0,
+        "annual_cost": 66000,
+        "net": -18000.0,
+        "roi_pct": -27.27,
+        "break_even_pct": 68.75,
+        "balances": [
+          -23500.0,
+          -23000.0,
+          -22500.0,
+          -22000.0,
+          -21500.0,
+          -21000.0,
+          -20500.0,
+          -20000.0,
+          -19500.0,
+          -19000.0,
+          -18500.0,
+          -18000.0
+        ],
+        "first_month": null,
+        "static_months": 48.0
+      },
+      {
+        "share": 0,
+        "annual_hours": 800.0,
+        "annual_max": 96000.0,
+        "annual_cash": 0.0,
+        "annual_cost": 66000,
+        "net": -66000.0,
+        "roi_pct": -100.0,
+        "break_even_pct": 68.75,
+        "balances": [
+          -27500.0,
+          -31000.0,
+          -34500.0,
+          -38000.0,
+          -41500.0,
+          -45000.0,
+          -48500.0,
+          -52000.0,
+          -55500.0,
+          -59000.0,
+          -62500.0,
+          -66000.0
+        ],
+        "first_month": null,
+        "static_months": null
+      }
+    ],
+    "ramp": {
+      "share": 1,
+      "annual_hours": 700.0,
+      "annual_max": 84000.0,
+      "annual_cash": 84000.0,
+      "annual_cost": 66000,
+      "net": 18000.0,
+      "roi_pct": 27.27,
+      "break_even_pct": 78.57,
+      "balances": [
+        -27500.0,
+        -27000.0,
+        -22500.0,
+        -18000.0,
+        -13500.0,
+        -9000.0,
+        -4500.0,
+        0.0,
+        4500.0,
+        9000.0,
+        13500.0,
+        18000.0
+      ],
+      "first_month": 8,
+      "static_months": null
+    },
+    "at_full_realization": {
+      "cases": 1200.0,
+      "rate": 6000.0,
+      "review": -18000.0,
+      "adoption": -8400.0,
+      "maintenance_delta": -6000.0
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "U05": [
+    "read_only",
+    1,
+    0,
+    1,
+    "reply_missing",
+    "same_receipt_on_retry"
+  ],
+  "U06": [
+    [
+      "plain",
+      "created",
+      1
+    ],
+    [
+      "note",
+      "created",
+      1
+    ],
+    [
+      "object",
+      "invalid_proposal",
+      0
+    ],
+    [
+      "action",
+      "action_mismatch",
+      0
+    ]
+  ],
+  "U07": [
+    "older",
+    "verified",
+    "installed",
+    [
+      "A1"
+    ],
+    "out_of_scope"
+  ],
+  "U08": [
+    "older",
+    "deployment_unknown",
+    "deployment_unknown",
+    "manual"
+  ]
+}

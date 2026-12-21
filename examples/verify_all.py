@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
 import subprocess
 import sys
@@ -42,16 +43,33 @@ def check_examples_manifest() -> dict:
         ids.add(item["id"])
         if not (ROOT / item["path"]).exists():
             raise ValueError(f"Example manifest target is missing: {item['path']}")
-        for command in item["commands"]:
-            if command[:1] == ["python"] and len(command) >= 2:
+        commands = item["commands"]
+        directories = item.get("working_dirs", ["."] * len(commands))
+        codes = item.get("exit_codes", [0] * len(commands))
+        if not commands or len(directories) != len(commands) or len(codes) != len(commands):
+            raise ValueError(f"Missing command metadata: {item['id']}")
+        for command, directory, code in zip(commands, directories, codes):
+            cwd = (ROOT / directory).resolve()
+            if not cwd.is_dir() or not cwd.is_relative_to(ROOT):
+                raise ValueError(f"Invalid example working directory: {directory}")
+            if command[:3] == ["python", "-m", "rdflib.tools.sparqlquery"] and len(command) == 8 and command[4] == "-qf":
+                inputs = [command[3], command[5]]
+            elif command[:4] == ["python", "-m", "pyshacl", "-s"] and len(command) == 10:
+                inputs = [command[4], command[-1]]
+            elif command[:1] == ["python"] and len(command) >= 2 and command[1].endswith(".py"):
                 inputs = [command[1]]
-            elif command[:1] == ["sparqlquery"] and len(command) == 6 and command[2] == "-qf":
-                inputs = [command[1], command[3]]
             else:
                 raise ValueError(f"Invalid example command: {item['id']}")
+            if code != int(command[:3] == ["python", "-m", "pyshacl"] and "-i" in command
+                           and command[command.index("-i") + 1] == "rdfs" and command[-1] == "dates.ttl"):
+                raise ValueError(f"Invalid expected exit code: {command}")
             for source in inputs:
-                if not (ROOT / source).is_file():
-                    raise ValueError(f"Example command input is missing: {source}")
+                path = (cwd / source).resolve()
+                if not path.is_relative_to(ROOT) or not path.is_file():
+                    raise ValueError(f"Example command input is missing: {directory}/{source}")
+    required = {"ch27-scope", "ch28-evidence", "ch29-delivery", "ch30-decision", "first-steps"}
+    if not required.issubset(ids):
+        raise ValueError(f"Missing exercise groups: {required - ids}")
     return {"example_groups": len(manifest["items"])}
 
 
@@ -59,16 +77,16 @@ def check_outline(manifest: dict) -> int:
     outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
     expected = []
     section_count = 0
-    for group in range(8):
+    for group in range(9):
         members = [item for item in manifest["items"] if item["part"] == group]
         if group == 0:
             title = "卷首"
-        elif group == 7:
+        elif group == 8:
             title = "卷末"
         else:
             title = manifest["parts"][group - 1]["title"]
-            if group <= 5:
-                title = f"第{'一二三四五'[group - 1]}篇　{title}"
+            if group <= 6:
+                title = f"第{'一二三四五六'[group - 1]}篇　{title}"
                 first, last = members[0]["number"], members[-1]["number"]
                 question = rf"^## {re.escape(title)}\n\n第 {first}—{last} 章。[^\n]+？$"
                 if not re.search(question, outline, re.MULTILINE):
@@ -97,7 +115,7 @@ def check_outline(manifest: dict) -> int:
                 answers = re.findall(r"^### 第 (\d+) 章$", content, re.MULTILINE)
                 index = content.split("### 第 1 章", 1)[0]
                 links = re.findall(r"\[(\d+)\]\(#第-(\d+)-章\)", index)
-                if answers != [str(n) for n in range(1, 27)] or links != [(n, n) for n in answers]:
+                if answers != [str(n) for n in range(1, 31)] or links != [(n, n) for n in answers]:
                     raise ValueError("Appendix D chapter links and answer headings differ")
     actual = [line for line in outline.splitlines() if re.match(r"^## |^### |^\s*- ", line)]
     if actual != expected:
@@ -108,7 +126,56 @@ def check_outline(manifest: dict) -> int:
     return section_count
 
 
-def check_book_files() -> dict:
+def check_numbering(chapters: dict, appendices: dict) -> dict:
+    """Compare the printed counters, question lists and answers, including links back."""
+    appendix = appendices["D"].read_text(encoding="utf-8")
+    answers = re.split(r"^### 第 \d+ 章$", appendix.split("## D.2　")[0], flags=re.M)[1:]
+    if len(answers) != len(chapters):
+        raise ValueError("Incomplete answer headings")
+    figures = tables = count = 0
+    for number, path in {**chapters, **appendices}.items():
+        content = path.read_text(encoding="utf-8")
+        for label in ("图", "表"):
+            captions = re.findall(rf"^{label} ([A-F\d]+)-(\d+)　.+$", content, re.M)
+            if captions != [(str(number), str(i + 1)) for i in range(len(captions))]:
+                raise ValueError(f"Unexpected {label} order in {path}")
+            if label == "图":
+                figures += len(captions)
+                if len(captions) != len(re.findall(r"^!\[", content, re.M)):
+                    raise ValueError(f"Missing image or caption in {path}")
+            else:
+                tables += len(captions)
+        if number in chapters:
+            question = content.partition("## 思考题")[2]
+            q = re.findall(r"^(\d+)\. \S", question, re.M)
+            a = re.findall(r"^(\d+)\. \S", answers[number - 1], re.M)
+            if not q or q != a or q != [str(i+1) for i in range(len(q))]:
+                raise ValueError(f"Different questions and answers in chapter {number}: {q} / {a}")
+            if f"D-练习参考答案.md#第-{number}-章" not in question or path.name + "#思考题" not in answers[number - 1]:
+                raise ValueError(f"Missing two-way answer link for chapter {number}")
+            count += len(q)
+    return {"questions_and_answers": count, "figures": figures, "tables": tables}
+
+
+def markdown_paths(reader: bool):
+    # Do not count a generated packet twice, local work logs, or an installed environment.
+    for base, dirs, files in os.walk(ROOT):
+        path = Path(base)
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in {
+            "dist", "site", "__pycache__", "node_modules", "分批试做", "venv",
+        }]
+        if reader and path == ROOT:
+            dirs[:] = [d for d in dirs if d in {"book", "examples", "references"}]
+        for name in files:
+            src = path / name
+            if not name.endswith(".md"):
+                continue
+            if (not reader or src.relative_to(ROOT).parts[0] in {"book", "examples"}
+                    or src.relative_to(ROOT).as_posix() in {"先读我.md", "references/research-notes.md"}):
+                yield src
+
+
+def check_book_files(reader: bool = False) -> dict:
     manifest = json.loads((ROOT / "book" / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 1:
         raise ValueError("The book manifest must declare schema version 1")
@@ -118,9 +185,10 @@ def check_book_files() -> dict:
         3: range(11, 16),
         4: range(16, 22),
         5: range(22, 27),
+        6: range(27, 31),
     }
-    if [part["number"] for part in manifest["parts"]] != list(range(1, 7)):
-        raise ValueError("Expected five chapter parts followed by the appendices")
+    if [part["number"] for part in manifest["parts"]] != list(range(1, 8)):
+        raise ValueError("Expected six chapter parts followed by the appendices")
     examples = check_examples_manifest()
     chapters = {}
     appendices = {}
@@ -144,24 +212,25 @@ def check_book_files() -> dict:
                 raise ValueError(f"Duplicate chapter number: {item['number']}")
             chapters[item["number"]] = path
         elif item["kind"] == "appendix":
-            if item["part"] != 6:
+            if item["part"] != 7:
                 raise ValueError(f"Appendix is assigned to the wrong part: {item['id']}")
             if item["number"] in appendices:
                 raise ValueError(f"Duplicate appendix letter: {item['number']}")
             appendices[item["number"]] = path
-        elif (item["kind"], item["part"]) not in {("front", 0), ("back", 7)}:
+        elif (item["kind"], item["part"]) not in {("front", 0), ("back", 8)}:
             raise ValueError(f"Unexpected book section or part: {item['id']}")
-    if list(chapters) != list(range(1, 27)):
-        raise ValueError("The book manifest must define chapters 1 through 26 in order")
+    if list(chapters) != list(range(1, 31)):
+        raise ValueError("The book manifest must define chapters 1 through 30 in order")
     if list(appendices) != list("ABCDEF"):
         raise ValueError("The book manifest must define appendices A through F in order")
+    expected_ids = (["preface", "guide"] + [f"ch{n:02}" for n in chapters] +
+                    [f"appendix-{n.lower()}" for n in appendices] + ["afterword"])
+    if [item["id"] for item in manifest["items"]] != expected_ids:
+        raise ValueError("Unexpected order of front matter, chapters, appendices or back matter")
     outline_count = check_outline(manifest)
+    counters = check_numbering(chapters, appendices)
     bad_links = []
-    # A local review archive or site export must not change the source manifest.
-    markdown_files = [
-        path for path in ROOT.rglob("*.md")
-        if ".venv" not in path.parts and path.relative_to(ROOT).parts[0] not in {"dist", "site"}
-    ]
+    markdown_files = sorted(markdown_paths(reader))
     for path in markdown_files:
         content = path.read_text(encoding="utf-8")
         for raw in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
@@ -176,11 +245,13 @@ def check_book_files() -> dict:
     for fixture in ROOT.glob("examples/**/*.json"):
         json.loads(fixture.read_text(encoding="utf-8"))
     return {
-        "parts": len(manifest["parts"]),
+        "chapter_parts": len(expected_parts),
+        "part_entries_including_appendices": len(manifest["parts"]),
         "chapters": len(chapters),
         "projects": sum(item["kind"] == "project" for item in manifest["items"]),
         "appendices": len(appendices),
         **examples,
+        **counters,
         "outline_headings_checked": outline_count,
         "markdown_files_checked": len(markdown_files),
         "broken_local_links": 0,
@@ -214,7 +285,10 @@ def course_room_answers() -> dict:
 
 
 def report() -> dict:
-    book = check_book_files()
+    book = check_book_files(reader=True)
+    first_steps = json.loads(run("examples/03-formalization/check_first_steps.py", "--check"))
+    runtime_scope = json.loads(run("examples/04-applications/ch20-runtime/check_scope.py", "--check", "--brief"))
+    practice = json.loads(run("examples/06-practice/feedback/collect.py", "--check"))
     inference_inputs = json.loads(run("examples/03-formalization/ch12-owl/show_inference.py", "--compare-inputs"))
     run("examples/04-applications/ch20-runtime/check_read.py", "--check")
     runtime_replay = json.loads(run("examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"))
@@ -878,6 +952,9 @@ def report() -> dict:
     return {
         "synthetic_data_only": False,
         "book": book,
+        "first_steps": first_steps,
+        "runtime_scope": runtime_scope,
+        "feedback_practice": practice,
         "tbox_abox_inputs": inference_inputs,
         "runtime_replay": runtime_replay,
         "application_lists": application_lists,
@@ -1189,6 +1266,8 @@ def report() -> dict:
             "production permissions and concurrency",
             "production index freshness and cache invalidation",
             "domain expert review",
+            "independent reader trials and blinded scoring",
+            "observed enterprise costs or realized savings",
         ],
     }
 

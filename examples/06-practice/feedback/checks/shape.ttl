@@ -1,0 +1,10 @@
+@prefix f: <https://example.org/feedback/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+f:FindingShape a sh:NodeShape ;
+    sh:targetClass f:Finding ;
+    sh:property [ sh:path f:uses ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Evidence ] ;
+    sh:property [ sh:path f:evidenceRevision ; sh:minCount 1 ; sh:maxCount 1 ] .
+f:RetestShape a sh:NodeShape ;
+    sh:targetClass f:Retest ;
+    sh:property [ sh:path f:deployment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Deployment ] .

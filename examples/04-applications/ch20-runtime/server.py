@@ -114,6 +114,11 @@ def serve(db, principal, drop_after_commit):
                     }
                 else:
                     try:
+                        if name != "read_case":
+                            # Record actual tool arrivals independently of the client's trace.
+                            with db:
+                                db.execute("INSERT INTO observations VALUES (?,?,?)",
+                                           (principal, name, json.dumps(args, sort_keys=True)))
                         value = (
                             read_case(db, principal, args)
                             if name == "read_case"

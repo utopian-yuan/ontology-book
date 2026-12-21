@@ -5,12 +5,15 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from build_materials import EDITION, build as build_materials
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,8 +42,10 @@ def book_manifest() -> tuple[str, list[dict], list[dict]]:
     items = manifest["items"]
     if any(item["kind"] not in {"front", "chapter", "appendix", "back"} for item in items):
         raise ValueError("Unsupported book section in manifest")
-    if sum(item["kind"] == "chapter" for item in items) != 26:
-        raise ValueError("Expected exactly 26 chapters")
+    if [it["number"] for it in items if it["kind"] == "chapter"] != list(range(1, 31)):
+        raise ValueError("Expected chapters 1 to 30 in order")
+    if [p["id"] for p in manifest["parts"]] != [f"part-{n:02d}" for n in range(1, 8)]:
+        raise ValueError("Expected six parts followed by the appendices")
     if sum(item["kind"] == "appendix" for item in items) != 6:
         raise ValueError("Expected exactly 6 appendices")
     return manifest["title"], manifest["parts"], items
@@ -88,12 +93,21 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         "part-99": "卷末",
     }
     output = [
-        '<a class="nav-home" href="{}">{}<span>中文开源书初稿</span></a>'.format(
+        '<a class="nav-home" href="{}">{}<span>广州启明致远 · 六篇 30 章</span></a>'.format(
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
             html.escape(book_title),
         ),
         '<a href="{}">目录</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
+        ),
+        '<a href="{}" download>下载整书 PDF</a>'.format(
+            html.escape(relative_link(current, OUT / "ontology-book.pdf"), quote=True)
+        ),
+        '<a href="{}" download>同版资料 ZIP</a>'.format(
+            html.escape(relative_link(current, OUT / (EDITION + ".zip")), quote=True)
+        ),
+        '<a href="{}">先读我 · 取题方法</a>'.format(
+            html.escape(relative_link(current, OUT / "先读我.html"), quote=True)
         ),
     ]
     grouped: dict[str, list[dict]] = {}
@@ -105,8 +119,16 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         else:
             group = f"part-{item['part']:02d}"
         grouped.setdefault(group, []).append(item)
+    directory = html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
     for group, group_items in grouped.items():
-        output.append(f'<span class="nav-group">{html.escape(group_titles[group])}</span>')
+        number = int(group.split("-")[-1])
+        label = group_titles[group]
+        if 1 <= number <= 6:
+            label = f"第{'一二三四五六'[number - 1]}篇　{label}"
+        # Use the rendered heading ID. The site check validates every anchor.
+        anchor = re.sub(r"[^\w\s-]", "", label.lower())
+        anchor = re.sub(r"\s+", "-", anchor)
+        output.append(f'<a class="nav-group" href="{directory}#{anchor}">{html.escape(label)}</a>')
         for item in group_items:
             target = OUT / "book" / Path(item["path"]).with_suffix(".html")
             active = ' aria-current="page"' if target == current else ""
@@ -114,7 +136,7 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
                 '<a href="{}"{}><span class="nav-number">{}</span>{}</a>'.format(
                     html.escape(relative_link(current, target), quote=True),
                     active,
-                    html.escape(str(item["number"])),
+                    html.escape(str(item["number"])) if item["kind"] in {"chapter", "appendix"} else "",
                     html.escape(item_label(item)),
                 )
             )
@@ -138,7 +160,8 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{html.escape(book_title)}；中文开源书初稿与可复现实验">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="{html.escape(book_title)} · 中文开源书与随书练习">
   <title>{html.escape(title)} · {html.escape(book_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
 </head>
@@ -146,10 +169,30 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
   <a class="skip" href="#content">跳到正文</a>
   <div class="layout">
     <nav aria-label="全书章节" class="sidebar">{nav}</nav>
+    <div class="mobile-tools">
+      <details>
+        <summary>目录与下载</summary>
+        <nav class="sidebar" aria-label="章节与文件">{nav}</nav>
+      </details>
+      <a href="{html.escape(relative_link(destination, OUT / 'index.html'), quote=True)}">本体工程</a>
+      <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
+    </div>
     <main id="content"><article>{process.stdout}</article>
-      <footer>作者自测初稿 · 章节实验使用合成检修记录和公开公告摘编</footer>
+      <footer>广州启明致远 · {EDITION} · 教学样本与公开公告摘编</footer>
     </main>
   </div>
+  <script>
+    const menu = document.querySelector(".mobile-tools details");
+    menu.addEventListener("click", e => {{
+      if (e.target.closest("a")) menu.open = false;
+    }});
+    menu.addEventListener("keydown", e => {{
+      if (e.key === "Escape") {{
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }}
+    }});
+  </script>
 </body>
 </html>
 """
@@ -167,6 +210,9 @@ def validate_links(html_files: list[Path]) -> None:
         parser = parsed_pages[page.resolve()]
         for href in parser.hrefs:
             parsed = urlsplit(href)
+            if parsed.hostname == "chatgpt.com" and parsed.path.startswith("/c/"):
+                broken.append(f"{page.relative_to(OUT)} -> private review conversation")
+                continue
             if parsed.scheme or parsed.netloc:
                 continue
             target = (page.parent / unquote(parsed.path)).resolve() if parsed.path else page.resolve()
@@ -184,7 +230,7 @@ def validate_links(html_files: list[Path]) -> None:
 
 def copy_assets(tracked: list[Path]) -> list[Path]:
     asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
-    root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf"}
+    root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf", "verify_materials.py"}
     html_files = []
     for source in tracked:
         relative = source.relative_to(ROOT)
@@ -215,7 +261,7 @@ def main() -> None:
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    sources = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
+    sources = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "先读我.md"]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(BOOK))
@@ -224,6 +270,7 @@ def main() -> None:
     for item in items:
         if BOOK / item["path"] not in sources:
             raise ValueError(f"Book source is not tracked: {item['path']}")
+    build_materials(OUT, tracked)
     html_files = []
     for source in sources:
         destination = OUT / source.relative_to(ROOT).with_suffix(".html")

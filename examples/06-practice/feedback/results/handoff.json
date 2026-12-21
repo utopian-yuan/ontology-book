@@ -1,0 +1,159 @@
+{
+  "envelopes": {
+    "01": [
+      "recorded"
+    ],
+    "02": [
+      "confirmed"
+    ],
+    "03": [
+      "recorded"
+    ],
+    "04": [
+      "deployment_unknown",
+      "deployment_unknown",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "05": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ]
+  },
+  "field_change": {
+    "before": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "unchanged_client": [
+      "older",
+      "manual",
+      [
+        "A1"
+      ]
+    ],
+    "observed_queue": {
+      "F18": "verify"
+    },
+    "check": {
+      "targets": [
+        "H2",
+        "R2",
+        "R3"
+      ],
+      "conforms": false,
+      "violations": [
+        [
+          "R3",
+          "evidenceRevision"
+        ]
+      ]
+    },
+    "unattended": {
+      "publish": false,
+      "conflicts": [],
+      "await_owner": [
+        "R3"
+      ]
+    },
+    "deputy": {
+      "publish": true,
+      "checked_by": "designated",
+      "responses": [
+        "older",
+        "verified",
+        [
+          "A1"
+        ]
+      ]
+    },
+    "both_names": {
+      "publish": true,
+      "checked_by": null,
+      "responses": [
+        "older",
+        "verified",
+        [
+          "A1"
+        ]
+      ]
+    },
+    "disagree": {
+      "publish": false,
+      "conflicts": [
+        "R3"
+      ],
+      "await_owner": []
+    }
+  },
+  "classification": {
+    "before": [
+      true,
+      true
+    ],
+    "after": [
+      true,
+      false
+    ],
+    "F17_retained": true,
+    "link_rows_before_after": [
+      2,
+      0
+    ]
+  },
+  "same_minute": [
+    [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  ],
+  "late_H2": [
+    [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ]
+  ],
+  "reinstalled": [
+    "older",
+    "installed",
+    [
+      "A1",
+      "B1"
+    ]
+  ],
+  "denied": [
+    "follow",
+    "manual_queue"
+  ]
+}

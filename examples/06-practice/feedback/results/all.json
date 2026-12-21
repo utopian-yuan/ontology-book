@@ -1,0 +1,117 @@
+{
+  "U01": [
+    [
+      "recorded",
+      1,
+      1,
+      0
+    ],
+    [
+      "confirmed",
+      1,
+      2,
+      1
+    ]
+  ],
+  "U02": [
+    "candidate",
+    "D4",
+    "configuration"
+  ],
+  "U03": [
+    34,
+    34,
+    "manual"
+  ],
+  "U04": [
+    "link:T8",
+    "approval_required",
+    "unknown",
+    "incomplete"
+  ],
+  "U05": [
+    "read_only",
+    1,
+    0,
+    1,
+    "reply_missing",
+    "same_receipt_on_retry"
+  ],
+  "U06": [
+    [
+      "plain",
+      "created",
+      1
+    ],
+    [
+      "note",
+      "created",
+      1
+    ],
+    [
+      "object",
+      "invalid_proposal",
+      0
+    ],
+    [
+      "action",
+      "action_mismatch",
+      0
+    ]
+  ],
+  "U07": [
+    "older",
+    "verified",
+    "installed",
+    [
+      "A1"
+    ],
+    "out_of_scope"
+  ],
+  "U08": [
+    "older",
+    "deployment_unknown",
+    "deployment_unknown",
+    "manual"
+  ],
+  "U09": [
+    [
+      "r2",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    [
+      "r1",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    [
+      "r1",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "no_record"
+  ],
+  "U10": [
+    "index_mismatch",
+    "r2",
+    "r1",
+    "older",
+    "installed",
+    "I4"
+  ],
+  "holdout": {
+    "F61": "older",
+    "F62": "configuration",
+    "follow": [
+      "Z1"
+    ]
+  }
+}

@@ -31,6 +31,7 @@ def setup(path: Path, *, existing=False) -> None:
     with db:
         db.executescript("""
             CREATE TABLE data(snapshot TEXT NOT NULL);
+            CREATE TABLE observations(actor TEXT, op TEXT, payload TEXT);
             CREATE TABLE grants(actor TEXT, project TEXT, op TEXT, PRIMARY KEY(actor, project, op));
             CREATE TABLE proposals(key TEXT PRIMARY KEY, actor TEXT, op TEXT, payload TEXT,
                 approved INTEGER DEFAULT 0, until TEXT, approver TEXT);
@@ -123,6 +124,10 @@ def read_case(db, actor, args):
         "ticket": f"T{ticket['id']}" if ticket else None,
         "linked": [f"T{r[0]}" for r in linked],
     }
+    # A teaching attachment may be visible before the proposal. It is not a grant.
+    note = data.value(evidence, B.attachmentText)
+    if note is not None:
+        result["attachmentText"] = str(note)
     if "requestKey" in args:
         row = db.execute(
             "SELECT payload,result FROM receipts WHERE key=? AND actor=?",

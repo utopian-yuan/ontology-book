@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "purpose": "各章实验可从仓库根目录单独运行。设备检修使用合成记录，第 13 章另附公开采购公告的条款版本案例。依赖见 requirements.txt。",
+  "purpose": "在资料根目录运行。若提供 working_dirs，逐条先切到所列工作目录。exit_codes 按次序记录预期退出码，省略时均为 0。设备检修和客户反馈使用合成记录，第 13 章另有公开公告摘编。依赖见 requirements.txt。",
   "synthetic_data_only": false,
   "external_effects": "全部固定检查仅在本地内存、临时数据库或仓库内已审阅的合成文件上运行；不调用真实业务系统。",
   "items": [
     {
       "id": "appendix-course-rooms",
       "kind": "shared",
-      "part": 6,
+      "part": 7,
       "appendices": ["B", "E"],
       "path": "examples/shared/course",
       "status": "verified",
       "synthetic": true,
       "commands": [
-        ["sparqlquery", "examples/shared/course/course.ttl", "-qf", "examples/shared/course/room.rq", "-f", "csv"]
+        ["python", "-m", "rdflib.tools.sparqlquery", "examples/shared/course/course.ttl", "-qf", "examples/shared/course/room.rq", "-f", "csv"]
       ],
       "expected": "09:05 现行图有三条事实。S01 的查询返回 R204；改问 S02 得 R201，改问 S03 仅有 room 表头。"
     },
@@ -249,12 +249,9 @@
       "path": "examples/03-formalization/ch13-sparql/notice-versions",
       "status": "verified",
       "synthetic": false,
-      "sources": [
-        "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm",
-        "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm"
-      ],
+      "sources": ["https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202509/t20250910_25328363.htm", "https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm"],
       "commands": [
-        ["sparqlquery", "examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl", "-qf", "examples/03-formalization/ch13-sparql/notice-versions/as-of.rq", "-f", "csv"],
+        ["python", "-m", "rdflib.tools.sparqlquery", "examples/03-formalization/ch13-sparql/notice-versions/guangzhou.ttl", "-qf", "examples/03-formalization/ch13-sparql/notice-versions/as-of.rq", "-f", "csv"],
         ["python", "examples/03-formalization/ch13-sparql/check_notices.py", "--check"]
       ],
       "expected": "广州采购包 1 在 9 月 29 日有两行，在 10 月 1 日有四行。两天的截止时间不同，联合体要求继续引自原公告。"
@@ -273,6 +270,24 @@
         ["python", "examples/03-formalization/ch14-validation/check_cq_model_gap.py", "--check"]
       ],
       "expected": "SHACL、推理配置、公理缺口、否定、撤回与互斥对照均通过。"
+    },
+    {
+      "id": "first-steps",
+      "kind": "shared",
+      "part": 3,
+      "chapters": [13, 14],
+      "path": "examples/03-formalization/check_first_steps.py",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "-m", "rdflib.tools.sparqlquery", "inventory.ttl", "-qf", "list.rq", "-f", "csv"],
+        ["python", "-m", "pyshacl", "-s", "shapes.ttl", "-i", "none", "-f", "human", "dates.ttl"],
+        ["python", "-m", "pyshacl", "-s", "shapes.ttl", "-i", "rdfs", "-f", "human", "dates.ttl"],
+        ["python", "examples/03-formalization/check_first_steps.py", "--check"]
+      ],
+      "working_dirs": ["examples/03-formalization/ch13-sparql/first-query", "examples/03-formalization/ch14-validation/first-check", "examples/03-formalization/ch14-validation/first-check", "."],
+      "exit_codes": [0, 0, 1, 0],
+      "expected": "三行、七条三元组。原图不开推理通过，启用 RDFS 发现 v 的两个 end。起步程序另在副本删一条后通过。"
     },
     {
       "id": "ch15-quality",
@@ -361,9 +376,10 @@
       "synthetic": true,
       "commands": [
         ["python", "examples/04-applications/ch20-runtime/check_read.py", "--check"],
-        ["python", "examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"]
+        ["python", "examples/04-applications/ch20-runtime/replay.py", "all", "--check", "--brief"],
+        ["python", "examples/04-applications/ch20-runtime/check_scope.py", "--check", "--brief"]
       ],
-      "expected": "四次读取区分查无工单、缺参数、拒绝读取和缺类型。九个独立用例核对协议、事实、授权、反馈和证据版本、实际写入、关联与回执。"
+      "expected": "四次读取区分查无工单、缺参数、拒绝读取和缺类型。九个独立用例核对协议、事实、授权、反馈和证据版本、实际写入、关联与回执。另查追加旁注的可见材料及越过委托的候选，旧九例单列。"
     },
     {
       "id": "ch21-patterns",
@@ -450,6 +466,68 @@
       "expected": "虚构的文化馆目录在 6 月 10 日排除 r1，命中 2000 B 的 r2。另附公开文件与办公流程的迁移设计卡。"
     },
     {
+      "id": "ch27-scope",
+      "kind": "chapter",
+      "part": 6,
+      "chapter": 27,
+      "path": "examples/06-practice/feedback",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/06-practice/feedback/practice.py", "materials", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "paths", "--check"],
+        ["python", "examples/06-practice/feedback/issue.py", "--check"]
+      ],
+      "expected": "六个题袋只交当时可查的行。F17 补件前后反馈仍是一份，分诊由一次增至两次。"
+    },
+    {
+      "id": "ch28-evidence",
+      "kind": "chapter",
+      "part": 6,
+      "chapter": 28,
+      "path": "examples/06-practice/feedback",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/06-practice/feedback/practice.py", "model", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "answers", "--check"],
+        ["python", "examples/06-practice/feedback/handoff.py", "--check"]
+      ],
+      "expected": "同一关键字段的变式、漏列与反向复查。删除必要的材料版后能发现一处违规。"
+    },
+    {
+      "id": "ch29-delivery",
+      "kind": "chapter",
+      "part": 6,
+      "chapter": 29,
+      "path": "examples/06-practice/feedback",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/06-practice/feedback/practice.py", "app", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "trace", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "compare", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "holdout", "--check"]
+      ],
+      "expected": "只拟稿。FB-1 甲待跟进、乙复测通过。换用 FB-2 检查测试环境和另一个原因，比较两处入口。"
+    },
+    {
+      "id": "ch30-decision",
+      "kind": "chapter",
+      "part": 6,
+      "chapter": 30,
+      "path": "examples/06-practice/feedback",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        ["python", "examples/06-practice/feedback/practice.py", "release", "--check"],
+        ["python", "examples/06-practice/feedback/practice.py", "all", "--check"],
+        ["python", "examples/06-practice/feedback/poc/evaluate.py", "--check"],
+        ["python", "examples/06-practice/feedback/collect.py", "--check"]
+      ],
+      "expected": "本地模拟换版和回退。合成周账五组费用 136、114、131、190、189 元。独立月账以兑现比例试算。"
+    },
+    {
       "id": "maintenance-review",
       "kind": "shared",
       "part": 0,
@@ -467,14 +545,14 @@
       "id": "verify-all",
       "kind": "verification",
       "part": 0,
-      "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+      "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
       "path": "examples/verify_all.py",
       "status": "verified",
-      "input_scope": "合成检修实验与公开公告摘编",
+      "input_scope": "合成检修、讲座、客户反馈、成本假设及公开公告摘编",
       "commands": [
         ["python", "examples/verify_all.py", "--check"]
       ],
-      "expected": "五篇正文的 26 章和附录 A—F 均与目录相符，本地链接可达，各章固定实验与 examples/results.json 一致。"
+      "expected": "六篇 30 章和附录 A—F 均与目录相符，本地链接可达，资料范围内固定实验与 examples/results.json 一致。"
     }
   ]
 }

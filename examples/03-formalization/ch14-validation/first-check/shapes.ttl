@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/editions/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:EndShape a sh:NodeShape ;
+    sh:targetClass ex:Revision ;
+    sh:property [
+        sh:path ex:end ;
+        sh:maxCount 1
+    ] .

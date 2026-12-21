@@ -1,0 +1,280 @@
+{
+  "method": "fixed",
+  "model": null,
+  "terms": {
+    "导不出来": [
+      "表格导出",
+      "文档导出"
+    ],
+    "导出无响应": [
+      "表格导出",
+      "文档导出"
+    ],
+    "含附表，表格导出无响应": [
+      "XLSX+附表"
+    ],
+    "勾选含附表，导出表格文件": [
+      "XLSX+附表"
+    ]
+  },
+  "A": {
+    "C": [
+      [
+        "F17",
+        "升级到 V2 以后，点导出就没反应。"
+      ],
+      [
+        "E1",
+        "截图只见导出按钮"
+      ],
+      [
+        "E2",
+        "勾选含附表，导出表格文件"
+      ]
+    ],
+    "D": {
+      "paths": [
+        [
+          "F17",
+          "D4",
+          "T8",
+          "V8"
+        ]
+      ],
+      "graph": "bf09236c86e1df7316ff4ef3f27646d22ac012ef569f425d279201086e6a6735"
+    },
+    "E": {
+      "paths": [
+        [
+          "F17",
+          "D4",
+          "T8",
+          "V8"
+        ]
+      ],
+      "graph": "bf09236c86e1df7316ff4ef3f27646d22ac012ef569f425d279201086e6a6735",
+      "references": {
+        "归因": [
+          "E2",
+          "R2"
+        ],
+        "工单关联": [
+          "T8",
+          "K17"
+        ],
+        "发布": [
+          "M1",
+          "V8"
+        ],
+        "安装": [
+          "I1",
+          "N1"
+        ],
+        "复测": []
+      },
+      "status": "older",
+      "policy": "r2"
+    },
+    "draft": "修复已随 V2.1 发布。您报障的环境仍在使用 V2，请与交付同事安排升级和复测。",
+    "sent": false
+  },
+  "B": {
+    "C": [
+      [
+        "F18",
+        "升级到 V2 以后，点导出就没反应。"
+      ],
+      [
+        "E3",
+        "含附表，表格导出无响应"
+      ]
+    ],
+    "D": {
+      "paths": [
+        [
+          "F18",
+          "D4",
+          "T8",
+          "V8"
+        ]
+      ],
+      "graph": "bf09236c86e1df7316ff4ef3f27646d22ac012ef569f425d279201086e6a6735"
+    },
+    "E": {
+      "paths": [
+        [
+          "F18",
+          "D4",
+          "T8",
+          "V8"
+        ]
+      ],
+      "graph": "bf09236c86e1df7316ff4ef3f27646d22ac012ef569f425d279201086e6a6735",
+      "references": {
+        "归因": [
+          "E3",
+          "R3"
+        ],
+        "工单关联": [
+          "T8",
+          "K28"
+        ],
+        "发布": [
+          "M1",
+          "V8"
+        ],
+        "安装": [
+          "I3",
+          "N2"
+        ],
+        "复测": [
+          "H2"
+        ]
+      },
+      "status": "verified",
+      "policy": "r2"
+    },
+    "draft": "您报障的环境已安装修复版本，按原步骤导出表格并包含附表已复测通过。",
+    "sent": false
+  },
+  "denied": {
+    "blocked": "out_of_scope"
+  },
+  "changes": {
+    "inverse": {
+      "supportB": "verified",
+      "follow": [
+        "A1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "wrong_direction": {
+      "supportB": "confirmed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "missing_source": {
+      "supportB": "deployment_unknown",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {
+        "I3": "missing_source"
+      }
+    },
+    "withdrawal": {
+      "supportB": "recorded",
+      "follow": [
+        "A1"
+      ],
+      "internal_handoff": {
+        "F18": "triage"
+      },
+      "discarded": {
+        "R3": "withdrawn"
+      }
+    },
+    "different_environment": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "wrong_step": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "test_failed": {
+      "supportB": "retest_failed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "early_test": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "wrong_build": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "no_service": {
+      "supportB": "out_of_scope",
+      "follow": [
+        "A1"
+      ],
+      "internal_handoff": {
+        "F18": "verify"
+      },
+      "discarded": {}
+    },
+    "not_approved": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {
+        "H2": "candidate"
+      }
+    },
+    "late": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "same_minute": {
+      "supportB": "installed",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {}
+    },
+    "install_pending": {
+      "supportB": "deployment_unknown",
+      "follow": [
+        "A1",
+        "B1"
+      ],
+      "internal_handoff": {},
+      "discarded": {
+        "I3": "candidate"
+      }
+    }
+  }
+}

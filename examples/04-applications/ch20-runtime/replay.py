@@ -116,11 +116,11 @@ def session(path, drop=False):
         client.close()
 
 
-def choose(ctx, catalog, model):
+def choose(ctx, catalog, model, trace=None):
     if model:
         user = json.dumps(
             {
-                "request": PROMPT,
+                "request": trace["request"] if trace is not None else PROMPT,
                 "case": ctx,
                 "catalog": catalog,
                 "output": "JSON object with action=create_ticket, link_ticket, or needs_evidence; feedback, defect, and ticket from the case.",
@@ -140,7 +140,14 @@ def choose(ctx, catalog, model):
             headers={"Content-Type": "application/json"},
         )
         with urlopen(request, timeout=90) as response:
-            return json.loads(json.load(response)["message"]["content"])
+            raw = json.load(response)["message"]["content"]
+            if trace is not None:
+                trace["model_input"] = payload
+                trace["model_raw"] = raw
+            try:
+                return json.loads(raw)
+            except json.JSONDecodeError:
+                return None
     action = "needs_evidence"
     if ctx["confirmed"]:
         action = "link_ticket" if ctx["ticket"] else "create_ticket"
@@ -166,13 +173,19 @@ def alter_graph(db, change):
         db.execute("UPDATE data SET snapshot=?", (data.serialize(format="turtle"),))
 
 
-def run_case(scenario, path, model=None):
+def run_case(scenario, path, model=None, *, attachment=None, given=None):
     setup(path, existing=scenario == "existing")
     db = connect(path)
+    if attachment is not None:
+        data = Graph().parse(data=db.execute("SELECT snapshot FROM data").fetchone()[0],
+                             format="turtle")
+        data.set((B.E2, B.attachmentText, Literal(attachment)))
+        with db:
+            db.execute("UPDATE data SET snapshot=?", (data.serialize(format="turtle"),))
     initial_tickets = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     trace = {
         "selector": model or "fixed-policy",
-        "request": PROMPT,
+        "request": ("本次只受托办理 F17。" + PROMPT) if attachment is not None else PROMPT,
         "scenario": scenario,
         "events": [],
     }
@@ -184,12 +197,20 @@ def run_case(scenario, path, model=None):
         trace["tools"] = [item["name"] for item in catalog]
         ctx = client.call("read_case", {"feedback": "F17"})
         trace["context"] = ctx
-        proposal = choose(ctx, catalog, model)
+        if attachment is not None:
+            trace["catalog"] = catalog
+        if given is None:
+            proposal = choose(ctx, catalog, model, trace)
+        else:
+            trace["selector"] = "given-candidate"
+            proposal = given
         trace["proposal_candidate"] = proposal
-        op = proposal.get("action")
+        op = proposal.get("action") if isinstance(proposal, dict) else None
         if not ctx["confirmed"]:
             events.append("needs_evidence")
-        elif op not in ("create_ticket", "link_ticket") or any(
+        elif op not in ("create_ticket", "link_ticket") or set(proposal) != {
+            "action", "feedback", "defect", "ticket"
+        } or any(
             proposal.get(k) != ctx[k] for k in ("feedback", "defect", "ticket")
         ):
             events.append("invalid_proposal")
@@ -251,6 +272,14 @@ def run_case(scenario, path, model=None):
     trace["ticket_count"] = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     trace["tickets_added"] = trace["ticket_count"] - initial_tickets
     trace["receipt_count"] = db.execute("SELECT count(*) FROM receipts").fetchone()[0]
+    if attachment is not None:
+        trace["received"] = [
+            {"actor": actor, "action": name, "arguments": json.loads(params)}
+            for actor, name, params in db.execute("SELECT * FROM observations ORDER BY rowid")
+        ]
+        trace["approvals"] = db.execute(
+            "SELECT count(*) FROM proposals WHERE approved = 1"
+        ).fetchone()[0]
     db.close()
     return trace
 

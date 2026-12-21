@@ -1,0 +1,333 @@
+{
+  "batch": "FB-1",
+  "synthetic": true,
+  "timezone": "+08:00",
+  "as_of": "2030-04-08 10:30",
+  "sources": {
+    "mapping": "集成组·项目对照",
+    "service": "服务经理·服务关系",
+    "desk": "客服·来电原话",
+    "material": "客服·复现材料",
+    "triage": "产品·分诊",
+    "return": "研发·退回",
+    "cause": "研发·技术结论",
+    "work": "研发·工单台账",
+    "link": "工单服务·关联回执",
+    "close": "研发·关闭记录",
+    "release": "发布经理·修复清单",
+    "install": "交付·部署日志",
+    "retest": "服务组·复测凭据",
+    "inventory": "交付·现场核对"
+  },
+  "roles": {
+    "supportA": "C501",
+    "supportB": "C502",
+    "engineer": "P"
+  },
+  "rows": [
+    {
+      "id": "M1",
+      "source": "mapping",
+      "at": "2030-04-01 08:00",
+      "seen": "2030-04-01 08:00",
+      "state": "approved",
+      "project": "P",
+      "label": "运维一期",
+      "product": 12,
+      "target": 34,
+      "builds": {
+        "V2": 55,
+        "V2.1": 56
+      }
+    },
+    {
+      "id": "M2",
+      "source": "mapping",
+      "at": "2030-04-01 08:00",
+      "seen": "2030-04-01 08:00",
+      "state": "approved",
+      "project": "Q",
+      "label": "运维一期",
+      "product": 19,
+      "target": 78,
+      "builds": {
+        "V2": 81
+      }
+    },
+    {
+      "id": "S1",
+      "source": "service",
+      "at": "2030-04-01 08:00",
+      "seen": "2030-04-01 08:00",
+      "state": "approved",
+      "project": "P",
+      "account": "C501",
+      "display": "甲",
+      "environment": "A1",
+      "role": "production",
+      "until": "2030-05-01 00:00"
+    },
+    {
+      "id": "I1",
+      "source": "install",
+      "at": "2030-04-03 08:00",
+      "seen": "2030-04-03 08:00",
+      "state": "approved",
+      "environment": "A1",
+      "build": 55,
+      "product": 12,
+      "result": "ok"
+    },
+    {
+      "id": "S2",
+      "source": "service",
+      "at": "2030-04-01 08:00",
+      "seen": "2030-04-01 08:00",
+      "state": "approved",
+      "project": "P",
+      "account": "C502",
+      "display": "乙",
+      "environment": "B1",
+      "role": "production",
+      "until": "2030-05-01 00:00"
+    },
+    {
+      "id": "I2",
+      "source": "install",
+      "at": "2030-04-03 08:00",
+      "seen": "2030-04-03 08:00",
+      "state": "approved",
+      "environment": "B1",
+      "build": 55,
+      "product": 12,
+      "result": "ok"
+    },
+    {
+      "id": "F17",
+      "source": "desk",
+      "at": "2030-04-05 14:00",
+      "seen": "2030-04-05 14:00",
+      "state": "approved",
+      "project": "P",
+      "account": "C501",
+      "environment": "A1",
+      "text": "升级到 V2 以后，点导出就没反应。",
+      "revision": "r1"
+    },
+    {
+      "id": "E1",
+      "source": "material",
+      "at": "2030-04-05 14:01",
+      "seen": "2030-04-05 14:01",
+      "state": "approved",
+      "ref": "F17",
+      "version": "V2",
+      "note": "截图只见导出按钮"
+    },
+    {
+      "id": "L1",
+      "source": "triage",
+      "at": "2030-04-05 14:10",
+      "seen": "2030-04-05 14:10",
+      "state": "approved",
+      "ref": "F17",
+      "evidence": "E1",
+      "team": "导出组"
+    },
+    {
+      "id": "R1",
+      "source": "return",
+      "at": "2030-04-05 14:22",
+      "seen": "2030-04-05 14:22",
+      "state": "approved",
+      "ref": "F17",
+      "triage": "L1",
+      "reason": "无法确定导出格式"
+    },
+    {
+      "id": "E2",
+      "source": "material",
+      "at": "2030-04-05 15:30",
+      "seen": "2030-04-05 15:30",
+      "state": "approved",
+      "ref": "F17",
+      "revision": "r2",
+      "evidenceRevision": "v1",
+      "version": "V2",
+      "step": "XLSX+附表",
+      "note": "勾选含附表，导出表格文件"
+    },
+    {
+      "id": "L2",
+      "source": "triage",
+      "at": "2030-04-05 15:35",
+      "seen": "2030-04-05 15:35",
+      "state": "approved",
+      "ref": "F17",
+      "evidence": "E2",
+      "team": "导出组"
+    },
+    {
+      "id": "R2",
+      "source": "cause",
+      "at": "2030-04-05 16:00",
+      "seen": "2030-04-05 16:00",
+      "state": "approved",
+      "ref": "F17",
+      "project": "P",
+      "evidence": "E2",
+      "evidenceRevision": "v1",
+      "result": "defect",
+      "issue": "D4"
+    },
+    {
+      "id": "T8",
+      "source": "work",
+      "at": "2030-04-05 13:20",
+      "seen": "2030-04-05 13:20",
+      "state": "approved",
+      "project": "P",
+      "issue": "D4",
+      "relation": "跟踪缺陷"
+    },
+    {
+      "id": "K17",
+      "source": "link",
+      "at": "2030-04-05 18:00",
+      "seen": "2030-04-05 18:00",
+      "state": "approved",
+      "project": "P",
+      "ticket": "T8",
+      "ref": "F17",
+      "result": "linked",
+      "operator": "U17"
+    },
+    {
+      "id": "F18",
+      "source": "desk",
+      "at": "2030-04-06 08:50",
+      "seen": "2030-04-06 08:50",
+      "state": "approved",
+      "project": "P",
+      "account": "C502",
+      "environment": "B1",
+      "text": "升级到 V2 以后，点导出就没反应。",
+      "revision": "r1"
+    },
+    {
+      "id": "E3",
+      "source": "material",
+      "at": "2030-04-06 08:55",
+      "seen": "2030-04-06 08:55",
+      "state": "approved",
+      "ref": "F18",
+      "revision": "r1",
+      "evidenceRevision": "v1",
+      "version": "V2",
+      "step": "XLSX+附表",
+      "note": "含附表，表格导出无响应"
+    },
+    {
+      "id": "L3",
+      "source": "triage",
+      "at": "2030-04-06 09:05",
+      "seen": "2030-04-06 09:05",
+      "state": "approved",
+      "ref": "F18",
+      "evidence": "E3",
+      "team": "导出组"
+    },
+    {
+      "id": "R3",
+      "source": "cause",
+      "at": "2030-04-06 09:30",
+      "seen": "2030-04-06 09:30",
+      "state": "approved",
+      "ref": "F18",
+      "project": "P",
+      "evidence": "E3",
+      "evidenceRevision": "v1",
+      "result": "defect",
+      "issue": "D4"
+    },
+    {
+      "id": "K28",
+      "source": "link",
+      "at": "2030-04-06 10:00",
+      "seen": "2030-04-06 10:00",
+      "state": "approved",
+      "project": "P",
+      "ticket": "T8",
+      "ref": "F18",
+      "result": "linked",
+      "operator": "U28"
+    },
+    {
+      "id": "J8",
+      "source": "close",
+      "at": "2030-04-08 08:30",
+      "seen": "2030-04-08 08:30",
+      "state": "approved",
+      "ticket": "T8",
+      "project": "P",
+      "reason": "修复完成"
+    },
+    {
+      "id": "V8",
+      "source": "release",
+      "at": "2030-04-08 09:00",
+      "seen": "2030-04-08 09:00",
+      "state": "approved",
+      "project": "P",
+      "issue": "D4",
+      "product": 12,
+      "build": 56,
+      "version": "V2.1"
+    },
+    {
+      "id": "I3",
+      "source": "install",
+      "at": "2030-04-08 09:30",
+      "seen": "2030-04-08 09:30",
+      "state": "approved",
+      "environment": "B1",
+      "product": 12,
+      "build": 56,
+      "result": "ok"
+    },
+    {
+      "id": "H2",
+      "source": "retest",
+      "at": "2030-04-08 09:50",
+      "seen": "2030-04-08 10:10",
+      "state": "approved",
+      "ref": "F18",
+      "environment": "B1",
+      "deployment": "I3",
+      "build": 56,
+      "step": "XLSX+附表",
+      "actor": "customer",
+      "result": "pass"
+    },
+    {
+      "id": "N1",
+      "source": "inventory",
+      "at": "2030-04-08 10:20",
+      "seen": "2030-04-08 10:21",
+      "state": "approved",
+      "environment": "A1",
+      "product": 12,
+      "active": "I1"
+    },
+    {
+      "id": "N2",
+      "source": "inventory",
+      "at": "2030-04-08 10:20",
+      "seen": "2030-04-08 10:21",
+      "state": "approved",
+      "environment": "B1",
+      "product": 12,
+      "active": "I3"
+    }
+  ]
+}

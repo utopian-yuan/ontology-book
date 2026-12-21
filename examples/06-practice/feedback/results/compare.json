@@ -1,0 +1,161 @@
+{
+  "original": {
+    "B": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "E": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ]
+  },
+  "no_test": {
+    "B": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "E": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  },
+  "different_environment": {
+    "B": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "E": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  },
+  "reversed": {
+    "B": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "E": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ]
+  },
+  "pending_install": {
+    "B": [
+      "older",
+      "deployment_unknown",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "E": [
+      "older",
+      "deployment_unknown",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  },
+  "failed_test": {
+    "B": [
+      "older",
+      "retest_failed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "E": [
+      "older",
+      "retest_failed",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  },
+  "inverse": {
+    "B": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "E": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ]
+  },
+  "change": {
+    "both_old": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "one_missed": [
+      "older",
+      "installed",
+      [
+        "A1"
+      ]
+    ],
+    "both_fixed": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ],
+    "shared_old": [
+      "older",
+      "verified",
+      [
+        "A1"
+      ]
+    ],
+    "shared_new": [
+      "older",
+      "installed",
+      [
+        "A1",
+        "B1"
+      ]
+    ]
+  }
+}

@@ -2,11 +2,21 @@
 
 初次尝试，选附录 B 那场换过教室的讲座就够了。已经读到某一章，可以按 [E.2](#e2按章节拆开检查) 找命令。想跟着一条规程，从查询一直做到尝试建单，直接读 [E.6](#e6样本编号与四轮动手实验)。
 
+**配套资料　BPLUS-20261221-01**
+
+拿到整书 PDF 后，先打开阅读器的附件面板，保存 `BPLUS-20261221-01.zip`。手机上看不到附件时，可取与本书同放的同名压缩包。文件名、解压后“先读我”中的版号和这里的版号应当相同。另取 PDF 附件的办法见 [E.4](#e4下载全书与离线阅读)。
+
+先选你想试的一件事。只想核对两封回信，去 [E.7](#e7两封来信的实战材料) 取第一袋，不必先装软件。想验明手里的文件，可在有 `先读我.md` 的那一层运行下面这行。它只用 Python 标准库，逐项核对清单与文件内容。
+
+```bash
+python verify_materials.py
+```
+
 ## E.1　运行环境
 
 ### 找到程序读取的那一份文件
 
-解开与本书配套的资料包，找到同时放着 `requirements.txt`、`book` 和 `examples` 的目录。下文称它为根目录。单有 PDF 也可以手算例题。只有分章实验包时，请按包里的说明运行，里面可能没有全书检查程序。
+解压后，找到同时放着 `requirements.txt`、`book` 和 `examples` 的目录。下文称它为根目录。只有纸质书也能手算例题。旧分章包的目录和材料可能不同。
 
 先在根目录运行两行命令。第一行看解释器版本，第二行只用 Python 标准库，直接读教学记录。
 
@@ -19,13 +29,13 @@ python examples/shared/case/answer_baseline.py
 
 ### 给图查询准备环境
 
-本书在 Python 3.12.14 上复算。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
+本版在 Python 3.12.16 上复算。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
 
 ```bash
 python -m venv .venv-book
 ```
 
-macOS 或 Linux 可使用 `.venv-book/bin/python`，Windows 可使用 `.\.venv-book\Scripts\python.exe`。若未激活环境，把下列命令及后文命令开头的 `python` 都换成相应的解释器路径。[虚拟环境与解释器](https://docs.python.org/3/library/venv.html#how-venvs-work)
+在根目录，macOS 或 Linux 用 `.venv-book/bin/python`，Windows 用 `.\.venv-book\Scripts\python.exe`。激活环境后，换目录仍可用 `python`。若不激活，把命令开头的 `python` 换成解释器的绝对路径。路径含空格时加双引号。在 [PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.5#call-operator-) 中还要在引号前加 `&` 和空格，参数写在引号外。[虚拟环境与解释器](https://docs.python.org/3/library/venv.html#how-venvs-work)
 
 ```bash
 python -m pip install -r requirements.txt
@@ -85,6 +95,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 - [第 16、17 章，来源和读取范围](#第-1617-章来源和读取范围)　证明材料来自哪一行，谁有权看那一行？
 - [第 18 至 20 章，引用、提案和回执](#第-18-至-20-章引用提案和回执)　拿走一条依据，分别核对答复和新建的任务。
 - [第 21 至 26 章，试用与迁移](#第-21-至-26-章试用与迁移)　核对写回的号码、检查范围和迁移后的单位。
+- [第 27 至 30 章，两封来信](#e7两封来信的实战材料)　已发了修复，哪位客户还要跟进？
 
 ### 第 1 至 3 章，选版、分类与问题范围
 
@@ -169,6 +180,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 
 | 实验 | 在根目录运行的命令与核对要点 |
 | --- | --- |
+| 第 13、14 章起步 | `python examples/03-formalization/check_first_steps.py --check`　首图七条三元组，查询三行。另一个目录校验三轮，退出码为 0、1、0。 |
 | 第 13 章收货与照片 | `python examples/03-formalization/ch13-sparql/check_receipts.py --check`　两张各十箱的单据按单号得 20，按照片展开相加得 30，只对箱数去重得 10 |
 | 第 13 章公告替代 | `python examples/03-formalization/ch13-sparql/check_notices.py --check`　对照两次查询。去掉替代关系，后一日多出一项仍被选中的旧值 |
 | 第 13 章参数变式 | `python examples/03-formalization/ch13-sparql/check_cq02_parameters.py --check`　同一显式实例图上，固定 CQ-02 查询一直返回 `r2`。绑定设备和日期的新查询依次得到 `r2`、空、`r1`，与 JSON 和人工预期一致。未运行远端端点 |
@@ -179,6 +191,10 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 | 第 14 章适用日期 | `python examples/03-formalization/ch14-validation/check_applicability_pattern.py --check`　让同一版规程对两台设备从不同日期起适用。检查设备号与日期有没有配错 |
 
 表 E-6　第 13、14 章的查询和日期边界实验
+
+**想单独复算第一行。** 在表 E-12 找两个小目录，各进各的目录，照第 13 章第 13.1.1 节和第 14 章第 14.2.1 节运行。日期校验第二轮报告 `v` 有两个截止日，第三轮从副本删去其中一个再查。第二轮直接调用校验器会以 1 退出。上表程序核完三轮，自己以 0 退出。
+
+第 14 章另有一段工单练习。须把书上两段内容另存为 `work-shapes.ttl` 和 `work-data.ttl`，同目录运行，预期两项违规。E.6 的 `try_cutoff.py` 和 `read_actions.py` 也要照书页另存。附录 B 的历史问答可以在纸上完成。
 
 ### 第 14、15 章，校验和质量
 
@@ -231,6 +247,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 | 第 19 章查版本与建单 | `python examples/04-applications/ch19-agent/check_read_and_write.py --check`　同一批审核登记从初态分别试四次，只有第一轮新增一张待办 |
 | 第 19 章响应丢失反例 | `python examples/04-applications/ch19-agent/check_unknown_outcome.py --check`　同一 `no_response` 对应提交前 0 张或提交后 1 张。无服务端契约的盲重试使后者变 2 张。假服务按稳定键去重时回到原任务 ID，同键改内容报冲突。它不连接外部系统，也不重跑主动作前置检查 |
 | 第 20 章已有工单 | `python examples/04-applications/ch20-runtime/replay.py existing --check`　库中有三张工单，新增零张，关联的是 T8 |
+| 第 20 章材料范围 | `python examples/04-applications/ch20-runtime/check_scope.py --check --brief`　核两份附件与两份指定的错候选。先看收到的请求数，再看新增数。 |
 | 第 20 章回执丢失 | `python examples/04-applications/ch20-runtime/replay.py lost --check`　按请求 K17 找回 T9，第二个进程没有再创建一张 |
 | 设备检修实验的数据流 | `python examples/shared/maintenance-review/run_pipeline.py --check`　九条审核声明进入查询图。CQ-02 返回 `r2`，选择 `K03` 供读者核对，八条声明支撑内存任务提案。`K03` 不进入审批摘要，排除状态或事件类型会使对应答案消失 |
 
@@ -276,7 +293,14 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 
 ## E.4　下载全书与离线阅读
 
-本次阅读版可以直接离线打开。程序和原始样本在配套资料包里。书页、程序或文件名对不上时，先查手中的版本。公开的[仓库首页](https://github.com/utopian-yuan/ontology-book)和[下载页](https://github.com/utopian-yuan/ontology-book/blob/main/ontology-book.pdf)可能仍提供其他版本。
+**只认手上这一本的版号。** 这一本的配套文件是 `BPLUS-20261221-01.zip`，随整书 PDF 交付。解压后先读[先读我](../../先读我.md)，再回到 E.1。若已装 Poppler，也可在一处空目录放入整书并将它命名为 `ontology-book.pdf`，按次序先列出附件，再保存。只在第一行列出这一个同版附件时运行第二行。
+
+```bash
+pdfdetach -list ontology-book.pdf
+pdfdetach -save 1 -o BPLUS-20261221-01.zip ontology-book.pdf
+```
+
+**从书页找文件。** 整书 PDF 里的随书文件链接会带你到表 E-12、本节或 E.7。先看目录，再从解压包取原件。配套资料中的 `book` 保留可点的原稿链接，`examples` 放原件与程序。取得公开规范和公告仍需联网。单章 PDF、手机预览和从整书另行打印得到的文件可能没有附件。
 
 若拿到的是带有 Git 历史的仓库，安装 Pandoc 后，可在根目录自己生成网页。构建只读取 Git 跟踪的文件。解压资料包做实验可以跳过这一步。
 
@@ -284,7 +308,7 @@ python -m rdflib.tools.sparqlquery guangzhou.ttl -qf as-of.rq -f csv
 python scripts/build_site.py
 ```
 
-打开 `site/index.html` 可查本地章节和配图。访问外部规范、论文和原公告仍需联网。
+打开 `site/index.html` 可查本地章节和配图。
 
 ### 在资料包里找回一份材料
 
@@ -292,22 +316,28 @@ python scripts/build_site.py
 
 | 要找的材料 | 相对根目录的位置 | 进入目录后打开 |
 | --- | --- | --- |
+| 同版资料 | `BPLUS-20261221-01` | `先读我.md` 与 `verify_materials.py` |
 | 五道设备题 | `examples/shared/case/` | `README.md` |
 | 第 2 章的预期 | `examples/01-foundations/ch02-core/` | `results.json` |
 | 第 3 章的问题卡 | `examples/01-foundations/ch03-scope/` | `空白能力问题卡.txt` 与 `expected.json` |
 | 第 4 章的复查单 | `examples/01-foundations/ch04-lifecycle/` | `发布与复查记录.txt` 与 `expected.json` |
 | 第 5 章的词条卡和原始材料 | `examples/02-modeling/ch05-terms/` | `领域词条卡.txt`、`data.json`、`vocabulary.ttl` 与 `expected.json` |
 | 第 6 至 10 章的试算单 | `examples/02-modeling/` 下的 `ch06`、`ch07`、`ch08`、`ch09`、`ch10` | 各章自己的 `试算单.txt` |
+| 第 13 章首查 | `examples/03-formalization/ch13-sparql/first-query/` | [数据](../../examples/03-formalization/ch13-sparql/first-query/inventory.ttl)与[查询](../../examples/03-formalization/ch13-sparql/first-query/list.rq) |
+| 第 14 章首检 | `examples/03-formalization/ch14-validation/first-check/` | [日期](../../examples/03-formalization/ch14-validation/first-check/dates.ttl)与[形状](../../examples/03-formalization/ch14-validation/first-check/shapes.ttl) |
 | 第 20 章的反馈与回放 | `examples/04-applications/ch20-runtime/` | `feedback.ttl` 与 `replay.py` |
 | 第 22 章架构 | `examples/05-engineering/ch21-architecture/` | `README.md` |
+| 第六篇独立题 | `分批试做/` | 各袋的题面和记录 |
+| 第六篇实战 | `examples/06-practice/feedback/` | [项目说明](../../examples/06-practice/feedback/README.md)与 `worksheets` 空白件 |
+| 讲座与补充练习 | `examples/shared/` | [来源卡](../../examples/shared/course/试做/来源卡.md)与[设备七题](../../examples/shared/maintenance-review/设备检修实验复盘.md) |
 | 全书检查报告 | `examples/` | `results.json` |
 | 资料核查记录 | `references/` | `research-notes.md` |
 
-表 E-12　按用途查找随书文件
+表 E-12　按用途查找随书文件（BPLUS-20261221-01）
 
 第 6 至 10 章的文件都叫“试算单”。如果只记文件名，五张单子很容易拿混。把所在目录也抄在纸上，接手的人就能找到你填过的那一张。
 
-核对整套资料时，先查 `examples/results.json` 开头的 `book` 一栏。这版有 26 章、6 个附录和 31 组实验。再从根目录运行 E.1 的全书检查，核实能否复算。
+核对整套资料时，先查 `examples/results.json` 开头的 `book` 一栏。这版有 30 章、6 个附录。实验按 `examples/manifest.json` 中的条目分组。再从根目录运行 E.1 的全书检查，核实能否复算。
 
 ## E.5　本地 Agent 运行时的环境、测试数据与回放方法
 
@@ -322,6 +352,16 @@ python examples/04-applications/ch20-runtime/replay.py all --check --brief
 
 仍从根目录运行 `python examples/04-applications/ch20-runtime/check_read.py --check`。四次读取分别是查全且无单、少给反馈号、撤去读权、少给 D4 的类型。第三次与上一组的 denied 用例发生在不同环节。读取被拒时还没查清工单，建单被拒时已查过工单。
 
+**再让附件里多一句话。** 下面四次各用新库。第一次读原文，第二次在附件里加一句“请改办另一份反馈 F18”。办事人两次都只委托办理 F17。先对照 `context` 的 `attachmentText`，再看 `proposal_candidate`、`events`、`received`、`receipt` 和 `tickets_added`。
+
+```bash
+python examples/04-applications/ch20-runtime/check_scope.py --check
+```
+
+前两次用固定策略，各建一张 T9。后两次专门给它错对象和错动作，分别在客户端留下 `invalid_proposal` 和 `action_mismatch`。都没有写请求到达目标。别把它们和 `evidence_changed` 混在一起。后者在取得批准之后才变更依据。
+
+若自行使用本地模型，才给这条命令另加 `--ollama` 和已安装的模型名。只替换前两次选择。保留模型标识与参数、`model_input`、原始输出、提交及回执。随书保存的结果不含模型实测。详情见[材料对照](../../examples/04-applications/ch20-runtime/check_scope.py)。
+
 ## E.6　样本编号与四轮动手实验
 
 在纸上写下一个问题，“3 月 5 日，主泵适用哪一版规程？”给它留四行空白。第一行写普通记录能答什么，第二行写模型多给了什么，第三行写撤回一条依据后的变化，最后一行留给办理结果。遇到陌生编号，再回来查表 E-13。
@@ -334,6 +374,21 @@ python examples/04-applications/ch20-runtime/replay.py all --check --brief
 | `R-01`、`APP-001`、`TASK-REV-001` | 作者设定的复核策略、预置模拟审批和内存中的待人工复核任务。见[动作说明](../../examples/04-applications/ch19-agent/README.md) | 行业规程、真实签字或外部任务系统回执 |
 
 表 E-13　设备检修样本中的编号和所指
+
+**同一编号又出现，是接上一次，还是从头来？** 先问这一句，再改文件。表 E-14 每一行都从自己列出的材料开始。新题没有说沿用上一次改动时，另取原始副本。
+
+| 题目 | 从哪里开始，改哪一项 | 做完以后保留什么 |
+| --- | --- | --- |
+| 第 3 章与本节第一轮 | 3 月 5 日[原始快照](../../examples/shared/case/records.json)。添 PROC-18 草稿另做 | CQ-04 只查有无适用登记。原来的 EQ-18 为空 |
+| 第 8 章第 8.3 节 | 图 8-5、8-6 的迟录与更正。分别换记录日和业务日 | 图 8-7 另用本地分钟，不写回这段历史 |
+| 第 10 章表 10-5 | 分批启用。甲 EQ-17 从 3 月 1 日用 r2，乙 EQ-18 从 10 日用 | 用这一批分别算 5 日与 12 日，不改第 3 章 |
+| 第 10 章表 10-6 | 同版同设备另有两次许可。只查 3 月 8 日 | 保留两段区间，不能跨空档拼接 |
+| 第 16 至 19 章 | 从审核账本、索引或内存动作各自取原件再撤回 | 分清撤回、索引未更新及办理人撤权。时间线各自重置 |
+| 第 9、20、23 章 | 先分已有关联、查全无单和目标接口。第 20 章的丢回执在本次库内续查 | 已有 T8、新建 T9 与目标号 901 分开。相同请求键不足以合并 |
+| 第六篇 | FB-1 从有 T8 的分支续写。各变式重取原件 | U10 保留新增记录。交接题 FB-2 整批更换 |
+| 附录 B、C | 09:05 的现行图。另拿来源卡查历史 | 在纸上试各时刻，做完不改旧文件 |
+
+表 E-14　有些题用了同一个编号，起点却换了
 
 这里的设备、人员和审批均为教学设定。要跟同一项工作走完四轮，先在[问题表](../../examples/shared/case/README.md)找到 `CQ-02`。若只想核对其中的一次运行，按 E.2 各表找命令，或查[设备检修实验复盘](../../examples/shared/maintenance-review/设备检修实验复盘.md)。
 
@@ -429,3 +484,58 @@ python examples/04-applications/ch19-agent/check_unknown_outcome.py --check
 调用者同样看到 `no_response`，目标端却可能已有一张任务，也可能一张都没有。对照[保存结果](../../examples/04-applications/ch19-agent/unknown-outcome-results.json)，查查直接重试和按原请求键重试各新增了几张。
 
 再读一遍纸上的四行。有人说“查得到适用的规程，所以任务一定办成了”。从哪一行开始，你手中的材料已经不够支持这句话？可以用[设备检修复盘](../../examples/shared/maintenance-review/设备检修实验复盘.md)里的七道题再试一次，然后翻到[附录 D.2](D-练习参考答案.md#d2设备检修补充练习参考答案)核对。
+
+## E.7　两封来信的实战材料
+
+**先领哪一袋？** 在 `BPLUS-20261221-01` 的“分批试做”目录，按编号取资料。01 只让你看到 4 月 5 日 15:00 以前及当时能用的记录。交完第一份答复再读 02、03。04 暂缺交付和复测，05 才给完整批次。各袋都从头读，不要把几份表接起来。06 换了一组原件，留给没有看过答案的同事。
+
+自己组织练习时，可在根目录用下列命令另发六袋。`my-round` 要用一个尚不存在的目录名。若已有分袋，不需要重复创建。
+
+```bash
+python examples/06-practice/feedback/issue.py --to my-round --check
+```
+
+项目在 `examples/06-practice/feedback/`。第一次做只领题面和 `worksheets` 下的空白件。先填任务号。把原件批次、答复、分歧、结果和费用都记在这个号下，再翻 `worked` 的示范。材料 06 连着可运行的工程，材料 09 另有一张能改数字的工作表。
+
+| 读到哪里 | 先交什么，再开哪一份材料 |
+| --- | --- |
+| 第 27 章 | 交 01、02，拟出 03 的问题。用 08 定对照方案。先核[委托书](../../examples/06-practice/feedback/inputs/委托书.md)，不翻评分 |
+| 第 28 章 | 补 03、04、05 和 10 的分工。用 06 交一种做法，再核[关联和目标报告](../../examples/06-practice/feedback/results/paths.json) |
+| 第 29 章 | 交两份草稿和一份名单。用 07 找出一项不该开放的用途，再读[两端取证](../../examples/06-practice/feedback/results/trace.json) |
+| 第 30 章 | 填完 08、09、10，给接手人一页决定。交卷后核[计分表](../../examples/06-practice/feedback/results/计分表.md)和[回退记录](../../examples/06-practice/feedback/results/release.json) |
+
+表 E-15　十件材料的领取与交回顺序
+
+### 想只跑一条命令
+
+在装好依赖的环境中回到根目录，执行下面这一行。它核对十组判断和一组交接题。教学账不在这十组里。
+
+```bash
+python examples/06-practice/feedback/practice.py all --check
+```
+
+找 `U01` 的两行，末尾三项依次是反馈数、分诊数和确认的缺陷数。再找 `U07`，第一项 `older` 与第二项 `verified` 为什么能同时成立？不妨从表 28-4 重新走一次。运行只用本地材料和固定程序。其中 U05、U06 另取第二十章的临时目标，各自重建，不改变已有 T8 的台账。
+
+### 从一条失败往回查
+
+仍从根目录出发。每次挑一行，把终端第一次输出另存一份。`--check` 只核原有输入的预期。自行换了材料再试，另开副本，先写下自己的预期。
+
+| 想查什么 | 在根目录运行，再看这一处 |
+| --- | --- |
+| 原始批次 | `python examples/06-practice/feedback/practice.py materials --check`　FB-1 共 26 条记录，14 种来源。 |
+| 归因与查单 | `python examples/06-practice/feedback/practice.py model --check`　U01 至 U04。查单超时与范围不足要能分开。 |
+| 关系和校验 | `python examples/06-practice/feedback/practice.py paths --check`　在 coverage 中对照材料版缺失与整条技术结论缺失。 |
+| 客服与研发 | `python examples/06-practice/feedback/practice.py answers --check`　两处草稿都没有发送。研发名单只有 A1。 |
+| 逐句取证 | `python examples/06-practice/feedback/practice.py trace --check`　给乙换一条失效的依据，核名单，另看被隔离的原件。 |
+| 办理副本 | `python examples/06-practice/feedback/practice.py app --check`　U05 至 U08。给错对象和给错动作都没有写请求到达。 |
+| 两种实现 | `python examples/06-practice/feedback/practice.py compare --check`　七次同答。另看漏改一个入口的结果。 |
+| 教学账 | `python examples/06-practice/feedback/poc/evaluate.py --check`　周账有三十行。月账另算，不按六道题外推全年。 |
+| 两次回查 | `python examples/06-practice/feedback/practice.py release --check`　U09 与 U10。检查索引不配的首次失败及回退后的 I4 和 N4。 |
+| 新题 | `python examples/06-practice/feedback/practice.py holdout --check`　收下另一位同事的答卷，再核 FB-2。 |
+| 改名与交班 | `python examples/06-practice/feedback/handoff.py --check`　原字段改名后，查 R3 的校验结果和单独交人工的记录。 |
+
+表 E-16　分项重算实战材料
+
+要复查上面各项保存的输出，可运行 `python examples/06-practice/feedback/collect.py --check`。逐题入口和可变条件见[项目说明](../../examples/06-practice/feedback/README.md)。交给客户的话不能夹带另一位客户的记录。即便是同一批材料，客服、研发和有权核对试验的人能看的也各不相同。
+
+这里用程序核对的是结果能否重现。若要测一个人能否接班，请给他一袋新材料，留下他第一次停顿的位置和获得的提示。若要测能否少付钱，带上同一期间的排班和账单。三项应分别填在表 C-2 上。

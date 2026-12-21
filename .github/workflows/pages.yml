@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.12.14'
+          python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
       - name: Reject private or generated files before publication
@@ -25,13 +25,15 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           sudo apt-get update
-          sudo apt-get install -y pandoc
+          sudo apt-get install -y pandoc poppler-utils
       - name: Verify book before publication
         run: |
           python scripts/check_book_structure.py
           python examples/verify_all.py --check
       - name: Build static reading site
         run: python scripts/build_site.py
+      - name: Compare the PDF attachment with the site and sources
+        run: python scripts/check_reader_edition.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

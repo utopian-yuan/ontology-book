@@ -12,12 +12,21 @@ import os
 import re
 import subprocess
 from collections import defaultdict
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK_PDF = "ontology-book.pdf"
+# Only unpack reviewed binaries. Keep the exact versions here so the audit
+# still works for old commits. Unknown archives continue to need review.
+REVIEWED_ARCHIVES = {
+    "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d": "BPLUS-20261221-01.zip",
+    "84f124cc8c5fbea55934890ff9550bb49b5727ea0cea8a924e2dca23fa0f77e0": "09-试点投入与回收期.xlsx",
+}
 MAX_TEXT_BLOB_BYTES = 2_000_000
 PRIVATE_SUFFIXES = {".doc", ".docm", ".docx", ".dotm", ".dotx", ".key", ".p12", ".pem", ".pfx"}
 GENERATED_PARTS = {".venv", "__pycache__", "dist", "site"}
@@ -73,19 +82,39 @@ def tracked_paths() -> list[str]:
     return [os.fsdecode(item) for item in git("ls-files", "-z").split(b"\0") if item]
 
 
+def reviewed_text(data: bytes) -> bytes:
+    """Scan filenames and contents, including the workbook inside the reader kit."""
+    if not data.startswith(b"PK\x03\x04") or sha256(data).hexdigest() not in REVIEWED_ARCHIVES:
+        return data
+    with ZipFile(BytesIO(data)) as archive:
+        return b"\n".join(
+            entry.filename.encode() + b"\n" + reviewed_text(archive.read(entry))
+            for entry in archive.infolist()
+        )
+
+
 def published_pdf_text(data: bytes) -> bytes:
     if not data.startswith(b"%PDF-"):
         raise ValueError(f"{BOOK_PDF} is not a PDF")
     with TemporaryDirectory() as directory:
         path = Path(directory) / BOOK_PDF
         path.write_bytes(data)
-        attachments = subprocess.check_output(["pdfdetach", "-list", path])
-        if attachments.strip() != b"0 embedded files":
+        attachments = subprocess.check_output(["pdfdetach", "-list", path], text=True).splitlines()
+        extra = b""
+        if len(attachments) == 2 and attachments[0].split()[0] == "1":
+            target = Path(directory) / "attachment.zip"
+            subprocess.run(["pdfdetach", "-save", "1", "-o", target, path], check=True)
+            bundle = target.read_bytes()
+            name = REVIEWED_ARCHIVES.get(sha256(bundle).hexdigest(), "")
+            if not name.endswith(".zip") or attachments[1].strip() != "1: " + name:
+                raise ValueError(f"Review the attachment in {BOOK_PDF}")
+            extra = reviewed_text(bundle)
+        elif attachments != ["0 embedded files"]:
             raise ValueError(f"Review embedded files in {BOOK_PDF}")
         text = subprocess.check_output(["pdftotext", "-enc", "UTF-8", path, "-"])
     if not text.strip():
         raise ValueError(f"No text to audit in {BOOK_PDF}")
-    return text
+    return text + b"\n" + extra
 
 
 def content_hits(data: bytes) -> tuple[list[str], int]:
@@ -134,8 +163,7 @@ def report() -> dict:
             large_count += 1
             continue
         data = git("cat-file", "blob", oid)
-        if oid in pdf_object_ids:
-            data = published_pdf_text(data)
+        data = published_pdf_text(data) if oid in pdf_object_ids else reviewed_text(data)
         if b"\0" in data:
             binary_count += 1
             continue
@@ -156,8 +184,7 @@ def report() -> dict:
             worktree_skipped.append(name)
             continue
         data = path.read_bytes()
-        if name == BOOK_PDF:
-            data = published_pdf_text(data)
+        data = published_pdf_text(data) if name == BOOK_PDF else reviewed_text(data)
         if b"\0" in data:
             worktree_skipped.append(name)
             continue

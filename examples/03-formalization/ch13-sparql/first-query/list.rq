@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/inventory/>
+SELECT ?item ?id WHERE {
+  ?item ex:project ex:p .
+  ?item ex:id ?id .
+}
+ORDER BY ?id ?item

@@ -1,0 +1,66 @@
+{
+  "version": "m1",
+  "relations": {
+    "跟踪缺陷": {
+      "from": "Ticket",
+      "to": "Defect",
+      "reverse": false
+    },
+    "被工单跟踪": {
+      "from": "Defect",
+      "to": "Ticket",
+      "reverse": true
+    }
+  },
+  "aliases": {
+    "XLSX+附表": [
+      "勾选含附表，导出表格文件",
+      "含附表，表格导出无响应"
+    ]
+  },
+  "definitions": {
+    "r1": {
+      "signers": [
+        "customer",
+        "support"
+      ]
+    },
+    "r2": {
+      "signers": [
+        "customer"
+      ]
+    }
+  },
+  "policy": {
+    "effective": "2030-04-08 10:00",
+    "seen": "2030-04-08 10:00"
+  },
+  "sources": {
+    "desk": "ExportFeedback",
+    "material": "Evidence",
+    "triage": "Triage",
+    "return": "Return",
+    "cause": "Finding",
+    "work": "Ticket",
+    "service": "Service",
+    "mapping": "Mapping",
+    "link": "Receipt",
+    "close": "Closure",
+    "release": "Release",
+    "install": "Deployment",
+    "inventory": "Inventory",
+    "retest": "Retest"
+  },
+  "links": {
+    "ref": "about",
+    "evidence": "uses",
+    "ticket": "ticket",
+    "account": "account",
+    "project": "project",
+    "environment": "environment",
+    "issue": "issue",
+    "deployment": "deployment",
+    "active": "active",
+    "triage": "assignment"
+  }
+}

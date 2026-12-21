@@ -1,0 +1,18 @@
+@prefix f: <https://example.org/feedback/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+f:Feedback a owl:Class ; rdfs:label "反馈"@zh .
+f:ExportFeedback rdfs:subClassOf f:Feedback ; rdfs:label "导出反馈"@zh .
+f:Finding a owl:Class ; rdfs:label "技术结论"@zh .
+f:Defect a owl:Class ; rdfs:label "缺陷"@zh .
+f:Ticket a owl:Class ; rdfs:label "工单"@zh .
+f:tracks a owl:ObjectProperty ; rdfs:label "跟踪缺陷"@zh ;
+    rdfs:domain f:Ticket ; rdfs:range f:Defect .
+f:about a owl:ObjectProperty ; rdfs:label "所涉反馈"@zh .
+f:uses a owl:ObjectProperty ; rdfs:label "使用材料"@zh .
+f:environment a owl:ObjectProperty ; rdfs:label "适用环境"@zh .
+f:deployment a owl:ObjectProperty ; rdfs:label "对应部署"@zh .
+f:Deployment a owl:Class ; rdfs:label "部署"@zh .
+f:Release a owl:Class ; rdfs:label "发布"@zh .
+f:Retest a owl:Class ; rdfs:label "复测"@zh .

@@ -1,0 +1,6 @@
+group,clean,labels,build,access,run,evaluate,coordinate,maintain,training,exit
+A,0,0,0,0,0,4,12,0,0,0
+B,6,2,6,4,1,4,6,5,4,4
+C,8,8,6,12,9,12,8,4,6,4
+D,10,10,18,14,10,10,10,12,8,4
+E,10,10,25,18,10,12,12,16,8,8

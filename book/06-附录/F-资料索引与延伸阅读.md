@@ -15,7 +15,7 @@
 
 [资料核查记录](../../references/research-notes.md)收有规范、论文、项目和产品资料的出处。查阅更新中的产品说明时，记下所见版本和日期。若要解释以前的一次运行，还应找回当时的输入及记录。
 
-随书仓库采用 [MIT 许可](../../LICENSE)。规范、公告、论文和第三方图片各有自己的使用条件。引用或转载时，回到原始出处核对署名和许可范围。[发布核查记录](../../references/publication-readiness.md)列出书稿核过的范围。
+随书仓库采用 [MIT 许可](../../LICENSE)。规范、公告、论文和第三方图片各有自己的使用条件。引用或转载时，回到原始出处核对署名和许可范围。[随书资料说明](../../先读我.md)列出验证范围。
 
 ## F.2　本体工程方法与 NeOn
 
@@ -62,3 +62,15 @@
 在 [RFC 9110 第 15.3.3 节](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)找到 202 的定义。服务器已经接受请求，处理还没有完成。协议说明到这里就够了。要给客户报出工单号，还得按接口约定查询原请求的结果。
 
 再回到[第 9 章](../02-建立模型/09-规则、约束与业务逻辑边界.md)表 9-9 后的例子。把“已受理”那条消息留在桌上，暂时拿走后来那张写着 T9 的回执。读完一份规范，你现在知道这条消息能证明什么。把回执放回来，核对它属于 K17，才知道这一次具体办成了什么。
+
+## F.6　沿两封来信找原件与实现
+
+**谁需要共用同一套解释？** 读[工商银行 2025 年度报告](https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/2026032706.pdf#page=114)印刷页第 113 页，再读建设银行刊发的[《小微企业信贷业务反欺诈研究》](https://www.ccb.com/chn/2021-07/28/article_2021082106142339402.shtml)第二节。前一份是机构报告，后一篇讨论一种业务方法。分别记下要处理的业务、有何种关系、谁要使用。缺少同题基线和同期总成本，别把两份材料凑成一次投资回报比较。
+
+**谁把一条技术结论选进检查？** 对着第 28 章，先查 [SHACL 的类目标](https://www.w3.org/TR/2017/REC-shacl-20170720/#targetClass)，再看 [pySHACL 0.40.1 的校验入口](https://github.com/RDFLib/pySHACL/blob/v0.40.1/pyshacl/entrypoints.py#L33)中推理选项。先记实际选中了谁，再问报告为什么没报错。随书实验用同一份小图换一次处理选项。
+
+**一封草稿用了哪些材料？** 在 LightRAG 同一版的[普通查询](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/lightrag/operate.py#L8445)和[图谱查询的上下文](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/lightrag/operate.py#L7521)里，分别找到传给下一步的内容。换到火山引擎的 [veKnow 知识编译说明](https://docs.volcengine.com/docs/veknow/knowledge-compile?lang=zh)，找出审阅、调整和发布的位置。带着第 29 章的 H2 再问，若它今天被撤回，谁去核对程序还在使用的那一份？
+
+**读取过工单，能代人修改吗？** 对照 GitHub MCP Server 的[读取工具](https://github.com/github/github-mcp-server/blob/df181e566bda578db905b26aeac2d43dd87a5061/pkg/github/issues.go#L793)与[写入工具](https://github.com/github/github-mcp-server/blob/df181e566bda578db905b26aeac2d43dd87a5061/pkg/github/issues.go#L2713)。先圈出要指定哪个项目、哪一项，再找写入新增的参数。回到第 20 章，另查委托、执行前权限和目标回执。给出了参数，不等于得到了本次委托。
+
+资料用来帮读者找到实现中的一个决定。第六篇没有接入以上平台，也没有用它们测速度。第 30 章的[一周底账](../../examples/06-practice/feedback/poc/week.csv)和[月度假设](../../examples/06-practice/feedback/poc/month.json)由本书另行编写。把数字换成自己的记录以前，先核对比较对象、费用范围和可兑现的凭据。

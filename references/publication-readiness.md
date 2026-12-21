@@ -4,18 +4,21 @@
 
 ## 当前结构与导航
 
-2026 年 12 月 16 日的[全书 PDF](../ontology-book.pdf)共 562 页，署名为广州启明致远。卷首第 4 页为前言，附录从第 478 页开始，后言在第 562 页。正文使用 133 幅插图，全书共有 269 张表。174 道章末练习的答案集中在附录 D，第 498 页可按章往返题目和答案。
+2026 年 12 月 21 日的[合订稿](../ontology-book.pdf)共 643 页，署名为广州启明致远。前言在第 4 页，第六篇从第 504 页开始，附录从第 547 页开始，后言在第 642、643 页。全书含 144 幅正文图、298 张表。206 道章末题的答案集中在附录 D，从第 569 页按章往返。重排前的 521 页本地稿已保存，两个版本的书稿内容和随书资料相同。
 
-正文和附录有 390 个编号标题，[图片目录](../book/assets/README.md)按章存放实际引用的 SVG。31 组实验的检查结果见[随书报告](../examples/results.json)。本轮复算覆盖教学样本和公开公告摘编，外部服务的真实写入及企业验收另需证据。[逐章审读记录](editorial-audit.md)
+正文和附录有 408 个编号标题。[图片目录](../book/assets/README.md)按章存放实际引用的 SVG。36 组实验的检查结果见[随书报告](../examples/results.json)。作者已选定此版用于 GitHub 仓库。外部平台实际写入和企业验收均无实测证据。[审读记录](editorial-audit.md)
 
-- 阅读顺序为前言、使用说明、五篇正文的 26 章、附录 A—F 和后言。[书稿清单](../book/manifest.json)
-- [完整目录](../book/目录.md)按新结构导航；[实验清单](../examples/manifest.json)记录数据来源、归属章节、命令和预期结果。
-- [examples/verify_all.py](../examples/verify_all.py) 核对 26 章和六个附录；[scripts/check_book_structure.py](../scripts/check_book_structure.py) 已作为独立结构检查存在。
-- RAG 运行输出应排除在发布范围外的当前路径为 `examples/04-applications/ch18-rag/runs/`；它与 `site/`、`.venv/` 一样不是书稿来源。
+- [书稿清单](../book/manifest.json)依次列出前言、使用说明、六篇 30 章、附录 A—F 和后言。原有附录目录名保留。
+- [完整目录](../book/目录.md)按节导航。[实验清单](../examples/manifest.json)记录来源、输入、工作目录和预期结果。
+- [随书检查](../examples/verify_all.py)核对 30 章和六个附录。[结构检查](../scripts/check_book_structure.py)另有[故障样例](../scripts/test_book_structure.py)。
+- [配套资料](../scripts/build_materials.py)版本为 BPLUS-20261221-01。使用 PDF 附件或[同版 ZIP](../BPLUS-20261221-01.zip)，解压后先运行[完整性检查](../verify_materials.py)。日志、讨论稿、试读反馈、虚拟环境和私有资料不随包分发。
+- 从 GitHub 的同一提交下载 PDF 和 ZIP，核对版本、附件和摘要，复做首条查询、办理与回退。自动检查见[仓库工作流](https://github.com/utopian-yuan/ontology-book/actions/workflows/checks.yml)。本地站点构建和 GitHub Pages 部署分开记录。
 
 第 13 章公开公告案例的本地复算结果见[全量报告](../examples/results.json)的 `public_tender_review` 字段。9 月 29 日两行、10 月 1 日四行，每行附来源网址和条款位置。
 
 ## 较早阅读版的核查记录
+
+2026 年 12 月 16 日的五篇版共 562 页，133 幅正文图、269 张表、174 道练习、390 个编号标题、31 组实验。该版的入口与页码保留在当时的核查记录中。
 
 2026-12-08 阅读版共 335 页，26 章有 100 幅图，详细目录有 382 个编号小节。167 道章末练习与附录 D 题号逐一对应。当时生成的 134 个网页均已检查本地链接和锚点。
 

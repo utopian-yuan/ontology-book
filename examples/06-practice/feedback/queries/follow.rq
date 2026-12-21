@@ -1,0 +1,10 @@
+PREFIX f: <https://example.org/feedback/>
+SELECT DISTINCT ?environment WHERE {
+  ?feedback a f:Feedback ; f:environment ?environment ; f:project ?project ;
+            f:account ?customer ; f:progress ?progress .
+  ?service a f:Service ; f:account ?customer ; f:environment ?environment ;
+           f:project ?project ; f:role "production" .
+  FILTER (?progress IN ("confirmed", "tracked", "released", "older",
+                        "deployment_unknown", "installed", "retest_failed"))
+}
+ORDER BY ?environment

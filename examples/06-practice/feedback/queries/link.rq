@@ -1,0 +1,15 @@
+PREFIX f: <https://example.org/feedback/>
+SELECT DISTINCT ?feedback ?finding ?evidence ?project ?issue ?ticket ?receipt
+WHERE {
+  ?feedback a f:Feedback ; f:project ?project .
+  ?finding a f:Finding ; f:about ?feedback ; f:project ?project ;
+           f:uses ?evidence ; f:evidenceRevision ?revision ;
+           f:issue ?issue ; f:result "defect" .
+  ?evidence a f:Evidence ; f:about ?feedback ; f:evidenceRevision ?revision .
+  ?ticket a f:Ticket ; f:project ?project ; f:tracks ?issue .
+  OPTIONAL {
+    ?receipt a f:Receipt ; f:ticket ?ticket ; f:about ?feedback ;
+             f:project ?project ; f:result "linked" .
+  }
+}
+ORDER BY ?feedback

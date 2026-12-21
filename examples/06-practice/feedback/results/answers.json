@@ -1,0 +1,49 @@
+{
+  "A": {
+    "draft": "修复已随 V2.1 发布。您报障的环境仍在使用 V2，请与交付同事安排升级和复测。",
+    "sent": false,
+    "internal": {
+      "status": "older",
+      "proof": [
+        "F17",
+        "S1",
+        "E2",
+        "R2",
+        "T8",
+        "K17",
+        "M1",
+        "V8",
+        "I1",
+        "N1"
+      ],
+      "policy": "r2",
+      "batch": "FB-1"
+    }
+  },
+  "B": {
+    "draft": "您报障的环境已安装修复版本，按原步骤导出表格并包含附表已复测通过。",
+    "sent": false,
+    "internal": {
+      "status": "verified",
+      "proof": [
+        "F18",
+        "S2",
+        "E3",
+        "R3",
+        "T8",
+        "K28",
+        "M1",
+        "V8",
+        "I3",
+        "N2",
+        "H2"
+      ],
+      "policy": "r2",
+      "batch": "FB-1"
+    }
+  },
+  "follow": [
+    "A1"
+  ],
+  "sent": false
+}

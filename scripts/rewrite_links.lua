@@ -21,6 +21,10 @@ function Link(link)
     return link
   end
   local target = link.target
+  -- Preserve the editorial record, but keep private review links out of reader pages.
+  if target:lower():match("^https?://chatgpt%.com/c/") then
+    return link.content
+  end
   if target:match("^https?://") or target:match("^mailto:") or target:match("^#") then
     return link
   end
@@ -30,6 +34,8 @@ function Link(link)
   end
   if path:match("%.md$") then
     link.target = path:gsub("%.md$", ".html") .. fragment
+  elseif path:match("/$") then
+    link.target = path .. "index.html" .. fragment
   end
   return link
 end
@@ -45,7 +51,7 @@ function Pandoc(doc)
   local chapter = tonumber(name:match("^第 (%d+) 章　"))
   local other = name == "前言" or name == "如何使用本书" or name == "后言"
       or name:match("^附录 [A-F]　")
-  if not other and (not chapter or chapter < 1 or chapter > 26) then
+  if not other and (not chapter or chapter < 1 or chapter > 30) then
     return
   end
 
@@ -54,6 +60,8 @@ function Pandoc(doc)
     if block.t == "Para" and #block.content > 0 then
       local first, previous = block.content[1], blocks[#blocks]
       if first.t == "Image" then
+        -- A tap on a narrow screen opens the original, zoomable SVG.
+        block.content[1] = pandoc.Link({first}, first.src, "打开原图")
         block = pandoc.Div({block}, {class = "chapter-display"})
       elseif previous and previous.t == "Table"
           and pandoc.utils.stringify(block):match("^表 [A-F%d]+%-%d+　") then

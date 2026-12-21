@@ -1,0 +1,4 @@
+@prefix ex: <https://example.org/inventory/> .
+ex:a17 ex:project ex:p ; ex:id "17" .
+ex:b17 ex:project ex:p ; ex:id "17" ; ex:note "借入" .
+ex:a18 ex:project ex:p ; ex:id "18" .

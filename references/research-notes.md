@@ -2,7 +2,7 @@
 
 > 首轮核查：2026-09-23；2026 年 11 月更新导航。本文记录资料的用途与局限，供后续章节追溯；它本身不证明书稿中的案例或实验已经运行。
 >
-> 当前书稿为五篇正文、26 章及六个附录。[全书目录](../book/目录.md) · [书稿清单](../book/manifest.json)。下文较早的资料记录沿用核查当时的章号。旧十五章版的检修复盘现收录于共享实验，行业迁移见现第 26 章。24 章版第 20、21、22、23、24 章在新版中依次为第 21、22、24、25、26 章。
+> 当前书稿为六篇正文、30 章及六个附录。[全书目录](../book/目录.md) · [书稿清单](../book/manifest.json)。下文较早的资料记录沿用核查当时的章号。旧十五章版的检修复盘现收录于共享实验，行业迁移见现第 26 章。24 章版第 20、21、22、23、24 章在新版中依次为第 21、22、24、25、26 章。
 
 ## 原始资料与项目实践
 
@@ -330,6 +330,19 @@
 | S315 | [W3C 文本位置](https://www.w3.org/TR/annotation-model/#text-position-selector) · [NIST 前缀](https://physics.nist.gov/cuu/Units/binary.html) · [SQLite CASE](https://sqlite.org/lang_expr.html#the_case_expression) · [4Minitz 角色表](https://github.com/4minitz/4minitz/blob/595d9b45f49ceba68398dfcb2daae8c098123f2d/doc/user/usermanual.md#L102-L112) · [NEO](https://github.com/emmo-repo/domain-neo/blob/5f4fd2ebf2629055bd069448449a6b734d57f298/neo.ttl) · [DIAMOND](https://github.com/idaholab/DIAMOND/blob/27b3fe2dce735a603331e4d57b082000577ab47c/LICENSE) | 第 26 章核对码点、单位、空值和角色。固定提交重读手册、package.json、许可以及本体头的版本和导入 | [目录查询](../examples/05-engineering/ch24-migration/check24.py)仅用合成元数据。邮件权限不证明实际投递，仓库许可不能代替资料使用授权 |
 
 以上 S300 至 S315 于 2026-12-16 核对。运行入口和验证范围见[实验环境与复现指南](../book/06-附录/E-实验环境与复现指南.md)。
+
+## 2026 年 12 月 21 日核对的实战资料
+
+| 编号 | 一手出处与位置 | 书中用在何处 | 核对到哪一步 |
+| --- | --- | --- | --- |
+| S316 | [工行 2025 年度报告，印刷页 113](https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/2026032706.pdf#page=114) · [建行小微信贷反欺诈研究，第二节](https://www.ccb.com/chn/2021-07/28/article_2021082106142339402.shtml) | 第 27 章分辨知识复用与一项具体风险判断要用的证据 | 任务、年份、披露范围都不同。两份材料没有提供本书试点的收益对照 |
+| S317 | [pySHACL 0.40.1 的 validate](https://github.com/RDFLib/pySHACL/blob/v0.40.1/pyshacl/entrypoints.py#L33) · [Apache-2.0](https://github.com/RDFLib/pySHACL/blob/v0.40.1/LICENSE.txt) · [SHACL 的目标](https://www.w3.org/TR/shacl/#targets) | 第 14、28 章先列实际受检对象，再读报告 | 用本版[模型与形状](../examples/06-practice/feedback/README.md)核对推理设置与漏检。真实缺陷由谁确认要另查原件 |
+| S318 | LightRAG 的 [kg_query](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/lightrag/operate.py#L5460)、[构造上下文](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/lightrag/operate.py#L7521)、[naive_query](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/lightrag/operate.py#L8445) · [MIT](https://github.com/HKUDS/LightRAG/blob/b7ac3c422e9accbb850855696509a32115a22419/LICENSE) | 第 29 章把取回的文字、关系和能支持的句子分开 | 核看固定提交。正文的 C、D、E 使用[本地程序](../examples/06-practice/feedback/app/answer.py)和合成材料，不能据此给该项目排名 |
+| S319 | GitHub MCP Server 的 [IssueRead](https://github.com/github/github-mcp-server/blob/df181e566bda578db905b26aeac2d43dd87a5061/pkg/github/issues.go#L793)、[IssueWrite](https://github.com/github/github-mcp-server/blob/df181e566bda578db905b26aeac2d43dd87a5061/pkg/github/issues.go#L2713) · [MIT](https://github.com/github/github-mcp-server/blob/df181e566bda578db905b26aeac2d43dd87a5061/LICENSE) | 第 20、29 章分开读、申请、实际提交及核对回执 | 读参数与处理路径。[办理实验](../examples/04-applications/ch20-runtime/check_scope.py)只操作临时库，未向平台提交工单 |
+| S320 | [veKnow 知识编译](https://docs.volcengine.com/docs/veknow/knowledge-compile?lang=zh) · [产品概述](https://docs.volcengine.com/docs/veknow/veknow-knowledge-engine-overview-1?lang=zh) | 附录 F.6 对照知识接入、检查、发布和复查的分工 | 产品文档用于找设计问题。未认定整个产品开源，也没有调用或部署该产品 |
+| S321 | [更正公告原文](https://www.ccgp.gov.cn/cggg/dfgg/gzgg/202509/t20250930_25469288.htm) · [虚拟环境说明](https://docs.python.org/3/library/venv.html#how-venvs-work) · [PowerShell 调用运算符](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.5#call-operator-) | 第 13 章对照更正事项和发布日期。附录 E.1 在不同目录复算 | 公告用附来源的摘编。解释器用同一个环境的绝对路径，在解压根目录和另建的练习目录执行。PowerShell 写法核官方说明，未实测 Windows |
+
+第六篇里的委托、访谈、时间线、工时和价格均为教学设计。核对时先读[试点约定](../examples/06-practice/feedback/poc/plan.md)，再对照[当周记录](../examples/06-practice/feedback/poc/week.csv)与[另一份月度假设](../examples/06-practice/feedback/poc/month.json)。它们各有比较对象和观察期，不能合并推算企业收益。
 
 ## 中文实践讨论
 

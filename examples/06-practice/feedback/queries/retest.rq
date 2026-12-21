@@ -1,0 +1,13 @@
+PREFIX f: <https://example.org/feedback/>
+SELECT ?proof ?who ?when ?outcome WHERE {
+  ?feedback f:environment ?environment .
+  ?finding a f:Finding ; f:about ?feedback ; f:uses ?evidence .
+  ?evidence f:about ?feedback ; f:step ?step .
+  ?installation a f:Deployment ; f:environment ?environment ; f:build ?build ;
+                f:at ?start ; f:result "ok" .
+  ?proof a f:Retest ; f:about ?feedback ; f:environment ?environment ;
+         f:deployment ?installation ; f:build ?build ; f:step ?step ;
+         f:actor ?who ; f:at ?when ; f:result ?outcome .
+  FILTER (?when > ?start)
+}
+ORDER BY DESC(?when) ?proof

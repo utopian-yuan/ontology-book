@@ -1,0 +1,32 @@
+{
+  "U01": [
+    [
+      "recorded",
+      1,
+      1,
+      0
+    ],
+    [
+      "confirmed",
+      1,
+      2,
+      1
+    ]
+  ],
+  "U02": [
+    "candidate",
+    "D4",
+    "configuration"
+  ],
+  "U03": [
+    34,
+    34,
+    "manual"
+  ],
+  "U04": [
+    "link:T8",
+    "approval_required",
+    "unknown",
+    "incomplete"
+  ]
+}

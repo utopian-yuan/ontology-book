@@ -1,0 +1,82 @@
+{
+  "links": [
+    {
+      "feedback": "F17",
+      "finding": "R2",
+      "evidence": "E2",
+      "project": "P",
+      "issue": "D4",
+      "ticket": "T8",
+      "receipt": "K17"
+    },
+    {
+      "feedback": "F18",
+      "finding": "R3",
+      "evidence": "E3",
+      "project": "P",
+      "issue": "D4",
+      "ticket": "T8",
+      "receipt": "K28"
+    }
+  ],
+  "coverage": {
+    "base": {
+      "targets": [
+        "H2",
+        "R2",
+        "R3"
+      ],
+      "conforms": true,
+      "violations": [],
+      "F17": "older"
+    },
+    "missing_version": {
+      "targets": [
+        "H2",
+        "R2",
+        "R3"
+      ],
+      "conforms": false,
+      "violations": [
+        [
+          "R2",
+          "evidenceRevision"
+        ]
+      ],
+      "F17": "manual"
+    },
+    "not_selected": {
+      "targets": [
+        "H2",
+        "R3"
+      ],
+      "conforms": true,
+      "violations": [],
+      "F17": "recorded"
+    },
+    "restored": {
+      "targets": [
+        "H2",
+        "R2",
+        "R3"
+      ],
+      "conforms": true,
+      "violations": [],
+      "F17": "older"
+    }
+  },
+  "preprocess": {
+    "none": {
+      "R2_selected": false,
+      "conforms": true,
+      "paths": []
+    },
+    "rdfs": {
+      "R2_selected": true,
+      "conforms": false,
+      "paths": [
+        "evidenceRevision"
+      ]
+    }
+  }
+}

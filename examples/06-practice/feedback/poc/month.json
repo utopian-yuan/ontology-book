@@ -1,0 +1,34 @@
+{
+  "illustration": true,
+  "baseline": "D",
+  "cases": 2000,
+  "before_review": 3,
+  "review": 1,
+  "rate": 120,
+  "adoption": 1,
+  "initial": {
+    "接口接入": 9600,
+    "模型与对照": 7200,
+    "评测培训": 4800,
+    "退出准备": 2400
+  },
+  "ongoing": {
+    "计算资源": 900,
+    "发布回归": 600,
+    "共用定义与映射": 1200,
+    "协调与值守": 800
+  },
+  "realization": [
+    1,
+    0.5,
+    0
+  ],
+  "sensitivity": {
+    "cases": 1400,
+    "rate": 90,
+    "review": 2,
+    "adoption": 0.6,
+    "maintenance_delta": 3000
+  },
+  "field_evidence": null
+}

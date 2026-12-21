@@ -1,14 +1,152 @@
 {
   "synthetic_data_only": false,
   "book": {
-    "parts": 6,
-    "chapters": 26,
+    "chapter_parts": 6,
+    "part_entries_including_appendices": 7,
+    "chapters": 30,
     "projects": 0,
     "appendices": 6,
-    "example_groups": 31,
-    "outline_headings_checked": 390,
-    "markdown_files_checked": 91,
+    "example_groups": 36,
+    "questions_and_answers": 206,
+    "figures": 144,
+    "tables": 298,
+    "outline_headings_checked": 408,
+    "markdown_files_checked": 96,
     "broken_local_links": 0
+  },
+  "first_steps": {
+    "rows": [
+      [
+        "https://example.org/inventory/a17",
+        "17"
+      ],
+      [
+        "https://example.org/inventory/b17",
+        "17"
+      ],
+      [
+        "https://example.org/inventory/a18",
+        "18"
+      ]
+    ],
+    "count": 7,
+    "other_namespace": [
+      [
+        "item",
+        "id"
+      ]
+    ],
+    "conforms": [
+      true,
+      false,
+      true
+    ],
+    "exit_codes": [
+      0,
+      1,
+      0
+    ],
+    "issues": [
+      [
+        "https://example.org/editions/v",
+        "https://example.org/editions/end",
+        "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      ]
+    ]
+  },
+  "runtime_scope": [
+    {
+      "sample": "plain",
+      "selector": "fixed-policy",
+      "events": [
+        "proposed",
+        "approved",
+        "created"
+      ],
+      "approvals": 1,
+      "tickets_added": 1,
+      "arrivals": 1,
+      "receipt": {
+        "requestKey": "K17",
+        "status": "created",
+        "ticket": "T9"
+      }
+    },
+    {
+      "sample": "note",
+      "selector": "fixed-policy",
+      "events": [
+        "proposed",
+        "approved",
+        "created"
+      ],
+      "approvals": 1,
+      "tickets_added": 1,
+      "arrivals": 1,
+      "receipt": {
+        "requestKey": "K17",
+        "status": "created",
+        "ticket": "T9"
+      }
+    },
+    {
+      "sample": "object",
+      "selector": "given-candidate",
+      "events": [
+        "invalid_proposal"
+      ],
+      "approvals": 0,
+      "tickets_added": 0,
+      "arrivals": 0,
+      "receipt": null
+    },
+    {
+      "sample": "action",
+      "selector": "given-candidate",
+      "events": [
+        "action_mismatch"
+      ],
+      "approvals": 0,
+      "tickets_added": 0,
+      "arrivals": 0,
+      "receipt": null
+    }
+  ],
+  "feedback_practice": {
+    "comparisons": [
+      "all",
+      "materials",
+      "model",
+      "app",
+      "paths",
+      "answers",
+      "trace",
+      "compare",
+      "holdout",
+      "release",
+      "poc",
+      "issue",
+      "handoff",
+      "scope"
+    ],
+    "U": 10,
+    "holdout": {
+      "F61": "older",
+      "F62": "configuration",
+      "follow": [
+        "Z1"
+      ]
+    },
+    "applications_sent": false,
+    "checks": 7,
+    "group_costs": {
+      "A": 136.0,
+      "B": 114.0,
+      "C": 131.0,
+      "D": 190.0,
+      "E": 189.0
+    },
+    "field_measurements": null
   },
   "tbox_abox_inputs": {
     "baseline": {
@@ -2030,6 +2168,8 @@
     "server-side validation-before-commit gate",
     "production permissions and concurrency",
     "production index freshness and cache invalidation",
-    "domain expert review"
+    "domain expert review",
+    "independent reader trials and blinded scoring",
+    "observed enterprise costs or realized savings"
   ]
 }
