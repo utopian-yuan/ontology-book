@@ -316,7 +316,7 @@ python scripts/build_site.py
 
 | 要找的材料 | 相对根目录的位置 | 进入目录后打开 |
 | --- | --- | --- |
-| 同版资料 | `BPLUS-20261221-01` | `先读我.md` 与 `verify_materials.py` |
+| 根目录（解压后的同版资料） | `.` | `先读我.md` 与 `verify_materials.py` |
 | 五道设备题 | `examples/shared/case/` | `README.md` |
 | 第 2 章的预期 | `examples/01-foundations/ch02-core/` | `results.json` |
 | 第 3 章的问题卡 | `examples/01-foundations/ch03-scope/` | `空白能力问题卡.txt` 与 `expected.json` |
@@ -453,7 +453,7 @@ python examples/04-applications/ch18-rag/check_index_freshness.py --check
 
 ### 第四次动手：原任务 ID 能证明什么
 
-现在只看第 19 章独立的合成动作时间线。从根目录运行 `python examples/04-applications/ch19-agent/simulate.py --check`，将重算的结果与保存报告对照。接着把下面这段程序保存为同一目录下的 `read_actions.py`，运行 `python read_actions.py`。每一行依次输出场景、处理结果、本次返回的任务标识，以及该场景结束后的任务总数。 [动作模拟](../../examples/04-applications/ch19-agent/README.md)
+现在只看第 19 章独立的合成动作时间线。从根目录运行 `python examples/04-applications/ch19-agent/simulate.py --check`，将重算的结果与保存报告对照。接着把下面这段程序保存为仓库根目录下的 `read_actions.py`，在根目录运行 `python read_actions.py`。每一行依次输出场景、处理结果、本次返回的任务标识，以及该场景结束后的任务总数。 [动作模拟](../../examples/04-applications/ch19-agent/README.md)
 
 ```python
 import json
@@ -487,7 +487,7 @@ python examples/04-applications/ch19-agent/check_unknown_outcome.py --check
 
 ## E.7　两封来信的实战材料
 
-**先领哪一袋？** 在 `BPLUS-20261221-01` 的“分批试做”目录，按编号取资料。01 只让你看到 4 月 5 日 15:00 以前及当时能用的记录。交完第一份答复再读 02、03。04 暂缺交付和复测，05 才给完整批次。各袋都从头读，不要把几份表接起来。06 换了一组原件，留给没有看过答案的同事。
+**先领哪一袋？** 在 `BPLUS-20261221-01` 的“分批试做”目录，按编号取资料。袋 01 只让你看到 4 月 5 日 15:00 以前及当时能用的记录。交完第一份答复再读袋 02、03。袋 04 暂缺交付和复测，袋 05 才给完整批次。各袋都从头读，不要把几份表接起来。袋 06 换了一组原件，留给没有看过答案的同事。
 
 自己组织练习时，可在根目录用下列命令另发六袋。`my-round` 要用一个尚不存在的目录名。若已有分袋，不需要重复创建。
 
@@ -495,14 +495,14 @@ python examples/04-applications/ch19-agent/check_unknown_outcome.py --check
 python examples/06-practice/feedback/issue.py --to my-round --check
 ```
 
-项目在 `examples/06-practice/feedback/`。第一次做只领题面和 `worksheets` 下的空白件。先填任务号。把原件批次、答复、分歧、结果和费用都记在这个号下，再翻 `worked` 的示范。材料 06 连着可运行的工程，材料 09 另有一张能改数字的工作表。
+项目在 `examples/06-practice/feedback/`。第一次做只领题面和 `worksheets` 下的空白件。先填任务号。把原件批次、答复、分歧、结果和费用都记在这个号下，再翻 `worked` 的示范。材料 06 连着可运行的工程，材料 09 另有一张能改数字的工作表。下表用“材料 01—10”指项目目录中的十件材料，与上面的袋号 01—06 是两套编号。
 
 | 读到哪里 | 先交什么，再开哪一份材料 |
 | --- | --- |
-| 第 27 章 | 交 01、02，拟出 03 的问题。用 08 定对照方案。先核[委托书](../../examples/06-practice/feedback/inputs/委托书.md)，不翻评分 |
-| 第 28 章 | 补 03、04、05 和 10 的分工。用 06 交一种做法，再核[关联和目标报告](../../examples/06-practice/feedback/results/paths.json) |
-| 第 29 章 | 交两份草稿和一份名单。用 07 找出一项不该开放的用途，再读[两端取证](../../examples/06-practice/feedback/results/trace.json) |
-| 第 30 章 | 填完 08、09、10，给接手人一页决定。交卷后核[计分表](../../examples/06-practice/feedback/results/计分表.md)和[回退记录](../../examples/06-practice/feedback/results/release.json) |
+| 第 27 章 | 交材料 01、02，拟出材料 03 的问题。用材料 08 定对照方案。先核[委托书](../../examples/06-practice/feedback/inputs/委托书.md)（`examples/06-practice/feedback/inputs/委托书.md`），不翻评分 |
+| 第 28 章 | 补材料 03、04、05 和 10 的分工。用材料 06 交一种做法，再核[关联和目标报告](../../examples/06-practice/feedback/results/paths.json) |
+| 第 29 章 | 交两份草稿和一份名单。用材料 07 找出一项不该开放的用途，再读[两端取证](../../examples/06-practice/feedback/results/trace.json) |
+| 第 30 章 | 填完材料 08、09、10，给接手人一页决定。交卷后核[计分表](../../examples/06-practice/feedback/results/计分表.md)和[回退记录](../../examples/06-practice/feedback/results/release.json) |
 
 表 E-15　十件材料的领取与交回顺序
 

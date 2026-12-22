@@ -339,7 +339,7 @@ if __name__ == "__main__":
     names = SCENARIOS if options.scenario == "all" else (options.scenario,)
     with tempfile.TemporaryDirectory(prefix="book-runtime-") as directory:
         rows = [run_case(n, Path(directory) / f"{n}.db", options.ollama) for n in names]
-    if options.check:
+    if options.check and not options.ollama:
         verify(rows)
     if options.brief:
         fields = (

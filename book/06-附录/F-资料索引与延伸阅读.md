@@ -13,9 +13,9 @@
 
 表 F-1　从要核对的说法选择材料
 
-[资料核查记录](../../references/research-notes.md)收有规范、论文、项目和产品资料的出处。查阅更新中的产品说明时，记下所见版本和日期。若要解释以前的一次运行，还应找回当时的输入及记录。
+[资料核查记录](../../references/research-notes.md)收有规范、论文、项目和产品资料的出处。本版引用的在线规范、产品与项目页面于 2026 年 12 月核对；其中活动页面未固定到某次发布，查阅时记下所见版本和日期。若要解释以前的一次运行，还应找回当时的输入及记录。
 
-随书仓库采用 [MIT 许可](../../LICENSE)。规范、公告、论文和第三方图片各有自己的使用条件。引用或转载时，回到原始出处核对署名和许可范围。[随书资料说明](../../先读我.md)列出验证范围。
+随书仓库采用 [MIT 许可](../../LICENSE)。随书图表由本书绘制并随仓库许可发布；规范、公告、论文、第 13 章节录的采购公告文字及所链接的第三方页面各有自己的使用条件。引用或转载时，回到原始出处核对署名和许可范围。[随书资料说明](../../先读我.md)列出验证范围。
 
 ## F.2　本体工程方法与 NeOn
 
@@ -45,6 +45,12 @@
 - **检索、生成与引用评价。** Lewis 等人的 RAG 原论文解释检索器与生成模型怎样配合。ALCE 论文可用于继续追问生成句与引用之间的支持关系。GraphRAG 的维护者另有查询模式说明。读第 18 章时，先确认自己比较的是候选片段、生成句还是引文，再选择原文对照。[RAG 原论文](https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html) · [ALCE 原论文](https://aclanthology.org/2023.emnlp-main.398/) · [GraphRAG 查询文档](https://microsoft.github.io/graphrag/query/overview/)
 - **操作回执与上线观察。** 第 19 章的模拟 Agent 收到回执时，可查 RFC 9110 对 HTTP 202 的定义，分清受理与处理完成。第 25 章另问发布是否影响使用者，Google 的 SRE Workbook 给出候选与对照的比较方法。把一次请求的结果和一段观察期内的测量分开记录。[HTTP 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Canarying Releases](https://sre.google/workbook/canarying-releases/)
 
+### 回到那张只有 202 的回执
+
+在 [RFC 9110 第 15.3.3 节](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)找到 202 的定义。服务器已经接受请求，处理还没有完成。协议说明到这里就够了。要给客户报出工单号，还得按接口约定查询原请求的结果。
+
+再回到[第 9 章](../02-建立模型/09-规则、约束与业务逻辑边界.md)表 9-9 后的例子。把“已受理”那条消息留在桌上，暂时拿走后来那张写着 T9 的回执。读完一份规范，你现在知道这条消息能证明什么。把回执放回来，核对它属于 K17，才知道这一次具体办成了什么。
+
 ## F.5　TBox、ABox、MCP 与平台适配的一手资料
 
 读第 2 章的两张卡时，可先查描述逻辑入门的 TBox 和 ABox 示例。到了第 12 章，再用 OWL 2 的子类公理和个体断言核对哪条输入支持推理结果。[A Description Logic Primer，§§1.1–1.2](https://arxiv.org/pdf/1201.4089#page=2) · [W3C OWL 2 直接语义](https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/)
@@ -56,12 +62,6 @@
 读第 23 章时，先用 Palantir 文档查对象、动作和提交条件，再查看 webhook 两种执行顺序，把平台端发生的事和目标端发生的事分别记在纸上。[Ontology 概览](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview) · [动作提交条件](https://www.palantir.com/docs/foundry/action-types/submission-criteria) · [Webhook 执行顺序](https://www.palantir.com/docs/foundry/action-types/webhooks)
 
 最后查国内系统的两种回执。飞书的实例详情能查到这次审批的状态。禅道 v2 创建 Bug 的接口文档给出请求字段、成功状态和目标 ID。用同一行申请分别回答“批准了什么”和“实际创建了什么”。[飞书审批实例详情](https://open.feishu.cn/document/server-docs/approval-v4/instance/get) · [禅道 v2 创建 Bug](https://www.zentao.net/book/api/post-bugs-2192.html)
-
-### 回到那张只有 202 的回执
-
-在 [RFC 9110 第 15.3.3 节](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)找到 202 的定义。服务器已经接受请求，处理还没有完成。协议说明到这里就够了。要给客户报出工单号，还得按接口约定查询原请求的结果。
-
-再回到[第 9 章](../02-建立模型/09-规则、约束与业务逻辑边界.md)表 9-9 后的例子。把“已受理”那条消息留在桌上，暂时拿走后来那张写着 T9 的回执。读完一份规范，你现在知道这条消息能证明什么。把回执放回来，核对它属于 K17，才知道这一次具体办成了什么。
 
 ## F.6　沿两封来信找原件与实现
 
