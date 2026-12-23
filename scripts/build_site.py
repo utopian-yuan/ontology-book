@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build_materials import EDITION, build as build_materials
+from build_materials import EDITION
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,7 +230,9 @@ def validate_links(html_files: list[Path]) -> None:
 
 def copy_assets(tracked: list[Path]) -> list[Path]:
     asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
-    root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf", "verify_materials.py"}
+    # Online errata can postdate the PDF. Publish its original kit alongside it.
+    root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf",
+                  EDITION + ".zip", "verify_materials.py"}
     html_files = []
     for source in tracked:
         relative = source.relative_to(ROOT)
@@ -270,7 +272,6 @@ def main() -> None:
     for item in items:
         if BOOK / item["path"] not in sources:
             raise ValueError(f"Book source is not tracked: {item['path']}")
-    build_materials(OUT, tracked)
     html_files = []
     for source in sources:
         destination = OUT / source.relative_to(ROOT).with_suffix(".html")

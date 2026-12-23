@@ -9,8 +9,18 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build_materials import EDITION, ROOT, reader_files
+from build_materials import EDITION, ROOT, reader_files, verify
 from reading_layout import measure
+
+
+# A published edition stays paired even as the online chapters receive errata.
+# These are the reviewed PDF and ZIP from reading-edition-2026-12-21.
+PUBLISHED = {
+    "BPLUS-20261221-01": (
+        "5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36",
+        "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d",
+    ),
+}
 
 
 def check_archive(archive: Path, items: dict[str, bytes]) -> None:
@@ -38,8 +48,20 @@ def main() -> None:
     if os.fsencode(kit.name) not in tracked.split(b"\0"):
         raise ValueError(f"The reader download must be tracked: {kit.name}")
     download = (ROOT / kit.name).read_bytes()
-    expected = reader_files(ROOT / os.fsdecode(path) for path in tracked.split(b"\0") if path)
-    check_archive(kit, expected)
+    if kit.read_bytes() != download:
+        raise ValueError("The site download differs from the repository archive")
+    sha = sha256(download).hexdigest()
+    if EDITION in PUBLISHED:
+        if (sha256(pdf.read_bytes()).hexdigest(), sha) != PUBLISHED[EDITION]:
+            raise ValueError("Published PDF or ZIP changed without a new edition number")
+        with TemporaryDirectory() as tmp, ZipFile(kit) as bundle:
+            bundle.extractall(tmp)
+            kit_files = verify(Path(tmp) / EDITION)["files_checked"]
+    else:
+        # Before freezing a new edition, require all current sources and exercise packets.
+        expected = reader_files(ROOT / os.fsdecode(path) for path in tracked.split(b"\0") if path)
+        check_archive(kit, expected)
+        kit_files = len(expected) - 1
     attachments = subprocess.check_output(["pdfdetach", "-list", pdf], text=True).splitlines()
     if len(attachments) != 2 or attachments[-1].strip() != "1: " + kit.name:
         raise ValueError("Expected the single matching reader archive on the book PDF")
@@ -48,8 +70,6 @@ def main() -> None:
         subprocess.run(["pdfdetach", "-save", "1", "-o", embedded, pdf], check=True)
         if embedded.read_bytes() != download:
             raise ValueError("The repository download differs from the PDF attachment")
-        check_archive(embedded, expected)
-        sha = sha256(download).hexdigest()
     extracted = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", pdf, "-"]).decode("utf-8")
     layout = measure(extracted)
     if len(layout["parts"]) != 6:
@@ -68,7 +88,7 @@ def main() -> None:
         # These counts guide a visual inspection, never a target page count.
         "first_five": layout["first_five"],
         "part_means": [part["mean"] for part in layout["parts"]],
-        "kit_files": len(expected) - 1,
+        "kit_files": kit_files,
         "repository_zip_sha256": sha,
         "embedded_zip_sha256": sha,
         "site_zip_sha256": sha256(kit.read_bytes()).hexdigest(),

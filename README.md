@@ -2,9 +2,13 @@
 
 **作者　广州启明致远**　·　[广州启明致远官网](https://www.venaeon.com/)
 
-如果你有 AI ToB 项目想找合作伙伴，欢迎通过官网联系我们。
+**[📥 下载整书 PDF（643 页，34.4 MB）](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf)**　·　**[📖 在线阅读](https://utopian-yuan.github.io/ontology-book/book/目录.html)**　·　**[📦 下载配套实战资料（ZIP，1.4 MB）](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip)**
 
-**[整书 PDF（643 页）](ontology-book.pdf)**　·　[同版资料 ZIP](BPLUS-20261221-01.zip)　·　[全书目录](#全书目录)　·　[随书实验](book/06-附录/E-实验环境与复现指南.md)　·　[邀请你一起修订](#邀请你一起修订)
+网页版可按章节阅读，包含最新勘误。离线阅读和复现实验时，请使用上方配套的 PDF 和 ZIP，版号均为 `BPLUS-20261221-01`。
+
+[全书目录](#全书目录)　·　[随书实验](book/06-附录/E-实验环境与复现指南.md)　·　[邀请你一起修订](#邀请你一起修订)
+
+如果你有 AI ToB 项目想找合作伙伴，欢迎通过官网联系我们。
 
 ## 本体为什么重要
 
@@ -22,7 +26,7 @@
 
 第一次读，可以从[前言](book/00-前言.md)里那张星期二的日报开始。PDF 第 2 至 3 页是目录，点击页脚的页码可以随时返回。做完章末题，点击“练习参考答案”就能翻到[附录 D](book/06-附录/D-练习参考答案.md)。附录 D 的索引把每章的题目和答案页码并排放在一起。
 
-想动手，可以下载 [BPLUS-20261221-01.zip](BPLUS-20261221-01.zip)，也可以在 PDF 的附件面板保存同名文件。两处的资料完全相同。先看[同版资料说明](先读我.md)，再按[附录 E](book/06-附录/E-实验环境与复现指南.md)准备环境。[截止日实验](examples/appendix-e/try_cutoff.py)和[任务回放](examples/appendix-e/read_actions.py)需复制到解压后的根目录运行。
+想动手，可以下载 [BPLUS-20261221-01.zip](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip)，也可以在 PDF 的附件面板保存同名文件。两处的资料完全相同。先看[同版资料说明](先读我.md)，再按[附录 E](book/06-附录/E-实验环境与复现指南.md)准备环境。[截止日实验](examples/appendix-e/try_cutoff.py)和[任务回放](examples/appendix-e/read_actions.py)需复制到解压后的根目录运行。
 
 想从企业实战开始，先领[委托书](examples/06-practice/feedback/inputs/委托书.md)，再读[第 27 章](book/06-综合实战/27-如何选择值得引入本体的业务场景.md)。负责决策的读者可在[第 30 章](book/06-综合实战/30-POC、投资回报与持续运营.md)比较五种做法，改一改[投入测算表](examples/06-practice/feedback/worked/09-试点投入与回收期.xlsx)里的假设。来信和账目均为教学编写，程序回放只用本地目标。
 
