@@ -1,0 +1,21 @@
+@prefix b: <https://example.org/bid/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+b:teaching a owl:Ontology .
+b:Project a owl:Class .
+b:GovernanceProject a owl:Class ; rdfs:subClassOf b:Project .
+b:System a owl:Class .
+b:GovernanceSystem a owl:Class ; rdfs:subClassOf b:System .
+b:MasterSystem a owl:Class ; rdfs:subClassOf b:GovernanceSystem .
+b:builds a owl:ObjectProperty ; rdfs:domain b:Project ; rdfs:range b:System .
+b:deliversModule a owl:ObjectProperty ; rdfs:subPropertyOf b:builds .
+[ a owl:Restriction ;
+  owl:onProperty b:builds ;
+  owl:someValuesFrom b:GovernanceSystem
+] rdfs:subClassOf b:GovernanceProject .
+
+b:PRJ-2024-032 b:deliversModule b:campus4 .
+b:campus4 a b:GovernanceSystem .
+b:PRJ-2025-036 b:builds b:masterE .
+b:masterE a b:MasterSystem .

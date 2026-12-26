@@ -1,0 +1,14 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?k ?status ?why ?report WHERE {
+  ?p b:short ?k ; b:category ?type .
+  ?c b:project ?p ; b:vendor ?v .
+  OPTIONAL { ?report b:basedOn ?c ; b:records/b:passedOn ?d ; b:seen ?seen .
+             FILTER (?seen <= "2026-09-30"^^xsd:date) }
+  OPTIONAL { ?doc b:about ?c ; b:finding ?note }
+  BIND(IF(?v != "澄川数字技术有限公司","非投标主体",
+       IF(?type NOT IN ("综合","独立"),"未承接建设",
+       IF(!BOUND(?d),IF(BOUND(?note),?note,"待查终验"),
+       IF(?d < "2023-10-01"^^xsd:date || ?d > "2026-09-30"^^xsd:date,"区间外","满足初筛")))) AS ?why)
+  BIND(IF(?why="满足初筛","候选",IF(?why="待查终验","待核","排除")) AS ?status)
+} ORDER BY ?k

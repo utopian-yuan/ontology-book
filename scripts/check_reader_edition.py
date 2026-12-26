@@ -72,12 +72,12 @@ def main() -> None:
             raise ValueError("The repository download differs from the PDF attachment")
     extracted = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", pdf, "-"]).decode("utf-8")
     layout = measure(extracted)
-    if len(layout["parts"]) != 6:
-        raise ValueError("The current reader edition should include all six parts")
+    if len(layout["parts"]) != 7:
+        raise ValueError("The current reader edition should include all seven parts")
     pages = extracted.split("\f")
     if not pages[-1].strip():
         pages.pop()
-    if EDITION not in pages[0] or "广州启明致远" not in pages[0].replace(" ", ""):
+    if EDITION not in pages[0] or not all(label in "".join(pages[0].split()) for label in ("袁梦伟", "马金龙", "广州启明致远")):
         raise ValueError("Review the cover and reader edition")
     for page, value in enumerate(pages[1:], 2):
         if not value.strip() or value.strip().splitlines()[-1].strip() != str(page):

@@ -21,7 +21,14 @@ from verify_materials import EDITION, verify  # noqa: E402
 
 SINGLE = {"先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
 ALLOWED = {".csv", ".json", ".md", ".py", ".rq", ".sql", ".svg", ".ttl", ".txt", ".xlsx"}
-DATE = (2026, 12, 21, 0, 0, 0)
+DATE = (2026, 12, 26, 0, 0, 0)
+
+
+LAYOUT_SAMPLES = {
+    "examples/bids/pages/" + name for name in (
+        "BC-E.pdf", "HT-C.pdf", "LB-B.pdf", "YS-B.pdf", "Z1.pdf", "LB-B-1.png", "LB-B-2.png"
+    )
+}
 
 
 def reader_files(paths):
@@ -32,12 +39,12 @@ def reader_files(paths):
         if name not in SINGLE and path.parts[0] not in {"book", "examples"}:
             continue
         if (rejection_reason(name) or not source.is_file() or not source.resolve().is_relative_to(ROOT)
-                or name not in SINGLE and source.suffix not in ALLOWED):
+                or name not in SINGLE and source.suffix not in ALLOWED and name not in LAYOUT_SAMPLES):
             raise ValueError(f"Please review reader file {name}")
         items[name] = source.read_bytes()
     if not SINGLE.issubset(items):
         raise ValueError(f"Missing reader files: {SINGLE - set(items)}")
-    for name in ("先读我.md", "book/06-附录/E-实验环境与复现指南.md"):
+    for name in ("先读我.md", "book/08-附录/E-实验环境与开源工程复现指南.md"):
         if EDITION.encode() not in items[name]:
             raise ValueError("Reader edition references differ")
     spec = importlib.util.spec_from_file_location("issue", ROOT / "examples/06-practice/feedback/issue.py")
@@ -47,6 +54,15 @@ def reader_files(paths):
     for number, entries in issue.envelopes():
         for name, data in entries.items():
             items[f"分批试做/{number}/{name}"] = data
+    if not LAYOUT_SAMPLES.issubset(items):
+        raise ValueError("Incomplete synthetic layout samples")
+    spec = importlib.util.spec_from_file_location("bid_issue", ROOT / "examples/bids/issue.py")
+    bids = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bids)
+    bids.check()
+    for number, entries in bids.envelopes():
+        for name, data in entries.items():
+            items[f"投标试做/{number}/{name}"] = data
     files = {k: {"bytes": len(v), "sha256": sha256(v).hexdigest()} for k, v in sorted(items.items())}
     manifest = {"format": 1, "edition": EDITION, "count": len(files), "files": files}
     items["edition.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()

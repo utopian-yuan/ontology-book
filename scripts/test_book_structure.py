@@ -37,23 +37,33 @@ class BookValidation(unittest.TestCase):
 
     def test_clean_copy(self):
         result = self.check()
-        self.assertEqual((result["chapters"], result["appendices"]), (30, 6))
+        self.assertEqual((result["chapters"], result["appendices"]), (39, 6))
 
     def test_missing_chapter(self):
-        self.book["items"].remove(self.index["ch27"])
-        with self.assertRaisesRegex(ValueError, "1 through 30"):
+        self.book["items"].remove(self.index["ch37"])
+        with self.assertRaisesRegex(ValueError, "1 through 39"):
             self.check()
 
     def test_misplaced(self):
-        self.index["ch29"]["part"] = 5
+        self.index["ch39"]["part"] = 5
         with self.assertRaisesRegex(ValueError, "wrong part"):
             self.check()
 
     def test_missing_answer(self):
         src = self.root / "book" / self.index["appendix-d"]["path"]
-        start, end = src.read_text(encoding="utf-8").split("### 第 30 章\n")
-        src.write_text(start + "### 第 30 章\n" + end.replace("\n6. ", "\n", 1), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "answers in chapter 30"):
+        start, end = src.read_text(encoding="utf-8").split("### 第 39 章\n")
+        src.write_text(start + "### 第 39 章\n" + end.replace("\n5. ", "\n", 1), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "answers in chapter 39"):
+            self.check()
+
+    def test_new_experiment_missing(self):
+        (self.root / "examples/bids/lab.py").unlink()
+        with self.assertRaisesRegex(ValueError, "input is missing"):
+            self.check()
+
+    def test_wrong_author(self):
+        self.book["authors"].pop()
+        with self.assertRaisesRegex(ValueError, "byline"):
             self.check()
 
     def test_missing_input(self):

@@ -1,0 +1,5 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?contract ?project ?vendor ?basis WHERE {
+  ?contract b:project ?project ; b:vendor ?vendor ; b:basis ?basis .
+} ORDER BY ?contract

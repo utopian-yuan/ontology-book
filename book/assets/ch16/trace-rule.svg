@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="trace-rule-title trace-rule-desc">
+<title id="trace-rule-title">从汇总分往回找，必须能落到哪份稿和哪一行</title>
+<desc id="trace-rule-desc">汇总确认四分来自 A、B 两项。E 行所引复扫件指向 HT-B。复核人必须回到第 21 页。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">Z1 的 S01</text>
+<text x="122" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">确认 4 分</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">取自</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="478" y="60" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">两项通过</text>
+<text x="478" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">A、B</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">另存</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">一项退回</text>
+<text x="834" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">E</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">退回第三行</text>
+<text x="122" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">稿号 V2</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="156" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">实际引</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">第 21 页</text>
+<text x="478" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">SM-B2</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">所据</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="834" y="182" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">HT-B</text>
+</g>
+</svg>

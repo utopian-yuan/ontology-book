@@ -1,0 +1,11 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?k ?event ?when ?signed ?seen WHERE {
+  ?p b:short ?k .
+  ?c b:project ?p ; b:buyer ?buyer .
+  OPTIONAL {
+    ?report b:basedOn ?c ; b:records ?event ; b:signedOn ?signed ; b:seen ?seen .
+    ?event b:passedOn ?when .
+    FILTER (?seen <= "2026-09-24"^^xsd:date)
+  }
+} ORDER BY ?k

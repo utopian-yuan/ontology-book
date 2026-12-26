@@ -1,0 +1,357 @@
+@prefix b: <https://example.org/bid/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+b:S01 b:affects b:appendix,
+        b:response,
+        b:review ;
+    b:unchanged b:person,
+        b:same .
+
+b:X1 b:bid b:Z1 ;
+    b:company "澄川数字技术有限公司" ;
+    b:end "2026-09-30T12:00:00+08:00"^^xsd:dateTime ;
+    b:limits "仅准编制与内部审查。对外递交另行批准。原件变版、主体或新标变化均须重新核对。" ;
+    b:permits b:BC-E,
+        b:HT-A,
+        b:HT-B,
+        b:HT-E,
+        b:LB-B,
+        b:Q-1,
+        b:SM-B2,
+        b:TECH,
+        b:YS-A,
+        b:YS-B,
+        b:YS-E ;
+    b:purpose "编制与内部审查" ;
+    b:seen "2026-09-25"^^xsd:date ;
+    b:user "周晓彤" ;
+    b:version "1" .
+
+b:YS-C b:basedOn b:HT-C ;
+    b:confirmed "唐越" ;
+    b:records b:final-C ;
+    b:seen "2025-06-20"^^xsd:date ;
+    b:signedOn "2025-06-20"^^xsd:date .
+
+b:YS-F b:basedOn b:HT-F ;
+    b:records b:final-F ;
+    b:seen "2025-12-18"^^xsd:date ;
+    b:signedOn "2025-12-18"^^xsd:date .
+
+b:YS-G b:basedOn b:HT-G ;
+    b:records b:final-G ;
+    b:seen "2025-09-26"^^xsd:date ;
+    b:signedOn "2025-09-26"^^xsd:date .
+
+b:Z1-V1 b:line b:Z1-V1-L1,
+        b:Z1-V1-L2,
+        b:Z1-V1-L3 .
+
+b:Z1-V2 b:line b:Z1-V2-L1,
+        b:Z1-V2-L2,
+        b:Z1-V2-L3 .
+
+b:Z1-V3 b:line b:Z1-V3-L1,
+        b:Z1-V3-L2,
+        b:Z1-V3-L3 .
+
+b:ZT-D1 b:about b:HT-D ;
+    b:finding "截至 2026-09-30 12:00，HT-D 仍处于试运行，未组织最终验收。咨询合同 HT-C 的交接已单独完成。" .
+
+b:post-A b:person "顾宁" ;
+    b:project b:PRJ-2024-001 ;
+    b:role "项目负责人" ;
+    b:since "2024-04-01"^^xsd:date ;
+    b:source b:RM-A ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:post-B b:person "林浩然" ;
+    b:project b:PRJ-2024-032 ;
+    b:role "项目负责人" ;
+    b:since "2024-09-23"^^xsd:date ;
+    b:source b:RM-B ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:post-C b:person "唐越" ;
+    b:project b:PRJ-2025-006 ;
+    b:role "项目负责人" ;
+    b:since "2025-02-17"^^xsd:date ;
+    b:source b:RM-C ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:post-D b:person "顾宁" ;
+    b:project b:PRJ-2025-041 ;
+    b:role "项目负责人" ;
+    b:since "2025-12-01"^^xsd:date ;
+    b:source b:RM-D ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:post-E b:person "唐越" ;
+    b:project b:PRJ-2025-036 ;
+    b:role "项目负责人" ;
+    b:since "2025-11-01"^^xsd:date ;
+    b:source b:RM-E ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:postE2 b:person "林浩然" ;
+    b:project b:PRJ-2025-036 ;
+    b:role "实施成员" ;
+    b:since "2025-11-01"^^xsd:date ;
+    b:source b:RM-E ;
+    b:until "至本项目最终验收交接之日止，发生调整以新的任免记录为准。" .
+
+b:CCIT-2025-018 b:category "独立" ;
+    b:scope "数据治理平台，另一个主体" ;
+    b:short "F" ;
+    b:title "瑞丰商贸数据治理平台建设项目" .
+
+b:HT-D b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "青源水务集团有限公司" ;
+    b:project b:PRJ-2025-041 ;
+    b:vendor "澄川数字技术有限公司" .
+
+b:Z1-V1-L1 a b:Claim ;
+    b:contractPage b:Z1-V1-p10 ;
+    b:declared b:PRJ-2024-001 ;
+    b:number 1 ;
+    b:reportPage b:Z1-V1-p11 .
+
+b:Z1-V1-L2 a b:Claim ;
+    b:contractPage b:Z1-V1-p15 ;
+    b:declared b:PRJ-2024-032 ;
+    b:number 2 ;
+    b:reportPage b:Z1-V1-p16 .
+
+b:Z1-V1-L3 a b:Claim ;
+    b:contractPage b:Z1-V1-p20 ;
+    b:declared b:PRJ-2025-036 ;
+    b:number 3 ;
+    b:reportPage b:Z1-V1-p21 .
+
+b:Z1-V1-p10 b:page 10 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:HT-A .
+
+b:Z1-V1-p11 b:page 11 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:YS-A .
+
+b:Z1-V1-p15 b:page 15 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:HT-B .
+
+b:Z1-V1-p16 b:page 16 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:YS-B .
+
+b:Z1-V1-p20 b:page 20 ;
+    b:proves b:PRJ-2025-036 ;
+    b:source b:HT-E .
+
+b:Z1-V1-p21 b:page 21 ;
+    b:proves b:PRJ-2025-036 ;
+    b:source b:YS-E .
+
+b:Z1-V2-L1 a b:Claim ;
+    b:contractPage b:Z1-V2-p10 ;
+    b:declared b:PRJ-2024-001 ;
+    b:number 1 ;
+    b:reportPage b:Z1-V2-p11 .
+
+b:Z1-V2-L2 a b:Claim ;
+    b:contractPage b:Z1-V2-p15 ;
+    b:declared b:PRJ-2024-032 ;
+    b:number 2 ;
+    b:reportPage b:Z1-V2-p16 .
+
+b:Z1-V2-L3 a b:Claim ;
+    b:contractPage b:Z1-V2-p20 ;
+    b:declared b:PRJ-2025-036 ;
+    b:number 3 ;
+    b:reportPage b:Z1-V2-p21 .
+
+b:Z1-V2-p10 b:page 10 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:HT-A .
+
+b:Z1-V2-p11 b:page 11 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:YS-A .
+
+b:Z1-V2-p15 b:page 15 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:HT-B .
+
+b:Z1-V2-p16 b:page 16 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:YS-B .
+
+b:Z1-V2-p20 b:page 20 ;
+    b:proves b:PRJ-2025-036 ;
+    b:source b:HT-E .
+
+b:Z1-V2-p21 b:page 21 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:SM-B2 .
+
+b:Z1-V3-L1 a b:Claim ;
+    b:contractPage b:Z1-V3-p10 ;
+    b:declared b:PRJ-2024-001 ;
+    b:number 1 ;
+    b:reportPage b:Z1-V3-p11 .
+
+b:Z1-V3-L2 a b:Claim ;
+    b:contractPage b:Z1-V3-p15 ;
+    b:declared b:PRJ-2024-032 ;
+    b:number 2 ;
+    b:reportPage b:Z1-V3-p16 .
+
+b:Z1-V3-L3 a b:Claim ;
+    b:contractPage b:Z1-V3-p20 ;
+    b:declared b:PRJ-2025-036 ;
+    b:number 3 ;
+    b:reportPage b:Z1-V3-p21 .
+
+b:Z1-V3-p10 b:page 10 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:HT-A .
+
+b:Z1-V3-p11 b:page 11 ;
+    b:proves b:PRJ-2024-001 ;
+    b:source b:YS-A .
+
+b:Z1-V3-p15 b:page 15 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:HT-B .
+
+b:Z1-V3-p16 b:page 16 ;
+    b:proves b:PRJ-2024-032 ;
+    b:source b:YS-B .
+
+b:Z1-V3-p20 b:page 20 ;
+    b:proves b:PRJ-2025-036 ;
+    b:source b:HT-E .
+
+b:Z1-V3-p21 b:page 21 ;
+    b:proves b:PRJ-2025-036 ;
+    b:source b:YS-E .
+
+b:ZXEDU-2025-009 b:category "其他" ;
+    b:scope "课程资源平台，不含治理子系统" ;
+    b:short "G" ;
+    b:title "云河学院智慧教学资源平台建设项目" .
+
+b:appendix b:note "合同与验收附件" .
+
+b:campus4 a b:GovernanceSystem .
+
+b:final-A a b:FinalAcceptance ;
+    b:forContract b:HT-A ;
+    b:passedOn "2024-11-15"^^xsd:date .
+
+b:final-B a b:FinalAcceptance ;
+    b:forContract b:HT-B ;
+    b:passedOn "2025-08-22"^^xsd:date .
+
+b:final-C a b:FinalAcceptance ;
+    b:forContract b:HT-C ;
+    b:passedOn "2025-06-20"^^xsd:date .
+
+b:final-E a b:FinalAcceptance ;
+    b:forContract b:HT-E ;
+    b:passedOn "2026-09-20"^^xsd:date .
+
+b:final-F a b:FinalAcceptance ;
+    b:forContract b:HT-F ;
+    b:passedOn "2025-12-18"^^xsd:date .
+
+b:final-G a b:FinalAcceptance ;
+    b:forContract b:HT-G ;
+    b:passedOn "2025-09-26"^^xsd:date .
+
+b:masterE a b:MasterSystem .
+
+b:person b:note "本标无人员联动分" .
+
+b:response b:note "三条业绩响应" .
+
+b:review b:note "业绩复核任务" .
+
+b:same b:note "Q01 仍须单查" .
+
+b:HT-C b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "青源水务集团有限公司" ;
+    b:project b:PRJ-2025-006 ;
+    b:vendor "澄川数字技术有限公司" .
+
+b:HT-F b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "瑞丰商贸有限公司" ;
+    b:project b:CCIT-2025-018 ;
+    b:vendor "澄川信息技术有限公司" .
+
+b:HT-G b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "云河学院" ;
+    b:project b:ZXEDU-2025-009 ;
+    b:vendor "知行教育科技有限公司" .
+
+b:PRJ-2025-006 b:category "咨询" ;
+    b:scope "咨询成果，不含系统建设实施" ;
+    b:short "C" ;
+    b:title "青源水务数据治理咨询服务项目" .
+
+b:PRJ-2025-041 b:category "独立" ;
+    b:scope "建设系统，当前仍在试运行" ;
+    b:short "D" ;
+    b:title "青源水务数据治理系统建设项目" .
+
+b:SM-B2 b:copiedFrom b:YS-B .
+
+b:YS-E b:basedOn b:HT-E ;
+    b:confirmed "唐越" ;
+    b:records b:final-E ;
+    b:seen "2026-09-23"^^xsd:date ;
+    b:signedOn "2026-09-23"^^xsd:date .
+
+b:YS-A b:basedOn b:HT-A ;
+    b:confirmed "顾宁" ;
+    b:records b:final-A ;
+    b:seen "2024-11-15"^^xsd:date ;
+    b:signedOn "2024-11-15"^^xsd:date .
+
+b:YS-B b:basedOn b:HT-B ;
+    b:confirmed "林浩然" ;
+    b:records b:final-B ;
+    b:seen "2025-08-22"^^xsd:date ;
+    b:signedOn "2025-08-22"^^xsd:date .
+
+b:HT-A b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "海岚物流集团有限公司" ;
+    b:project b:PRJ-2024-001 ;
+    b:vendor "澄川数字技术有限公司" .
+
+b:HT-B b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "云河学院" ;
+    b:project b:PRJ-2024-032 ;
+    b:vendor "澄川数字技术有限公司" .
+
+b:HT-E b:basis "合同登记和第 2 页第 2.1、2.2 条" ;
+    b:buyer "启衡装备制造有限公司" ;
+    b:project b:PRJ-2025-036 ;
+    b:vendor "澄川数字技术有限公司" .
+
+b:PRJ-2024-001 b:category "独立" ;
+    b:scope "平台、数据标准、质量、主数据和资产目录" ;
+    b:short "A" ;
+    b:title "海岚物流数据治理平台建设项目" .
+
+b:PRJ-2025-036 b:builds b:masterE ;
+    b:category "综合" ;
+    b:scope "五个系统中的主数据治理" ;
+    b:short "E" ;
+    b:title "启衡装备企业数字化转型项目" .
+
+b:PRJ-2024-032 b:category "综合" ;
+    b:deliversModule b:campus4 ;
+    b:scope "综合项目中的数据治理子系统" ;
+    b:short "B" ;
+    b:title "云河学院智慧校园综合建设项目" .

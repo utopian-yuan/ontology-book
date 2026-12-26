@@ -1,0 +1,7 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?kind ?what WHERE {
+  VALUES ?kind { b:affects b:unchanged }
+  b:S01 ?kind ?task .
+  ?task b:note ?what .
+} ORDER BY ?kind ?what

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="layers-bid-title layers-bid-desc">
+<title id="layers-bid-title">同一份业绩材料经过的六层。沿第 21 页回查，找到第一次出现差异的地方</title>
+<desc id="layers-bid-desc">原件登记、解析、规则、知识服务、检索与助手、业务应用依次交付可追查结果。</desc>
+<rect width="960" height="504" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="16" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="60" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">06</text>
+<text x="124" y="60" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">业务应用</text>
+<text x="440" y="60" fill="#334745" font-size="22" text-anchor="start" font-weight="400">复核台展示本次稿号、行和结论</text>
+<rect x="12" y="96" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="140" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">05</text>
+<text x="124" y="140" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">检索、推理与助手</text>
+<text x="440" y="140" fill="#334745" font-size="22" text-anchor="start" font-weight="400">回答引用本次所用的第 21 页</text>
+<rect x="12" y="176" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="220" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">04</text>
+<text x="124" y="220" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">知识存储与服务</text>
+<text x="440" y="220" fill="#334745" font-size="22" text-anchor="start" font-weight="400">按稿号、时点和许可供同版数据</text>
+<rect x="12" y="256" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="300" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">03</text>
+<text x="124" y="300" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">语义与规则</text>
+<text x="440" y="300" fill="#334745" font-size="22" text-anchor="start" font-weight="400">核本行原约、报告与立项是否相符</text>
+<rect x="12" y="336" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="380" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">02</text>
+<text x="124" y="380" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">解析与映射</text>
+<text x="440" y="380" fill="#334745" font-size="22" text-anchor="start" font-weight="400">把报告里的原约号接回申报项目</text>
+<rect x="12" y="416" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="460" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">01</text>
+<text x="124" y="460" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">原始系统与文件</text>
+<text x="440" y="460" fill="#334745" font-size="22" text-anchor="start" font-weight="400">从版本库取本次稿与附件原页</text>
+</g>
+</svg>

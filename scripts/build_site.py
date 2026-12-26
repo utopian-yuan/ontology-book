@@ -42,10 +42,10 @@ def book_manifest() -> tuple[str, list[dict], list[dict]]:
     items = manifest["items"]
     if any(item["kind"] not in {"front", "chapter", "appendix", "back"} for item in items):
         raise ValueError("Unsupported book section in manifest")
-    if [it["number"] for it in items if it["kind"] == "chapter"] != list(range(1, 31)):
-        raise ValueError("Expected chapters 1 to 30 in order")
-    if [p["id"] for p in manifest["parts"]] != [f"part-{n:02d}" for n in range(1, 8)]:
-        raise ValueError("Expected six parts followed by the appendices")
+    if [it["number"] for it in items if it["kind"] == "chapter"] != list(range(1, 40)):
+        raise ValueError("Expected chapters 1 to 39 in order")
+    if [p["id"] for p in manifest["parts"]] != [f"part-{n:02d}" for n in range(1, 9)]:
+        raise ValueError("Expected seven parts followed by the appendices")
     if sum(item["kind"] == "appendix" for item in items) != 6:
         raise ValueError("Expected exactly 6 appendices")
     return manifest["title"], manifest["parts"], items
@@ -93,7 +93,7 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         "part-99": "卷末",
     }
     output = [
-        '<a class="nav-home" href="{}">{}<span>广州启明致远 · 六篇 30 章</span></a>'.format(
+        '<a class="nav-home" href="{}">{}<span>广州启明致远 · 七篇 39 章</span></a>'.format(
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
             html.escape(book_title),
         ),
@@ -123,8 +123,8 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     for group, group_items in grouped.items():
         number = int(group.split("-")[-1])
         label = group_titles[group]
-        if 1 <= number <= 6:
-            label = f"第{'一二三四五六'[number - 1]}篇　{label}"
+        if 1 <= number <= 7:
+            label = f"第{'一二三四五六七'[number - 1]}篇　{label}"
         # Use the rendered heading ID. The site check validates every anchor.
         anchor = re.sub(r"[^\w\s-]", "", label.lower())
         anchor = re.sub(r"\s+", "-", anchor)
@@ -178,7 +178,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
       <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
     </div>
     <main id="content"><article>{process.stdout}</article>
-      <footer>广州启明致远 · {EDITION} · 教学样本与公开公告摘编</footer>
+      <footer>袁梦伟、马金龙 · 广州启明致远 · {EDITION} · 教学样本与公开公告摘编</footer>
     </main>
   </div>
   <script>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="formats-title formats-desc">
+<title id="formats-title">三种输入各自先解决一个很具体的问题</title>
+<desc id="formats-desc">登记表要确认一行表示什么，结构化目录要沿栏目取得内容，影像先定位页内区域。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">合同导出表</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">辨认</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">一行的对象</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">保留</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">来源主键</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">档案目录</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="156" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">按页取</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">栏目正文</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">保留</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">版次和栏目</text>
+<rect x="12" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">纸本扫描</text>
+<path d="M232 282 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="264" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">分区域</text>
+<rect x="368" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">文字与图像</text>
+<path d="M588 282 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">保留</text>
+<rect x="724" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">页位和坐标</text>
+</g>
+</svg>

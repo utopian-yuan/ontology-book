@@ -51,7 +51,7 @@ function Pandoc(doc)
   local chapter = tonumber(name:match("^第 (%d+) 章　"))
   local other = name == "前言" or name == "如何使用本书" or name == "后言"
       or name:match("^附录 [A-F]　")
-  if not other and (not chapter or chapter < 1 or chapter > 30) then
+  if not other and (not chapter or chapter < 1 or chapter > 39) then
     return
   end
 

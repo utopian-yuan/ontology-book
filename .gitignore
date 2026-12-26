@@ -19,3 +19,10 @@ examples/04-applications/ch18-rag/runs/
 *.p12
 *.pem
 *.pfx
+
+# Synthetic layout exercises
+!/examples/bids/pages/BC-E.pdf
+!/examples/bids/pages/HT-C.pdf
+!/examples/bids/pages/LB-B.pdf
+!/examples/bids/pages/YS-B.pdf
+!/examples/bids/pages/Z1.pdf

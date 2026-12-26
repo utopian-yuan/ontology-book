@@ -6,18 +6,18 @@
 
 ## 本轮交付
 
-直接打开[整书 PDF](../../../ontology-book.pdf)，由第 504 页进入第六篇。第 511—512 页先选对照，第 537 页按六件事算一周的成本，再读第 539—541 页的月账。先把第 542—543 页的安装和回退证据核明，再决定是否继续投入。[一页交班决定](../../../examples/06-practice/feedback/worked/交班决定.md)和[逐题结果](../../../examples/06-practice/feedback/results/复核说明.md)可分别交给出资人和接手人。
+直接打开[整书 PDF](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf)，由第 504 页进入第六篇。第 511—512 页先选对照，第 537 页按六件事算一周的成本，再读第 539—541 页的月账。先把第 542—543 页的安装和回退证据核明，再决定是否继续投入。[一页交班决定](../../../examples/06-practice/feedback/worked/交班决定.md)和[逐题结果](../../../examples/06-practice/feedback/results/复核说明.md)可分别交给出资人和接手人。
 
 - 作者希望恢复 12 月 16 日稿的阅读节奏。按[书页标准](../../../WRITING.md#一页讲到哪里)重排，内容和资料不变。前五篇每页平均可提取汉字从 656.5 降至 507.7。第二、四、五篇可从第 108、346—347、465—466 页比读，见[重排记录](evidence.md#恢复阅读密度后的交付)。
-- 资料版号为 `BPLUS-20261221-01`。[配套资料说明](../../../先读我.md)给出第一步。本机交付目录为 `dist/2026-12-21-Bplus-02/outputs/BPLUS-20261221-01/`。整书与分章、可编辑稿、资料、核对记录分开保存。直接打开“从这里开始.html”即可按本版页码批注。完整包在上一级的 `本体工程-BPLUS-20261221-01-643页本地审阅包.zip`。前一份交付在同级的 `2026-12-21-Bplus-01`，首答和返修分别留档。
+- 资料版号为 `BPLUS-20261221-01`。[配套资料说明](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/先读我.md)给出第一步。本机交付目录为 `dist/2026-12-21-Bplus-02/outputs/BPLUS-20261221-01/`。整书与分章、可编辑稿、资料、核对记录分开保存。直接打开“从这里开始.html”即可按本版页码批注。完整包在上一级的 `本体工程-BPLUS-20261221-01-643页本地审阅包.zip`。前一份交付在同级的 `2026-12-21-Bplus-01`，首答和返修分别留档。
 - [本轮实施记录](evidence.md#本轮实施记录)登记实际书页、复算、送审与边界。设计中的“拟增”描述保留作对照。发生差异时，先以[落地取舍](design.md#实际交付与原设计的差别)核对，避免新开窗口又执行一遍旧方案。
 
 ## 新窗口从这里接手
 
 > 先读本目录四份文档。以 B+ 为当前决定，沿客户反馈、研发确认、工单办理、版本交付和客户复核追查一次答复。以 change.md 看范围，以 design.md 看每章任务，以 evidence.md 区分现有事实与拟增样本，最后按 tasks.md 继续。作者已要求实施，保留原版供比较。先查最后一次核对记录，区分已完成事项和仍需验证的结果。
 
-- **起点**　分支 `feature/ontology-book-1214` 的 `dced166`，署名广州启明致远。用[根目录 PDF](../../../ontology-book.pdf)、[书稿清单](../../../book/manifest.json)和[目录](../../../book/目录.md)核对。旧页码只用于定位。前轮精修见[样章记录](../TASK-20261207-样章试改与试读/evidence.md)。
-- **先看现成的三处。** [第 9 章表 9-8、9-9](../../../book/02-建立模型/09-规则、约束与业务逻辑边界.md)讲谁确认什么，[第 20 章 §20.4](../../../book/04-知识与智能应用/20-Agent运行时怎样使用本体.md)讲本地回执，[第 23 章 §23.3](../../../book/05-工程化与治理/23-PalantirOntology、AIP与国内企业的适配.md)讲换平台后如何对账。三处信息有沿用也有重置。**不能把已有关联 T8、本地新建 T9、外部模拟 Bug 901 拼成一笔办理。**
+- **起点**　分支 `feature/ontology-book-1214` 的 `dced166`，署名广州启明致远。用[根目录 PDF](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf)、[书稿清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json)和[目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md)核对。旧页码只用于定位。前轮精修见[样章记录](../TASK-20261207-样章试改与试读/evidence.md)。
+- **先看现成的三处。** [第 9 章表 9-8、9-9](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/02-建立模型/09-规则、约束与业务逻辑边界.md)讲谁确认什么，[第 20 章 §20.4](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/04-知识与智能应用/20-Agent运行时怎样使用本体.md)讲本地回执，[第 23 章 §23.3](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/05-工程化与治理/23-PalantirOntology、AIP与国内企业的适配.md)讲换平台后如何对账。三处信息有沿用也有重置。**不能把已有关联 T8、本地新建 T9、外部模拟 Bug 901 拼成一笔办理。**
 - **下一轮。** 先按版号和页码核对反馈，再查相邻段落、图表、题答和实战副本。保留可对照的 643 页版。
 - **不要沿用的旧决定。** 12 月 16 日 B 稿暂用讲座贯穿第六篇。现在讲座回到附录 B、C 作第一次独立建模练习。原设备检修实验仍在各章与 E.6。银行和平台资料供外部研究，均不替代主项目。
 

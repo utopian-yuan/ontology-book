@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="three-view-title three-view-desc">
+<title id="three-view-title">同一项错配交给三个问题，记录三种不同的结果</title>
+<desc id="three-view-desc">显式录入允许如实记下不一致的指向，交付检查报告第三行，计分规则不给该行贡献。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">逻辑一致性</text>
+<path d="M344 66 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="456" y="48" width="36" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">问</text>
+<rect x="612" y="24" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="778" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">两项登记可同时成立</text>
+<rect x="12" y="132" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">提交数据检查</text>
+<path d="M344 174 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="456" y="156" width="36" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">问</text>
+<rect x="612" y="132" width="332" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="778" y="182" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">申报与证明指向了不同项目</text>
+<rect x="12" y="240" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">教育标规则</text>
+<path d="M344 282 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">给出</text>
+<rect x="612" y="240" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="778" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">第三行贡献零分</text>
+</g>
+</svg>

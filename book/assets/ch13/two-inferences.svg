@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="two-inferences-title two-inferences-desc">
+<title id="two-inferences-title">把一条公理抽走，只打断其中一条路</title>
+<desc id="two-inferences-desc">云河借子属性取得建设关系，启衡已有建设关系。两条路都要验证建设对象属于数据治理系统。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">云河</text>
+<text x="122" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">交付自建模块</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="48" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">子属性</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="478" y="60" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">承担建设</text>
+<text x="478" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">删公理后此步断</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="604" y="48" width="96" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">类型条件</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">治理建设项目</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">启衡</text>
+<text x="122" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">直接登记建设</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="156" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">看终点</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="478" y="168" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">主数据系统</text>
+<text x="478" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">是治理系统</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="604" y="156" width="96" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">类型条件</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">治理建设项目</text>
+</g>
+</svg>
