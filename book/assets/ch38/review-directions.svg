@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="review-directions-title review-directions-desc">
+<title id="review-directions-title">审已写的每句话，查应写的每一项。</title>
+<desc id="review-directions-desc">从简历主张反查任命和履职，从技术条款正查第26页能否验收。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">简历中一项经历</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">反查</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">任命与履职</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">同指</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">人、项目、角色</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">表三的验证办法</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">正查</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">原稿第 26 页</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">缺少</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="834" y="182" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">怎样判定通过</text>
+</g>
+</svg>

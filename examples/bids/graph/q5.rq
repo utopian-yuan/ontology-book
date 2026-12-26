@@ -1,0 +1,9 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?n ?declared ?contract ?actual ?cp ?rp ?source WHERE {
+  b:Z1-V2 b:line ?r .
+  ?r b:number ?n ; b:declared/b:short ?declared ;
+     b:contractPage ?a ; b:reportPage ?b .
+  ?a b:proves/b:short ?contract ; b:page ?cp .
+  ?b b:proves/b:short ?actual ; b:page ?rp ; b:source ?source .
+} ORDER BY ?n

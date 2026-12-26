@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="levels-title levels-desc">
+<title id="levels-title">沿着同一根引用关系，从一般概念走到一份稿本</title>
+<desc id="levels-desc">一般概念涉及事物、活动与时间，领域关心合同、项目、报告和申报，应用选择教育标的一组条件。最下层是具体输入。</desc>
+<rect width="960" height="344" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="16" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="60" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">04</text>
+<text x="124" y="60" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">一般概念</text>
+<text x="440" y="60" fill="#334745" font-size="22" text-anchor="start" font-weight="400">对象、事件、时间与组成</text>
+<rect x="12" y="96" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="140" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">03</text>
+<text x="124" y="140" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">投标领域</text>
+<text x="440" y="140" fill="#334745" font-size="22" text-anchor="start" font-weight="400">申报行在某一稿中引用附件页</text>
+<rect x="12" y="176" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="220" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">02</text>
+<text x="124" y="220" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">教育标应用</text>
+<text x="440" y="220" fill="#334745" font-size="22" text-anchor="start" font-weight="400">本包 S01 要核合同及终验凭据</text>
+<rect x="12" y="256" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="300" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">01</text>
+<text x="124" y="300" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">一条实际输入</text>
+<text x="440" y="300" fill="#334745" font-size="22" text-anchor="start" font-weight="400">V2 第三行指向第 20、21 页</text>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="acceptance-contract-title acceptance-contract-desc">
+<title id="acceptance-contract-title">三个入口各查一件事，共同引用同一份项目和认定。</title>
+<desc id="acceptance-contract-desc">备选、审稿、履历三个入口分别查准用、实际页和计分项目，不能只传一个总分。</desc>
+<rect width="960" height="344" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="16" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="60" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">04</text>
+<text x="124" y="60" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">编制入口</text>
+<text x="440" y="60" fill="#334745" font-size="22" text-anchor="start" font-weight="400">本包准用哪些项目证明</text>
+<rect x="12" y="96" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="140" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">03</text>
+<text x="124" y="140" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">审稿入口</text>
+<text x="440" y="140" fill="#334745" font-size="22" text-anchor="start" font-weight="400">这份稿各行实际引用了哪些页</text>
+<rect x="12" y="176" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="220" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">02</text>
+<text x="124" y="220" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">人员评分</text>
+<text x="440" y="220" fill="#334745" font-size="22" text-anchor="start" font-weight="400">这些计分项目里谁曾担任负责人</text>
+<rect x="12" y="256" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="300" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">01</text>
+<text x="124" y="300" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">共同核对</text>
+<text x="440" y="300" fill="#334745" font-size="22" text-anchor="start" font-weight="400">同一项目身份、适用条款与认定版本</text>
+</g>
+</svg>

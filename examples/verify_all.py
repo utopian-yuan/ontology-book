@@ -67,7 +67,7 @@ def check_examples_manifest() -> dict:
                 path = (cwd / source).resolve()
                 if not path.is_relative_to(ROOT) or not path.is_file():
                     raise ValueError(f"Example command input is missing: {directory}/{source}")
-    required = {"ch27-scope", "ch28-evidence", "ch29-delivery", "ch30-decision", "first-steps"}
+    required = {"ch27-scope", "ch28-evidence", "ch29-delivery", "ch30-decision", "first-steps", "bids-practice", "bids-formal"}
     if not required.issubset(ids):
         raise ValueError(f"Missing exercise groups: {required - ids}")
     return {"example_groups": len(manifest["items"])}
@@ -77,16 +77,16 @@ def check_outline(manifest: dict) -> int:
     outline = (ROOT / "book" / "目录.md").read_text(encoding="utf-8")
     expected = []
     section_count = 0
-    for group in range(9):
+    for group in range(10):
         members = [item for item in manifest["items"] if item["part"] == group]
         if group == 0:
             title = "卷首"
-        elif group == 8:
+        elif group == 9:
             title = "卷末"
         else:
             title = manifest["parts"][group - 1]["title"]
-            if group <= 6:
-                title = f"第{'一二三四五六'[group - 1]}篇　{title}"
+            if group <= 7:
+                title = f"第{'一二三四五六七'[group - 1]}篇　{title}"
                 first, last = members[0]["number"], members[-1]["number"]
                 question = rf"^## {re.escape(title)}\n\n第 {first}—{last} 章。[^\n]+？$"
                 if not re.search(question, outline, re.MULTILINE):
@@ -115,7 +115,7 @@ def check_outline(manifest: dict) -> int:
                 answers = re.findall(r"^### 第 (\d+) 章$", content, re.MULTILINE)
                 index = content.split("### 第 1 章", 1)[0]
                 links = re.findall(r"\[(\d+)\]\(#第-(\d+)-章\)", index)
-                if answers != [str(n) for n in range(1, 31)] or links != [(n, n) for n in answers]:
+                if answers != [str(n) for n in range(1, 40)] or links != [(n, n) for n in answers]:
                     raise ValueError("Appendix D chapter links and answer headings differ")
     actual = [line for line in outline.splitlines() if re.match(r"^## |^### |^\s*- ", line)]
     if actual != expected:
@@ -151,7 +151,7 @@ def check_numbering(chapters: dict, appendices: dict) -> dict:
             a = re.findall(r"^(\d+)\. \S", answers[number - 1], re.M)
             if not q or q != a or q != [str(i+1) for i in range(len(q))]:
                 raise ValueError(f"Different questions and answers in chapter {number}: {q} / {a}")
-            if f"D-练习参考答案.md#第-{number}-章" not in question or path.name + "#思考题" not in answers[number - 1]:
+            if f"D-练习与综合实战参考答案.md#第-{number}-章" not in question or path.name + "#思考题" not in answers[number - 1]:
                 raise ValueError(f"Missing two-way answer link for chapter {number}")
             count += len(q)
     return {"questions_and_answers": count, "figures": figures, "tables": tables}
@@ -162,7 +162,7 @@ def markdown_paths(reader: bool):
     for base, dirs, files in os.walk(ROOT):
         path = Path(base)
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in {
-            "dist", "site", "__pycache__", "node_modules", "分批试做", "venv",
+            "dist", "site", "__pycache__", "node_modules", "分批试做", "投标试做", "venv",
         }]
         if reader and path == ROOT:
             dirs[:] = [d for d in dirs if d in {"book", "examples", "references"}]
@@ -179,16 +179,19 @@ def check_book_files(reader: bool = False) -> dict:
     manifest = json.loads((ROOT / "book" / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 1:
         raise ValueError("The book manifest must declare schema version 1")
+    if manifest.get("authors") != ["袁梦伟", "马金龙"] or manifest.get("company") != "广州启明致远":
+        raise ValueError("Unexpected author byline or company")
     expected_parts = {
         1: range(1, 5),
-        2: range(5, 11),
-        3: range(11, 16),
-        4: range(16, 22),
-        5: range(22, 27),
-        6: range(27, 31),
+        2: range(5, 12),
+        3: range(12, 18),
+        4: range(18, 24),
+        5: range(24, 30),
+        6: range(30, 36),
+        7: range(36, 40),
     }
-    if [part["number"] for part in manifest["parts"]] != list(range(1, 8)):
-        raise ValueError("Expected six chapter parts followed by the appendices")
+    if [part["number"] for part in manifest["parts"]] != list(range(1, 9)):
+        raise ValueError("Expected seven chapter parts followed by the appendices")
     examples = check_examples_manifest()
     chapters = {}
     appendices = {}
@@ -212,23 +215,31 @@ def check_book_files(reader: bool = False) -> dict:
                 raise ValueError(f"Duplicate chapter number: {item['number']}")
             chapters[item["number"]] = path
         elif item["kind"] == "appendix":
-            if item["part"] != 7:
+            if item["part"] != 8:
                 raise ValueError(f"Appendix is assigned to the wrong part: {item['id']}")
             if item["number"] in appendices:
                 raise ValueError(f"Duplicate appendix letter: {item['number']}")
             appendices[item["number"]] = path
-        elif (item["kind"], item["part"]) not in {("front", 0), ("back", 8)}:
+        elif (item["kind"], item["part"]) not in {("front", 0), ("back", 9)}:
             raise ValueError(f"Unexpected book section or part: {item['id']}")
-    if list(chapters) != list(range(1, 31)):
-        raise ValueError("The book manifest must define chapters 1 through 30 in order")
+    if list(chapters) != list(range(1, 40)):
+        raise ValueError("The book manifest must define chapters 1 through 39 in order")
     if list(appendices) != list("ABCDEF"):
         raise ValueError("The book manifest must define appendices A through F in order")
     expected_ids = (["preface", "guide"] + [f"ch{n:02}" for n in chapters] +
                     [f"appendix-{n.lower()}" for n in appendices] + ["afterword"])
     if [item["id"] for item in manifest["items"]] != expected_ids:
         raise ValueError("Unexpected order of front matter, chapters, appendices or back matter")
+    lesson_count = sum(len(re.findall(r"^## [0-9]+\.[0-9]+　", p.read_text(encoding="utf-8"), re.M))
+                       for p in chapters.values())
+    if lesson_count != 294:
+        raise ValueError(f"Expected 294 numbered chapter sections, got {lesson_count}")
     outline_count = check_outline(manifest)
     counters = check_numbering(chapters, appendices)
+    guide = (ROOT / "book" / manifest["items"][1]["path"]).read_text(encoding="utf-8")
+    if re.findall(r"^表 (0-\d+)　", guide, re.M) != ["0-1"]:
+        raise ValueError("Unexpected guide table number")
+    counters["tables"] += 1
     bad_links = []
     markdown_files = sorted(markdown_paths(reader))
     for path in markdown_files:
@@ -248,6 +259,7 @@ def check_book_files(reader: bool = False) -> dict:
         "chapter_parts": len(expected_parts),
         "part_entries_including_appendices": len(manifest["parts"]),
         "chapters": len(chapters),
+        "numbered_sections": lesson_count,
         "projects": sum(item["kind"] == "project" for item in manifest["items"]),
         "appendices": len(appendices),
         **examples,
@@ -286,6 +298,12 @@ def course_room_answers() -> dict:
 
 def report() -> dict:
     book = check_book_files(reader=True)
+    if not __debug__:
+        raise ValueError("Run checks with assertions enabled")
+    bids = run("examples/bids/lab.py", "all")
+    replayed = [int(k) for k in re.findall(r"^第 (\d+) 章$", bids, re.M)]
+    if replayed != [4, 9, *range(12, 31), *range(32, 40)]:
+        raise ValueError("Incomplete progression through the two tenders")
     first_steps = json.loads(run("examples/03-formalization/check_first_steps.py", "--check"))
     runtime_scope = json.loads(run("examples/04-applications/ch20-runtime/check_scope.py", "--check", "--brief"))
     practice = json.loads(run("examples/06-practice/feedback/collect.py", "--check"))
@@ -952,6 +970,15 @@ def report() -> dict:
     return {
         "synthetic_data_only": False,
         "book": book,
+        "bids": {
+            "chapters_replayed": replayed,
+            "originals": len(json.loads((HERE / "bids/inventory.json").read_text(encoding="utf-8"))),
+            "scores_by_version": [6, 4, 6],
+            "w1_before_and_after_amendment": [8, 3],
+            "w2_after_correction": 8,
+            "matched_sql_pairs": 9,
+            "mode": "fixed synthetic inputs with isolated local operations",
+        },
         "first_steps": first_steps,
         "runtime_scope": runtime_scope,
         "feedback_practice": practice,

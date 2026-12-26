@@ -1,0 +1,10 @@
+@prefix b: <https://example.org/bid/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+b:YS-A b:basedOn b:HT-A ;
+       b:records b:final-A .
+b:HT-A b:project b:PRJ-2024-001 .
+b:final-A a b:FinalAcceptance ;
+          b:forContract b:HT-A ;
+          b:passedOn "2024-11-15"^^xsd:date .
+b:YS-A-p1 b:pageOf b:YS-A .

@@ -1,8 +1,17 @@
-# 本体驱动智能资料核查记录
+# 《本体工程》资料核查记录
 
-> 首轮核查：2026-09-23；2026 年 11 月更新导航。本文记录资料的用途与局限，供后续章节追溯；它本身不证明书稿中的案例或实验已经运行。
->
-> 当前书稿为六篇正文、30 章及六个附录。[全书目录](../book/目录.md) · [书稿清单](../book/manifest.json)。下文较早的资料记录沿用核查当时的章号。旧十五章版的检修复盘现收录于共享实验，行业迁移见现第 26 章。24 章版第 20、21、22、23、24 章在新版中依次为第 21、22、24、25、26 章。
+当前读者版为 OE39-20261226-01，署名袁梦伟、马金龙，广州启明致远。见[全书目录](../book/目录.md)、[第 14 章的公告例题](../book/03-形式化与验证/14-SPARQL：查询知识与发现关系.md)、[附录 F 的资料索引](../book/08-附录/F-技术标准、开源工具与延伸阅读.md)。章末脚注区分所用版本与延伸阅读。
+
+## 2026 年 12 月 26 日七篇版
+
+- 第 1 章沿亚里士多德的存在问题、Minsky 的框架、Feigenbaum 的知识工程到 Gruber 的可移植本体说明。年代与出版信息见[第一章原文脚注](../book/01-理解问题/01-从信息孤岛到可计算语义.md)。图书馆和时间试算由作者构造，不作为原论文实例。
+- 第 12—17 章用 RDF 1.1、RDFS、OWL 2、SPARQL 1.1 与 2017 年 SHACL 推荐规范核对主张。RDF 1.2 按附录 F 的固定草案作术语对照。工具版本见[依赖清单](../requirements.txt)。
+- 第 18—23 章区分页面重建、规则抽取、映射和发布。Tesseract 5.5.5 运行输入、语言数据摘要与词框见[识别记录](../examples/bids/pages/ocr.json)。[复验路线](../examples/实验路线.md)列明固定实验。新标和历史项目使用[原创教学件](../examples/bids/README.md)，无真实业务凭证。
+- 第 24—29 章区分研究方法与固定演练。GraphRAG、KAG 的论文与实现链接在第 26 章。MCP 2025-06-18、2025-11-25 的工具行为分别核对。未把固定检索对照记为现场大模型结果。
+- 第 31、32 章分别按文档核对 Palantir 数据接入、血缘、对象、动作、接口及回执，飞书审批与禅道目标对象。以原文具体链接为准。未连接实际租户。
+- 第 34、39 章的周账、月账和投标审核人时均为教学假设。不能据此推算公司业绩或真实节省。
+
+以下为历次查证记录，章号和引用按当时版本保存。旧书稿链接指向相应的历史副本，当前章号请查上方索引。
 
 ## 原始资料与项目实践
 
@@ -216,7 +225,7 @@
 | S204 | [W3C SHACL 1.2 Core 工作草案](https://www.w3.org/TR/shacl12-core/)、[SHACL 1.2 Inference Rules 首份公开工作草案](https://www.w3.org/TR/shacl12-inference-rules/)与[2017 年 SHACL 推荐规范](https://www.w3.org/TR/shacl/) | 2026-09-24 核对：Core 页面仍标为 2026-09-18 工作草案；Inference Rules 页面标为 2026-09-17 首份公开工作草案，并明确区分约束与从已断言三元组派生新三元组的规则。第 2 章因此把“OWL 帮助推导、SHACL 校验”限定为本书当前实验的入门记法，在版本表补规则草案；术语表也标明所用范围 | 两份 1.2 文档都不是最终推荐规范；本书只运行 2017 年 SHACL 构造的验证与另行配置的 RDFS/OWL-RL 蕴含，没有编写、执行或比较 SHACL 1.2 推理规则。草案将变更，不能据其存在推断当前 pySHACL 实验支持该草案 |
 | S205 | [W3C《Defining N-ary Relations on the Semantic Web》工作组说明](https://www.w3.org/TR/swbp-n-aryRelations/)、本书[事件记录](../examples/shared/case/records.json)与[检索语料](../examples/04-applications/ch18-rag/corpus.json) | 2026-09-24 核对：该说明提出将多参与者关系表示为有独立实例的类，并用不同属性连接各角色。对照本书 `EVT-04`，现有记录只有事件类别、设备 ID、组件记录 ID 和发生日，没有旧件／新件角色；原 `K07` 的“更换 CMP-17”比输入支持的说法更强，已改为“类型为机械密封组件更换；涉及设备与组件记录”。第 5、10 章同步解释证据上限，并增加 P9 作为旧件角色越界的引用反例 | 该 W3C 资料是 2006 年信息性工作组说明，不是本书的行业数据或强制建模标准。事件实例加角色属性只是后续可选方案，不能凭模式推断 `CMP-17` 属于旧件、新件或安装位置；本书没有补造物理件 ID，也没有运行旧／新件查询 |
 
-| S206 | [W3C SHACL 1.2 Core 2026-09-18 工作草案第 8 节](https://www.w3.org/TR/2026/WD-shacl12-core-20260918/#non-validating-shape-characteristics)、[W3C Data Shapes 工作组议题 #725](https://github.com/w3c/data-shapes/issues/725)与本书[第 11 章动作说明](../book/04-知识与智能应用/19-本体驱动的Agent与受控业务行动.md) | 2026-09-24 核对：草案第 8 节将 `sh:intent` 和 `sh:agentInstruction` 放在不参与校验的形状特征中；前者用于描述拟表达的规则或假设，内容不得改变校验结果；后者是可传给理解自然语言的软件 Agent 的文字说明。工作组议题说明了引入这类文字的动机。第 11 章据此增加一个纸面反例：把“更换后创建任务”写在形状注释里，仍须另有业务策略、来源、审批和执行时点检查 | 该文档是工作草案，第 8 节还标为非规范性；议题不是定稿。草案没有定义本书的 R-01 或企业授权，文字注释不证明业务批准、形状验证成功或工具调用许可；本书没有在主形状中使用两个新词汇，也未运行 SHACL 1.2 或 Agent |
+| S206 | [W3C SHACL 1.2 Core 2026-09-18 工作草案第 8 节](https://www.w3.org/TR/2026/WD-shacl12-core-20260918/#non-validating-shape-characteristics)、[W3C Data Shapes 工作组议题 #725](https://github.com/w3c/data-shapes/issues/725)与本书[第 11 章动作说明](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/04-知识与智能应用/19-本体驱动的Agent与受控业务行动.md) | 2026-09-24 核对：草案第 8 节将 `sh:intent` 和 `sh:agentInstruction` 放在不参与校验的形状特征中；前者用于描述拟表达的规则或假设，内容不得改变校验结果；后者是可传给理解自然语言的软件 Agent 的文字说明。工作组议题说明了引入这类文字的动机。第 11 章据此增加一个纸面反例：把“更换后创建任务”写在形状注释里，仍须另有业务策略、来源、审批和执行时点检查 | 该文档是工作草案，第 8 节还标为非规范性；议题不是定稿。草案没有定义本书的 R-01 或企业授权，文字注释不证明业务批准、形状验证成功或工具调用许可；本书没有在主形状中使用两个新词汇，也未运行 SHACL 1.2 或 Agent |
 | S207 | [4Minitz 用户手册的角色权限表](https://github.com/4minitz/4minitz/blob/develop/doc/user/usermanual.md#table-of-roles-and-rights)与[行动项、定稿说明](https://github.com/4minitz/4minitz/blob/develop/doc/user/usermanual.md#action-items) | 2026-09-24 核对：`Informed` 一行是“收到邮件：是／可阅读会议系列：否”，手册进一步说该角色只收最终纪要邮件；行动项在主持人定稿时另向所填责任人发邮件。本书据此在旧第 15 章（现第 26 章）把网页阅读、定稿通知和外部任务写入列为不同的授权与回执关口，并设计网页无权但可能收件的反例 J | 这是 `develop` 分支上的项目手册，后续可能改变；本书没有安装 4Minitz、检查实际邮件内容、投递记录或产品权限实现。收件并不等于读过或接受任务；某组织是否允许这种通知范围，应由其权限与业务责任人决定，不能从手册移植为通用规则 |
 | S208 | [DIAMOND 原仓库 `LICENSE`](https://github.com/idaholab/DIAMOND/blob/27b3fe2dce735a603331e4d57b082000577ab47c/LICENSE)、[NEO 原始 `neo.ttl`](https://github.com/emmo-repo/domain-neo/blob/5f4fd2ebf2629055bd069448449a6b734d57f298/neo.ttl)与 [DCMI `dcterms:license` 定义](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | 2026-09-24 核对：DIAMOND 仓库有 BSD-3-Clause `LICENSE`；NEO 文件头的 `<http://purl.org/dc/terms/license>` 值是指向 CC BY 4.0 法律文本的 `xsd:anyURI` 字面量。DCMI 说明该属性可用 URI 标识许可文档，也允许能标识许可的字面量。旧第 15 章（现第 26 章）据此增加“本体文件内部也可能声明许可”的复用检查，并同步设计卡与练习答案 | 这些是当前可见材料中的许可线索，不是本书对所有仓库内容、第三方资料、`elite` 导入项或未来版本作出的权利结论。被点查文件的 Git 提交链接已固定；尚未取得导入闭包或复制候选本体。如实际复用，须按拟使用材料核对文本、署名及依赖范围 |
 | S209 | [QUDT 官方目录](https://www.qudt.org/catalog/qudt-catalog.html)、[QUDT `v3.5.2` 发布记录](https://github.com/qudt/qudt-public-repo/releases/tag/v3.5.2)、[发布提交 `99d4175…` 的 `LICENSE.md`](https://github.com/qudt/qudt-public-repo/blob/99d41755044d5b36220d0759aaf73e62c1a3ee29/LICENSE.md)与[原仓库 README](https://github.com/qudt/qudt-public-repo) | 2026-09-24 核对：目录生成于 2026-09-22，分别列出 3.5.2 的 OWL 模式、SHACL 模式、单位与量种词汇及汇总图，并说明无版本图地址解析到最新发布版；GitHub 发布页给出 `v3.5.2` 和对应提交 `99d41755044d5b36220d0759aaf73e62c1a3ee29`，该提交的许可文件声明 CC BY 4.0 与 QUDT.org 署名。第 8 章据此把泛称的“查版本／许可”改为指出发布目录、确切图、发布提交和许可文件的练习 | 这是对公开目录和仓库声明的只读核查，未下载、复制、导入或运行 QUDT 图；3.5.2 是当日目录快照，并非本书已选依赖。固定许可文本不证明官网图与 GitHub 发布包逐字节相同；尚未核查拟复用文件的字节、完整依赖及逐项权利，也未证明压力样本语义兼容。如正式采用，须另行固定实际文件并验证 |
@@ -329,7 +338,7 @@
 | S314 | [Google SRE 服务目标](https://sre.google/workbook/implementing-slos/) · [双窗口告警](https://sre.google/workbook/alerting-on-slos/#6_multiwindow_multi-burn-rate_alerts) · [人工实际投入](https://sre.google/sre-book/eliminating-toil/) · [Prometheus 分位数](https://prometheus.io/docs/practices/histograms/) | 第 25 章分清原始请求、内部重试和副本，重判后核对长短窗口。交单耗时与实际人工分开计量 | [试点复算](../examples/05-engineering/ch25-pilot/check_pilot.py)使用假设计数。暂停阈值、取整方式和回收月数仅属此题 |
 | S315 | [W3C 文本位置](https://www.w3.org/TR/annotation-model/#text-position-selector) · [NIST 前缀](https://physics.nist.gov/cuu/Units/binary.html) · [SQLite CASE](https://sqlite.org/lang_expr.html#the_case_expression) · [4Minitz 角色表](https://github.com/4minitz/4minitz/blob/595d9b45f49ceba68398dfcb2daae8c098123f2d/doc/user/usermanual.md#L102-L112) · [NEO](https://github.com/emmo-repo/domain-neo/blob/5f4fd2ebf2629055bd069448449a6b734d57f298/neo.ttl) · [DIAMOND](https://github.com/idaholab/DIAMOND/blob/27b3fe2dce735a603331e4d57b082000577ab47c/LICENSE) | 第 26 章核对码点、单位、空值和角色。固定提交重读手册、package.json、许可以及本体头的版本和导入 | [目录查询](../examples/05-engineering/ch24-migration/check24.py)仅用合成元数据。邮件权限不证明实际投递，仓库许可不能代替资料使用授权 |
 
-以上 S300 至 S315 于 2026-12-16 核对。运行入口和验证范围见[实验环境与复现指南](../book/06-附录/E-实验环境与复现指南.md)。
+以上 S300 至 S315 于 2026-12-16 核对。运行入口和验证范围见[实验环境与复现指南](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/06-附录/E-实验环境与复现指南.md)。
 
 ## 2026 年 12 月 21 日核对的实战资料
 

@@ -6,9 +6,9 @@
 
 | 材料 | 建档时实际看到的结果 |
 | --- | --- |
-| 书稿清单与整书 PDF | 五篇正文 26 章，另有 6 个附录。用 `pdfinfo ontology-book.pdf` 读取到 318 页。[书稿清单](../../../book/manifest.json) · [当前 PDF](../../../ontology-book.pdf) |
-| 详细目录与章稿 | 目录中现有 36 个本地链接均有目标文件。另逐章统计 103 个二级节、257 个三级节，合计 360 条均以纯文本列在目录里。改版后要核对能否从这些入口直达具体小节。[详细目录](../../../book/目录.md) |
-| 附录答案 | D.2 现题为“设备检修补充实验”，正文实际给出七道补充练习的解答。验收时检查题目入口和答案对应关系。[附录 D](../../../book/06-附录/D-练习参考答案.md) |
+| 书稿清单与整书 PDF | 五篇正文 26 章，另有 6 个附录。用 `pdfinfo ontology-book.pdf` 读取到 318 页。[书稿清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json) · [当前 PDF](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf) |
+| 详细目录与章稿 | 目录中现有 36 个本地链接均有目标文件。另逐章统计 103 个二级节、257 个三级节，合计 360 条均以纯文本列在目录里。改版后要核对能否从这些入口直达具体小节。[详细目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md) |
+| 附录答案 | D.2 现题为“设备检修补充实验”，正文实际给出七道补充练习的解答。验收时检查题目入口和答案对应关系。[附录 D](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/06-附录/D-练习参考答案.md) |
 | 第 18 章日期实验 | 本次运行 `python examples/04-applications/ch18-rag/check_graph_projection.py --check` 通过。观察日为 2026-03-05。将第二版规程的生效日从 3 月 1 日推到 4 月 1 日，三条关系相同，答案从 `PROC-07@r2` 变为空。此项用于核对改页里的解释。[保存的实验结果](../../../examples/04-applications/ch18-rag/graph-projection-results.json) |
 
 ## 2026-12-08 核对 GitHub 读者意见
@@ -19,25 +19,25 @@
 
 | 议题 | 书稿依据与本轮取舍 |
 | --- | --- |
-| [#1 目录与小节](https://github.com/utopian-yuan/ontology-book/issues/1) | 按章稿重数，确有 11 个二级节只辖一个三级节。§10.3.2、§13.1.2 的现标题写了纸笔动作，隐藏了可检索的概念。并入目录查找和节名校对，按教学内容逐节决定是否合并。[详细目录](../../../book/目录.md) |
-| [#2 Agent 章节重复](https://github.com/utopian-yuan/ontology-book/issues/2) | §19.3、§20.4.2、表 23-2 都讨论回执不明。三处各有业务契约、本地进程和平台字段的材料。先做一次完整推演并互引，第 19、20 章是否合章仍看两章同题试读。[第 19 章](../../../book/04-知识与智能应用/19-本体驱动的Agent与受控业务行动.md) · [第 20 章](../../../book/04-知识与智能应用/20-Agent运行时怎样使用本体.md) |
-| [#3 第 21 章反模式](https://github.com/utopian-yuan/ontology-book/issues/3) | 表 21-1 已按五类结果列出证据和反例，正文也指出把关系路径当作验证的错误。缺少便于横向自查并追到详解的反模式总表。本轮归拢已有反例，补上替代做法和章节入口。[第 21 章](../../../book/04-知识与智能应用/21-典型应用模式与反模式.md) |
-| [#4 第 22 章选型](https://github.com/utopian-yuan/ontology-book/issues/4) | §22.2 已并列四种候选路径和决定前的试验，图 22-1 已说明一次更正的责任边界。增量是让读者带着约束作选择，以及亲手对照同一事实在 RDF 和属性图中的表示、推理与校验。[第 22 章](../../../book/05-工程化与治理/22-企业本体系统的架构与技术选型.md) |
-| [#5 第 23 章平台适配](https://github.com/utopian-yuan/ontology-book/issues/5) | §23.1.2 已举例区分类公理与动作条件，图 23-1 对应业务标识，表 23-2 用五份合成副本核对写入。并入语义与写回对照、国内组件及数据流向图和依据核对。拆章建议留待试读。[第 23 章](../../../book/05-工程化与治理/23-PalantirOntology、AIP与国内企业的适配.md) |
-| [#6 初读体验](https://github.com/utopian-yuan/ontology-book/issues/6) | 《如何使用本书》已有阅读路线，当前第一个纸笔入口指向表 1-2，后面还有编号表和四轮命令。并入样章，实测改指表 1-1 后的查找与作答。全书统一案例、每章固定目标数与小结、导读限页及增图，先用样章结果决定。[现行使用说明](../../../book/00-如何使用本书.md) · [样章执行清单](../TASK-20261207-样章试改与试读/tasks.md) |
-| [#7 工具与新增专题](https://github.com/utopian-yuan/ontology-book/issues/7) | 作为候选保留。附录 F.2 已有 NeOn，第 15 章已有大模型辅助建模研究入口。工具与推理机、上层及行业本体、方法对照、国内标准和自然语言查询，各先给出一个读者要完成的动作。优先评估能用反例检验的模型辅助建模小例子。[附录 F](../../../book/06-附录/F-资料索引与延伸阅读.md) · [国家标准 GB/T 42131-2022](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B6D2A5EB6F6A5206FC03B9D44E069D07) |
-| [#8 版本、勘误与发布](https://github.com/utopian-yuan/ontology-book/issues/8) | 规范核对见下文。5 个旧章文件实际是跳转页。章末有两种练习标题，书稿清单有 20 章标为“待作者阅读”。本轮检查旧入口、显示名、配图与实验路径及版次说明。练习按要验证的能力取舍。迁移 PDF 到 Releases、批量改路径或搬迁过程资料均留作出版维护决定。[书稿清单](../../../book/manifest.json) · [现行 PDF 入口](../../../README.md) |
+| [#1 目录与小节](https://github.com/utopian-yuan/ontology-book/issues/1) | 按章稿重数，确有 11 个二级节只辖一个三级节。§10.3.2、§13.1.2 的现标题写了纸笔动作，隐藏了可检索的概念。并入目录查找和节名校对，按教学内容逐节决定是否合并。[详细目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md) |
+| [#2 Agent 章节重复](https://github.com/utopian-yuan/ontology-book/issues/2) | §19.3、§20.4.2、表 23-2 都讨论回执不明。三处各有业务契约、本地进程和平台字段的材料。先做一次完整推演并互引，第 19、20 章是否合章仍看两章同题试读。[第 19 章](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/04-知识与智能应用/19-本体驱动的Agent与受控业务行动.md) · [第 20 章](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/04-知识与智能应用/20-Agent运行时怎样使用本体.md) |
+| [#3 第 21 章反模式](https://github.com/utopian-yuan/ontology-book/issues/3) | 表 21-1 已按五类结果列出证据和反例，正文也指出把关系路径当作验证的错误。缺少便于横向自查并追到详解的反模式总表。本轮归拢已有反例，补上替代做法和章节入口。[第 21 章](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/04-知识与智能应用/21-典型应用模式与反模式.md) |
+| [#4 第 22 章选型](https://github.com/utopian-yuan/ontology-book/issues/4) | §22.2 已并列四种候选路径和决定前的试验，图 22-1 已说明一次更正的责任边界。增量是让读者带着约束作选择，以及亲手对照同一事实在 RDF 和属性图中的表示、推理与校验。[第 22 章](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/05-工程化与治理/22-企业本体系统的架构与技术选型.md) |
+| [#5 第 23 章平台适配](https://github.com/utopian-yuan/ontology-book/issues/5) | §23.1.2 已举例区分类公理与动作条件，图 23-1 对应业务标识，表 23-2 用五份合成副本核对写入。并入语义与写回对照、国内组件及数据流向图和依据核对。拆章建议留待试读。[第 23 章](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/05-工程化与治理/23-PalantirOntology、AIP与国内企业的适配.md) |
+| [#6 初读体验](https://github.com/utopian-yuan/ontology-book/issues/6) | 《如何使用本书》已有阅读路线，当前第一个纸笔入口指向表 1-2，后面还有编号表和四轮命令。并入样章，实测改指表 1-1 后的查找与作答。全书统一案例、每章固定目标数与小结、导读限页及增图，先用样章结果决定。[现行使用说明](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/00-如何使用本书.md) · [样章执行清单](../TASK-20261207-样章试改与试读/tasks.md) |
+| [#7 工具与新增专题](https://github.com/utopian-yuan/ontology-book/issues/7) | 作为候选保留。附录 F.2 已有 NeOn，第 15 章已有大模型辅助建模研究入口。工具与推理机、上层及行业本体、方法对照、国内标准和自然语言查询，各先给出一个读者要完成的动作。优先评估能用反例检验的模型辅助建模小例子。[附录 F](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/06-附录/F-资料索引与延伸阅读.md) · [国家标准 GB/T 42131-2022](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B6D2A5EB6F6A5206FC03B9D44E069D07) |
+| [#8 版本、勘误与发布](https://github.com/utopian-yuan/ontology-book/issues/8) | 规范核对见下文。5 个旧章文件实际是跳转页。章末有两种练习标题，书稿清单有 20 章标为“待作者阅读”。本轮检查旧入口、显示名、配图与实验路径及版次说明。练习按要验证的能力取舍。迁移 PDF 到 Releases、批量改路径或搬迁过程资料均留作出版维护决定。[书稿清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json) · [现行 PDF 入口](../../../README.md) |
 | [#9 改用双许可](https://github.com/utopian-yuan/ontology-book/issues/9) | 仓库 LICENSE 和 README 当前均写明 MIT，双许可文档注明其为提案。是否改用双许可及怎样接收贡献，留给作者与权利方单独决定，独立于本轮改稿验收。[现行许可](../../../LICENSE) · [许可范围提案](../../../references/license-scope-proposal.md) |
 
 **第 20 章的 MCP 版本。** 随书服务固定为 2025-06-18，源码对不符合工具输入模式的参数返回 JSON-RPC 错误 `-32602`。2025-11-25 版变更记录明确这类输入校验失败应作为工具执行错误返回。改稿时说明实验所用版本和同一输入在两版下的区别。[随书服务](../../../examples/04-applications/ch20-runtime/server.py) · [MCP 2025-11-25 变更记录](https://modelcontextprotocol.io/specification/2025-11-25/changelog)
 
-**附录 A 的 RDF 1.2 版本。** 术语表泛称“RDF 1.2 草案”。就相关的 Concepts 文档而言，W3C 的 2026-04-07 版为 Candidate Recommendation Snapshot，12 月 8 日核对时当前入口指向 2026-11-16 的 Candidate Recommendation Draft。改稿时给出对应文档、阶段和核对日，并保留随书实验使用 RDF 1.1 的范围。[术语表](../../../book/06-附录/A-中英术语表.md) · [W3C 版本入口](https://www.w3.org/TR/rdf12-concepts/) · [4 月快照](https://www.w3.org/TR/2026/CR-rdf12-concepts-20260407/) · [11 月候选推荐草案](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)
+**附录 A 的 RDF 1.2 版本。** 术语表泛称“RDF 1.2 草案”。就相关的 Concepts 文档而言，W3C 的 2026-04-07 版为 Candidate Recommendation Snapshot，12 月 8 日核对时当前入口指向 2026-11-16 的 Candidate Recommendation Draft。改稿时给出对应文档、阶段和核对日，并保留随书实验使用 RDF 1.1 的范围。[术语表](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/06-附录/A-中英术语表.md) · [W3C 版本入口](https://www.w3.org/TR/rdf12-concepts/) · [4 月快照](https://www.w3.org/TR/2026/CR-rdf12-concepts-20260407/) · [11 月候选推荐草案](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)
 
 ## 2026-12-08 改页前复算的两道样章题
 
-从第 1 章表 1-1 的四行记录分别取签约日与首款到账日。现稿约定横线表示已核实该事件尚未发生。按此前提复算，签约名单为甲、乙，到账名单为甲、丙，两个总数都是 2，两份名单的交集只有甲。题面没有合同到期日，四月续约名单仍须查合同。[第 1 章表 1-1](../../../book/01-理解问题/01-从信息孤岛到可计算语义.md)
+从第 1 章表 1-1 的四行记录分别取签约日与首款到账日。现稿约定横线表示已核实该事件尚未发生。按此前提复算，签约名单为甲、乙，到账名单为甲、丙，两个总数都是 2，两份名单的交集只有甲。题面没有合同到期日，四月续约名单仍须查合同。[第 1 章表 1-1](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/01-理解问题/01-从信息孤岛到可计算语义.md)
 
-从第 14 章 §14.2 提取书页上实际给出的两段 Turtle，用随书环境的 `pyshacl` 运行。第三次只从数据里删去 2026-03-10 这个截止日，保留定义域公理。下表的违规数和退出码来自实际运行。“是否选中 v”按本例的目标类和输入推导，两份合格报告需要另核目标范围。[第 14 章输入与表 14-2](../../../book/03-形式化与验证/14-推理、校验与本体测试.md)
+从第 14 章 §14.2 提取书页上实际给出的两段 Turtle，用随书环境的 `pyshacl` 运行。第三次只从数据里删去 2026-03-10 这个截止日，保留定义域公理。下表的违规数和退出码来自实际运行。“是否选中 v”按本例的目标类和输入推导，两份合格报告需要另核目标范围。[第 14 章输入与表 14-2](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/03-形式化与验证/14-推理、校验与本体测试.md)
 
 | 输入与预推理 | 可按目标类选中 v | 实测违规数 | 实测退出码 |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 
 ## 2026-12-08 已进入书稿的改动与核对
 
-PDF 在提交 `f8dc75d` 的本地工作树上重排。本文使用从封面起算的 PDF 文件页序。正文保留 26 章、五篇和 33 幅图；第六部分为六个附录。目录逐项比对正文 357 个和附录 25 个编号小节。三处单下级并入父节，附录 E 增加一节，原有 384 个编号标题净减为 382 个。全部 167 道章末题与附录 D 逐章核对题号和顺序。9 处拟改小节标题均已按方案入稿。[书稿目录](../../../book/目录.md) · [同版样章与三次 SHACL 实测](../TASK-20261207-样章试改与试读/evidence.md)
+PDF 在提交 `f8dc75d` 的本地工作树上重排。本文使用从封面起算的 PDF 文件页序。正文保留 26 章、五篇和 33 幅图；第六部分为六个附录。目录逐项比对正文 357 个和附录 25 个编号小节。三处单下级并入父节，附录 E 增加一节，原有 384 个编号标题净减为 382 个。全部 167 道章末题与附录 D 逐章核对题号和顺序。9 处拟改小节标题均已按方案入稿。[书稿目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md) · [同版样章与三次 SHACL 实测](../TASK-20261207-样章试改与试读/evidence.md)
 
 | 查阅任务 | 网页与 PDF 的实际落点 |
 | --- | --- |
@@ -91,7 +91,7 @@ PDF 在提交 `f8dc75d` 的本地工作树上重排。本文使用从封面起�
 
 **跨章和工程题**　第 13 章公开公告查询返回 9 月 29 日两行、10 月 1 日四行，两次截止日分别为 10 月 9 日、16 日，联合体条款均来自原公告。第 18 章实测推迟 r2 的开始日，三条适用边相同，3 月 5 日的答案从 r2 变为空。第 17、22 章共用的范围报告显示当前快照 1 个目标，早期和当前并集 2 个。属性图部分是同题纸笔推演。第 20 章本地实际启动进程，缺少必填参数的已知工具返回 `-32602`；运行时各场景按保存预期比对。第 23 章字段实验收到给定的成功样例时回填 901，断线记结果未知。附录 F 分列实验协议、2025-11-25 的工具错误约定和 RDF 1.2 Concepts 固定草案。[采购摘编](../../../examples/03-formalization/ch13-sparql/notice-versions/README.md) · [第 18 章实验](../../../examples/04-applications/ch18-rag/graph-projection-results.json) · [第 23 章字段核对](../../../examples/05-engineering/ch23-platform/check_fields.py)
 
-**本地验证**　执行 `python scripts/check_book_structure.py`、`python examples/verify_all.py --check` 与 `python scripts/build_site.py`。书稿与实验结构含 20 组入口、89 份 Markdown，站点生成 134 个 HTML 页面并逐个检查本地链接和片段。20→21、21→22、22→24、23→25、24→26 五个旧章入口逐一比对实际目的文件。PDF 的 382 个编号小节均有同名书签。在本地浏览器从指南、术语表和详细目录点击了上表各入口。可编辑稿内含 231 张表、33 幅图、11 条脚注和 176 处内部链接。以文档指定的宋体和黑体在本机 LibreOffice 渲染，得到 353 页，逐页生成预览并核对了指南、校验、模式表和平台图的中文显示。[全量报告](../../../examples/results.json) · [阅读版](../../../ontology-book.pdf)
+**本地验证**　执行 `python scripts/check_book_structure.py`、`python examples/verify_all.py --check` 与 `python scripts/build_site.py`。书稿与实验结构含 20 组入口、89 份 Markdown，站点生成 134 个 HTML 页面并逐个检查本地链接和片段。20→21、21→22、22→24、23→25、24→26 五个旧章入口逐一比对实际目的文件。PDF 的 382 个编号小节均有同名书签。在本地浏览器从指南、术语表和详细目录点击了上表各入口。可编辑稿内含 231 张表、33 幅图、11 条脚注和 176 处内部链接。以文档指定的宋体和黑体在本机 LibreOffice 渲染，得到 353 页，逐页生成预览并核对了指南、校验、模式表和平台图的中文显示。[全量报告](../../../examples/results.json) · [阅读版](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf)
 
 **待取得的证据**　作者确认目前没有独立试读记录。读者首次停顿、提示与改答留空，第 19／20 章是否合并、第 23 章是否拆分、是否增设工具或大模型建模专题，均等对应试读再判断。
 

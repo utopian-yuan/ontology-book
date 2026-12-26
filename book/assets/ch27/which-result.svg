@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="which-result-title which-result-desc">
+<title id="which-result-title">同一个 B，可以保留稳定的项目分类，另算本次规则下的贡献</title>
+<desc id="which-result-desc">已核建设关系支持项目归类，带入本标规则和所交页才产生行贡献，换规则另算。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">治理子系统</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">构成</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">智慧校园 B</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">归类</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">含治理建设项目</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">送审稿及条款</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="266" y="156" width="60" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">核 B</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">本行证明与条件</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">合计</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">本稿中的贡献</text>
+</g>
+</svg>

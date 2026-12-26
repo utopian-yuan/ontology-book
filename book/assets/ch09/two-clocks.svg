@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="two-clocks-title two-clocks-desc">
+<title id="two-clocks-title">同一份报告，在两条时间线上各放一次</title>
+<desc id="two-clocks-desc">上行从终验结论到签署再到归档。下行按交付组和商务正式档案的可查日排开，前两处的可见对象不同。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">业务发生</text>
+<text x="122" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">9 月 20 日通过</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="260" y="48" width="72" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">23 日</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">双方签署</text>
+<text x="478" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">报告 YS-E</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="616" y="48" width="72" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">25 日</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="60" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">档案收件</text>
+<text x="834" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">批次 09-25</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">交付组可见</text>
+<text x="122" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">20 日纪要</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="260" y="156" width="72" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">23 日</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">交付组见签署件</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="616" y="156" width="72" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">25 日</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="834" y="168" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">商务正式档案</text>
+<text x="834" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">可查签署件</text>
+</g>
+</svg>

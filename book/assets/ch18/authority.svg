@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="authority-title authority-desc">
+<title id="authority-title">各自能证明哪一步，沿右边的限定回查</title>
+<desc id="authority-desc">客户确认履约，档案员确认接收的版本，授权负责人确认内部用途，这三条关系不能互换。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">验收组</text>
+<path d="M344 66 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">确认</text>
+<rect x="612" y="24" width="332" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="778" y="60" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">合同范围整体通过</text>
+<text x="778" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">YS-E</text>
+<rect x="12" y="132" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">档案员</text>
+<path d="M344 174 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">确认</text>
+<rect x="612" y="132" width="332" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="778" y="168" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">商务归档版本</text>
+<text x="778" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">GD-E</text>
+<rect x="12" y="240" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">授权负责人</text>
+<path d="M344 282 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">允许</text>
+<rect x="612" y="240" width="332" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="778" y="276" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">教育标内部编制</text>
+<text x="778" y="306" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">X1</text>
+</g>
+</svg>

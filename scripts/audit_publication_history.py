@@ -24,10 +24,28 @@ BOOK_PDF = "ontology-book.pdf"
 # Only unpack reviewed binaries. Keep the exact versions here so the audit
 # still works for old commits. Unknown archives continue to need review.
 REVIEWED_ARCHIVES = {
+    "5ef5a399a6b17ba3b63503644f0ace4dc8f80a42865e6afa78e6e1b40d447a0b": "OE39-20261226-01.zip",
+    "e9f65e15a260b7c3ae72635f1438c552a23158d717dad26158bfafe8953d56c9": "LB-B.xlsx",
     "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d": "BPLUS-20261221-01.zip",
     "84f124cc8c5fbea55934890ff9550bb49b5727ea0cea8a924e2dca23fa0f77e0": "09-试点投入与回收期.xlsx",
 }
+# Only the reviewed synthetic proof samples may enter the PDF reader.
+REVIEWED_SAMPLES = {
+    "4072fd073f3ba0916362b3cad706eeda21cb30293d4a2abe23a6a6b7941c3035": "BC-E.pdf",
+    "d903be95e711dbe27537101b0dc1ef0ded6de44bce030f0d847dc3a7c2d66916": "HT-C.pdf",
+    "11e80784a1834d4131173f37c7cff8f65023a5daec731de888544e834596f225": "LB-B.pdf",
+    "e06e52213843d2fe593c8b56543b9ebe7236d6cd92ecc3a36a512cae6c8a60ae": "YS-B.pdf",
+    "3b0c81601f0d191bf5c32814b2d9c3543d9cc93a884112d5781a8874ee039603": "Z1.pdf",
+}
+# Both bitmaps were checked visually and match a 288 dpi rendering of
+# LB-B.pdf byte for byte. Its text layer and the OCR outputs are scanned.
+REVIEWED_PAGE_IMAGES = {
+    "05cc1416186e5000fb330a08fbcb75751ed5c9d2593c16cbd8c0419d75c7c46d": "LB-B-1.png",
+    "5ea5ad6dbc3813d66f5e999f4140824616af7a737b32088333bc09656cefc77f": "LB-B-2.png",
+}
 MAX_TEXT_BLOB_BYTES = 2_000_000
+REVIEWED_KIT_BYTES = 2_590_378
+
 PRIVATE_SUFFIXES = {".doc", ".docm", ".docx", ".dotm", ".dotx", ".key", ".p12", ".pem", ".pfx"}
 GENERATED_PARTS = {".venv", "__pycache__", "dist", "site"}
 LOCAL_RUN_PREFIX = ("examples", "04-applications", "ch18-rag", "runs")
@@ -82,13 +100,35 @@ def tracked_paths() -> list[str]:
     return [os.fsdecode(item) for item in git("ls-files", "-z").split(b"\0") if item]
 
 
+def scan_member(archive: ZipFile, name: str) -> bytes:
+    data = archive.read(name)
+    if name.endswith("/edition.json"):
+        # A run of digits in a SHA-256 field can resemble a mobile number.
+        # Only substitute the actual, recomputed digest of this kit member.
+        root = name.removesuffix("edition.json")
+        manifest = json.loads(data)
+        for path, info in manifest["files"].items():
+            digest = sha256(archive.read(root + path)).hexdigest()
+            if info["sha256"] != digest:
+                raise ValueError(f"Review the digest of {path} in {name}")
+            info["sha256"] = "verified"
+        return json.dumps(manifest, ensure_ascii=False).encode()
+    return reviewed_text(data)
+
+
 def reviewed_text(data: bytes) -> bytes:
     """Scan filenames and contents, including the workbook inside the reader kit."""
-    if not data.startswith(b"PK\x03\x04") or sha256(data).hexdigest() not in REVIEWED_ARCHIVES:
+    digest = sha256(data).hexdigest()
+    if digest in REVIEWED_SAMPLES:
+        return published_pdf_text(data)
+    if digest in REVIEWED_PAGE_IMAGES:
+        # Never suppress an unreviewed binary, even if its name is familiar.
+        return REVIEWED_PAGE_IMAGES[digest].encode()
+    if not data.startswith(b"PK\x03\x04") or digest not in REVIEWED_ARCHIVES:
         return data
     with ZipFile(BytesIO(data)) as archive:
         return b"\n".join(
-            entry.filename.encode() + b"\n" + reviewed_text(archive.read(entry))
+            entry.filename.encode() + b"\n" + scan_member(archive, entry.filename)
             for entry in archive.infolist()
         )
 
@@ -159,10 +199,14 @@ def report() -> dict:
         if kind != "blob":
             continue
         size = int(size_text)
-        if size > MAX_TEXT_BLOB_BYTES and oid not in pdf_object_ids:
+        if size > MAX_TEXT_BLOB_BYTES and size != REVIEWED_KIT_BYTES and oid not in pdf_object_ids:
             large_count += 1
             continue
         data = git("cat-file", "blob", oid)
+        if (size > MAX_TEXT_BLOB_BYTES and oid not in pdf_object_ids
+                and sha256(data).hexdigest() not in REVIEWED_ARCHIVES):
+            large_count += 1
+            continue
         data = published_pdf_text(data) if oid in pdf_object_ids else reviewed_text(data)
         if b"\0" in data:
             binary_count += 1
@@ -180,10 +224,16 @@ def report() -> dict:
     worktree_scanned = 0
     for name in tracked_paths():
         path = ROOT / name
-        if not path.is_file() or path.is_symlink() or (name != BOOK_PDF and path.stat().st_size > MAX_TEXT_BLOB_BYTES):
+        if (not path.is_file() or path.is_symlink()
+                or (name != BOOK_PDF and path.stat().st_size > MAX_TEXT_BLOB_BYTES
+                    and path.stat().st_size != REVIEWED_KIT_BYTES)):
             worktree_skipped.append(name)
             continue
         data = path.read_bytes()
+        if (name != BOOK_PDF and len(data) > MAX_TEXT_BLOB_BYTES
+                and sha256(data).hexdigest() not in REVIEWED_ARCHIVES):
+            worktree_skipped.append(name)
+            continue
         data = published_pdf_text(data) if name == BOOK_PDF else reviewed_text(data)
         if b"\0" in data:
             worktree_skipped.append(name)

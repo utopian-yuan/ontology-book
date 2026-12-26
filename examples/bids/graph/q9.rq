@@ -1,0 +1,9 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?k ?report ?when WHERE {
+  ?p b:short ?k ; b:category ?type .
+  ?c b:project ?p ; b:vendor "澄川数字技术有限公司" ; b:buyer ?client .
+  FILTER (?type IN ("独立", "综合"))
+  ?report b:basedOn ?other ; b:records/b:passedOn ?when .
+  ?other b:buyer ?client .
+} ORDER BY ?k ?report

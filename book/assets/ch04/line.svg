@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="line-title line-desc">
+<title id="line-title">三条路径的终点</title>
+<desc id="line-desc">同一行分别沿申报、合同和验收引用找到两次立项。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">V2 第三行</text>
+<path d="M344 66 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">申报</text>
+<rect x="612" y="24" width="332" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="778" y="60" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">启衡装备</text>
+<text x="778" y="90" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">PRJ-2025-036</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">V2 第三行</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="156" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">合同见</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">第 20 页</text>
+<text x="478" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">HT-E</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">约定</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="168" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">启衡装备</text>
+<text x="834" y="198" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">PRJ-2025-036</text>
+<rect x="12" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">V2 第三行</text>
+<path d="M232 282 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="258" y="264" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">验收见</text>
+<rect x="368" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="276" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">第 21 页</text>
+<text x="478" y="306" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">SM-B2 源自 YS-B</text>
+<path d="M588 282 H718" fill="none" stroke="#953714" stroke-width="2.5"/><path d="M724 282 l-12 -6 v12 z" fill="#953714"/>
+<rect x="624" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="289" fill="#953714" font-size="20" text-anchor="middle" font-weight="400">证明</text>
+<rect x="724" y="240" width="220" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="834" y="276" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">云河学院</text>
+<text x="834" y="306" fill="#334745" font-size="20" text-anchor="middle" font-weight="400">PRJ-2024-032</text>
+</g>
+</svg>

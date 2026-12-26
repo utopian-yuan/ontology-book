@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="ladder-title ladder-desc">
+<title id="ladder-title">层次推断的两种走法</title>
+<desc id="ladder-desc">交付自建模块可以推出承担建设，两头对象不动。数据治理子系统作为实例，还能取得上位的软件系统类型。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">PRJ-2024-032</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="248" y="48" width="96" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">交付模块</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">campus4</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">类型</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">治理系统</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">PRJ-2024-032</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="248" y="156" width="96" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">承担建设</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">campus4</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">类型</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">系统</text>
+</g>
+</svg>

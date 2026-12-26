@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="walk-b-title walk-b-desc">
+<title id="walk-b-title">正式路径与一条应当停下的岔路。B1 到 B4 是本题的片段号</title>
+<desc id="walk-b-desc">从合同 B1 去续表 B2 或依据同一原约的报告 B3 再到同版结论 B4。共同客户的另一份合同 G1 不进入本题。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="332" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="178" y="74" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">合同 B1</text>
+<path d="M344 66 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">附件</text>
+<rect x="612" y="24" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="778" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">续表 B2</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">合同 B1</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">反查</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">验收对象 B3</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="624" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">同版</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">结论 B4</text>
+<rect x="12" y="240" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">合同 B1</text>
+<path d="M344 282 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">同客</text>
+<rect x="612" y="240" width="332" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="778" y="290" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">另约 G1</text>
+</g>
+</svg>

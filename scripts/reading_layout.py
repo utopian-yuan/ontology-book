@@ -42,7 +42,7 @@ class PrintStyle:
 
 
 STYLE = PrintStyle()
-PARTS = "一二三四五六"
+PARTS = "一二三四五六七"
 HAN = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -73,7 +73,7 @@ def measure(text: str) -> dict:
     appendix = None
     for i, page in enumerate(pages):
         first = re.sub(r"\s+", "", page.strip().splitlines()[0])
-        part = re.fullmatch(r"第([一二三四五六])篇0?(\d)", first)
+        part = re.fullmatch(r"第([一二三四五六七])篇0?(\d)", first)
         if part:
             n = len(starts) + 1
             if n > len(PARTS) or part[1] != PARTS[n - 1] or int(part[2]) != n:
@@ -83,7 +83,7 @@ def measure(text: str) -> dict:
             if appendix is not None:
                 raise ValueError("Duplicate appendix opening")
             appendix = i
-    if len(starts) not in (5, 6) or appendix is None or appendix <= starts[-1]:
+    if len(starts) not in (5, 6, 7) or appendix is None or appendix <= starts[-1]:
         raise ValueError(f"Cannot identify part ranges: {starts}, appendix {appendix}")
     ends = starts[1:] + [appendix]
     return {

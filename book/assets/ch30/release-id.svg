@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="release-id-title release-id-desc">
+<title id="release-id-title">把第一次解析出的稿号传到取引文的那一步</title>
+<desc id="release-id-desc">两次分别问当前会跨过换版，先固定 V2 再取同版引文可以复查，新的请求另取 V3。</desc>
+<rect width="960" height="240" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">第一次查当前</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="276" y="48" width="40" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">V2</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">4 分</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="614" y="48" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">再查新</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#fff0e8" stroke="#953714" stroke-width="2"/>
+<text x="834" y="74" fill="#953714" font-size="25" text-anchor="middle" font-weight="700">V3 正确报告</text>
+<rect x="12" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">先固定版本</text>
+<path d="M232 174 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="276" y="156" width="40" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">V2</text>
+<rect x="368" y="132" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">4 分</text>
+<path d="M588 174 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="616" y="156" width="72" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">按 V2</text>
+<rect x="724" y="132" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="834" y="182" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">V2 错配页</text>
+</g>
+</svg>

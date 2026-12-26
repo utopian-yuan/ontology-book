@@ -17,7 +17,7 @@
 | B+ 初排对照稿 | `0c05abc5a15aa03ad612f3dc1371e9061796b78bda701a5a594a0bd804c93533` | 521 页。装入同版 ZIP 后逐页核对内容流，内容与 Q05 一致 |
 | 重排第一次整本审读 | `773edfc0c95a9e17428e2c2dfd25b07cff112516c1f10639f6e4cae71e745bf5` | Q06，无附件，提出附录 E 标题位置问题 |
 | 重排最后一次整本复核 | `18028d6452746472677ed21460219b7fccedbe9f191eee77608c352cecbe04f2` | Q07，无附件，复核附录 E 实页 |
-| [作者确认版](../../../ontology-book.pdf) | `5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36` | 643 页。装入同版 ZIP 后核对全部页面内容流，与 Q07 一致 |
+| [作者确认版](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf) | `5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36` | 643 页。装入同版 ZIP 后核对全部页面内容流，与 Q07 一致 |
 | 同版资料 `BPLUS-20261221-01.zip` | `5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d` | PDF 附件、网站同名下载与交付文件一致。540 个清单成员，另有 edition.json |
 
 本机目录 `dist/2026-12-21-Bplus-02/`。原送审页和摘要在“审读”，改页前的清单、编排输入、首轮失败、复算、台账、链接和页面检查在“核对”。作者可直接使用 `outputs/BPLUS-20261221-01/`。这些工作目录不加入随书资料包。原稿与新稿均为广州启明致远署名。
@@ -188,7 +188,7 @@ python -B examples/05-engineering/ch25-pilot/check_pilot.py --check
 | [第 23 章回执](../../../examples/05-engineering/ch23-platform/check_receipts.py) | 给定匹配答复才有 created:901。无答复和另一笔答复均为 outcome_unknown。发出内容或号码类型有异要查验，证据换版时未提交 | 这是模拟输入。未登录 CRM、飞书或禅道，也没有证明这些系统采用本地请求键 |
 | [第 25 章试点核算](../../../examples/05-engineering/ch25-pilot/check_pilot.py) | 工时部分三组的月净释放人时与回收月数依次为 32/3、12/8、12/8。另两组为 0 和 null | 用于解释用量、疑难和维护成本。不能当作反馈案例已有的收益，更不能据此换算实际现金 |
 
-**跨章引用要分清的三组数字。** [第 2 章表 2-6](../../../book/01-理解问题/02-本体的核心概念与工程价值.md)的教学设定为每次单独维护 12 人时，共享先投 42 人时再按每次 5 人时计。第六次相等，第七次开始省工。共享每次若变成 8 人时，第十一次才省工。第 25 章是另一组用量与疑难率试算。第 30 章[拟用的现金测算](design.md#一笔可以算出相反结论的账)另设每月 2,000 件、每件净省 2 分钟，切勿从三组数字拼出一条效果曲线。
+**跨章引用要分清的三组数字。** [第 2 章表 2-6](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/01-理解问题/02-本体的核心概念与工程价值.md)的教学设定为每次单独维护 12 人时，共享先投 42 人时再按每次 5 人时计。第六次相等，第七次开始省工。共享每次若变成 8 人时，第十一次才省工。第 25 章是另一组用量与疑难率试算。第 30 章[拟用的现金测算](design.md#一笔可以算出相反结论的账)另设每月 2,000 件、每件净省 2 分钟，切勿从三组数字拼出一条效果曲线。
 
 ### 证据还缺在哪里
 
@@ -249,8 +249,8 @@ python -B examples/05-engineering/ch25-pilot/check_pilot.py --check
 | 对象 | 可复查的版本或位置 |
 | --- | --- |
 | 仓库 | `feature/ontology-book-1214`，提交 `dced166bfd00fa4f0e554092ccec1901cbc621cc`，开始整理前工作区干净。远端 main 的文件不作为本次校对底稿 |
-| 公司署名版 | [ontology-book.pdf](../../../ontology-book.pdf)，562 页，SHA-256 为 `8f830af571ff4cfda45f6ebfa1196c861e24c35fadd4c5ba58fb0a97b5a62d05` |
-| 书稿入口 | [清单](../../../book/manifest.json) · [目录](../../../book/目录.md) · [指南](../../../book/00-如何使用本书.md) · [前一轮合订核对](../TASK-20261207-样章试改与试读/evidence.md#前言附录与后言合订精修) |
+| 公司署名版 | [ontology-book.pdf](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/ontology-book.pdf)，562 页，SHA-256 为 `8f830af571ff4cfda45f6ebfa1196c861e24c35fadd4c5ba58fb0a97b5a62d05` |
+| 书稿入口 | [清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json) · [目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md) · [指南](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/00-如何使用本书.md) · [前一轮合订核对](../TASK-20261207-样章试改与试读/evidence.md#前言附录与后言合订精修) |
 | 现版统计 | 五篇 26 章、附录 A—F、31 组实验。上轮合订记录有 133 幅图、269 张表、174 道章末题、516 个书签、1,534 个内部链接和 548 个外部链接。D.2 的七道补充题另计 |
 | 随书整包 | `dist/2026-12-16-全书精修-01/本体工程-随书资料.zip`，477 个文件，SHA-256 为 `cf33e67bb9bb453c6f24f49f0473b7f89fbe0b9fee2491b271c2a482c9355e40` |
 | 分章对照包 | `dist/2026-12-16-第十一至二十章精修-01/第11至20章-选读实验包.zip`，根目录 `ch11-20/`，SHA-256 为 `e360205fcef53b4f607ce35ec29f8cb797f608c572dd7ddc7358cfd7ac0b17a5` |
@@ -305,7 +305,7 @@ python -B examples/05-engineering/ch25-pilot/check_pilot.py --check
 | §14.3.1 第 219—220 页 | 原文已要求分别存成 `work-shapes.ttl` 和 `work-data.ttl`，应按手工准备归类 | 原分章包对照可见工单 `wo` 的两项违规，目标类型不符及缺少负责人。不能据此说整包又缺两件 |
 | B.7、E.1 | [course.ttl](../../../examples/shared/course/course.ttl) 和 [room.rq](../../../examples/shared/course/room.rq) 已在整包 | 从整包取这两个文件，保持数据不动改查询。S01 为 R204，S02 为 R201，S03 只有列名，恢复 S01 后为 R204。均退出 0 |
 
-**重做第 13 章。** 在两个文件所在目录运行。若无分章包，按[章稿](../../../book/03-形式化与验证/13-SPARQL：查询知识与发现关系.md) §13.1 开头的前缀与三行数据制作 `inventory.ttl`，将有排序的整条查询存成 `list.rq`。
+**重做第 13 章。** 在两个文件所在目录运行。若无分章包，按[章稿](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/03-形式化与验证/13-SPARQL：查询知识与发现关系.md) §13.1 开头的前缀与三行数据制作 `inventory.ttl`，将有排序的整条查询存成 `list.rq`。
 
 ```bash
 python -m rdflib.tools.sparqlquery inventory.ttl -qf list.rq -f csv
@@ -313,7 +313,7 @@ python -m rdflib.tools.sparqlquery inventory.ttl -qf list.rq -f csv
 
 先核表头 `item,id`，依次是 a17／17、b17／17、a18／18。第一列实际带完整 IRI。只将查询副本改成 `SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }` 时得到 7。恢复原查询。两行显示编号 17，不能把它们合并。
 
-**重做第 14 章。** 在日期实验两文件所在目录运行。若无分章包，从[章稿](../../../book/03-形式化与验证/14-推理、校验与本体测试.md) §14.2 取以 `ex:Revision` 为目标、限制 `ex:end` 最多一个值的形状，还有两个日期及定义域声明。两个包里都有 `examples/shared/ontology/shapes.ttl`，它服务设备样本，不能按文件名任选一个。
+**重做第 14 章。** 在日期实验两文件所在目录运行。若无分章包，从[章稿](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/03-形式化与验证/14-推理、校验与本体测试.md) §14.2 取以 `ex:Revision` 为目标、限制 `ex:end` 最多一个值的形状，还有两个日期及定义域声明。两个包里都有 `examples/shared/ontology/shapes.ttl`，它服务设备样本，不能按文件名任选一个。
 
 ```bash
 python -m pyshacl -s shapes.ttl -i none -f human dates.ttl
@@ -342,7 +342,7 @@ python -m rdflib.tools.sparqlquery course.ttl -qf room.rq -f csv
 
 | 入口 | 当前约束及接手风险 | 实施时如何复查 |
 | --- | --- | --- |
-| [书稿清单](../../../book/manifest.json)和[目录](../../../book/目录.md) | 当前正文占 1—5，附录 part-06，卷末 part 为 7。结果中的 `parts: 6` 已经包含附录 | 拟改为六个正文篇加一组附录。目录分组、章范围问句、章和节的锚点、附录 D 各章答案、后言的位置分别校对。附录逻辑顺序可与旧路径分离 |
+| [书稿清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json)和[目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md) | 当前正文占 1—5，附录 part-06，卷末 part 为 7。结果中的 `parts: 6` 已经包含附录 | 拟改为六个正文篇加一组附录。目录分组、章范围问句、章和节的锚点、附录 D 各章答案、后言的位置分别校对。附录逻辑顺序可与旧路径分离 |
 | [结构检查](../../../scripts/check_book_structure.py)与[校验实现](../../../examples/verify_all.py) | 前者调用后者。`check_outline` 中有 8 个分组、卷末 7、前五篇中文序号和 1—26 的题答校验。`check_book_files` 固定了各篇章号、附录和卷末。另一些 26 指受检术语个数 | 更新篇数时同时做缺章、错序、错篇、缺答案的失败试验。继续逐字核题名及小节。实验组数按实际清单得出 |
 | [网页构建](../../../scripts/build_site.py) | `book_manifest` 要求恰好 26 章、6 个附录。导航分组按 part ID。构建输入来自 Git 已跟踪文件，旧站点会重建 | 核对新增章、SVG 和实验文件实际入包并能访问。目录检查通过也要实际点击链接及返回。不能用旧站点冒充新稿 |
 | 合订工具 | 这一版使用本机核对目录的 `c.json`、`outer.py`、`merge.py`、字体和 26 份单章稿。目录两页、篇扉五个位置、循环范围、卷末答案、26 组双向链接与元数据均依赖旧结构 | 先查本地编排说明、分章输入和摘要。新版需重算目录容量、篇题拆行、章序、书签、题答、链接映射与合订页码。缺本机材料时先重建可验证的编排入口，不能假定公开仓库已含完整流水线 |

@@ -1,6 +1,6 @@
 # 中文开源书许可范围与素材权利核查方案
 
-> 2026-09-24 初查；2026 年 11 月更新当前路径。本轮文件数量来自当时 Git 索引的 222 个跟踪路径，是**重构前历史快照**，当时包含尚未提交的新增文件。现行书稿的六篇正文及附录 A—F 见[书稿清单](../book/manifest.json)、[实验清单](../examples/manifest.json)与[完整目录](../book/目录.md)。本文保留供权利方审阅的**双许可提案和待核清单**，不是当前生效的许可声明；仓库首次提交起已有 [MIT License](../LICENSE)，当前授权以该文件为准。GitHub 目标仓库已经存在；本地是否配置远端、是否完成推送或站点部署，应分别以 Git 与 GitHub 记录为准。
+> 2026-09-24 初查；2026 年 11 月更新当前路径。本轮文件数量来自当时 Git 索引的 222 个跟踪路径，是**重构前历史快照**，当时包含尚未提交的新增文件。现行书稿的六篇正文及附录 A—F 见[书稿清单](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/manifest.json)、[实验清单](../examples/manifest.json)与[完整目录](https://github.com/utopian-yuan/ontology-book/blob/43e54aecf3e514996df6b8e2bed3786a56114b7f/book/目录.md)。本文保留供权利方审阅的**双许可提案和待核清单**，不是当前生效的许可声明；仓库首次提交起已有 [MIT License](../LICENSE)，当前授权以该文件为准。GitHub 目标仓库已经存在；本地是否配置远端、是否完成推送或站点部署，应分别以 Git 与 GitHub 记录为准。
 
 ## 拟议的授权方式
 

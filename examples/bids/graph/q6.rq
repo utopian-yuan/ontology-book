@@ -1,0 +1,11 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?k ?person ?role ?since ?until ?appointment ?report WHERE {
+  ?job b:person ?person ; b:project ?p ; b:role ?role ;
+       b:since ?since ; b:until ?until ; b:source ?appointment .
+  ?p b:short ?k .
+  OPTIONAL {
+    ?report b:basedOn/b:project ?p ; b:confirmed ?person .
+    FILTER (?role = "项目负责人")
+  }
+} ORDER BY ?k ?person

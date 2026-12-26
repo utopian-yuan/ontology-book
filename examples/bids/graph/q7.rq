@@ -1,0 +1,13 @@
+PREFIX b: <https://example.org/bid/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?who ?company ?doc ?version ?use ?end ?limit WHERE {
+  VALUES (?user ?pack ?wanted ?edition ?usage ?date ?at) {
+    ("周晓彤" b:Z1 b:YS-E "1" "编制与内部审查" "2026-09-27"^^xsd:date "2026-09-27T10:00:00+08:00"^^xsd:dateTime)
+  }
+  ?permit b:user ?who ; b:company ?company ; b:bid ?pack ;
+          b:permits ?doc ; b:version ?version ; b:purpose ?use ;
+          b:seen ?from ; b:end ?end ; b:limits ?limit .
+  FILTER (?who=?user && ?doc=?wanted && ?version=?edition && ?use=?usage &&
+          ?company="澄川数字技术有限公司" && ?at<=?end &&
+          ?date > ?from)
+}

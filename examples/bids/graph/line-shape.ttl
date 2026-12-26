@@ -1,0 +1,12 @@
+@prefix b: <https://example.org/bid/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+b:CheckLine a sh:NodeShape ;
+  sh:targetClass b:Claim ;
+  sh:property [ sh:path b:declared ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path b:contractPage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path b:reportPage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( b:contractPage b:proves ) ;
+                sh:minCount 1 ; sh:equals b:declared ] ;
+  sh:property [ sh:path ( b:reportPage b:proves ) ;
+                sh:minCount 1 ; sh:equals b:declared ] .

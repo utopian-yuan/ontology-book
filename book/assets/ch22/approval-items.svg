@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="approval-items-title approval-items-desc">
+<title id="approval-items-title">在能作答的地方停笔。下行还要接到用途批准单</title>
+<desc id="approval-items-desc">会议记录和签署本可以分别支持终验事实，档案核准收件，本包编制要同时查已核副本和用途批准。</desc>
+<rect width="960" height="348" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">会议摘记</text>
+<path d="M232 66 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="48" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">记载</text>
+<rect x="368" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">终验通过</text>
+<path d="M588 66 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 66 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="614" y="48" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="73" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">发生于</text>
+<rect x="724" y="24" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="834" y="74" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">9 月 20 日</text>
+<rect x="12" y="132" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="178" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">签署报告</text>
+<path d="M344 174 H606" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M612 174 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="446" y="156" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="474" y="181" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">确认</text>
+<rect x="612" y="132" width="332" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="778" y="182" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">终验通过</text>
+<rect x="12" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="122" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">归档记录</text>
+<path d="M232 282 H362" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M368 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="268" y="264" width="56" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="296" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">核版</text>
+<rect x="368" y="240" width="220" height="84" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="478" y="290" fill="#203b39" font-size="25" text-anchor="middle" font-weight="700">已核副本</text>
+<path d="M588 282 H718" fill="none" stroke="#617b78" stroke-width="2.5"/><path d="M724 282 l-12 -6 v12 z" fill="#617b78"/>
+<rect x="614" y="264" width="76" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="652" y="289" fill="#617b78" font-size="20" text-anchor="middle" font-weight="400">加批准</text>
+<rect x="724" y="240" width="220" height="84" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="834" y="290" fill="#116152" font-size="25" text-anchor="middle" font-weight="700">本包编制</text>
+</g>
+</svg>

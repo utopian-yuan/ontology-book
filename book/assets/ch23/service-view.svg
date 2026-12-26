@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="service-view-title service-view-desc">
+<title id="service-view-title">打开一个读入口，需要把三处决定合到一起</title>
+<desc id="service-view-desc">模型规定报告能连到合同，登记指出具体报告，岗位和用途划出本次可以返回的字段。</desc>
+<rect width="960" height="344" fill="#ffffff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="16" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="60" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">04</text>
+<text x="124" y="60" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">模型</text>
+<text x="440" y="60" fill="#334745" font-size="22" text-anchor="start" font-weight="400">报告可以指向所依据的合同</text>
+<rect x="12" y="96" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="140" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">03</text>
+<text x="124" y="140" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">项目知识</text>
+<text x="440" y="140" fill="#334745" font-size="22" text-anchor="start" font-weight="400">YS-E 依据 HT-E，记载终验</text>
+<rect x="12" y="176" width="936" height="72" rx="4" fill="#e5f1ee" stroke="none" stroke-width="2"/>
+<text x="64" y="220" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">02</text>
+<text x="124" y="220" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">访问决定</text>
+<text x="440" y="220" fill="#334745" font-size="22" text-anchor="start" font-weight="400">调用岗位、委托、用途和时点</text>
+<rect x="12" y="256" width="936" height="72" rx="4" fill="#f1f5f5" stroke="none" stroke-width="2"/>
+<text x="64" y="300" fill="#116152" font-size="23" text-anchor="middle" font-weight="700">01</text>
+<text x="124" y="300" fill="#203b39" font-size="24" text-anchor="start" font-weight="700">读取结果</text>
+<text x="440" y="300" fill="#334745" font-size="22" text-anchor="start" font-weight="400">只交本次获准的字段</text>
+</g>
+</svg>
