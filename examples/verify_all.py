@@ -970,6 +970,7 @@ def report() -> dict:
     return {
         "synthetic_data_only": False,
         "book": book,
+        "two_scans": json.loads(run("examples/practice/claims.py")),
         "practice_v213": json.loads(run("examples/practice/replay.py")),
         "bids": {
             "chapters_replayed": replayed,

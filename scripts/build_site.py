@@ -117,6 +117,19 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
             html.escape(relative_link(current, OUT / "先读我.html"), quote=True)
         ),
     ]
+    if current.is_relative_to(OUT / "book/practice"):
+        companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
+        output.append('<span class="nav-group">本体驱动智能 · 实践篇</span>')
+        for chapter in companion["chapters"]:
+            target = Path(chapter["path"]).with_suffix(".html")
+            active = ' aria-current="page"' if target.name == current.name else ""
+            output.append(
+                f'<a href="{html.escape(target.as_posix(), quote=True)}"{active}>'
+                f'<span class="nav-number">{chapter["chapter"]:02}</span>'
+                f'{html.escape(chapter["title"])}</a>'
+            )
+        output.append('<a class="nav-group" href="appendix.html">附录 A—C</a>')
+        output.append('<a href="references.html">实践篇参考文献</a>')
     grouped: dict[str, list[dict]] = {}
     for item in items:
         if item["kind"] == "front":
@@ -166,6 +179,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     footer = f"袁梦伟、马金龙 · 广州启明致远 · 主书原版 {EDITION} · 分支修订稿"
     if source.is_relative_to(BOOK / "practice"):
         footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 配套读本 · 协作修订稿"
+    article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
     document = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -188,7 +202,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
       <a href="{html.escape(relative_link(destination, OUT / 'index.html'), quote=True)}">本体工程</a>
       <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
     </div>
-    <main id="content"><article>{process.stdout}</article>
+    <main id="content"><article{article_class}>{process.stdout}</article>
       <footer>{footer}</footer>
     </main>
   </div>
@@ -315,6 +329,16 @@ def main() -> None:
         )
         html_files.append(page)
     validate_links(html_files)
+    # Count the rendered elements too. A missing blank line can turn a table
+    # into plain text even when all the original Markdown rows are present.
+    practice = OUT / "book/practice"
+    pages = [practice / f"{n:02}.html" for n in range(1, 15)]
+    body = "\n".join(page.read_text(encoding="utf-8") for page in [*pages, practice / "appendix.html"])
+    for tag, count in (("table", 132), ("tr", 892), ("pre", 45)):
+        if len(re.findall(rf"<{tag}\b", body)) != count:
+            raise ValueError(f"Unexpected number of rendered practice elements: {tag}")
+    if body.count('class="volume-number"') != 14 or body.count('class="chapter-display"') != 80:
+        raise ValueError("Review practice headings and figure captions")
     print(f"Site built: {len(html_files)} HTML pages, all local links and anchors resolve")
 
 

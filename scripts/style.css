@@ -40,7 +40,17 @@ th { background: #e9efeb; text-align: left; }
 pre { overflow: auto; padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #eef1ed; font-size: .86rem; line-height: 1.55; }
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #edf0ec; padding: .12rem .25rem; border-radius: .2rem; }
 pre code { background: transparent; padding: 0; }
-article img { max-width: 100%; }
+article img { max-width: 100%; height: auto; }
+.volume-number { display: block; color: var(--accent); font-size: 1rem; letter-spacing: .05em; margin-bottom: .6rem; }
+.practice h1 + p a { white-space: nowrap; }
+.practice .chapter-display em { font-style: normal; color: #405b58; }
+.practice p:has(> strong:only-child):has(+ table) { margin-bottom: .5rem; break-after: avoid; }
+.practice p + table { margin-top: .5rem; }
+.practice td, .practice th { overflow-wrap: anywhere; }
+.practice td { vertical-align: top; }
+.practice pre, .practice table { max-width: 100%; }
+.practice blockquote p:first-child { margin-top: .45rem; }
+.practice blockquote p:last-child { margin-bottom: .45rem; }
 footer { max-width: 54rem; margin: 4rem auto 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 @media (max-width: 800px) {
   .layout { display: block; }

@@ -1461,6 +1461,26 @@
       "expected": "按交付项、原请求、证据编号、发票行、加工时点和试点权重分别核对。"
     },
     {
+      "id": "two-scans",
+      "kind": "shared",
+      "part": 3,
+      "chapters": [
+        12,
+        14,
+        15
+      ],
+      "path": "examples/practice/claims.py",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        [
+          "python",
+          "examples/practice/claims.py"
+        ]
+      ],
+      "expected": "两次扫描只涉及一个三元组项。先核断言，再分别撤掉页位和扫描登记。"
+    },
+    {
       "id": "verify-all",
       "kind": "verification",
       "part": 0,

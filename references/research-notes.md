@@ -2,6 +2,12 @@
 
 当前读者版为 OE39-20261226-01，署名袁梦伟、马金龙，广州启明致远。见[全书目录](../book/目录.md)、[第 14 章的公告例题](../book/03-形式化与验证/14-SPARQL：查询知识与发现关系.md)、[附录 F 的资料索引](../book/08-附录/F-技术标准、开源工具与延伸阅读.md)。章末脚注区分所用版本与延伸阅读。
 
+## 2026 年 12 月 27 日标准与查询补记
+
+[国家标准信息页](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=25590A00B58C94EE8F675D1A6B01DD5F)核对 GB/T 48000.3—2026 的名称和实施日期。第 11 章对照原文第 1、5.2—5.4 条。条号变更是独立教学例，未转载标准全文。
+
+[附录 F](../book/08-附录/F-技术标准、开源工具与延伸阅读.md)保留 RDF 1.2 Concepts、Turtle 1.2、SPARQL 1.2 和 SHACL 1.2 Core 的带日期链接。[双份扫描](../examples/practice/双份扫描.md)只取其中的三元组项、重述和查询分量做实测。pySHACL 使用 2017 年规范中的指定目标和页位约束。
+
 ## 2026 年 12 月 27 日对读修订
 
 主书中的跨行业练习取材于马金龙编著的《本体驱动智能》V2.13，见[章节对应表](../book/practice/README.md)和[独立文献表](../book/practice/references.md)。案例数值、窗口与身份条件按教学假设使用，未接入客户系统。主书第 15 章复核 [SHACL 类目标](https://www.w3.org/TR/shacl/#targetClass)，第 31 章按 [Palantir 行动的一致性与隔离](https://www.palantir.com/docs/foundry/action-types/consistency-guarantees/)区分批量写入期间的读取与提交后回读。引用目录保留底稿条目，不代表逐条重新查阅全文。

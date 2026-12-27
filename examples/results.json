@@ -7,13 +7,43 @@
     "numbered_sections": 294,
     "projects": 0,
     "appendices": 6,
-    "example_groups": 43,
+    "example_groups": 44,
     "questions_and_answers": 161,
     "figures": 120,
     "tables": 296,
     "outline_headings_checked": 381,
-    "markdown_files_checked": 231,
+    "markdown_files_checked": 232,
     "broken_local_links": 0
+  },
+  "two_scans": {
+    "collected": {
+      "scans": 2,
+      "terms": 1,
+      "asserted": false,
+      "missing_page": []
+    },
+    "published": {
+      "scans": 2,
+      "terms": 1,
+      "asserted": true,
+      "missing_page": []
+    },
+    "missing_page": {
+      "scans": 2,
+      "terms": 1,
+      "asserted": true,
+      "missing_page": [
+        "scan2"
+      ]
+    },
+    "missing_scan": {
+      "scans": 1,
+      "terms": 1,
+      "asserted": true,
+      "missing_page": [
+        "scan2"
+      ]
+    }
   },
   "practice_v213": {
     "交付": [

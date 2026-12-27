@@ -27,7 +27,7 @@ python examples/shared/case/answer_baseline.py
 
 ### 给图查询准备环境
 
-本版在 Python 3.12.16 上复算。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
+原版在 Python 3.12.16 上复算，本次分支使用 Python 3.12.14。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
 
 ```bash
 python -m venv .venv-book
@@ -40,7 +40,9 @@ python -m pip install -r requirements.txt
 python -m pip show rdflib pyshacl
 ```
 
-在两处 `Version` 后分别应看到 7.6.0 和 0.40.1。安装时若无法访问软件包来源，可先做前面的普通查询。清单固定八个包的版本，未锁定各平台安装文件的字节。可参看 [pip 的可重复安装说明](https://pip.pypa.io/en/stable/topics/repeatable-installs/)。
+在两处 `Version` 后分别应看到 7.6.0 和 0.40.1。安装时若无法访问软件包来源，可先做前面的普通查询。原版清单固定八个包的版本，本分支另含 PyYAML 和 PyOxigraph，未锁定各平台安装文件的字节。可参看 [pip 的可重复安装说明](https://pip.pypa.io/en/stable/topics/repeatable-installs/)。
+
+分支源码中的[两份扫描实验](../../examples/practice/双份扫描.md)使用 PyOxigraph 0.5.14 读取三元组项，校验时只把页位关系交给 pySHACL。该实验与实践篇均未收录在原版 ZIP 中。
 
 ### 改一次场次，再把它改回来
 
