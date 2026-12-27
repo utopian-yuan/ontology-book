@@ -17,7 +17,7 @@ a:hover { color: #0b443e; }
 .sidebar a { display: block; text-decoration: none; color: var(--ink); padding: .3rem .5rem; border-radius: .3rem; line-height: 1.45; font-size: .92rem; }
 .sidebar a:hover, .sidebar a[aria-current] { background: #e8f1ee; color: #0b443e; }
 .sidebar .nav-home { font-size: 1.35rem; font-weight: 700; line-height: 1.35; margin-bottom: .7rem; }
-.nav-home span { display: block; color: var(--muted); font-size: .72rem; font-weight: 400; margin-top: .25rem; }
+.nav-home img { vertical-align: middle; margin-right: .6rem; }
 .nav-number { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; margin-right: .65rem; }
 .nav-number:empty { display: none; }
 .sidebar .nav-group { margin: 1rem 0 .2rem; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .08em; }

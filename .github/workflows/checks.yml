@@ -27,6 +27,7 @@ jobs:
       - name: Verify book structure and teaching examples
         run: |
           python scripts/check_book_structure.py
+          python scripts/check_practice.py
           python scripts/test_book_structure.py
           python examples/verify_all.py --check
       - name: Build static reading site

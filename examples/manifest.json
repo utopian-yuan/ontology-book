@@ -1438,6 +1438,29 @@
       "use": "独立复验，保留原目录与实验编号"
     },
     {
+      "id": "practice-v213",
+      "kind": "shared",
+      "part": 0,
+      "chapters": [
+        3,
+        25,
+        28,
+        29,
+        33,
+        35
+      ],
+      "path": "examples/practice/replay.py",
+      "status": "verified",
+      "synthetic": true,
+      "commands": [
+        [
+          "python",
+          "examples/practice/replay.py"
+        ]
+      ],
+      "expected": "按交付项、原请求、证据编号、发票行、加工时点和试点权重分别核对。"
+    },
+    {
       "id": "verify-all",
       "kind": "verification",
       "part": 0,

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104" role="img" aria-labelledby="title desc">
+  <title id="title">本体工程</title>
+  <desc id="desc">翻开的书页托起由三个节点组成的关系图。</desc>
+  <rect width="104" height="104" rx="24" fill="#103e3b"/>
+  <path d="M14 36q20 1 35 13v39Q34 77 14 76Z" fill="#fff8e7"/>
+  <path d="M90 36Q70 37 55 49v39q15-11 35-12Z" fill="#6bd6b8"/>
+  <path d="M28 57 52 23l24 34" stroke="#103e3b" stroke-width="9" fill="none"/>
+  <path d="M28 57 52 23l24 34" stroke="#efad48" stroke-width="4" fill="none"/>
+  <g fill="#efad48" stroke="#103e3b" stroke-width="4">
+    <circle cx="28" cy="57" r="7"/><circle cx="76" cy="57" r="7"/><circle cx="52" cy="23" r="10"/>
+  </g>
+</svg>

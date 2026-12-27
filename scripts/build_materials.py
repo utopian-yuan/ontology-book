@@ -19,6 +19,21 @@ sys.path.insert(0, str(ROOT))
 from verify_materials import EDITION, verify  # noqa: E402
 
 
+# A published edition stays paired even as the online chapters receive errata.
+# Frozen PDF/ZIP pairs verified against the source tree before subsequent revisions.
+PUBLISHED = {
+    # Upstream 1f5aca4, seven parts, before the separate practice volume.
+    "OE39-20261226-01": (
+        "626a4b0efc9c2e145cbeedccd11312b70ab1919c950ceb12024a5d0a78c3f425",
+        "5ef5a399a6b17ba3b63503644f0ace4dc8f80a42865e6afa78e6e1b40d447a0b",
+    ),
+    "BPLUS-20261221-01": (
+        "5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36",
+        "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d",
+    ),
+}
+
+
 SINGLE = {"先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
 ALLOWED = {".csv", ".json", ".md", ".py", ".rq", ".sql", ".svg", ".ttl", ".txt", ".xlsx"}
 DATE = (2026, 12, 26, 0, 0, 0)
@@ -70,6 +85,18 @@ def reader_files(paths):
 
 
 def build(out: Path, tracked=None) -> Path:
+    # Online revisions may include a separate manuscript. Never reissue a
+    # modified kit under the number printed in a frozen PDF.
+    if EDITION in PUBLISHED and tracked is None:
+        archive = ROOT / (EDITION + ".zip")
+        data = archive.read_bytes()
+        if sha256(data).hexdigest() != PUBLISHED[EDITION][1]:
+            raise ValueError("Frozen reader kit differs from the reviewed archive")
+        out.mkdir(parents=True, exist_ok=True)
+        target = out / archive.name
+        if target.resolve() != archive.resolve():
+            target.write_bytes(data)
+        return target
     if tracked is None:
         names = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
         tracked = [ROOT / os.fsdecode(name) for name in names.split(b"\0") if name]

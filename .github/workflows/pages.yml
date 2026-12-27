@@ -29,6 +29,7 @@ jobs:
       - name: Verify book before publication
         run: |
           python scripts/check_book_structure.py
+          python scripts/check_practice.py
           python examples/verify_all.py --check
       - name: Build static reading site
         run: python scripts/build_site.py

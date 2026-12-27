@@ -7,6 +7,7 @@
   ],
   "company": "广州启明致远",
   "edition": "OE39-20261226-01",
+  "companion": "practice/manifest.json",
   "parts": [
     {
       "id": "part-01",

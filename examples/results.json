@@ -7,13 +7,45 @@
     "numbered_sections": 294,
     "projects": 0,
     "appendices": 6,
-    "example_groups": 42,
+    "example_groups": 43,
     "questions_and_answers": 161,
     "figures": 120,
     "tables": 296,
     "outline_headings_checked": 381,
-    "markdown_files_checked": 210,
+    "markdown_files_checked": 231,
     "broken_local_links": 0
+  },
+  "practice_v213": {
+    "交付": [
+      [],
+      [
+        "乙"
+      ],
+      []
+    ],
+    "查证": [
+      "已创建，未分派",
+      "待对账",
+      "无权查证"
+    ],
+    "召回率与查准率": [
+      "3/4",
+      "3/5"
+    ],
+    "发票": [
+      100000,
+      60000,
+      "待复核"
+    ],
+    "刀具": [
+      "T-118",
+      "T-119",
+      "待复核"
+    ],
+    "权重与得分": [
+      100,
+      "3.90"
+    ]
   },
   "bids": {
     "chapters_replayed": [

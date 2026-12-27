@@ -1,30 +1,40 @@
+![本体工程标志](images/logo.svg)
+
 # 本体工程：从业务语义到可信智能系统
 
-**作者　袁梦伟、马金龙**　·　**公司　[广州启明致远](https://www.venaeon.com/)**
+**袁梦伟、马金龙**　·　[广州启明致远](https://www.venaeon.com/)　·　[源仓库](https://github.com/utopian-yuan/ontology-book)
 
-**[📥 下载整书 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/heads/main/ontology-book.pdf)**　·　**[📖 在线阅读](https://utopian-yuan.github.io/ontology-book/book/目录.html)**　·　**[📦 下载同版实战资料](https://github.com/utopian-yuan/ontology-book/raw/refs/heads/main/OE39-20261226-01.zip)**
+一份合同是真的，验收报告也是真的，为什么还要退回投标稿的第三行？沿着那一行去找项目、合同、验收对象和报告版本，就能看见本体怎样把业务判断变成可复核的记录。
 
-七篇 39 章、294 节。资料版号 `OE39-20261226-01`。PDF 内附相同的实验包。上版 [643 页合订稿](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf)与[旧资料](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip)另存。
+**[读主书](book/目录.md)　·　[读实践篇](book/practice/README.md)　·　[动手复算](examples/practice/README.md)　·　[参与修订](CONTRIBUTING.md)**
 
-[全书目录](#全书目录)　·　[随书实验](book/08-附录/E-实验环境与开源工程复现指南.md)　·　[邀请你一起修订](#邀请你一起修订)
+| 从一道题开始 | 可以先读 | 能亲手核对什么 |
+| --- | --- | --- |
+| “这本书少了两页”，究竟要修哪一册？ | [主书第 1 章](book/01-理解问题/01-从信息孤岛到可计算语义.md) | 作品、版本、单册各自的身份 |
+| 两份真材料为什么不能放在一起？ | [主书第 4 章](book/01-理解问题/04-本体工程的生命周期与整体架构.md) · [领取材料](先读我.md) | 教育标第三行实际引用的报告 |
+| 客户经理没收到任务，能重新建单吗？ | [实践篇 09](book/practice/09.md) · [主书第 29 章](book/05-本体与人工智能/29-Agent运行时怎样使用本体.md) | 原请求、建单回执与任务分派 |
+| 十万元发票，今天可以送审多少？ | [实践篇 12](book/practice/12.md) | 分项结算条件与每行的验收证据 |
+| 机台换过刀，复盘时该写哪个编号？ | [实践篇 13](book/practice/13.md) | 加工时刻、安装记录与复盘现场 |
 
-如果你有 AI ToB 项目想找合作伙伴，欢迎通过官网联系我们。
+## 选择版本
 
-## 本体为什么重要
+**《本体工程》** 共七篇 39 章、294 节。主书沿澄川数科的两次投标展开，从业务调研、建模、验证，走到知识审核、Agent 执行和项目交接。[全书目录](#全书目录) · [实验路线](examples/实验路线.md)
 
-数据可以在系统之间流转，业务含义却常常要靠人来解释。两个部门都说“客户”，指的可能分别是签约公司和它所属的集团。本体（Ontology）把这些概念、它们之间的关系和适用条件写成可以共享的模型。业务人员可以据此核对口径，报表和 AI 助手也能按约定的含义使用数据。
+**《本体驱动智能：企业知识底座与可治理 Agent 工程实践》** 由马金龙编著。本分支以 V2.13 为底稿整理出 [14 章实践篇](book/practice/README.md)，并在主书相应位置新增对照案例。两书的章号、案例与资料版本独立。新增内容可在分支中直接阅读。
 
-## 我们为什么写这本书
+**原版下载**　[464 页 PDF](ontology-book.pdf) · [同版实战资料 ZIP](OE39-20261226-01.zip) · [已发布阅读站](https://utopian-yuan.github.io/ontology-book/book/目录.html)
 
-我们写这本书，是希望第一次接触本体的人也能判断，自己的业务里哪些问题值得用本体来解决。为此，书里把从问题到模型的过程一步步展开。你可以带着一个熟悉的问题，选出需要记录的对象和关系，亲手建一个小模型，再换一组数据，看看原来的判断还成不成立。
+PDF 和 ZIP 均为主书 `OE39-20261226-01`，不含本次分支增补。PDF 内嵌同一份资料包。需要上一版时，取 [643 页合订稿](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) 和 [配套资料](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip)。
 
-第 4 章，小周交来一份送审稿。合同是真的，验收也通过了，许老师为什么还要退回第 3 行？请你沿着页码查一次。接下来，读者为澄川数科建立模型，把同样的判断写进查询和校验，再从合同、补充协议与验收报告重建它所用的知识。到了第二次投标，换了文件、条款和经办人，原来的办法还能帮上什么忙？
+## 五分钟试算
 
-## 怎样使用这一版
+在项目根目录执行下面的命令。六组样例只需 Python 3.10 或以上版本，不连接客户系统。
 
-- 第一次接触本体，从[一册缺页的书](book/01-理解问题/01-从信息孤岛到可计算语义.md)和[一张问题卡](book/01-理解问题/03-用业务问题定义项目范围.md)开始。前三章可用纸笔试读。
-- 接手企业工程，先做[教育标示范](book/01-理解问题/04-本体工程的生命周期与整体架构.md)。资料包里先只取“投标试做/01”。需要单独复验时看[取题说明](先读我.md)和[实验路线](examples/实验路线.md)。
-- 负责投入与验收，可从[企业实施与费用](book/06-企业架构与治理/34-企业本体工程的实施与持续运营.md)跳到[项目交付](book/07-综合实战/39-综合验收、价值评估与项目交付.md)。本书用合成材料练习，现场工时、客户收益与实际递交另需证据。
+```sh
+python3 examples/practice/replay.py
+```
+
+先看“发票”一行。票面合计为 100000 元，只有一项通过验收。若允许分项送审，结果是 60000 元。把条件换成整体验收，结果变成“待复核”。[逐项核对输入和预期](examples/practice/README.md) · [安装完整实验环境](book/08-附录/E-实验环境与开源工程复现指南.md)
 
 ## 邀请你一起修订
 
@@ -107,5 +117,6 @@
 
 ## 资料与许可
 
-本仓库采用 MIT 许可，引用的第三方资料适用各自的许可条件。[资料来源](references/research-notes.md) · [许可全文](LICENSE)
-
+- 原项目采用 [MIT 许可](LICENSE)，版权声明与出处见 [NOTICE](NOTICE)。复用适用 MIT 的文件时，请保留版权及许可声明。
+- 马金龙编著的独立实践篇及插图见[实践篇使用说明](book/practice/LICENSE.md)。引用的文献、标准及第三方资料依各自条款使用。
+- [主书资料核查记录](references/research-notes.md) · [实践篇参考文献](book/practice/references.md) · [贡献指南](CONTRIBUTING.md)

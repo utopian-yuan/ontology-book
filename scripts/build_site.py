@@ -93,14 +93,21 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         "part-99": "卷末",
     }
     output = [
-        '<a class="nav-home" href="{}">{}<span>广州启明致远 · 七篇 39 章</span></a>'.format(
+        '<a class="nav-home" href="{}"><img src="{}" width="44" height="44" alt="">{}</a>'.format(
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
-            html.escape(book_title),
+            html.escape(relative_link(current, OUT / "images/logo.svg"), quote=True),
+            html.escape(book_title.split("：", 1)[0]),
         ),
-        '<a href="{}">目录</a>'.format(
+        '<a href="{}">主书目录 · 七篇 39 章</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
         ),
-        '<a href="{}" download>下载整书 PDF</a>'.format(
+        '<a href="{}">实践篇 · 14 章对读</a>'.format(
+            html.escape(relative_link(current, OUT / "book/practice/README.html"), quote=True)
+        ),
+        '<a href="{}">六组案例复算</a>'.format(
+            html.escape(relative_link(current, OUT / "examples/practice/README.html"), quote=True)
+        ),
+        '<a href="{}" download>主书原版 PDF</a>'.format(
             html.escape(relative_link(current, OUT / "ontology-book.pdf"), quote=True)
         ),
         '<a href="{}" download>同版资料 ZIP</a>'.format(
@@ -155,12 +162,16 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     title = title_of(source)
     css = relative_link(destination, OUT / "style.css")
     nav = navigation(destination, book_title, parts, items)
+    icon = html.escape(relative_link(destination, OUT / "images/logo.svg"), quote=True)
+    footer = f"袁梦伟、马金龙 · 广州启明致远 · 主书原版 {EDITION} · 分支修订稿"
+    if source.is_relative_to(BOOK / "practice"):
+        footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 配套读本 · 协作修订稿"
     document = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="{icon}">
   <meta name="description" content="{html.escape(book_title)} · 中文开源书与随书练习">
   <title>{html.escape(title)} · {html.escape(book_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
@@ -178,7 +189,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
       <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
     </div>
     <main id="content"><article>{process.stdout}</article>
-      <footer>袁梦伟、马金龙 · 广州启明致远 · {EDITION} · 教学样本与公开公告摘编</footer>
+      <footer>{footer}</footer>
     </main>
   </div>
   <script>

@@ -9,18 +9,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build_materials import EDITION, ROOT, reader_files, verify
+from build_materials import EDITION, PUBLISHED, ROOT, reader_files, verify
 from reading_layout import measure
-
-
-# A published edition stays paired even as the online chapters receive errata.
-# These are the reviewed PDF and ZIP from reading-edition-2026-12-21.
-PUBLISHED = {
-    "BPLUS-20261221-01": (
-        "5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36",
-        "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d",
-    ),
-}
 
 
 def check_archive(archive: Path, items: dict[str, bytes]) -> None:
