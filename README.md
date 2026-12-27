@@ -1,16 +1,26 @@
-![本体工程项目标志](images/logo.svg)
+<div align="center">
 
-# 本体工程：从业务语义到可信智能系统
+![本体工程，书脊在翻开的书页中分出两个概念节点](images/logo.svg)
 
-**袁梦伟、马金龙 著**　·　[启明致远 VENAEON](https://www.venaeon.com/)　·　[GitHub 仓库](https://github.com/utopian-yuan/ontology-book)
+# 本体工程
 
-仓库周一签收，采购周三验收。周二的日报该把这批货算作“已完成”吗？如果让 AI 助手接着发起付款，哪一张单据能证明它可以往下走？
+**从业务语义到可信智能系统**
 
-这套中文书稿从业务人员熟悉的分歧出发，讲解怎样用本体描述对象、关系和规则，怎样用知识图谱追溯证据，以及怎样让 Agent 在授权范围内办理业务、核对结果。读者可以自己改一条记录，检查答案和可执行的动作会不会随之改变。
+**简体中文** · [English](README.en.md)
 
-**[主书目录](book/目录.md)　·　[实践篇对读](book/practice/README.md)　·　[下载与版本](#下载与版本)　·　[动手实验](#动手实验)　·　[关于启明致远](#关于启明致远)**
+[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](#全书目录) &nbsp; [实践篇 14 章](#实践篇目录) &nbsp; [动手实验](#动手实验) &nbsp; [下载与版本](#下载与版本)
+
+袁梦伟、马金龙 著 &nbsp; [启明致远 VENAEON](#关于启明致远) · [GitHub](https://github.com/utopian-yuan/ontology-book)
+
+</div>
+
+一张 10 万元的发票，只有 6 万元对应的货物通过了验收。AI 助手今天能把多少钱送审？
+
+答案取决于合同允许按行结算，还是要求整单验收。本书从这样的业务分歧出发，用**本体**定义交付、验收和结算之间的关系，用**知识图谱**追溯每一行的证据，再让 **Agent** 按授权执行并核对结果。你可以[运行发票案例](#动手实验)，只改一项合同条件，看看结果怎样变化。
 
 ## 从哪里开始
+
+主书和实践篇正文、PDF 及大部分实验材料均为简体中文。可在[英文导读](README.en.md)中按英文标题查找相应的中文章节。
 
 | 你想解决的问题 | 建议先读 | 读完试一下 |
 | --- | --- | --- |
@@ -20,18 +30,6 @@
 | 客户经理没收到任务，可以重新建单吗？ | [第 29 章　Agent 运行时](book/05-本体与人工智能/29-Agent运行时怎样使用本体.md) · [实践篇 09](book/practice/09.md) | 沿原请求号查任务是否创建、是否分派 |
 | 十万元发票，今天能送审多少？ | [实践篇 12　财务会计](book/practice/12.md) | 只改分项结算条件，再算一次 |
 | 机台换了刀，复盘时该写哪个编号？ | [实践篇 13　智能制造](book/practice/13.md) | 按加工时刻回查安装记录 |
-
-## 下载与版本
-
-**主书**《本体工程：从业务语义到可信智能系统》共七篇 39 章、294 节。跟随澄川数科两次投标，读者会经历业务调研、建模、查询、证据审核、受控行动和交接验收。第一次试做请先看[取题说明](先读我.md)，只领取第一份材料。
-
-**配套读本**《本体驱动智能：企业知识底座与可治理 Agent 工程实践》由马金龙编著，以 V2.13 为底稿，包含 14 章、80 幅图、132 张表和 45 段示例。两书分别编号，可按[对读表](book/practice/README.md)往返。
-
-| 版本 | 阅读与下载 | 内容范围 |
-| --- | --- | --- |
-| 本次修订 | [主书全文目录](#全书目录) · [实践篇目录](#实践篇目录) · [实验路线](examples/实验路线.md) | 含新增跨行业案例、标准换版与 RDF 1.2 对照实验 |
-| 主书原版 `OE39-20261226-01` | [464 页 PDF](ontology-book.pdf) · [同版 ZIP](OE39-20261226-01.zip) · [已发布阅读站](https://utopian-yuan.github.io/ontology-book/book/目录.html) | PDF 已内嵌同版 ZIP，二者均不含本次增补 |
-| 历史版 `BPLUS-20261221-01` | [643 页 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [同版 ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | 六篇 30 章，练习编号和材料须按历史版使用 |
 
 ## 动手实验
 
@@ -72,24 +70,19 @@ python scripts/build_site.py
 python scripts/check_reader_edition.py
 ```
 
-构建后打开 `site/index.html`。如需核对单项实验，按[实验清单](examples/manifest.json)查命令，按[结果记录](examples/results.json)查预期。案例以教学数据为主，公开采购公告另列来源。实验结果不代表客户现场验收或实际收益。
+构建后打开中文首页 `site/index.html` 或英文导读 `site/README.en.html`。如需核对单项实验，按[实验清单](examples/manifest.json)查命令，按[结果记录](examples/results.json)查预期。案例以教学数据为主，公开采购公告另列来源。实验结果不代表客户现场验收或实际收益。
 
-## 关于启明致远
+## 下载与版本
 
-[广州启明致远智能技术有限公司（VENAEON）](https://www.venaeon.com/#overview)位于广州，聚焦企业级人工智能应用和数字化解决方案，面向航空、核电、能源、金融和高新制造等行业。企业在这些场景中经常需要回答三个问题。知识从哪里来，谁可以使用，操作之后怎样核实结果？
+**主书**《本体工程：从业务语义到可信智能系统》共七篇 39 章、294 节。跟随澄川数科两次投标，读者会经历业务调研、建模、查询、证据审核、受控行动和交接验收。第一次试做请先看[取题说明](先读我.md)，只领取第一份材料。
 
-下表按[官网产品方案](https://www.venaeon.com/#solutions)整理阅读线索。右栏链接的是书中的教学案例，运行实验无需购买产品或接入企业服务。
+**配套读本**《本体驱动智能：企业知识底座与可治理 Agent 工程实践》由马金龙编著，以 V2.13 为底稿，包含 14 章、80 幅图、132 张表和 45 段示例。两书分别编号，可按[对读表](book/practice/README.md)往返。
 
-| 产品方向 | 可以带到书中的问题 | 相关章节 |
+| 版本 | 阅读与下载 | 内容范围 |
 | --- | --- | --- |
-| **璟问 AuraAsk** · 企业知识问答 | 引用的规程是否有效，提问者是否有权阅读？ | [主书 25　检索增强生成](book/05-本体与人工智能/25-本体驱动的检索增强生成.md) |
-| **璟疏 AuraMeet** · AI 会议纪要 | 如何把发言、决议、责任人和待办分别记录？ | [实践篇 11　智能办公](book/practice/11.md) |
-| **璟审 AuraAudit** · 智能审核 | 证据缺失与存在反证，分别交给谁复核？ | [实践篇 10　行业场景](book/practice/10.md) |
-| **璟智 AuraAgent** · Agent 编排 | 哪一步需要授权，操作超时后如何查证？ | [主书 28　受控业务行动](book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md) |
-| **璟萃 AuraToken** · AI 用量治理 | 如何把模型调用、令牌消耗与具体任务对应起来？ | [实践篇 08　平台与运行治理](book/practice/08.md) |
-| **璟维 AuraOps** · 智能运维 | 设备告警和变更先后发生，能否据此确定故障原因？ | [实践篇 06　关系、事件与规则](book/practice/06.md) |
-
-[行业应用](https://www.venaeon.com/#industries)　·　[咨询与项目合作](https://www.venaeon.com/#contact)　·　[contact@venaeon.com](mailto:contact@venaeon.com)
+| 本次修订 | [主书全文目录](#全书目录) · [实践篇目录](#实践篇目录) · [实验路线](examples/实验路线.md) | 含新增跨行业案例、标准换版与 RDF 1.2 对照实验 |
+| 主书原版 `OE39-20261226-01` | [464 页 PDF](ontology-book.pdf) · [同版 ZIP](OE39-20261226-01.zip) · [已发布阅读站](https://utopian-yuan.github.io/ontology-book/book/目录.html) | PDF 已内嵌同版 ZIP，二者均不含本次增补 |
+| 历史版 `BPLUS-20261221-01` | [643 页 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [同版 ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | 六篇 30 章，练习编号和材料须按历史版使用 |
 
 ## 全书目录
 
@@ -197,6 +190,23 @@ python scripts/check_reader_edition.py
 | [examples/](examples/实验路线.md) | 投标题袋、知识图谱查询、行业实验及复算结果 |
 | [references/](references/research-notes.md) | 文献出处、标准版本与核查边界 |
 | [scripts/](scripts/) | 结构检查、阅读站构建及原版附件复验 |
+
+## 关于启明致远
+
+[广州启明致远智能技术有限公司（VENAEON）](https://www.venaeon.com/#overview)位于广州，聚焦企业级人工智能应用和数字化解决方案，面向航空、核电、能源、金融和高新制造等行业。企业在这些场景中经常需要回答三个问题。知识从哪里来，谁可以使用，操作之后怎样核实结果？
+
+下表按[官网产品方案](https://www.venaeon.com/#solutions)整理阅读线索。右栏链接的是书中的教学案例，运行实验无需购买产品或接入企业服务。
+
+| 产品方向 | 可以带到书中的问题 | 相关章节 |
+| --- | --- | --- |
+| **璟问 AuraAsk** · 企业知识问答 | 引用的规程是否有效，提问者是否有权阅读？ | [主书 25　检索增强生成](book/05-本体与人工智能/25-本体驱动的检索增强生成.md) |
+| **璟疏 AuraMeet** · AI 会议纪要 | 如何把发言、决议、责任人和待办分别记录？ | [实践篇 11　智能办公](book/practice/11.md) |
+| **璟审 AuraAudit** · 智能审核 | 证据缺失与存在反证，分别交给谁复核？ | [实践篇 10　行业场景](book/practice/10.md) |
+| **璟智 AuraAgent** · Agent 编排 | 哪一步需要授权，操作超时后如何查证？ | [主书 28　受控业务行动](book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md) |
+| **璟萃 AuraToken** · AI 用量治理 | 如何把模型调用、令牌消耗与具体任务对应起来？ | [实践篇 08　平台与运行治理](book/practice/08.md) |
+| **璟维 AuraOps** · 智能运维 | 设备告警和变更先后发生，能否据此确定故障原因？ | [实践篇 06　关系、事件与规则](book/practice/06.md) |
+
+[行业应用](https://www.venaeon.com/#industries)　·　[咨询与项目合作](https://www.venaeon.com/#contact)　·　[contact@venaeon.com](mailto:contact@venaeon.com)
 
 ## 参与修订
 

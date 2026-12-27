@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104" role="img" aria-labelledby="title desc">
-  <title id="title">本体工程</title>
-  <desc id="desc">翻开的书页托起由三个节点组成的关系图。</desc>
-  <rect width="104" height="104" rx="24" fill="#103e3b"/>
-  <path d="M14 36q20 1 35 13v39Q34 77 14 76Z" fill="#fff8e7"/>
-  <path d="M90 36Q70 37 55 49v39q15-11 35-12Z" fill="#6bd6b8"/>
-  <path d="M28 57 52 23l24 34" stroke="#103e3b" stroke-width="9" fill="none"/>
-  <path d="M28 57 52 23l24 34" stroke="#efad48" stroke-width="4" fill="none"/>
-  <g fill="#efad48" stroke="#103e3b" stroke-width="4">
-    <circle cx="28" cy="57" r="7"/><circle cx="76" cy="57" r="7"/><circle cx="52" cy="23" r="10"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">本体工程 · Ontology Engineering</title>
+  <desc id="desc">翻开的书页围成字母 O，书脊处的留白连接一个上位概念和两个下位概念。An open book forms an O. Its spine branches from a concept to two narrower concepts.</desc>
+  <defs>
+    <linearGradient id="indigo" x2="0" y2="1">
+      <stop stop-color="#5687ff"/>
+      <stop offset="1" stop-color="#3832ba"/>
+    </linearGradient>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#22dba8"/>
+      <stop offset="1" stop-color="#0086ae"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#indigo)" d="M56 112C24 110 5 85 7 53Q7 35 9 22Q38 26 56 43V54L37 65A10 10 0 1 0 41 72L56 63Z"/>
+  <path fill="url(#jade)" transform="translate(120 0) scale(-1 1)" d="M56 112C24 110 5 85 7 53Q7 35 9 22Q38 26 56 43V54L37 65A10 10 0 1 0 41 72L56 63Z"/>
+  <circle cx="60" cy="20" r="12" fill="#ff9b26"/>
 </svg>

@@ -1,4 +1,4 @@
-"""Build the static Chinese reading site from tracked Markdown and book manifests."""
+"""Build the reading site and bilingual guides from tracked Markdown and book manifests."""
 
 from __future__ import annotations
 
@@ -86,6 +86,23 @@ def item_label(item: dict) -> str:
 
 
 def navigation(current: Path, book_title: str, parts: list[dict], items: list[dict]) -> str:
+    if current == OUT / "README.en.html":
+        return f"""
+        <a class="nav-home" href="README.en.html"><img src="images/logo.svg" width="44" height="44" alt="">Ontology Engineering</a>
+        <a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+        <a href="#where-to-start">Where to start</a>
+        <a href="#run-the-examples">Run the examples</a>
+        <a href="#editions-and-downloads">Editions and downloads</a>
+        <a href="#main-book">Main book · 39 chapters</a>
+        <a href="#companion">Companion · 14 chapters</a>
+        <a href="#repository-guide">Repository guide</a>
+        <a href="#about-venaeon">About VENAEON</a>
+        <a href="#contributing">Contributing</a>
+        <a href="#sources-and-licenses">Sources and licenses</a>
+        <span class="nav-group">Original Chinese edition</span>
+        <a href="ontology-book.pdf" download>Download PDF</a>
+        <a href="{EDITION}.zip" download>Download ZIP</a>
+        """
     part_titles = {part["id"]: part["title"] for part in parts}
     group_titles = {
         "part-00": "卷首",
@@ -97,6 +114,9 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
             html.escape(relative_link(current, OUT / "images/logo.svg"), quote=True),
             html.escape(book_title.split("：", 1)[0]),
+        ),
+        '<a href="{}" lang="en" hreflang="en">English guide</a>'.format(
+            html.escape(relative_link(current, OUT / "README.en.html"), quote=True)
         ),
         '<a href="{}">主书目录 · 七篇 39 章</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
@@ -163,6 +183,19 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     return "\n".join(output)
 
 
+def validate_guide(source: Path, markup: str, items: list[dict]) -> None:
+    """Check the README itself before the sidebar adds its own chapter links."""
+    guide = Links()
+    guide.feed(markup)
+    companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
+    required = {"images/logo.svg", "README.html" if source.stem == "README.en" else "README.en.html"}
+    required.update("book/" + Path(item["path"]).with_suffix(".html").as_posix() for item in items)
+    required.update("book/practice/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
+    missing = required.difference(unquote(href) for href in guide.hrefs)
+    if missing:
+        raise ValueError(f"{source.name} is missing guide links: {sorted(missing)}")
+
+
 def render(source: Path, destination: Path, book_title: str, parts: list[dict], items: list[dict]) -> None:
     process = subprocess.run(
         ["pandoc", "--from=gfm", "--to=html5", "--lua-filter", str(FILTER)],
@@ -171,6 +204,8 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
         capture_output=True,
         check=True,
     )
+    if source in (ROOT / "README.md", ROOT / "README.en.md"):
+        validate_guide(source, process.stdout, items)
     destination.parent.mkdir(parents=True, exist_ok=True)
     title = title_of(source)
     css = relative_link(destination, OUT / "style.css")
@@ -180,27 +215,37 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     if source.is_relative_to(BOOK / "practice"):
         footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 配套读本 · 协作修订稿"
     article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
+    english = source == ROOT / "README.en.md"
+    page_title = f"{title} · {book_title}" if source != ROOT / "README.md" else book_title
+    description = f"{book_title} · 中文开源书与随书练习"
+    home = relative_link(destination, OUT / "index.html")
+    materials = relative_link(destination, OUT / "先读我.html")
+    if english:
+        page_title = f"{title} · English guide"
+        description = "English guide to the Chinese book on ontology engineering, its companion and exercises."
+        home, materials = "README.en.html", "#editions-and-downloads"
+        footer = f"Mengwei Yuan and Jinlong Ma · VENAEON · Revision of {EDITION}"
     document = f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="{'en' if english else 'zh-CN'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="{icon}">
-  <meta name="description" content="{html.escape(book_title)} · 中文开源书与随书练习">
-  <title>{html.escape(title)} · {html.escape(book_title)}</title>
+  <meta name="description" content="{html.escape(description)}">
+  <title>{html.escape(page_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
 </head>
 <body>
-  <a class="skip" href="#content">跳到正文</a>
+  <a class="skip" href="#content">{'Skip to content' if english else '跳到正文'}</a>
   <div class="layout">
-    <nav aria-label="全书章节" class="sidebar">{nav}</nav>
+    <nav aria-label="{'Guide sections' if english else '全书章节'}" class="sidebar">{nav}</nav>
     <div class="mobile-tools">
       <details>
-        <summary>目录与下载</summary>
-        <nav class="sidebar" aria-label="章节与文件">{nav}</nav>
+        <summary>{'Contents' if english else '目录与下载'}</summary>
+        <nav class="sidebar" aria-label="{'Sections and downloads' if english else '章节与文件'}">{nav}</nav>
       </details>
-      <a href="{html.escape(relative_link(destination, OUT / 'index.html'), quote=True)}">本体工程</a>
-      <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
+      <a href="{html.escape(home, quote=True)}">{'English guide' if english else '本体工程'}</a>
+      <a href="{html.escape(materials, quote=True)}">{'Downloads' if english else '随书资料'}</a>
     </div>
     <main id="content"><article{article_class}>{process.stdout}</article>
       <footer>{footer}</footer>
@@ -288,7 +333,7 @@ def main() -> None:
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    sources = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "先读我.md"]
+    sources = [ROOT / "README.md", ROOT / "README.en.md", ROOT / "CONTRIBUTING.md", ROOT / "先读我.md"]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(BOOK))
