@@ -8,7 +8,7 @@
 
 **简体中文** · [English](README.en.md)
 
-[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](#全书目录) &nbsp; [实践篇 14 章](#实践篇目录) &nbsp; [动手实验](#动手实验) &nbsp; [下载与版本](#下载与版本)
+[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](#全书目录) &nbsp; [实践篇 14 章](#实践篇目录) &nbsp; [动手实验](#动手实验) &nbsp; [下载与版本](#下载与版本) &nbsp; [微信加群](#微信读者群)
 
 袁梦伟、马金龙 著 &nbsp; [启明致远 VENAEON](#关于启明致远) · [GitHub](https://github.com/utopian-yuan/ontology-book)
 
@@ -207,6 +207,16 @@ python scripts/check_reader_edition.py
 | **璟维 AuraOps** · 智能运维 | 设备告警和变更先后发生，能否据此确定故障原因？ | [实践篇 06　关系、事件与规则](book/practice/06.md) |
 
 [行业应用](https://www.venaeon.com/#industries)　·　[咨询与项目合作](https://www.venaeon.com/#contact)　·　[contact@venaeon.com](mailto:contact@venaeon.com)
+
+## 微信读者群
+
+欢迎加入《本体工程》读者群，一起讨论本体建模、知识图谱和 Agent 工程实践。用微信扫一扫下方二维码，或在手机上[打开原图](images/wechat-group.jpg)，保存后从微信扫一扫的相册中选择。
+
+<p align="center">
+  <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="328" alt="微信群「本体工程：业务语义到可信智能系统」入群二维码"></a>
+</p>
+
+本次群码在 **2027 年 1 月 3 日前**有效。若已失效，请[提交 Issue 提醒更新](https://github.com/utopian-yuan/ontology-book/issues)。无需公开个人微信号。
 
 ## 参与修订
 

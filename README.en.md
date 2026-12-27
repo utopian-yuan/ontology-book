@@ -8,7 +8,7 @@
 
 [简体中文](README.md) · **English**
 
-[**Start reading**](book/00-如何使用本书.md) &nbsp; [Main book](#main-book) &nbsp; [Companion](#companion) &nbsp; [Run the examples](#run-the-examples) &nbsp; [Downloads](#editions-and-downloads)
+[**Start reading**](book/00-如何使用本书.md) &nbsp; [Main book](#main-book) &nbsp; [Companion](#companion) &nbsp; [Run the examples](#run-the-examples) &nbsp; [Downloads](#editions-and-downloads) &nbsp; [Join on WeChat](#wechat-reader-group)
 
 Mengwei Yuan (袁梦伟) and Jinlong Ma (马金龙) &nbsp; [VENAEON](#about-venaeon) · [GitHub](https://github.com/utopian-yuan/ontology-book)
 
@@ -211,6 +211,16 @@ The table connects [VENAEON’s product areas](https://www.venaeon.com/#solution
 | **AuraOps 璟维** · IT operations | Does the order of an alert and a change establish the cause of a failure? | [Companion 06 · Events and rules](book/practice/06.md) |
 
 [Industries](https://www.venaeon.com/#industries) · [Project inquiries](https://www.venaeon.com/#contact) · [contact@venaeon.com](mailto:contact@venaeon.com)
+
+## WeChat reader group
+
+Join other readers of *Ontology Engineering* to discuss ontology modeling, knowledge graphs and agent engineering. Scan the QR code with WeChat. On a phone, [open the full-size image](images/wechat-group.jpg), save it and select it from your photo album in WeChat’s scanner.
+
+<p align="center">
+  <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="328" alt="WeChat invitation QR code for the Ontology Engineering reader group"></a>
+</p>
+
+Use this code **before January 3, 2027**. If it has expired, [open an issue to request a new code](https://github.com/utopian-yuan/ontology-book/issues). Please keep your WeChat ID private.
 
 ## Contributing
 
