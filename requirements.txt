@@ -1,10 +1,12 @@
-# Verified with Python 3.12.16 on 2026-12-21.
+# Source revision verified with Python 3.12.14 on 2026-12-27.
 # Pinned versions reproduce the tested dependency set; distribution files are not hash-locked.
 html5rdf==1.2.1
 owlrl==7.6.2
 packaging==26.3
 prettytable==3.18.0
+pyoxigraph==0.5.14
 pyparsing==3.3.3
 pyshacl==0.40.1
+PyYAML==6.0.5
 rdflib==7.6.0
 wcwidth==0.8.4

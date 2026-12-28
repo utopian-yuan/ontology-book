@@ -7,6 +7,7 @@
   ],
   "company": "广州启明致远",
   "edition": "OE39-20261226-01",
+  "companion": "practice/manifest.json",
   "parts": [
     {
       "id": "part-01",
@@ -70,7 +71,7 @@
       "path": "00-如何使用本书.md",
       "status": "全书修订稿，待作者审阅。",
       "source": "阅读与动手指南",
-      "deliverable": "三条阅读路线、分步材料和同版资料"
+      "deliverable": "四种读者起点、七次交接、分袋试做和独立实验入口"
     },
     {
       "id": "ch01",
@@ -578,5 +579,6 @@
       "source": "第一篇与第七篇",
       "deliverable": "回到第一次判断和接手人的工作"
     }
-  ]
+  ],
+  "online_revision": "OE-LAB-02"
 }

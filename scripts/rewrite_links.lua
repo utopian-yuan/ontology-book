@@ -48,6 +48,25 @@ function Pandoc(doc)
     return
   end
   local name = pandoc.utils.stringify(title)
+  local part, subtitle = name:match("^(实践篇 %d+)　(.+)$")
+  if part then
+    title.content = pandoc.Inlines({
+      pandoc.Span({pandoc.Str(part)}, pandoc.Attr("", {"volume-number"})),
+      pandoc.Str(subtitle)
+    })
+    local blocks = pandoc.Blocks({})
+    for _, block in ipairs(doc.blocks) do
+      if block.t == "Para" and #block.content == 1 and block.content[1].t == "Image" then
+        local image = block.content[1]
+        block.content[1] = pandoc.Link({image}, image.src, "打开原图")
+      elseif block.t == "Para" and #block.content == 1 and block.content[1].t == "Emph"
+          and pandoc.utils.stringify(block):match("^图%d+%-%d+") and #blocks > 0 then
+        block = pandoc.Div({blocks:remove(), block}, {class = "chapter-display"})
+      end
+      blocks:insert(block)
+    end
+    return pandoc.Pandoc(blocks, doc.meta)
+  end
   local chapter = tonumber(name:match("^第 (%d+) 章　"))
   local other = name == "前言" or name == "如何使用本书" or name == "后言"
       or name:match("^附录 [A-F]　")

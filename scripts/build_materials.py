@@ -7,6 +7,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -19,7 +21,22 @@ sys.path.insert(0, str(ROOT))
 from verify_materials import EDITION, verify  # noqa: E402
 
 
-SINGLE = {"先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
+# A published edition stays paired even as the online chapters receive errata.
+# Frozen PDF/ZIP pairs verified against the source tree before subsequent revisions.
+PUBLISHED = {
+    # Upstream 1f5aca4, seven parts, before the separate practice volume.
+    "OE39-20261226-01": (
+        "626a4b0efc9c2e145cbeedccd11312b70ab1919c950ceb12024a5d0a78c3f425",
+        "5ef5a399a6b17ba3b63503644f0ace4dc8f80a42865e6afa78e6e1b40d447a0b",
+    ),
+    "BPLUS-20261221-01": (
+        "5929ee94ed7b3c60b9d35958ebb4b14e75dd55c63208504ae58d7bc06cd1fb36",
+        "5c314e21e2c41c01adcc2c8bf6eecc39da8ec3a1b52001a4611f0e66896a8c7d",
+    ),
+}
+
+
+SINGLE = {"lab.py", "先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
 ALLOWED = {".csv", ".json", ".md", ".py", ".rq", ".sql", ".svg", ".ttl", ".txt", ".xlsx"}
 DATE = (2026, 12, 26, 0, 0, 0)
 
@@ -31,17 +48,38 @@ LAYOUT_SAMPLES = {
 }
 
 
+def main_book_copy(name, data):
+    """For future main-only archives, leave plain cross-references to the separate volume."""
+    if name == "book/manifest.json":
+        manifest = json.loads(data)
+        manifest.pop("companion", None)
+        return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    if not name.endswith(".md"):
+        return data
+
+    def reference(match):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), match[2]))
+        if target.startswith("book/practice/"):
+            return match[1] + "（另见进阶读本）"
+        return match[0]
+
+    return re.sub(r"\[([^\]\n]+)\]\(([^)\n]+)\)", reference, data.decode()).encode()
+
+
 def reader_files(paths):
     items = {}
     for source in sorted(paths):
         path = source.relative_to(ROOT)
         name = path.as_posix()
+        # The separate companion is never part of a main-book archive.
+        if path.parts[:2] == ("book", "practice"):
+            continue
         if name not in SINGLE and path.parts[0] not in {"book", "examples"}:
             continue
         if (rejection_reason(name) or not source.is_file() or not source.resolve().is_relative_to(ROOT)
                 or name not in SINGLE and source.suffix not in ALLOWED and name not in LAYOUT_SAMPLES):
             raise ValueError(f"Please review reader file {name}")
-        items[name] = source.read_bytes()
+        items[name] = main_book_copy(name, source.read_bytes())
     if not SINGLE.issubset(items):
         raise ValueError(f"Missing reader files: {SINGLE - set(items)}")
     for name in ("先读我.md", "book/08-附录/E-实验环境与开源工程复现指南.md"):
@@ -70,6 +108,20 @@ def reader_files(paths):
 
 
 def build(out: Path, tracked=None) -> Path:
+    # Online revisions may include a separate manuscript. Never reissue a
+    # modified kit under the number printed in a frozen PDF.
+    if EDITION in PUBLISHED and tracked is not None:
+        raise ValueError("A source rebuild requires a new edition number")
+    if EDITION in PUBLISHED:
+        archive = ROOT / (EDITION + ".zip")
+        data = archive.read_bytes()
+        if sha256(data).hexdigest() != PUBLISHED[EDITION][1]:
+            raise ValueError("Frozen reader kit differs from the reviewed archive")
+        out.mkdir(parents=True, exist_ok=True)
+        target = out / archive.name
+        if target.resolve() != archive.resolve():
+            target.write_bytes(data)
+        return target
     if tracked is None:
         names = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
         tracked = [ROOT / os.fsdecode(name) for name in names.split(b"\0") if name]

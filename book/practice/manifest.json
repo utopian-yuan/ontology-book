@@ -1,0 +1,148 @@
+{
+  "title": "本体驱动智能：企业知识底座与可治理 Agent 工程实践",
+  "author": "马金龙",
+  "source_version": "V2.13",
+  "source_sha256": "076ad1531abcf242e9a2b9adb74880f56c6bc1a5cc38cf57c7d897802ba0a95f",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "从语义孤岛到本体驱动智能",
+      "path": "01.md",
+      "main_chapter": 3,
+      "question": "同一位客户的两项交付，能合起来算一次延期吗？",
+      "main_section": "3.5",
+      "companion_section": "1.3.3",
+      "lab": "delay"
+    },
+    {
+      "chapter": 2,
+      "title": "Palantir Ontology 与 AIP",
+      "path": "02.md",
+      "main_chapter": 31,
+      "question": "行动已经提交，通知发出了吗？",
+      "main_section": "31.6",
+      "companion_section": "2.1.2",
+      "lab": null
+    },
+    {
+      "chapter": 3,
+      "title": "本体论、知识工程与企业知识底座",
+      "path": "03.md",
+      "main_chapter": 15,
+      "question": "校验报告没有违规，泵的参数就齐了吗？",
+      "main_section": "15.6",
+      "companion_section": "3.1.1",
+      "lab": "pump"
+    },
+    {
+      "chapter": 4,
+      "title": "企业本体建模",
+      "path": "04.md",
+      "main_chapter": 10,
+      "question": "六要素怎样落到一次参数更正上？",
+      "main_section": "10.5",
+      "companion_section": "4.1.3",
+      "lab": null
+    },
+    {
+      "chapter": 5,
+      "title": "对象、状态与生命周期建模",
+      "path": "05.md",
+      "main_chapter": 8,
+      "question": "有编号却查不到，可以退回用别名吗？",
+      "main_section": "8.4",
+      "companion_section": "5.1.2",
+      "lab": null
+    },
+    {
+      "chapter": 6,
+      "title": "关系、事件、规则与流程建模",
+      "path": "06.md",
+      "main_chapter": 16,
+      "question": "两条记录指向同一台设备吗？",
+      "main_section": "16.4",
+      "companion_section": "6.2.3",
+      "lab": null
+    },
+    {
+      "chapter": 7,
+      "title": "可治理Agent的知识工程",
+      "path": "07.md",
+      "main_chapter": 20,
+      "question": "允许偏差 ±5% 究竟约束哪一项？",
+      "main_section": "20.5",
+      "companion_section": "7.2.1",
+      "lab": "scope"
+    },
+    {
+      "chapter": 8,
+      "title": "本体平台、Agent Runtime与治理运营",
+      "path": "08.md",
+      "main_chapter": 22,
+      "question": "看到了最新一条，能证明之前的都到了吗？",
+      "main_section": "22.7",
+      "companion_section": "8.1.1",
+      "lab": "batch"
+    },
+    {
+      "chapter": 9,
+      "title": "本体驱动的Agent执行",
+      "path": "09.md",
+      "main_chapter": 29,
+      "question": "创建请求超时，客户经理为什么仍没收到任务？",
+      "main_section": "29.7",
+      "companion_section": "9.3.3",
+      "lab": "timeout"
+    },
+    {
+      "chapter": 10,
+      "title": "行业可治理Agent场景实践",
+      "path": "10.md",
+      "main_chapter": 34,
+      "question": "按时率从 92% 降到 80%，该增派人手吗？",
+      "main_section": "34.6",
+      "companion_section": "10.3.3",
+      "lab": null
+    },
+    {
+      "chapter": 11,
+      "title": "智能办公可治理Agent综合案例",
+      "path": "11.md",
+      "main_chapter": 25,
+      "question": "检索找回五份材料，能说明查得全吗？",
+      "main_section": "25.7",
+      "companion_section": "11.3.1",
+      "lab": "retrieval"
+    },
+    {
+      "chapter": 12,
+      "title": "财务会计知识工程综合案例",
+      "path": "12.md",
+      "main_chapter": 28,
+      "question": "十万元的发票，这一次可以送审多少？",
+      "main_section": "28.8",
+      "companion_section": "12.1.3",
+      "lab": "invoice"
+    },
+    {
+      "chapter": 13,
+      "title": "智能制造知识工程综合案例",
+      "path": "13.md",
+      "main_chapter": 35,
+      "question": "复盘时换过刀，怎样还原加工现场？",
+      "main_section": "35.7",
+      "companion_section": "13.3.3",
+      "lab": "tool"
+    },
+    {
+      "chapter": 14,
+      "title": "本体工程的演化与未来趋势",
+      "path": "14.md",
+      "main_chapter": 33,
+      "question": "试点得了 3.90 分，可以上线吗？",
+      "main_section": "33.8",
+      "companion_section": "14.4.1",
+      "lab": "pilot"
+    }
+  ]
+}

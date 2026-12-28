@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">本体工程 · Ontology Engineering</title>
+  <desc id="desc">翻开的书页围成字母 O，书脊处的留白连接一个上位概念和两个下位概念。An open book forms an O. Its spine branches from a concept to two narrower concepts.</desc>
+  <defs>
+    <linearGradient id="indigo" x2="0" y2="1">
+      <stop stop-color="#5687ff"/>
+      <stop offset="1" stop-color="#3832ba"/>
+    </linearGradient>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#22dba8"/>
+      <stop offset="1" stop-color="#0086ae"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#indigo)" d="M56 112C24 110 5 85 7 53Q7 35 9 22Q38 26 56 43V54L37 65A10 10 0 1 0 41 72L56 63Z"/>
+  <path fill="url(#jade)" transform="translate(120 0) scale(-1 1)" d="M56 112C24 110 5 85 7 53Q7 35 9 22Q38 26 56 43V54L37 65A10 10 0 1 0 41 72L56 63Z"/>
+  <circle cx="60" cy="20" r="12" fill="#ff9b26"/>
+</svg>

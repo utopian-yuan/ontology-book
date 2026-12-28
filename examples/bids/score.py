@@ -2,6 +2,7 @@
 from dataclasses import asdict, dataclass
 from copy import deepcopy
 import re
+from datetime import date
 
 from issue import raw, record, PACKS
 
@@ -127,6 +128,103 @@ def valid_list(text, cid, report):
     return bool(line) and text == f"QD-{cid[3:]}。{line}客户已单独签章（模拟）。"
 
 
+# S01 仅演示这批中文摘录。规则来自题袋的条款与人工标注的范围用语。
+# 第一项是建设条款，第二项是同一范围的终验文字。不能从客户名猜测项目。
+SCOPES = (
+    ("建设数据治理平台，", "数据标准、质量管理、主数据、元数据和资产目录模块已部署。"),
+    ("建设统一身份认证、校园门户、数据交换、数据治理、校园服务和综合数据分析六个子系统。",
+     "数据治理子系统的数据标准、质量管理、数据资产管理三项测试通过。"),
+    ("建设生产管理、仓储管理、主数据治理、数据交换、经营分析五个系统。",
+     "主数据治理系统完成三类主数据的一致性校核。"),
+)
+
+
+def cited_ids(contract, report):
+    """从各自页内取证，供初审和网页逐栏对照。不存在的值留空。"""
+    def value(pattern, text):
+        m = re.search(pattern, text or "")
+        return m[1] if m else ""
+    return dict(contract=value(r"^(HT-\w+)，", contract),
+                project=value(r"^HT-\w+，(PRJ-\d+-\d+)。", contract),
+                basis=value(r"。依据合同 (HT-\w+)。", report),
+                target=value(r"。项目 (PRJ-\d+-\d+)　", report))
+
+
+def final_day(report):
+    m = re.search(r"本合同范围于 (\d{4}-\d{2}-\d{2}) 最终验收通过。", report)
+    if m:
+        try:
+            return date.fromisoformat(m[1]).isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def initial_row(title, contract, report, ids, restrict, as_of):
+    """依页上写明的角色和范围核 S01。对照档案是下一次委托。"""
+    parties = re.search(r"。签约方为([^。]+?)与([^。]+)。", contract)
+    actors = re.findall(r"(委托方|承接方)为([^，。]+)", report)
+    registered = re.search(r"。项目 \S+　([^。]+)。", report)
+    if (not all(ids.values()) or not parties or len(actors) != 2 or len(dict(actors)) != 2
+            or not registered):
+        return "待核", "请补核编号、签约方和验收双方的角色"
+    if ids["basis"] != ids["contract"] or ids["project"] != ids["target"]:
+        return "退回", "报告对象不符，实见" + ids["basis"]
+    actors = dict(actors)
+    if (actors["承接方"] != FIRM or actors["委托方"] == FIRM
+            or set(parties.groups()) != {actors["委托方"], FIRM}):
+        return "退回", "委托方、承接方与本企业签约身份冲突"
+    if title not in {registered[1], registered[1].removesuffix("建设项目")}:
+        return "待核", "申报名与报告名称有差异，请核简称"
+    if not contract.endswith("。双方签署。") or not report.endswith("。签署页齐全。"):
+        return "待核", "合同或终验报告未取得完整签认"
+    when = final_day(report)
+    if when is None:
+        return "待核", "请补查有效的终验通过日"
+    left, right = WINDOW["Z1"]
+    if not left <= when <= right:
+        return "退回", "终验日不在本包区间"
+    if when > as_of:
+        return "待核", "终验日晚于本次核读日，请查签认日期"
+    if restrict is not None and restrict.get("kind") not in ("独立", "综合"):
+        return "退回", "本轮假设排除此类项目"
+    scope = contract.partition(parties[0])[2]
+    acceptance = report.partition("依据合同 " + ids["basis"] + "。")[2].partition("本合同范围于 ")[0]
+    if not any(scope.startswith(build) and approved.rstrip('。') in acceptance.split('。')
+               for build, approved in SCOPES):
+        return "退回", "建设与终验范围未共同证明系统建设"
+    return "确认", "本行证据相符"
+
+
+def initial(draft, facts=None):
+    """在已给全的教育标页内练习。显式传入 facts 仅用于第 27 章改变规则。"""
+    as_of = {"Z1-V1": "2026-09-26", "Z1-V2": "2026-09-27", "Z1-V3": "2026-09-29",
+             "Z1-试卷甲": "2026-09-26", "Z1-试卷乙": "2026-09-26"}.get(draft.name, "2026-09-28")
+    findings, accepted, pending = [], {}, set()
+    for line, title, a, b, _ in draft.rows:
+        contract, report = draft.pages.get(a), draft.pages.get(b)
+        ids = cited_ids(contract, report)
+        k = ids["contract"].removeprefix("HT-") or "?"
+        pid = ids["project"] or ids["target"] or title
+        if a not in draft.pages or b not in draft.pages:
+            status, reason = "退回", "核全卷内页后未找到所引页"
+        elif not contract or not report or "本页影像无法辨认" in contract + report:
+            status, reason = "待核", "合同或报告页不可读"
+        else:
+            status, reason = initial_row(title, contract, report, ids, facts.get(k) if facts else None, as_of)
+        if status == "确认":
+            if pid in accepted:
+                status, reason = "重复", "同一项目只计一次"
+            else:
+                accepted[pid] = k
+        if status == "待核":
+            pending.add(pid)
+        findings.append(asdict(Finding(line, k, a + "/" + b, status, reason)))
+    total = min(6, len(accepted) * 2)
+    return dict(draft=draft.name, rule="Z1-S01", rows=findings, projects=sorted(accepted.values()),
+                S01=total, S02=0, total=total, if_readable=min(6, 2 * len(accepted.keys() | pending)))
+
+
 def audit(draft, *, amended=False, facts=None, available=None):
     """只读当前稿本。登记表用于认人、认项目，不给正文中未引用的证明补页。"""
     z1 = draft.name.startswith("Z1-")
@@ -134,7 +232,9 @@ def audit(draft, *, amended=False, facts=None, available=None):
         raise ValueError("超两项，退回选择")
     if len(set(r[0] for r in draft.rows)) != len(draft.rows):
         raise ValueError("同一稿件行号重复")
-    left, right = WINDOW["Z1" if z1 else "Z2"]
+    if z1:
+        return initial(draft, facts)
+    left, right = WINDOW["Z2"]
     data = projects(available) if facts is None else facts
     pages = draft.pages
     findings, accepted, pending = [], set(), set()
@@ -157,18 +257,21 @@ def audit(draft, *, amended=False, facts=None, available=None):
         if not contract or not report or "本页影像无法辨认" in contract + report:
             flag("待核", "合同或报告页不可读")
             continue
-        if (not contract.startswith(f"{cid}，{p['id']}。签约方为{p['buyer']}与{FIRM}。")
-                or not contract.endswith("双方签署。")):
-            flag("退回", "合同身份、主体或签署不符")
+        if not contract.startswith(f"{cid}，{p['id']}。签约方为{p['buyer']}与{FIRM}。"):
+            flag("退回", "合同身份或主体不符")
             continue
-        if not all(s in report for s in [p["id"], "依据合同 " + cid + "。", p["buyer"], FIRM]):
+        if not contract.endswith("。双方签署。"):
+            flag("待核", "合同签认待核")
+            continue
+        if (not all(s in report for s in ["项目 " + p["id"] + "　", "依据合同 " + cid + "。",
+                                          f"委托方为{p['buyer']}，承接方为{FIRM}。"])):
             flag("退回", "报告对象不符，实见" + report.partition("依据合同 ")[2].partition("。")[0])
             continue
-        when = re.search(r"于 ([0-9-]+) 最终验收通过", report)
+        when = final_day(report)
         if not when or not report.endswith("。签署页齐全。"):
-            flag("待核", "未取得终验通过日或签署")
+            flag("待核", "未取得有效终验通过日或签署")
             continue
-        if not left <= when[1] <= right:
+        if not left <= when <= right:
             flag("退回", "终验日不在本包区间")
             continue
         # 本批节选中，A 的验收对象以各模块列示，B、E 另核具体子系统。
@@ -176,7 +279,7 @@ def audit(draft, *, amended=False, facts=None, available=None):
                 or not covered(contract, report, p)):
             flag("退回", "建设、实施或验收范围不足")
             continue
-        if not z1 and amended and p["kind"] == "综合":
+        if amended and p["kind"] == "综合":
             if not c:
                 flag("退回", "未引独立清单")
                 continue
@@ -199,8 +302,6 @@ def audit(draft, *, amended=False, facts=None, available=None):
             accepted.add(k)
 
     def personnel(keys):
-        if z1:
-            return 0
         m = re.fullmatch(r"拟派(.+?)。项目负责人经历见第 (\d+) 页。", pages.get("4", "") or "")
         if not m:
             return 0
@@ -220,10 +321,10 @@ def audit(draft, *, amended=False, facts=None, available=None):
         return 0
 
     def enterprise(keys):
-        return min(6, (2 if z1 else 3) * len(keys))
+        return min(6, 3 * len(keys))
     base, bonus = enterprise(accepted), personnel(accepted)
     possible = accepted | pending
-    return dict(draft=draft.name, rule="Z1-S01" if z1 else ("Z2-G1" if amended else "Z2"),
+    return dict(draft=draft.name, rule="Z2-G1" if amended else "Z2",
                 rows=[asdict(row) for row in findings], projects=sorted(accepted),
                 S01=base, S02=bonus, total=base + bonus,
                 if_readable=enterprise(possible) + personnel(possible))

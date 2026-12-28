@@ -17,7 +17,7 @@
 
 表 F-1　先找能承担这句话的资料
 
-[资料核查记录](../../references/research-notes.md)保留原始链接和历次查阅范围。日期不同的规范草案、工具版本、产品说明与实测结果分别记录。随书自编文字和图表按[仓库许可](../../LICENSE)使用。所引公告、标准、论文、产品和外部项目沿用各自的权利与使用条件。
+[资料核查记录](../../references/research-notes.md)保留原始链接和历次查阅范围。日期不同的规范草案、工具版本、产品说明与实测结果分别记录。主书自编文字和图表按[仓库许可](../../LICENSE)使用。配套读本另见[实践篇使用说明](../practice/LICENSE.md)。所引公告、标准、论文、产品和外部项目沿用各自的权利与使用条件。
 
 ## F.2　建模方法和技术标准
 
@@ -29,14 +29,23 @@
 | --- | --- | --- |
 | 什么能出现在三元组的三个位置 | [第 12 章](../03-形式化与验证/12-RDF：用三元组表达知识.md) | [RDF 1.1 §3.1 三元组](https://www.w3.org/TR/rdf11-concepts/#section-triples) · [RDF 1.1 §3.3，字面量与值](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) |
 | 图名与数据集怎么写 | [第 12 章](../03-形式化与验证/12-RDF：用三元组表达知识.md) | [RDF 1.1 数据集](https://www.w3.org/TR/rdf11-concepts/#section-dataset) · [TriG](https://www.w3.org/TR/trig/) |
-| 定义域、值域和存在限制能推出什么 | [第 13 章](../03-形式化与验证/13-RDFS与OWL：赋予本体形式语义.md) | [RDFS 定义域与值域](https://www.w3.org/TR/rdf-schema/#ch_domain) · [OWL 2 类表达式](https://www.w3.org/TR/owl2-direct-semantics/#Class_Expressions) · [OWL 2 直接语义 §2.2.3，类表达式](https://www.w3.org/TR/owl2-direct-semantics/#Class_Expressions) |
+| 定义域、值域和存在限制能推出什么 | [第 13 章](../03-形式化与验证/13-RDFS与OWL：赋予本体形式语义.md) | [RDFS 定义域与值域](https://www.w3.org/TR/rdf-schema/#ch_domain) · [OWL 2 直接语义 §2.2.3，类表达式](https://www.w3.org/TR/owl2-direct-semantics/#Class_Expressions) |
 | 为什么得到重复行和未绑定变量 | [第 14 章](../03-形式化与验证/14-SPARQL：查询知识与发现关系.md) | [投影与重复解](https://www.w3.org/TR/sparql11-query/#modDistinct) · [可选图模式](https://www.w3.org/TR/sparql11-query/#optionals) |
 | 谁受检，哪项值不符合要求 | [第 15 章](../03-形式化与验证/15-语义推理与数据校验.md) | [W3C SHACL 目标与焦点节点](https://www.w3.org/TR/shacl/#targets) · [SHACL §3.6.2，校验结果](https://www.w3.org/TR/2017/REC-shacl-20170720/#results-validation-result) |
-| 哪些分母不能混用 | [第 17 章](../03-形式化与验证/17-本体测试与质量评价.md) | [Manning、Raghavan 与 Schütze，检索结果集的评价](https://www-nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html) · [《信息检索导论》§8.3，精确率、召回率与 F 度量](https://www-nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html) |
+| 哪些分母不能混用 | [第 17 章](../03-形式化与验证/17-本体测试与质量评价.md) | [Manning、Raghavan 与 Schütze，检索结果集的评价](https://www-nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html) |
 
 表 F-2　把同一条事实带到不同的规范中
 
-本书运行的基本图和重述练习使用 RDF 1.1。若读到“三元组项”，可对照 [RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) 与 [2026 年 11 月 16 日的 RDF 1.2 Concepts 候选推荐草案](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)。后者把三元组项作为 RDF 项来讨论。本书的固定输出不能用来判断任一工具对新语法的支持程度。
+**2026 年 12 月修订　先核版本，再决定采用哪种写法**
+
+标准数字化项目可从[国家标准信息页](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=25590A00B58C94EE8F675D1A6B01DD5F)核对 GB/T 48000.3—2026 的名称及实施日期，再按第 11 章复核条文身份。企业的审批人、执行权限和追责路径要另据业务制度建模。
+
+原版实验沿用 [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/)、[SPARQL 1.1](https://www.w3.org/TR/sparql11-query/) 和 [SHACL 2017](https://www.w3.org/TR/2017/REC-shacl-20170720/)。本分支的[两份扫描实验](../../examples/practice/双份扫描.md)将下列文档作为版本对照。前三项选取部分语法实测，第四项只作规范阅读。
+
+1. [RDF 1.2 Concepts，2026-11-16 候选推荐草案](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/)　查三元组项在数据模型中的位置。
+2. [Turtle 1.2，2026-12-18 工作草案](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/)　比较只重述和同时断言的写法。
+3. [SPARQL 1.2，2026-12-22 工作草案](https://www.w3.org/TR/2026/WD-sparql12-query-20261222/)　对照三元组项的类型检查和分量提取函数。
+4. [SHACL 1.2 Core，2026-12-17 工作草案](https://www.w3.org/TR/2026/WD-shacl12-core-20261217/)　区分已有来源的质量、至少有一个来源和应交清单的完整性。
 
 ## F.3　从材料读到知识服务
 

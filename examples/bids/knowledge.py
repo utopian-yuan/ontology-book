@@ -136,6 +136,7 @@ def publication():
         return fact,archive,allow
     assert [(record(x)[1][-2:]) for _,_,x in events[:-1]] == ["20","23","25","25"]
     assert view(25)==("YS-E",True,True) and view(26)==("YS-E",True,False)
+    print("观察日　依据　正式档案可取　本次用途获准")
     for day in (21,24,25,26,25):
         print(day, *view(day))
 

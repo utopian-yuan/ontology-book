@@ -1,39 +1,61 @@
-# 本体工程：从业务语义到可信智能系统
+<div align="center">
 
-**作者　袁梦伟、马金龙**　·　**公司　[广州启明致远](https://www.venaeon.com/)**
+![本体工程，书脊在翻开的书页中分出两个概念节点](images/logo.svg)
 
-**[📥 下载整书 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/heads/main/ontology-book.pdf)**　·　**[📖 在线阅读](https://utopian-yuan.github.io/ontology-book/book/目录.html)**　·　**[📦 下载同版实战资料](https://github.com/utopian-yuan/ontology-book/raw/refs/heads/main/OE39-20261226-01.zip)**
+# 本体工程
 
-七篇 39 章、294 节。资料版号 `OE39-20261226-01`。PDF 内附相同的实验包。上版 [643 页合订稿](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf)与[旧资料](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip)另存。
+**从业务语义到可信智能系统**
 
-[全书目录](#全书目录)　·　[随书实验](book/08-附录/E-实验环境与开源工程复现指南.md)　·　[邀请你一起修订](#邀请你一起修订)
+**简体中文** · [English](README.en.md)
 
-如果你有 AI ToB 项目想找合作伙伴，欢迎通过官网联系我们。
+[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](book/目录.md) &nbsp; [进阶读本 14 章](book/practice/README.md) &nbsp; [实验室](examples/lab/README.md) &nbsp; [下载与版本](#下载与版本) &nbsp; [微信加群](#微信读者群)
 
-## 本体为什么重要
+袁梦伟、马金龙 著 &nbsp; [启明致远 VENAEON](#关于启明致远) · [GitHub](https://github.com/utopian-yuan/ontology-book)
 
-数据可以在系统之间流转，业务含义却常常要靠人来解释。两个部门都说“客户”，指的可能分别是签约公司和它所属的集团。本体（Ontology）把这些概念、它们之间的关系和适用条件写成可以共享的模型。业务人员可以据此核对口径，报表和 AI 助手也能按约定的含义使用数据。
+</div>
 
-## 我们为什么写这本书
+一份签过字的合同，一份真实的验收报告。放进同一行，能证明投标人做过这项工程吗？
 
-我们写这本书，是希望第一次接触本体的人也能判断，自己的业务里哪些问题值得用本体来解决。为此，书里把从问题到模型的过程一步步展开。你可以带着一个熟悉的问题，选出需要记录的对象和关系，亲手建一个小模型，再换一组数据，看看原来的判断还成不成立。
+**[先试 30 分钟，替许老师核一遍送审稿](examples/lab/教育标.md)**　翻六页材料，写下三行判断，再跟第 4 章核对。第一次只需纸笔。
 
-第 4 章，小周交来一份送审稿。合同是真的，验收也通过了，许老师为什么还要退回第 3 行？请你沿着页码查一次。接下来，读者为澄川数科建立模型，把同样的判断写进查询和校验，再从合同、补充协议与验收报告重建它所用的知识。到了第二次投标，换了文件、条款和经办人，原来的办法还能帮上什么忙？
+## 从哪里开始
 
-## 怎样使用这一版
+| 手头的任务 | 从这里进入 | 做完后留下 |
+| --- | --- | --- |
+| 第一次学本体，或要交付企业工程 | [主书《本体工程》](book/00-如何使用本书.md) | 跟随澄川数科两次投标，从一行申报走到独立交接 |
+| 已经有模型，想验证它还能用在哪里 | [进阶读本《本体驱动智能》](book/practice/README.md) | 在财务、制造、办公等场景中复核自己的判断 |
+| 有材料，想亲手运行或改动条件 | [本体工程实验室](examples/lab/README.md) | [七份工作表](examples/lab/templates/README.md)、原件、查询和可以交给同事的记录 |
 
-- 第一次接触本体，从[一册缺页的书](book/01-理解问题/01-从信息孤岛到可计算语义.md)和[一张问题卡](book/01-理解问题/03-用业务问题定义项目范围.md)开始。前三章可用纸笔试读。
-- 接手企业工程，先做[教育标示范](book/01-理解问题/04-本体工程的生命周期与整体架构.md)。资料包里先只取“投标试做/01”。需要单独复验时看[取题说明](先读我.md)和[实验路线](examples/实验路线.md)。
-- 负责投入与验收，可从[企业实施与费用](book/06-企业架构与治理/34-企业本体工程的实施与持续运营.md)跳到[项目交付](book/07-综合实战/39-综合验收、价值评估与项目交付.md)。本书用合成材料练习，现场工时、客户收益与实际递交另需证据。
+## 动手实验
 
-## 邀请你一起修订
+拿到含 `lab.py` 的源码，在根目录运行。第一行单取题袋，第二行等写下意见再运行，只核 V2。查档、新稿、复核及独立卷请按[分袋顺序](examples/lab/教育标.md#每次只核手里这一袋)领取。换行业时，试着把一张发票的分项结算改成整体验收，看看同一组凭证还允许送审多少。
 
-如果你做过业务建模、知识图谱或 Agent 项目，欢迎挑一节你熟悉的内容，指出一处不准确的定义，补一个实际工作中遇到的反例，或直接提交改稿。如果你刚开始学，告诉我们哪一页、哪一步没看懂，也是对这本书的帮助。[提出问题或建议](https://github.com/utopian-yuan/ontology-book/issues) · [参与修订](CONTRIBUTING.md)
+```sh
+python3 lab.py take 01 ../我的初审
+python3 lab.py chapter 4
+python3 lab.py case invoice
+```
+
+以上用 Python 3.10 或更新版本即可。图查询请按[实验室说明](examples/lab/README.md)安装依赖。需要[全部实验与预期](examples/实验路线.md)或[本地建站与核验](CONTRIBUTING.md#本地复核)，请在交卷后打开。
+
+## 下载与版本
+
+[正式阅读站](https://utopian-yuan.github.io/ontology-book/)随主分支发布，可能与此试读版不同。
+
+| 版本 | 阅读与下载 | 内容范围 |
+| --- | --- | --- |
+| 在线试读 `OE-LAB-02` | [主书全文目录](#全书目录) · [实践篇目录](#实践篇目录) · [实验室](examples/lab/README.md) | 含新增跨行业案例、标准换版与 RDF 1.2 对照实验 |
+| 主书原版 `OE39-20261226-01` | [464 页 PDF](ontology-book.pdf) · [同版 ZIP](OE39-20261226-01.zip) | PDF 已内嵌同版 ZIP，二者均不含本次增补 |
+| 历史版 `BPLUS-20261221-01` | [643 页 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [同版 ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | 六篇 30 章，练习编号和材料须按历史版使用 |
 
 ## 全书目录
 
-[前言](book/00-前言.md) · [如何使用本书](book/00-如何使用本书.md) · [详细目录（含各章小节）](book/目录.md)
+[按小节查阅](book/目录.md)　·　袁梦伟、马金龙 著　·　七篇 39 章，294 节
 
+<details>
+<summary>展开主书章节、附录与后言</summary>
+
+[前言](book/00-前言.md) · [如何使用本书](book/00-如何使用本书.md) · [详细目录（含各章小节）](book/目录.md)
 
 ### 第一篇　认识本体工程
 
@@ -105,7 +127,93 @@
 - [附录 F　技术标准、开源工具与延伸阅读](book/08-附录/F-技术标准、开源工具与延伸阅读.md)
 - [后言](book/99-后记.md)
 
+</details>
+
+## 实践篇目录
+
+[按问题对读](book/practice/README.md)　·　马金龙 编著　·　底稿 V2.13　·　[独立使用说明](book/practice/LICENSE.md)
+
+<details>
+<summary>展开 14 章、附录与资料来源</summary>
+
+[自序、编者按与前言](book/practice/00-卷首.md) · [主书对读表](book/practice/README.md)
+
+| 实践篇章节 | 带着问题读 |
+| --- | --- |
+| [01　从语义孤岛到本体驱动智能](book/practice/01.md) | 同一位客户的两项交付，能合起来算一次延期吗？ |
+| [02　Palantir Ontology 与 AIP](book/practice/02.md) | 行动已经提交，通知发出了吗？ |
+| [03　本体论、知识工程与企业知识底座](book/practice/03.md) | 校验报告没有违规，泵的参数就齐了吗？ |
+| [04　企业本体建模](book/practice/04.md) | 六要素怎样落到一次参数更正上？ |
+| [05　对象、状态与生命周期建模](book/practice/05.md) | 有编号却查不到，可以退回用别名吗？ |
+| [06　关系、事件、规则与流程建模](book/practice/06.md) | 两条记录指向同一台设备吗？ |
+| [07　可治理 Agent 的知识工程](book/practice/07.md) | 允许偏差 ±5% 究竟约束哪一项？ |
+| [08　本体平台、Agent Runtime 与治理运营](book/practice/08.md) | 看到了最新一条，能证明之前的都到了吗？ |
+| [09　本体驱动的 Agent 执行](book/practice/09.md) | 创建请求超时，客户经理为什么仍没收到任务？ |
+| [10　行业可治理 Agent 场景实践](book/practice/10.md) | 按时率从 92% 降到 80%，该增派人手吗？ |
+| [11　智能办公可治理 Agent 综合案例](book/practice/11.md) | 检索找回五份材料，能说明查得全吗？ |
+| [12　财务会计知识工程综合案例](book/practice/12.md) | 十万元的发票，这一次可以送审多少？ |
+| [13　智能制造知识工程综合案例](book/practice/13.md) | 复盘时换过刀，怎样还原加工现场？ |
+| [14　本体工程的演化与未来趋势](book/practice/14.md) | 试点得了 3.90 分，可以上线吗？ |
+
+[附录 A—C](book/practice/appendix.md) · [参考文献](book/practice/references.md) · [致谢](book/practice/thanks.md)
+
+</details>
+
+## 仓库导航
+
+<details>
+<summary>查看目录分工和检查入口</summary>
+
+| 位置 | 用途 |
+| --- | --- |
+| [book/](book/) | 主书 Markdown、附录、插图和[书稿清单](book/manifest.json) |
+| [book/practice/](book/practice/README.md) | 实践篇正文、原图、文献与[对读清单](book/practice/manifest.json) |
+| [examples/](examples/实验路线.md) | 投标题袋、知识图谱查询、行业实验及复算结果 |
+| [references/](references/research-notes.md) | 文献出处、标准版本与核查边界 |
+| [scripts/](scripts/) | 结构检查、阅读站构建及原版附件复验 |
+
+</details>
+
+## 关于启明致远
+
+[广州启明致远智能技术有限公司（VENAEON）](https://www.venaeon.com/#overview)位于广州，聚焦企业级人工智能应用和数字化解决方案，面向航空、核电、能源、金融和高新制造等行业。企业在这些场景中经常需要回答三个问题。知识从哪里来，谁可以使用，操作之后怎样核实结果？
+
+<details>
+<summary>产品方向与教学案例</summary>
+
+下表按[官网产品方案](https://www.venaeon.com/#solutions)整理阅读线索。右栏链接的是书中的教学案例，运行实验无需购买产品或接入企业服务。
+
+| 产品方向 | 可以带到书中的问题 | 相关章节 |
+| --- | --- | --- |
+| **璟问 AuraAsk** · 企业知识问答 | 引用的规程是否有效，提问者是否有权阅读？ | [主书 25　检索增强生成](book/05-本体与人工智能/25-本体驱动的检索增强生成.md) |
+| **璟疏 AuraMeet** · AI 会议纪要 | 如何把发言、决议、责任人和待办分别记录？ | [实践篇 11　智能办公](book/practice/11.md) |
+| **璟审 AuraAudit** · 智能审核 | 证据缺失与存在反证，分别交给谁复核？ | [实践篇 10　行业场景](book/practice/10.md) |
+| **璟智 AuraAgent** · Agent 编排 | 哪一步需要授权，操作超时后如何查证？ | [主书 28　受控业务行动](book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md) |
+| **璟萃 AuraToken** · AI 用量治理 | 如何把模型调用、令牌消耗与具体任务对应起来？ | [实践篇 08　平台与运行治理](book/practice/08.md) |
+| **璟维 AuraOps** · 智能运维 | 设备告警和变更先后发生，能否据此确定故障原因？ | [实践篇 06　关系、事件与规则](book/practice/06.md) |
+
+[行业应用](https://www.venaeon.com/#industries)　·　[咨询与项目合作](https://www.venaeon.com/#contact)　·　[contact@venaeon.com](mailto:contact@venaeon.com)
+
+</details>
+
+## 微信读者群
+
+欢迎加入《本体工程》读者群，一起讨论本体建模、知识图谱和 Agent 工程实践。用微信扫一扫下方二维码，或在手机上[打开原图](images/wechat-group.jpg)，保存后从微信扫一扫的相册中选择。
+
+<p align="center">
+  <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="328" alt="微信群「本体工程：业务语义到可信智能系统」入群二维码"></a>
+</p>
+
+本次群码在 **2027 年 1 月 3 日前**有效。若已失效，请[提交 Issue 提醒更新](https://github.com/utopian-yuan/ontology-book/issues)。无需公开个人微信号。
+
+## 参与修订
+
+欢迎[提交勘误或建议](https://github.com/utopian-yuan/ontology-book/issues)和 Pull Request。请写明主书资料号或实践篇版本、章节及原句。修改规则时，最好附一条能让新旧规则算出不同结果的合成记录。请勿上传真实客户资料、凭据或未经许可的材料。
+
+[贡献指南](CONTRIBUTING.md) · [完整验证命令](CONTRIBUTING.md#本地复核) · [实验结果](examples/results.json)
+
 ## 资料与许可
 
-本仓库采用 MIT 许可，引用的第三方资料适用各自的许可条件。[资料来源](references/research-notes.md) · [许可全文](LICENSE)
-
+- 原项目采用 [MIT 许可](LICENSE)，版权声明与出处见 [NOTICE](NOTICE)。复用适用 MIT 的文件时，请保留版权及许可声明。
+- 马金龙编著的独立实践篇及插图见[实践篇使用说明](book/practice/LICENSE.md)。引用的文献、标准及第三方资料依各自条款使用。
+- [主书资料核查记录](references/research-notes.md) · [实践篇参考文献](book/practice/references.md) · [贡献指南](CONTRIBUTING.md)

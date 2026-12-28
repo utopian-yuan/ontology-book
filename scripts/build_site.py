@@ -1,4 +1,4 @@
-"""Build the static Chinese reading site from tracked Markdown and book manifests."""
+"""Build the reading site and bilingual guides from tracked Markdown and book manifests."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from build_materials import EDITION
+from build_lab import REVISION, build as build_lab
+from reader_features import enhance, search_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +63,7 @@ class Links(HTMLParser):
         self.ids.update(value for key, value in attrs if key == "id" and value)
         if tag == "a":
             self.hrefs.extend(value for key, value in attrs if key == "href" and value)
-        elif tag in {"iframe", "img"}:
+        elif tag in {"iframe", "img", "script"}:
             self.hrefs.extend(value for key, value in attrs if key == "src" and value)
         elif tag == "object":
             self.hrefs.extend(value for key, value in attrs if key == "data" and value)
@@ -86,6 +88,23 @@ def item_label(item: dict) -> str:
 
 
 def navigation(current: Path, book_title: str, parts: list[dict], items: list[dict]) -> str:
+    if current == OUT / "README.en.html":
+        return f"""
+        <a class="nav-home" href="README.en.html"><img src="images/logo.svg" width="44" height="44" alt="">Ontology Engineering</a>
+        <a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+        <a href="#where-to-start">Where to start</a>
+        <a href="#run-the-examples">Run the examples</a>
+        <a href="#editions-and-downloads">Editions and downloads</a>
+        <a href="#main-book">Main book · 39 chapters</a>
+        <a href="#companion">Companion · 14 chapters</a>
+        <a href="#repository-guide">Repository guide</a>
+        <a href="#about-venaeon">About VENAEON</a>
+        <a href="#contributing">Contributing</a>
+        <a href="#sources-and-licenses">Sources and licenses</a>
+        <span class="nav-group">Original Chinese edition</span>
+        <a href="ontology-book.pdf" download>Download PDF</a>
+        <a href="{EDITION}.zip" download>Download ZIP</a>
+        """
     part_titles = {part["id"]: part["title"] for part in parts}
     group_titles = {
         "part-00": "卷首",
@@ -93,23 +112,46 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         "part-99": "卷末",
     }
     output = [
-        '<a class="nav-home" href="{}">{}<span>广州启明致远 · 七篇 39 章</span></a>'.format(
+        '<a class="nav-home" href="{}"><img src="{}" width="44" height="44" alt="">{}</a>'.format(
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
-            html.escape(book_title),
+            html.escape(relative_link(current, OUT / "images/logo.svg"), quote=True),
+            html.escape(book_title.split("：", 1)[0]),
         ),
-        '<a href="{}">目录</a>'.format(
+        '<a href="{}" lang="en" hreflang="en">English guide</a>'.format(
+            html.escape(relative_link(current, OUT / "README.en.html"), quote=True)
+        ),
+        '<a href="{}">主书目录 · 七篇 39 章</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
         ),
-        '<a href="{}" download>下载整书 PDF</a>'.format(
+        '<a href="{}">进阶读本 · 14 章对读</a>'.format(
+            html.escape(relative_link(current, OUT / "book/practice/README.html"), quote=True)
+        ),
+        '<a href="{}">实验室 · 领题与复算</a>'.format(
+            html.escape(relative_link(current, OUT / "examples/lab/README.html"), quote=True)
+        ),
+        '<a href="{}" download>主书原版 PDF</a>'.format(
             html.escape(relative_link(current, OUT / "ontology-book.pdf"), quote=True)
         ),
-        '<a href="{}" download>同版资料 ZIP</a>'.format(
+        '<a href="{}" download>主书原版资料 ZIP</a>'.format(
             html.escape(relative_link(current, OUT / (EDITION + ".zip")), quote=True)
         ),
         '<a href="{}">先读我 · 取题方法</a>'.format(
             html.escape(relative_link(current, OUT / "先读我.html"), quote=True)
         ),
     ]
+    if current.is_relative_to(OUT / "book/practice"):
+        companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
+        output.append('<span class="nav-group">本体驱动智能 · 实践篇</span>')
+        for chapter in companion["chapters"]:
+            target = Path(chapter["path"]).with_suffix(".html")
+            active = ' aria-current="page"' if target.name == current.name else ""
+            output.append(
+                f'<a href="{html.escape(target.as_posix(), quote=True)}"{active}>'
+                f'<span class="nav-number">{chapter["chapter"]:02}</span>'
+                f'{html.escape(chapter["title"])}</a>'
+            )
+        output.append('<a class="nav-group" href="appendix.html">附录 A—C</a>')
+        output.append('<a href="references.html">实践篇参考文献</a>')
     grouped: dict[str, list[dict]] = {}
     for item in items:
         if item["kind"] == "front":
@@ -143,6 +185,19 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     return "\n".join(output)
 
 
+def validate_guide(source: Path, markup: str, items: list[dict]) -> None:
+    """Check the README itself before the sidebar adds its own chapter links."""
+    guide = Links()
+    guide.feed(markup)
+    companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
+    required = {"images/logo.svg", "README.html" if source.stem == "README.en" else "README.en.html"}
+    required.update("book/" + Path(item["path"]).with_suffix(".html").as_posix() for item in items)
+    required.update("book/practice/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
+    missing = required.difference(unquote(href) for href in guide.hrefs)
+    if missing:
+        raise ValueError(f"{source.name} is missing guide links: {sorted(missing)}")
+
+
 def render(source: Path, destination: Path, book_title: str, parts: list[dict], items: list[dict]) -> None:
     process = subprocess.run(
         ["pandoc", "--from=gfm", "--to=html5", "--lua-filter", str(FILTER)],
@@ -151,34 +206,67 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
         capture_output=True,
         check=True,
     )
+    if source in (ROOT / "README.md", ROOT / "README.en.md"):
+        validate_guide(source, process.stdout, items)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    article = enhance(source, process.stdout)
     title = title_of(source)
     css = relative_link(destination, OUT / "style.css")
     nav = navigation(destination, book_title, parts, items)
+    icon = html.escape(relative_link(destination, OUT / "images/logo.svg"), quote=True)
+    footer = f"袁梦伟、马金龙 · 广州启明致远 · 在线试读 {REVISION} · 原版 {EDITION}"
+    if source.is_relative_to(BOOK / "practice"):
+        footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 进阶读本 · 协作修订稿 · <a href='LICENSE.html'>使用说明</a>"
+    article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
+    english = source == ROOT / "README.en.md"
+    page_title = f"{title} · {book_title}" if source != ROOT / "README.md" else book_title
+    description = f"{book_title} · 中文开源书与随书练习"
+    home = relative_link(destination, OUT / "index.html")
+    materials = relative_link(destination, OUT / "examples/lab/README.html")
+    reader_js = relative_link(destination, OUT / "scripts/reader.js")
+    root = relative_link(destination, OUT)
+    if source.is_relative_to(BOOK / "practice"):
+        description = "马金龙编著《本体驱动智能》V2.13 协作修订稿。请参阅进阶读本独立使用说明。"
+    if english:
+        page_title = f"{title} · English guide"
+        description = "English guide to the Chinese book on ontology engineering, its companion and exercises."
+        home, materials = "README.en.html", "#editions-and-downloads"
+        footer = f"Mengwei Yuan and Jinlong Ma · VENAEON · Revision of {EDITION}"
+    page_kind = "home" if source == ROOT / "README.md" else "reader"
+    local_title = "This page" if english else "本页目录"
+    find = "Search Chinese text" if english else "搜索全书"
     document = f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="{'en' if english else 'zh-CN'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <meta name="description" content="{html.escape(book_title)} · 中文开源书与随书练习">
-  <title>{html.escape(title)} · {html.escape(book_title)}</title>
+  <link rel="icon" type="image/svg+xml" href="{icon}">
+  <meta name="description" content="{html.escape(description)}">
+  <title>{html.escape(page_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
 </head>
-<body>
-  <a class="skip" href="#content">跳到正文</a>
+<body class="{page_kind}" data-root="{root}/">
+  <script src="{reader_js}" defer></script>
+  <a class="skip" href="#content">{'Skip to content' if english else '跳到正文'}</a>
   <div class="layout">
-    <nav aria-label="全书章节" class="sidebar">{nav}</nav>
+    <nav aria-label="{'Guide sections' if english else '全书章节'}" class="sidebar">{nav}</nav>
     <div class="mobile-tools">
       <details>
-        <summary>目录与下载</summary>
-        <nav class="sidebar" aria-label="章节与文件">{nav}</nav>
+        <summary>{'Contents' if english else '目录与下载'}</summary>
+        <nav class="sidebar" aria-label="{'Sections and downloads' if english else '章节与文件'}">{nav}</nav>
       </details>
-      <a href="{html.escape(relative_link(destination, OUT / 'index.html'), quote=True)}">本体工程</a>
-      <a href="{html.escape(relative_link(destination, OUT / '先读我.html'), quote=True)}">随书资料</a>
+      <a href="{html.escape(home, quote=True)}">{'English guide' if english else '本体工程'}</a>
+      <a href="{html.escape(materials, quote=True)}">{'Downloads' if english else '实验室'}</a>
     </div>
-    <main id="content"><article>{process.stdout}</article>
-      <footer>袁梦伟、马金龙 · 广州启明致远 · {EDITION} · 教学样本与公开公告摘编</footer>
+    <main id="content">
+      <div class="tools" hidden>
+        <details id="local"><summary>{local_title}</summary><nav aria-label="{local_title}"></nav></details>
+        <a id="resume" hidden>{'Resume' if english else '继续上次阅读'}</a>
+        <button id="search" type="button">{find}</button>
+        <progress max="1" value="0" aria-label="阅读进度"></progress>
+      </div>
+      <article{article_class}>{article}</article>
+      <footer>{footer}</footer>
     </main>
   </div>
   <script>
@@ -263,7 +351,7 @@ def main() -> None:
     OUT.mkdir()
     shutil.copy2(ROOT / "scripts" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").touch()
-    sources = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "先读我.md"]
+    sources = [ROOT / "README.md", ROOT / "README.en.md", ROOT / "CONTRIBUTING.md", ROOT / "先读我.md"]
     if any(source not in tracked for source in sources):
         raise ValueError("A required site source is not tracked")
     sources += sorted(path for path in tracked if path.suffix == ".md" and path.is_relative_to(BOOK))
@@ -280,6 +368,8 @@ def main() -> None:
     shutil.copy2(OUT / "README.html", OUT / "index.html")
     html_files.append(OUT / "index.html")
     html_files.extend(copy_assets(tracked))
+    build_lab(OUT, tracked)
+    search_index(OUT)
     for directory in sorted(path for path in OUT.rglob("*") if path.is_dir()):
         page = directory / "index.html"
         if page.exists():
@@ -304,6 +394,16 @@ def main() -> None:
         )
         html_files.append(page)
     validate_links(html_files)
+    # Count the rendered elements too. A missing blank line can turn a table
+    # into plain text even when all the original Markdown rows are present.
+    practice = OUT / "book/practice"
+    pages = [practice / f"{n:02}.html" for n in range(1, 15)]
+    body = "\n".join(page.read_text(encoding="utf-8") for page in [*pages, practice / "appendix.html"])
+    for tag, count in (("table", 132), ("tr", 892), ("pre", 45)):
+        if len(re.findall(rf"<{tag}\b", body)) != count:
+            raise ValueError(f"Unexpected number of rendered practice elements: {tag}")
+    if body.count('class="volume-number"') != 14 or body.count('class="chapter-display"') != 80:
+        raise ValueError("Review practice headings and figure captions")
     print(f"Site built: {len(html_files)} HTML pages, all local links and anchors resolve")
 
 
