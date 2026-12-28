@@ -204,7 +204,7 @@ python3 lab.py case invoice
   <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="328" alt="微信群「本体工程：业务语义到可信智能系统」入群二维码"></a>
 </p>
 
-本次群码在 **2027 年 1 月 3 日前**有效。若已失效，请[提交 Issue 提醒更新](https://github.com/utopian-yuan/ontology-book/issues)。无需公开个人微信号。
+本次群码在 **2027 年 1 月 3 日前**有效。
 
 ## 参与修订
 
@@ -215,5 +215,4 @@ python3 lab.py case invoice
 ## 资料与许可
 
 - 原项目采用 [MIT 许可](LICENSE)，版权声明与出处见 [NOTICE](NOTICE)。复用适用 MIT 的文件时，请保留版权及许可声明。
-- 马金龙编著的独立实践篇及插图见[实践篇使用说明](book/practice/LICENSE.md)。引用的文献、标准及第三方资料依各自条款使用。
 - [主书资料核查记录](references/research-notes.md) · [实践篇参考文献](book/practice/references.md) · [贡献指南](CONTRIBUTING.md)
