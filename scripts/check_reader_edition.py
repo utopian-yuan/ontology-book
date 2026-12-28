@@ -11,17 +11,18 @@ from zipfile import ZipFile
 
 from build_materials import EDITION, PUBLISHED, ROOT, reader_files, verify
 from reading_layout import measure
+from build_lab import NAME, REVISION, contents
 
 
-def check_archive(archive: Path, items: dict[str, bytes]) -> None:
+def check_archive(archive: Path, items: dict[str, bytes], edition=EDITION) -> None:
     """Compare members, allowing lossless compression to vary by platform."""
     with ZipFile(archive) as bundle:
-        expected = {EDITION + "/" + name for name in items}
+        expected = {edition + "/" + name for name in items}
         actual = bundle.namelist()
         if len(set(actual)) != len(actual) or set(actual) != expected:
             raise ValueError(f"Unexpected, missing or duplicate reader files in {archive.name}")
         for name, content in items.items():
-            entry = bundle.getinfo(EDITION + "/" + name)
+            entry = bundle.getinfo(edition + "/" + name)
             if entry.file_size != len(content) or bundle.read(entry) != content:
                 raise ValueError(f"{archive.name} has stale content: {name}")
 
@@ -35,6 +36,8 @@ def main() -> None:
     if pdf.read_bytes() != (site / pdf.name).read_bytes():
         raise ValueError("The site has a different book PDF")
     tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
+    lab_files = contents(ROOT / os.fsdecode(name) for name in tracked.split(b"\0") if name)
+    check_archive(site / NAME, lab_files, REVISION)
     if os.fsencode(kit.name) not in tracked.split(b"\0"):
         raise ValueError(f"The reader download must be tracked: {kit.name}")
     download = (ROOT / kit.name).read_bytes()
@@ -74,6 +77,7 @@ def main() -> None:
             raise ValueError(f"Review printed page number {page}")
     print(json.dumps({
         "edition": EDITION,
+        "lab": {"revision": REVISION, "members": len(lab_files)},
         "pages": len(pages),
         # These counts guide a visual inspection, never a target page count.
         "first_five": layout["first_five"],

@@ -21,11 +21,13 @@
 ```sh
 python -m pip install -r requirements.txt
 python scripts/check_book_structure.py
+python scripts/check_practice.py
 python scripts/test_book_structure.py
+python scripts/test_lab.py
 python examples/verify_all.py --check
 python scripts/build_site.py
 python scripts/check_reader_edition.py
 python scripts/check_publication_files.py
 ```
 
-生成的阅读站入口为 `site/index.html`。如需核对实践篇的图表、引文与示例，另运行 `python scripts/check_practice.py`。旧版整书和内嵌资料按同一资料号保存，新修订以 Markdown 为准。
+生成的阅读站入口为 `site/index.html`。进阶读本保留独立署名和许可。网页构建会生成与纸书分开的实验包，交付检查会逐一核对两种资料。旧版整书和内嵌资料按同一资料号保存，新修订以 Markdown 为准。

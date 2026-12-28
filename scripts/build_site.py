@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from build_materials import EDITION
+from build_lab import REVISION, build as build_lab
+from reader_features import enhance, search_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +63,7 @@ class Links(HTMLParser):
         self.ids.update(value for key, value in attrs if key == "id" and value)
         if tag == "a":
             self.hrefs.extend(value for key, value in attrs if key == "href" and value)
-        elif tag in {"iframe", "img"}:
+        elif tag in {"iframe", "img", "script"}:
             self.hrefs.extend(value for key, value in attrs if key == "src" and value)
         elif tag == "object":
             self.hrefs.extend(value for key, value in attrs if key == "data" and value)
@@ -121,16 +123,16 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         '<a href="{}">主书目录 · 七篇 39 章</a>'.format(
             html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
         ),
-        '<a href="{}">实践篇 · 14 章对读</a>'.format(
+        '<a href="{}">进阶读本 · 14 章对读</a>'.format(
             html.escape(relative_link(current, OUT / "book/practice/README.html"), quote=True)
         ),
-        '<a href="{}">六组案例复算</a>'.format(
-            html.escape(relative_link(current, OUT / "examples/practice/README.html"), quote=True)
+        '<a href="{}">实验室 · 领题与复算</a>'.format(
+            html.escape(relative_link(current, OUT / "examples/lab/README.html"), quote=True)
         ),
         '<a href="{}" download>主书原版 PDF</a>'.format(
             html.escape(relative_link(current, OUT / "ontology-book.pdf"), quote=True)
         ),
-        '<a href="{}" download>同版资料 ZIP</a>'.format(
+        '<a href="{}" download>主书原版资料 ZIP</a>'.format(
             html.escape(relative_link(current, OUT / (EDITION + ".zip")), quote=True)
         ),
         '<a href="{}">先读我 · 取题方法</a>'.format(
@@ -207,24 +209,32 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     if source in (ROOT / "README.md", ROOT / "README.en.md"):
         validate_guide(source, process.stdout, items)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    article = enhance(source, process.stdout)
     title = title_of(source)
     css = relative_link(destination, OUT / "style.css")
     nav = navigation(destination, book_title, parts, items)
     icon = html.escape(relative_link(destination, OUT / "images/logo.svg"), quote=True)
-    footer = f"袁梦伟、马金龙 · 广州启明致远 · 主书原版 {EDITION} · 分支修订稿"
+    footer = f"袁梦伟、马金龙 · 广州启明致远 · 在线试读 {REVISION} · 原版 {EDITION}"
     if source.is_relative_to(BOOK / "practice"):
-        footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 配套读本 · 协作修订稿"
+        footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 进阶读本 · 协作修订稿 · <a href='LICENSE.html'>使用说明</a>"
     article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
     english = source == ROOT / "README.en.md"
     page_title = f"{title} · {book_title}" if source != ROOT / "README.md" else book_title
     description = f"{book_title} · 中文开源书与随书练习"
     home = relative_link(destination, OUT / "index.html")
-    materials = relative_link(destination, OUT / "先读我.html")
+    materials = relative_link(destination, OUT / "examples/lab/README.html")
+    reader_js = relative_link(destination, OUT / "scripts/reader.js")
+    root = relative_link(destination, OUT)
+    if source.is_relative_to(BOOK / "practice"):
+        description = "马金龙编著《本体驱动智能》V2.13 协作修订稿。请参阅进阶读本独立使用说明。"
     if english:
         page_title = f"{title} · English guide"
         description = "English guide to the Chinese book on ontology engineering, its companion and exercises."
         home, materials = "README.en.html", "#editions-and-downloads"
         footer = f"Mengwei Yuan and Jinlong Ma · VENAEON · Revision of {EDITION}"
+    page_kind = "home" if source == ROOT / "README.md" else "reader"
+    local_title = "This page" if english else "本页目录"
+    find = "Search Chinese text" if english else "搜索全书"
     document = f"""<!doctype html>
 <html lang="{'en' if english else 'zh-CN'}">
 <head>
@@ -235,7 +245,8 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
   <title>{html.escape(page_title)}</title>
   <link rel="stylesheet" href="{html.escape(css, quote=True)}">
 </head>
-<body>
+<body class="{page_kind}" data-root="{root}/">
+  <script src="{reader_js}" defer></script>
   <a class="skip" href="#content">{'Skip to content' if english else '跳到正文'}</a>
   <div class="layout">
     <nav aria-label="{'Guide sections' if english else '全书章节'}" class="sidebar">{nav}</nav>
@@ -245,9 +256,16 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
         <nav class="sidebar" aria-label="{'Sections and downloads' if english else '章节与文件'}">{nav}</nav>
       </details>
       <a href="{html.escape(home, quote=True)}">{'English guide' if english else '本体工程'}</a>
-      <a href="{html.escape(materials, quote=True)}">{'Downloads' if english else '随书资料'}</a>
+      <a href="{html.escape(materials, quote=True)}">{'Downloads' if english else '实验室'}</a>
     </div>
-    <main id="content"><article{article_class}>{process.stdout}</article>
+    <main id="content">
+      <div class="tools" hidden>
+        <details id="local"><summary>{local_title}</summary><nav aria-label="{local_title}"></nav></details>
+        <a id="resume" hidden>{'Resume' if english else '继续上次阅读'}</a>
+        <button id="search" type="button">{find}</button>
+        <progress max="1" value="0" aria-label="阅读进度"></progress>
+      </div>
+      <article{article_class}>{article}</article>
       <footer>{footer}</footer>
     </main>
   </div>
@@ -350,6 +368,8 @@ def main() -> None:
     shutil.copy2(OUT / "README.html", OUT / "index.html")
     html_files.append(OUT / "index.html")
     html_files.extend(copy_assets(tracked))
+    build_lab(OUT, tracked)
+    search_index(OUT)
     for directory in sorted(path for path in OUT.rglob("*") if path.is_dir()):
         page = directory / "index.html"
         if page.exists():

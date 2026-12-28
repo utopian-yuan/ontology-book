@@ -22,7 +22,7 @@ class BookValidation(unittest.TestCase):
         for name in ("book", "examples"):
             shutil.copytree(ROOT / name, self.root / name, ignore=shutil.ignore_patterns("__pycache__", "runs"))
         (self.root / "references").mkdir()
-        for path in ("references/research-notes.md", "LICENSE", "requirements.txt", "先读我.md"):
+        for path in ("references/research-notes.md", "LICENSE", "requirements.txt", "先读我.md", "lab.py"):
             shutil.copy2(ROOT / path, self.root / path)
         self.manifest = self.root / "book/manifest.json"
         self.book = json.loads(self.manifest.read_text(encoding="utf-8"))

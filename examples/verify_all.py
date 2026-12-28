@@ -164,6 +164,10 @@ def markdown_paths(reader: bool):
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in {
             "dist", "site", "__pycache__", "node_modules", "分批试做", "投标试做", "venv",
         }]
+        # The independently licensed volume is verified by check_practice.py.
+        # Count only the files shipped in the main-book archive in the saved report.
+        if reader and path == ROOT / "book":
+            dirs[:] = [d for d in dirs if d != "practice"]
         if reader and path == ROOT:
             dirs[:] = [d for d in dirs if d in {"book", "examples", "references"}]
         for name in files:
@@ -972,6 +976,9 @@ def report() -> dict:
         "book": book,
         "two_scans": json.loads(run("examples/practice/claims.py")),
         "practice_v213": json.loads(run("examples/practice/replay.py")),
+        "learning_lab": {key: json.loads(run("lab.py", "case", key)) for key in
+                         ("trace", "compare", "invoice", "pump", "scope", "batch", "retrieval",
+                          "delay", "timeout", "tool", "pilot")},
         "bids": {
             "chapters_replayed": replayed,
             "originals": len(json.loads((HERE / "bids/inventory.json").read_text(encoding="utf-8"))),

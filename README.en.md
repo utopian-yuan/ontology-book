@@ -8,87 +8,49 @@
 
 [简体中文](README.md) · **English**
 
-[**Start reading**](book/00-如何使用本书.md) &nbsp; [Main book](#main-book) &nbsp; [Companion](#companion) &nbsp; [Run the examples](#run-the-examples) &nbsp; [Downloads](#editions-and-downloads) &nbsp; [Join on WeChat](#wechat-reader-group)
+[**Start reading**](book/00-如何使用本书.md) &nbsp; [Main book](#main-book) &nbsp; [Companion](#companion) &nbsp; [Lab](examples/lab/README.md) &nbsp; [Downloads](#editions-and-downloads) &nbsp; [Join on WeChat](#wechat-reader-group)
 
 Mengwei Yuan (袁梦伟) and Jinlong Ma (马金龙) &nbsp; [VENAEON](#about-venaeon) · [GitHub](https://github.com/utopian-yuan/ontology-book)
 
 </div>
 
-A supplier sends a ¥100,000 invoice. The buyer has accepted ¥60,000 worth of goods. How much can an AI assistant submit for approval today?
-
-The answer depends on whether the contract allows settlement by line item or requires acceptance of the entire order. This book shows how to use an **ontology** to define delivery, acceptance and settlement, a **knowledge graph** to trace the evidence for each line, and an **agent** to carry out authorized actions and verify the outcome. [Run the example](#run-the-examples) to see what changes when you vary a single contract term.
+A bid cites a signed contract and an acceptance report. Both are genuine. Do the two documents describe the same project? [Try the first review](examples/lab/教育标.md) before reading the answer.
 
 ## Where to start
 
-This guide includes English titles for all 39 chapters of the main book and all 14 chapters of the companion. The chapters, PDFs and most exercise materials are in **Simplified Chinese**. The [bilingual glossary](book/08-附录/A-中英术语表.md) pairs Chinese and English terms.
-
-| Question | Read first | Try it |
-| --- | --- | --- |
-| Which library book has a missing page? | [Chapter 1 · A damaged book](book/01-理解问题/01-从信息孤岛到可计算语义.md) | Distinguish the work, the edition and the copy that needs repair. |
-| If both the contract and the report are genuine, why was the bid returned? | [Chapter 4 · An education tender](book/01-理解问题/04-本体工程的生命周期与整体架构.md) | Trace the third row back to the report and project it actually cites. |
-| Do two scans count as independent evidence? | [Chapter 12 · RDF](book/03-形式化与验证/12-RDF：用三元组表达知识.md) · [Two scans](examples/practice/双份扫描.md) | Count registrations, distinct statements and direct assertions separately. |
-| The account manager has no task. Is it safe to retry? | [Chapter 29 · Agent runtime](book/05-本体与人工智能/29-Agent运行时怎样使用本体.md) · [Companion 09](book/practice/09.md) | Use the request ID to check creation and assignment separately. |
-| How much of the invoice can go for approval? | [Companion 12 · Accounting](book/practice/12.md) | Change only the settlement rule and run the calculation again. |
-| A machine tool was replaced. Which tool ID belongs in the incident report? | [Companion 13 · Manufacturing](book/practice/13.md) | Look up the installation in effect at the time of machining. |
+- **Main book** · [Read the Chinese guide](book/00-如何使用本书.md) and follow one team through two bids. Seven parts cover modeling, evidence, agent actions and handover.
+- **Advanced companion** · [Choose a question](book/practice/README.md) from Jinlong Ma’s fourteen chapters. Read the relevant passage, then return to the exercise in the main book.
+- **Lab** · [Open the exercises](examples/lab/README.md), [test another industry](examples/lab/迁移练习.md) or copy the [seven templates](examples/lab/templates/README.md). Book text and worksheets are in Chinese.
 
 ## Run the examples
 
-### Replay six cases with the Python standard library
-
-Use Python 3.10 or later. If you already have this branch checked out, run the last command from the repository root.
+Use the source tree containing `lab.py`. Python 3.10 or later can issue the first packet and run the invoice example. Save your own answer before requesting a replay. Use Python 3.12 and `requirements.txt` for graph tests.
 
 ```sh
-git clone --branch feature/ontology-book-1227 https://github.com/utopian-yuan/ontology-book.git
-cd ontology-book
-python3 examples/practice/replay.py
+python3 lab.py take 01 ../first-review
+# Save your answers before checking V2. Later packets stay separate.
+python3 lab.py chapter 4
+python3 lab.py case invoice
 ```
 
-Find the key `发票` (invoice). The expected result is `[100000, 60000, "待复核"]`. The first number is the invoice total. Only line A has acceptance evidence. If all other conditions hold, itemized settlement lets the agent submit ¥60,000 for approval. If the whole order must be accepted, the invoice stays pending review (`待复核`). The example runs in memory and makes no payments.
-
-[Inputs and expected results](examples/practice/README.md) · [Source code](examples/practice/replay.py)
-
-### Check two scans of the same report in a knowledge graph
-
-Python 3.12 is recommended. These commands work on macOS and Linux. For Windows, see [Appendix E](book/08-附录/E-实验环境与开源工程复现指南.md).
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python examples/practice/claims.py
-```
-
-Registering two scans leaves `asserted` set to `false`. Explicitly asserting the contract relationship changes it to `true`. Compare two more runs. One omits the page reference for the second scan. The other omits its entire registration. Why does the checklist flag `scan2` in both cases?
-
-[Exercise](examples/practice/双份扫描.md) · [Standards and tested features](book/08-附录/F-技术标准、开源工具与延伸阅读.md)
-
-### Verify the book and build the reading site
-
-After installing the dependencies above, run these commands from the repository root. The site build requires Pandoc. Checking the original PDF attachment also requires Poppler.
-
-```sh
-python scripts/check_book_structure.py
-python scripts/check_practice.py
-python examples/verify_all.py --check
-python scripts/build_site.py
-python scripts/check_reader_edition.py
-```
-
-Open `site/README.en.html` for the English guide or `site/index.html` for the Chinese homepage. For individual experiments, look up the command in the [manifest](examples/manifest.json) and compare the output with the [saved results](examples/results.json). The examples use teaching data. Public procurement notices are cited separately. The results do not establish customer acceptance or business impact.
+See the [lab guide](examples/lab/README.md) for chapter commands and [contribution notes](CONTRIBUTING.md) for build instructions.
 
 ## Editions and downloads
 
-**Ontology Engineering** follows a company through two bids, from interviews and modeling to evidence review, authorized actions and handover. The main book has seven parts, 39 chapters and 294 sections. For the first exercise, follow the [instructions](先读我.md) and open only the first packet.
-
-**Ontology-Driven Intelligence**, a companion by Jinlong Ma, covers enterprise knowledge foundations and the engineering of agents under governance. Based on V2.13, it contains 14 chapters, 80 illustrations, 132 tables and 45 examples. The books have independent numbering. Use the [cross-reference guide](book/practice/README.md) to move between them.
+The [published reading site](https://utopian-yuan.github.io/ontology-book/) follows the main branch and can differ from this preview.
 
 | Edition | Read or download | Coverage |
 | --- | --- | --- |
-| This branch | [Main book](#main-book) · [Companion](#companion) · [Lab guide](examples/实验路线.md) | Includes cross-industry cases, changes across standards editions and an RDF 1.2 experiment. |
-| Original `OE39-20261226-01` | [464-page PDF](ontology-book.pdf) · [ZIP](OE39-20261226-01.zip) · [Published site](https://utopian-yuan.github.io/ontology-book/book/目录.html) | The PDF embeds the same ZIP. Both downloads predate this revision. |
+| Reading preview `OE-LAB-02` | [Main book](#main-book) · [Companion](#companion) · [Lab guide](examples/lab/README.md) | Includes cross-industry cases, changes across standards editions and an RDF 1.2 experiment. |
+| Original `OE39-20261226-01` | [464-page PDF](ontology-book.pdf) · [ZIP](OE39-20261226-01.zip) | The PDF embeds the same ZIP. Both downloads predate this revision. |
 | Earlier `BPLUS-20261221-01` | [643-page PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | Six parts and 30 chapters. Use the exercise numbers and materials from that edition. |
 
 ## Main book
+
+[Open the main book](book/目录.md) · Yuan and Ma · Seven parts, 39 chapters, 294 sections.
+
+<details>
+<summary>Browse titles in English</summary>
 
 [Preface](book/00-前言.md) · [How to use this book](book/00-如何使用本书.md) · [Detailed contents by section](book/目录.md)
 
@@ -162,7 +124,14 @@ Open `site/README.en.html` for the English guide or `site/index.html` for the Ch
 - [F. Technical standards, open-source tools and further reading](book/08-附录/F-技术标准、开源工具与延伸阅读.md)
 - [Afterword](book/99-后记.md)
 
+</details>
+
 ## Companion
+
+[Advanced companion](book/practice/README.md) · Jinlong Ma · V2.13 · [Separate terms](book/practice/LICENSE.md)
+
+<details>
+<summary>Browse all 14 companion chapters</summary>
 
 [Opening pages and preface](book/practice/00-卷首.md) · [Chapter cross-references](book/practice/README.md)
 
@@ -185,7 +154,12 @@ Open `site/README.en.html` for the English guide or `site/index.html` for the Ch
 
 [Appendices A–C](book/practice/appendix.md) · [References](book/practice/references.md) · [Acknowledgments](book/practice/thanks.md)
 
+</details>
+
 ## Repository guide
+
+<details>
+<summary>Files and checks</summary>
 
 | Directory | Contents |
 | --- | --- |
@@ -195,9 +169,14 @@ Open `site/README.en.html` for the English guide or `site/index.html` for the Ch
 | [references/](references/research-notes.md) | Sources, standards versions and limits of verification |
 | [scripts/](scripts/) | Structure checks, site builder and verification of the original attachments |
 
+</details>
+
 ## About VENAEON
 
 [VENAEON (广州启明致远智能技术有限公司)](https://www.venaeon.com/#overview) is based in Guangzhou. Its enterprise AI and digital solutions serve aviation, nuclear power, energy, finance and advanced manufacturing. Three questions recur across these sectors. Where did the knowledge come from? Who can use it? How can we verify the outcome of an action?
+
+<details>
+<summary>Product areas and teaching examples</summary>
 
 The table connects [VENAEON’s product areas](https://www.venaeon.com/#solutions) to questions in the book. You can run the exercises without a subscription or access to any of these services.
 
@@ -211,6 +190,8 @@ The table connects [VENAEON’s product areas](https://www.venaeon.com/#solution
 | **AuraOps 璟维** · IT operations | Does the order of an alert and a change establish the cause of a failure? | [Companion 06 · Events and rules](book/practice/06.md) |
 
 [Industries](https://www.venaeon.com/#industries) · [Project inquiries](https://www.venaeon.com/#contact) · [contact@venaeon.com](mailto:contact@venaeon.com)
+
+</details>
 
 ## WeChat reader group
 

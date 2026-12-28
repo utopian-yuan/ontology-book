@@ -7,6 +7,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -34,7 +36,7 @@ PUBLISHED = {
 }
 
 
-SINGLE = {"先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
+SINGLE = {"lab.py", "先读我.md", "LICENSE", "requirements.txt", "verify_materials.py", "references/research-notes.md"}
 ALLOWED = {".csv", ".json", ".md", ".py", ".rq", ".sql", ".svg", ".ttl", ".txt", ".xlsx"}
 DATE = (2026, 12, 26, 0, 0, 0)
 
@@ -46,17 +48,38 @@ LAYOUT_SAMPLES = {
 }
 
 
+def main_book_copy(name, data):
+    """For future main-only archives, leave plain cross-references to the separate volume."""
+    if name == "book/manifest.json":
+        manifest = json.loads(data)
+        manifest.pop("companion", None)
+        return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    if not name.endswith(".md"):
+        return data
+
+    def reference(match):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), match[2]))
+        if target.startswith("book/practice/"):
+            return match[1] + "（另见进阶读本）"
+        return match[0]
+
+    return re.sub(r"\[([^\]\n]+)\]\(([^)\n]+)\)", reference, data.decode()).encode()
+
+
 def reader_files(paths):
     items = {}
     for source in sorted(paths):
         path = source.relative_to(ROOT)
         name = path.as_posix()
+        # The separate companion is never part of a main-book archive.
+        if path.parts[:2] == ("book", "practice"):
+            continue
         if name not in SINGLE and path.parts[0] not in {"book", "examples"}:
             continue
         if (rejection_reason(name) or not source.is_file() or not source.resolve().is_relative_to(ROOT)
                 or name not in SINGLE and source.suffix not in ALLOWED and name not in LAYOUT_SAMPLES):
             raise ValueError(f"Please review reader file {name}")
-        items[name] = source.read_bytes()
+        items[name] = main_book_copy(name, source.read_bytes())
     if not SINGLE.issubset(items):
         raise ValueError(f"Missing reader files: {SINGLE - set(items)}")
     for name in ("先读我.md", "book/08-附录/E-实验环境与开源工程复现指南.md"):
@@ -87,7 +110,9 @@ def reader_files(paths):
 def build(out: Path, tracked=None) -> Path:
     # Online revisions may include a separate manuscript. Never reissue a
     # modified kit under the number printed in a frozen PDF.
-    if EDITION in PUBLISHED and tracked is None:
+    if EDITION in PUBLISHED and tracked is not None:
+        raise ValueError("A source rebuild requires a new edition number")
+    if EDITION in PUBLISHED:
         archive = ROOT / (EDITION + ".zip")
         data = archive.read_bytes()
         if sha256(data).hexdigest() != PUBLISHED[EDITION][1]:

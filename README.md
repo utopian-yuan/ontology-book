@@ -8,83 +8,52 @@
 
 **简体中文** · [English](README.en.md)
 
-[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](#全书目录) &nbsp; [实践篇 14 章](#实践篇目录) &nbsp; [动手实验](#动手实验) &nbsp; [下载与版本](#下载与版本) &nbsp; [微信加群](#微信读者群)
+[**开始阅读**](book/00-如何使用本书.md) &nbsp; [主书 39 章](book/目录.md) &nbsp; [进阶读本 14 章](book/practice/README.md) &nbsp; [实验室](examples/lab/README.md) &nbsp; [下载与版本](#下载与版本) &nbsp; [微信加群](#微信读者群)
 
 袁梦伟、马金龙 著 &nbsp; [启明致远 VENAEON](#关于启明致远) · [GitHub](https://github.com/utopian-yuan/ontology-book)
 
 </div>
 
-一张 10 万元的发票，只有 6 万元对应的货物通过了验收。AI 助手今天能把多少钱送审？
+一份签过字的合同，一份真实的验收报告。放进同一行，能证明投标人做过这项工程吗？
 
-答案取决于合同允许按行结算，还是要求整单验收。本书从这样的业务分歧出发，用**本体**定义交付、验收和结算之间的关系，用**知识图谱**追溯每一行的证据，再让 **Agent** 按授权执行并核对结果。你可以[运行发票案例](#动手实验)，只改一项合同条件，看看结果怎样变化。
+**[先试 30 分钟，替许老师核一遍送审稿](examples/lab/教育标.md)**　翻六页材料，写下三行判断，再跟第 4 章核对。第一次只需纸笔。
 
 ## 从哪里开始
 
-主书和实践篇正文、PDF 及大部分实验材料均为简体中文。可在[英文导读](README.en.md)中按英文标题查找相应的中文章节。
-
-| 你想解决的问题 | 建议先读 | 读完试一下 |
+| 手头的任务 | 从这里进入 | 做完后留下 |
 | --- | --- | --- |
-| 第一次接触本体，怎样理解对象和标识？ | [第 1 章　缺页的书](book/01-理解问题/01-从信息孤岛到可计算语义.md) | 区分作品、版本和需要修补的那一册 |
-| 合同和报告都是真的，投标稿为什么被退回？ | [第 4 章　教育标示范](book/01-理解问题/04-本体工程的生命周期与整体架构.md) | 从第三行回查实际引用的报告和项目 |
-| 两份扫描能算两份独立证据吗？ | [第 12 章　知识表示](book/03-形式化与验证/12-RDF：用三元组表达知识.md) · [双份扫描实验](examples/practice/双份扫描.md) | 分别数登记、不同陈述和直接断言 |
-| 客户经理没收到任务，可以重新建单吗？ | [第 29 章　Agent 运行时](book/05-本体与人工智能/29-Agent运行时怎样使用本体.md) · [实践篇 09](book/practice/09.md) | 沿原请求号查任务是否创建、是否分派 |
-| 十万元发票，今天能送审多少？ | [实践篇 12　财务会计](book/practice/12.md) | 只改分项结算条件，再算一次 |
-| 机台换了刀，复盘时该写哪个编号？ | [实践篇 13　智能制造](book/practice/13.md) | 按加工时刻回查安装记录 |
+| 第一次学本体，或要交付企业工程 | [主书《本体工程》](book/00-如何使用本书.md) | 跟随澄川数科两次投标，从一行申报走到独立交接 |
+| 已经有模型，想验证它还能用在哪里 | [进阶读本《本体驱动智能》](book/practice/README.md) | 在财务、制造、办公等场景中复核自己的判断 |
+| 有材料，想亲手运行或改动条件 | [本体工程实验室](examples/lab/README.md) | [七份工作表](examples/lab/templates/README.md)、原件、查询和可以交给同事的记录 |
 
 ## 动手实验
 
-### 先用 Python 标准库复算六组案例
-
-在终端获取本次修订分支。已经有该分支的读者可以从仓库根目录直接运行最后一行。
+拿到含 `lab.py` 的源码，在根目录运行。第一行单取题袋，第二行等写下意见再运行，只核 V2。查档、新稿、复核及独立卷请按[分袋顺序](examples/lab/教育标.md#每次只核手里这一袋)领取。换行业时，试着把一张发票的分项结算改成整体验收，看看同一组凭证还允许送审多少。
 
 ```sh
-git clone --branch feature/ontology-book-1227 https://github.com/utopian-yuan/ontology-book.git
-cd ontology-book
-python3 examples/practice/replay.py
+python3 lab.py take 01 ../我的初审
+python3 lab.py chapter 4
+python3 lab.py case invoice
 ```
 
-需要 Python 3.10 或更高版本。看输出中的“发票”一项。两行合计 100,000 元，只有 A 行有验收依据。其他条件满足时，允许分项结算可送审 60,000 元，要求整体验收则留待复核。程序不会发起支付。[六组输入与预期](examples/practice/README.md) · [复算源码](examples/practice/replay.py)
-
-### 用同一份报告检查知识图谱
-
-建议使用 Python 3.12。以下命令适用于 macOS 和 Linux，Windows 用户可参照[附录 E](book/08-附录/E-实验环境与开源工程复现指南.md)。
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python examples/practice/claims.py
-```
-
-先只登记两份扫描，观察 `asserted` 为 `false`。写入合同关系后，它变为 `true`。分别删去第二份扫描的页位和整份登记，检查为什么两次都能找到 `scan2`。[实验题面](examples/practice/双份扫描.md) · [规范版本与实测范围](book/08-附录/F-技术标准、开源工具与延伸阅读.md)
-
-### 验证书稿并生成本地阅读站
-
-完成依赖安装后，在仓库根目录运行。构建阅读站需要 Pandoc，核对原版 PDF 附件还需 Poppler。
-
-```sh
-python scripts/check_book_structure.py
-python scripts/check_practice.py
-python examples/verify_all.py --check
-python scripts/build_site.py
-python scripts/check_reader_edition.py
-```
-
-构建后打开中文首页 `site/index.html` 或英文导读 `site/README.en.html`。如需核对单项实验，按[实验清单](examples/manifest.json)查命令，按[结果记录](examples/results.json)查预期。案例以教学数据为主，公开采购公告另列来源。实验结果不代表客户现场验收或实际收益。
+以上用 Python 3.10 或更新版本即可。图查询请按[实验室说明](examples/lab/README.md)安装依赖。需要[全部实验与预期](examples/实验路线.md)或[本地建站与核验](CONTRIBUTING.md#本地复核)，请在交卷后打开。
 
 ## 下载与版本
 
-**主书**《本体工程：从业务语义到可信智能系统》共七篇 39 章、294 节。跟随澄川数科两次投标，读者会经历业务调研、建模、查询、证据审核、受控行动和交接验收。第一次试做请先看[取题说明](先读我.md)，只领取第一份材料。
-
-**配套读本**《本体驱动智能：企业知识底座与可治理 Agent 工程实践》由马金龙编著，以 V2.13 为底稿，包含 14 章、80 幅图、132 张表和 45 段示例。两书分别编号，可按[对读表](book/practice/README.md)往返。
+[正式阅读站](https://utopian-yuan.github.io/ontology-book/)随主分支发布，可能与此试读版不同。
 
 | 版本 | 阅读与下载 | 内容范围 |
 | --- | --- | --- |
-| 本次修订 | [主书全文目录](#全书目录) · [实践篇目录](#实践篇目录) · [实验路线](examples/实验路线.md) | 含新增跨行业案例、标准换版与 RDF 1.2 对照实验 |
-| 主书原版 `OE39-20261226-01` | [464 页 PDF](ontology-book.pdf) · [同版 ZIP](OE39-20261226-01.zip) · [已发布阅读站](https://utopian-yuan.github.io/ontology-book/book/目录.html) | PDF 已内嵌同版 ZIP，二者均不含本次增补 |
+| 在线试读 `OE-LAB-02` | [主书全文目录](#全书目录) · [实践篇目录](#实践篇目录) · [实验室](examples/lab/README.md) | 含新增跨行业案例、标准换版与 RDF 1.2 对照实验 |
+| 主书原版 `OE39-20261226-01` | [464 页 PDF](ontology-book.pdf) · [同版 ZIP](OE39-20261226-01.zip) | PDF 已内嵌同版 ZIP，二者均不含本次增补 |
 | 历史版 `BPLUS-20261221-01` | [643 页 PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [同版 ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | 六篇 30 章，练习编号和材料须按历史版使用 |
 
 ## 全书目录
+
+[按小节查阅](book/目录.md)　·　袁梦伟、马金龙 著　·　七篇 39 章，294 节
+
+<details>
+<summary>展开主书章节、附录与后言</summary>
 
 [前言](book/00-前言.md) · [如何使用本书](book/00-如何使用本书.md) · [详细目录（含各章小节）](book/目录.md)
 
@@ -158,7 +127,14 @@ python scripts/check_reader_edition.py
 - [附录 F　技术标准、开源工具与延伸阅读](book/08-附录/F-技术标准、开源工具与延伸阅读.md)
 - [后言](book/99-后记.md)
 
+</details>
+
 ## 实践篇目录
+
+[按问题对读](book/practice/README.md)　·　马金龙 编著　·　底稿 V2.13　·　[独立使用说明](book/practice/LICENSE.md)
+
+<details>
+<summary>展开 14 章、附录与资料来源</summary>
 
 [自序、编者按与前言](book/practice/00-卷首.md) · [主书对读表](book/practice/README.md)
 
@@ -181,7 +157,12 @@ python scripts/check_reader_edition.py
 
 [附录 A—C](book/practice/appendix.md) · [参考文献](book/practice/references.md) · [致谢](book/practice/thanks.md)
 
+</details>
+
 ## 仓库导航
+
+<details>
+<summary>查看目录分工和检查入口</summary>
 
 | 位置 | 用途 |
 | --- | --- |
@@ -191,9 +172,14 @@ python scripts/check_reader_edition.py
 | [references/](references/research-notes.md) | 文献出处、标准版本与核查边界 |
 | [scripts/](scripts/) | 结构检查、阅读站构建及原版附件复验 |
 
+</details>
+
 ## 关于启明致远
 
 [广州启明致远智能技术有限公司（VENAEON）](https://www.venaeon.com/#overview)位于广州，聚焦企业级人工智能应用和数字化解决方案，面向航空、核电、能源、金融和高新制造等行业。企业在这些场景中经常需要回答三个问题。知识从哪里来，谁可以使用，操作之后怎样核实结果？
+
+<details>
+<summary>产品方向与教学案例</summary>
 
 下表按[官网产品方案](https://www.venaeon.com/#solutions)整理阅读线索。右栏链接的是书中的教学案例，运行实验无需购买产品或接入企业服务。
 
@@ -207,6 +193,8 @@ python scripts/check_reader_edition.py
 | **璟维 AuraOps** · 智能运维 | 设备告警和变更先后发生，能否据此确定故障原因？ | [实践篇 06　关系、事件与规则](book/practice/06.md) |
 
 [行业应用](https://www.venaeon.com/#industries)　·　[咨询与项目合作](https://www.venaeon.com/#contact)　·　[contact@venaeon.com](mailto:contact@venaeon.com)
+
+</details>
 
 ## 微信读者群
 

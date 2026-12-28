@@ -45,9 +45,37 @@ def main():
         target = chapters[item["main_chapter"]]
         original = (BOOK / target).read_text(encoding="utf-8")
         heading = f"# 实践篇 {item['chapter']:02}　{item['title']}"
+        n = f"{item['chapter']:02}"
+        opening = f'id="focus-{n}"'
+        start, resume = f'id="transfer-{n}"', f'id="continue-{n}"'
+        if (source.count(opening) != 1 or original.count(start) != 1 or original.count(resume) != 1
+                or original.index(start) >= original.index(resume)):
+            raise ValueError(f"Missing or disordered reading stops: {n}")
+        for text, anchor, section in ((source, opening, item["companion_section"]),
+                                      (original, start, item["main_section"])):
+            level = "###?" if section.count(".") > 1 else "##"
+            headings = re.findall(r"^" + level + r" ([0-9.]+)　", text.split(anchor)[0], re.M)
+            if not headings or headings[-1] != section:
+                raise ValueError(f"{n} must land in {section}")
+        exercise = source.split(opening, 1)[1].split("回到主书第", 1)[0]
+        if not re.search(r"对读材料.+\n>\n> [*][*]对读练习", exercise):
+            raise ValueError(f"Direct entry lacks a local brief: {n}")
+        expected = {"08": ("41", "42", "43"), "10": ("100", "80", "92%"),
+                    "11": ("A、B、C、D", "E、F"), "12": ("教合-09", "验-17", "包甲", "包乙"),
+                    "13": ("T-118", "T-119", "OP-30", "11:00")}
+        if not all(x in exercise.split("对读练习")[0] for x in expected.get(n, ())):
+            raise ValueError(f"Incomplete exercise data: {n}")
+        if item["lab"]:
+            lab = item["lab"]
+            lesson = (BOOK.parent / "examples/lab/迁移练习.md").read_text(encoding="utf-8")
+            if (any(f"迁移练习.md#{lab}" not in t for t in [original, source])
+                    or f'id="{lab}"' not in lesson or f"python lab.py case {lab}" not in lesson):
+                raise ValueError(f"Review case {lab}")
         if (source.splitlines()[0] != heading or item["question"] not in source
-                or f"]({name})" not in directory or f"](../{target})" not in source
-                or f"](../practice/{name})" not in original):
+                or f"]({name})" not in directory or f"](../{target}#transfer-{n})" not in source
+                or f"](../{target}#continue-{n})" not in source
+                or f"]({name}#focus-{n})" not in directory
+                or f"](../practice/{name}#focus-{n})" not in original):
             raise ValueError(f"Review heading, opening question and paired links for {name}")
         texts.append(source)
     texts.append((VOLUME / "appendix.md").read_text(encoding="utf-8"))
