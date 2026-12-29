@@ -44,7 +44,7 @@ def main():
         source = (VOLUME / name).read_text(encoding="utf-8")
         target = chapters[item["main_chapter"]]
         original = (BOOK / target).read_text(encoding="utf-8")
-        heading = f"# 实践篇 {item['chapter']:02}　{item['title']}"
+        heading = f"# 企业进阶篇 第 {item['chapter']} 章　{item['title']}"
         n = f"{item['chapter']:02}"
         opening = f'id="focus-{n}"'
         start, resume = f'id="transfer-{n}"', f'id="continue-{n}"'
@@ -57,7 +57,7 @@ def main():
             headings = re.findall(r"^" + level + r" ([0-9.]+)　", text.split(anchor)[0], re.M)
             if not headings or headings[-1] != section:
                 raise ValueError(f"{n} must land in {section}")
-        exercise = source.split(opening, 1)[1].split("回到主书第", 1)[0]
+        exercise = source.split(opening, 1)[1].split("回到基础与实战篇第", 1)[0]
         if not re.search(r"对读材料.+\n>\n> [*][*]对读练习", exercise):
             raise ValueError(f"Direct entry lacks a local brief: {n}")
         expected = {"08": ("41", "42", "43"), "10": ("100", "80", "92%"),

@@ -11,11 +11,13 @@
 - 先确认作者读到的版本，保存可比较的旧稿和资料，听清具体困难。改稿前读本章和相邻章节，逐项核原文、图表、问题、答案、实验和章间转接。同步更新卷首、清单、目录及交付记录。
 - 只在获得授权的范围内送审，按当次要求记录独立审读和复核。记录程序实得、外部验证、作者意见与首次试读时分别列证据。单章页眉留空，页脚只放页码。
 
-## 在线试读版
+## 当前双册与实验室
 
-[OE-LAB-02](docs/tasks/TASK-20261228-逐章复算与独立作答/change.md) 保留原有七篇。读者从[教育标初审](examples/lab/教育标.md)进入，[进阶读本](book/practice/README.md)独立署名，[实验室](examples/lab/README.md)程序按当前章号索引。用 `python lab.py guide 章号` 取本章问题。`python lab.py chapter 4` 默认只核 01，完整对照放在两份独立卷之后。先核这一版的[实际检查与边界](docs/tasks/TASK-20261228-逐章复算与独立作答/evidence.md)。旧书 PDF 和 ZIP 留在原号，增补内容只在试读稿与独立实验包。实践篇图文许可按[独立说明](book/practice/LICENSE.md)核对。
+出版号 `OE-SERIES-20261229-01`。[01｜基础与实战篇 ·《本体工程》](book/目录.md)由袁梦伟、马金龙著，七篇 39 章。[02｜企业进阶篇 ·《本体驱动智能》](book/practice/README.md)由马金龙编著，底稿 V2.13，14 章，图文沿用[独立说明](book/practice/LICENSE.md)。两册分别编号。[出版清单](books/series.json)记录两份 PDF 的页数、目录页码和文件摘要。按[双册检查](CONTRIBUTING.md#本地复核)核对书页、站点和历史附件，参阅[本次记录](docs/tasks/TASK-20261229-双册出版/evidence.md)。
 
-## 已发布的主书原版
+配套资料沿用 [OE-LAB-02](docs/tasks/TASK-20261228-逐章复算与独立作答/evidence.md)。[实验室](examples/lab/README.md)与两册 PDF 分开下载。`python lab.py guide 章号` 只给问题。`python lab.py chapter 4` 默认只核 01，完整对照放在两份独立卷之后。
+
+## 01 册历史版与原始配套资料
 
 资料号 `OE39-20261226-01`。署名袁梦伟、马金龙，公司广州启明致远。[整书](ontology-book.pdf)与[同版资料](OE39-20261226-01.zip)含前言、阅读指南、七篇 39 章、附录 A—F 和后言。开新窗口先读[交付记录](docs/tasks/TASK-20261226-七篇正式改稿与复验/交付.md)、[读者目录](book/目录.md)和[实验路线](examples/实验路线.md)。
 

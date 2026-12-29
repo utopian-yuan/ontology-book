@@ -48,7 +48,7 @@ function Pandoc(doc)
     return
   end
   local name = pandoc.utils.stringify(title)
-  local part, subtitle = name:match("^(实践篇 %d+)　(.+)$")
+  local part, subtitle = name:match("^(企业进阶篇 第 %d+ 章)　(.+)$")
   if part then
     title.content = pandoc.Inlines({
       pandoc.Span({pandoc.Str(part)}, pandoc.Attr("", {"volume-number"})),

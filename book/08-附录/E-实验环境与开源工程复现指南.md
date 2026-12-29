@@ -1,22 +1,22 @@
 # 附录 E　实验环境与开源工程复现指南
 
-**配套资料　OE39-20261226-01**
+**配套实验包　[OE-LAB-02](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip)**
 
-在线试读版本另有[实验室](../../examples/lab/README.md)。从含 `lab.py` 的源码根目录运行 `python3 lab.py list`，可以按本书章号找实验、单取题袋。第一次只核 V2 请用 `python3 lab.py chapter 4`，后续按[分袋说明](../../examples/lab/教育标.md#每次只核手里这一袋)复核。以下原版复核方法仍针对 PDF 中的附件。
-
-想先试一题，直接打开“投标试做”中的 01，拿纸写下三行各引了什么。要查手中资料与发行清单是否一致，打开终端，进入有“先读我”的解压目录。运行下面的命令。这一步只用 Python 标准库。
+解压后进入含 `lab.py` 的目录。用 Python 3.10 或更新版本运行下面三行，只需标准库。第一行核对随包文件，第二行列出章例，第三行只领教育标的第一份题袋。
 
 ```bash
-python verify_materials.py
+python lab.py verify
+python lab.py list
+python lab.py take 01 ../我的初审
 ```
 
-看见版号、检查件数及“与随包清单一致”再继续。这项检查可以发现缺件、正文变化和题袋多出的文件。它不能为清单本身的来历作证。直接取源码时没有发行清单，请从下一节开始。要找 PDF 的附件，见 E.4。
+把三行各引了什么写在纸上，再用 `python lab.py chapter 4` 只核 V2。后续按[分袋说明](../../examples/lab/教育标.md#每次只核手里这一袋)复核。初次运行遇到重名目录，请另取一个空目录。想检查整套源码，见 E.2。要分辨两册 PDF 和历史附件，见 E.4。
 
 ## E.1　运行环境
 
 ### 找到程序读取的那一份文件
 
-解压后，找到同时放着 `requirements.txt`、`book` 和 `examples` 的目录。下文称它为根目录。只有纸质书也能手算例题。旧分章包的目录和材料可能不同。
+解压后，找到同时放着 `requirements.txt`、`lab.py` 和 `examples` 的目录。下文称它为根目录。只有纸质书也能手算例题。旧分章包的目录和材料可能不同。
 
 先在根目录运行两行命令。第一行看解释器版本，第二行只用 Python 标准库，直接读教学记录。
 
@@ -29,7 +29,7 @@ python examples/shared/case/answer_baseline.py
 
 ### 给图查询准备环境
 
-原版在 Python 3.12.16 上复算，本次分支使用 Python 3.12.14。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
+完整复算建议用 Python 3.12。已有合用环境的读者可直接安装[清单](../../requirements.txt)中的依赖。想把环境分开，可在根目录用一个尚未占用的名字创建虚拟环境。
 
 ```bash
 python -m venv .venv-book
@@ -42,9 +42,9 @@ python -m pip install -r requirements.txt
 python -m pip show rdflib pyshacl
 ```
 
-在两处 `Version` 后分别应看到 7.6.0 和 0.40.1。安装时若无法访问软件包来源，可先做前面的普通查询。原版清单固定八个包的版本，本分支另含 PyYAML 和 PyOxigraph，未锁定各平台安装文件的字节。可参看 [pip 的可重复安装说明](https://pip.pypa.io/en/stable/topics/repeatable-installs/)。
+在两处 `Version` 后分别应看到 7.6.0 和 0.40.1。安装时若无法访问软件包来源，可先做前面的普通查询。清单固定了依赖的版本，未锁定各平台安装文件的字节。可参看 [pip 的可重复安装说明](https://pip.pypa.io/en/stable/topics/repeatable-installs/)。
 
-分支源码中的[两份扫描实验](../../examples/practice/双份扫描.md)使用 PyOxigraph 0.5.14 读取三元组项，校验时只把页位关系交给 pySHACL。该实验与实践篇均未收录在原版 ZIP 中。
+[实验室](../../examples/lab/README.md)中的[两份扫描实验](../../examples/practice/双份扫描.md)使用 PyOxigraph 0.5.14 读取三元组项，校验时只把页位关系交给 pySHACL。试验文件随 OE-LAB-02 提供。
 
 ### 改一次场次，再把它改回来
 
@@ -96,7 +96,7 @@ python examples/bids/issue.py --out my-bids
 
 取单袋即可回看当时能见的材料。第 5—8、10—11 章主要用同一批材料做建模练习，另有以章内完整路径给出的短例。第 31 章按公开资料比较平台。它们不用把章号填进本表命令。
 
-需要整体核对时，在根目录运行下面两行。第一行列出投标固定实验的各次读数。第二行比较整个资料包内的实验汇总，包括其他独立例子。两项都不请求外部模型。图查询、推理和验证须装好 E.1 的依赖。保持 Python 的普通模式，不能关闭断言。
+在实验包根目录运行第一行，列出投标固定实验的各次读数。要比较全书实验汇总，再取[完整源码](https://github.com/utopian-yuan/ontology-book)，在含 `book` 的源码根目录运行第二行。实验包不含全书核验程序。两项都不请求外部模型。图查询、推理和验证须装好 E.1 的依赖。保持 Python 的普通模式，不能关闭断言。
 
 ```bash
 python examples/bids/lab.py all
@@ -124,7 +124,7 @@ python examples/bids/word_sample.py --out Z1-练习.docx
 
 | 碰到的情况 | 先做的检查 | 怎样恢复 |
 | --- | --- | --- |
-| 找不到程序或原件 | 当前目录是否同时有 examples 与 book | 回到解压后的资料根目录 |
+| 找不到程序或原件 | 当前目录是否同时有 examples 与 lab.py | 回到解压后的资料根目录 |
 | 能读文本，不能导入包 | 比较解释器路径与 pip show 的安装位置 | 用虚拟环境里的同一解释器重试 |
 | 校验程序以 1 结束 | 对照清单看是否是 dates.ttl 加 RDFS 的刻意违规 | 查看具体报告，恢复受检值再跑 |
 | 只看见旧答案 | 核对程序实际读的图与文件路径 | 另开干净副本，逐次只改一个条件 |
@@ -135,14 +135,16 @@ python examples/bids/word_sample.py --out Z1-练习.docx
 
 ## E.4　下载全书与离线阅读
 
-整书文件名为 `ontology-book.pdf`。在附件面板里保存 `OE39-20261226-01.zip`。也可以在放有 PDF 的空工作目录，用 Poppler 随附的 pdfdetach 检查。执行保存前，确认这个目录没有自己的同名文件。
+从[系列下载页](https://utopian-yuan.github.io/ontology-book/#下载与版本)分别取 [01《本体工程》](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) 和 [02《本体驱动智能》](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)。本册的目录和书签可以离线跳转。跨册链接通往阅读站。动手前另存 OE-LAB-02，初装依赖可能要联网。
+
+**复核历史版时**，旧文件 `ontology-book.pdf` 内嵌 `OE39-20261226-01.zip`。仅当需要还原旧版时，才在一个没有同名文件的目录运行下面两行。
 
 ```bash
 pdfdetach -list ontology-book.pdf
 pdfdetach -save 1 -o OE39-20261226-01.zip ontology-book.pdf
 ```
 
-应只列一项。资料链接指向仓库当前文件，离线复算本版请用附件。按原目录解压，从[书内目录](../目录.md)任选一章核图。初装依赖可能要联网，固定实验可离线做。纸笔试做只取题袋。
+旧版应只列一项。进入旧包中含“先读我”的目录，运行 `python verify_materials.py` 检查原版资料。新版两册共用单独下载的实验包。
 
 ## E.5　独立练习与可选模型
 

@@ -5,11 +5,15 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote
 
-from build_lab import NAME, REVISION, ROOT
+from build_lab import NAME, ROOT
+from series import SITE, volumes
+
+BOOKS = volumes()
 
 sys.path.insert(0, str(ROOT / "examples/lab"))
-import workbench
+import workbench  # noqa: E402
 
 
 class Sections(HTMLParser):
@@ -67,30 +71,60 @@ def search_index(out):
                                         + ";\n", encoding="utf-8")
 
 
-def study_home(article):
-    # Keep the repository's long tables as native details. Give the web reader
-    # a shorter path to the first task and the three independent entrances.
-    tail = article[article.index('<h2 id="动手实验"'):]
+def study_home(article, english):
+    """Keep the comparison and reading routes in the README as the source of truth."""
+    start = "choosing-a-volume" if english else "两本书怎么选"
+    tail = article[article.index(f'<h2 id="{start}"'):]
+    heading = "Ontology Engineering Series" if english else "本体工程系列"
+    if english:
+        quick = ('<a href="index.html">简体中文</a>　<a href="#editions-and-downloads">Downloads</a>　'
+                 '<a href="#wechat-reader-group">WeChat</a>')
+        lab = "Shared lab"
+        cases = "39 chapter exercises · 13 cases · 7 worksheets"
+        download = "Download lab ZIP"
+    else:
+        quick = ('<a href="README.en.html">English</a>　<a href="#下载与版本">下载与版本</a>　'
+                 '<a href="#微信读者群">微信读者群</a>')
+        lab = "本体工程实验室"
+        cases = "39 章复算 · 13 个案例 · 7 份工作表"
+        download = "下载实验包 ZIP"
+    cards = []
+    for i, vol in enumerate(BOOKS):
+        n = vol["volume"]
+        if english:
+            label = ["Foundations & Practice", "Advanced Enterprise Applications"][i]
+            title = ["Ontology Engineering", "Ontology-Driven Intelligence"][i]
+            by = ["Mengwei Yuan and Jinlong Ma", "Written and edited by Jinlong Ma"][i]
+            desc = ["Model a business problem and follow two bids from evidence to handover.",
+                    "Review enterprise architecture and govern actions across industries."][i]
+            count = ["39 chapters", "14 chapters"][i]
+            action, read = f"Download PDF {n}", "Read online"
+        else:
+            label, title, by = vol["label"], vol["title"], vol["by"]
+            desc = vol["subtitle"] + "<br>" + [
+                "从零建模，跟着一家企业做完两次投标",
+                "已有系统，查架构、授权和跨行业案例"][i]
+            count = ["七篇 39 章", "14 章"][i]
+            action, read = f"下载 {n} PDF", "在线阅读"
+        cards.append(f"""
+        <section class="series-card vol-{n}">
+          <a class="jacket" href="{vol['contents']}"><img src="{vol['cover']}" alt="{n} {title}"></a>
+          <div class="series-text">
+            <div class="number">{n} ｜ {label}</div>
+            <h2>{title}</h2><p>{desc}</p><small>{by} · {count}</small>
+          </div>
+          <div class="actions"><a download class="pdf" href="{vol['pdf']}">{action}</a>
+            <a href="{vol['contents']}">{read} ↗</a></div>
+        </section>""")
     return f"""
-<header class="cover">
-  <div class="bookline">广州启明致远　 / 　{REVISION}　在线试读</div>
-  <h1>本体工程</h1>
-  <p class="sub">从业务语义到可信智能系统</p>
-  <p class="by">袁梦伟　马金龙　著</p>
-  <img src="images/logo.svg" alt="翻开的书页与本体关系" width="146" height="146">
+<header class="series-head">
+  <div class="bookline">广州启明致远　 /　 VENAEON</div>
+  <h1>{heading}</h1>
+  <div class="quick">{quick}　<a href="https://github.com/utopian-yuan/ontology-book">GitHub</a></div>
 </header>
-<section class="entry">
-  <div class="bookline">第一份委托　 / 　教育标初审</div>
-  <h2 id="从哪里开始">合同和验收报告都是真的，<br>这一行能计分吗？</h2>
-  <p>小周交来三行申报，六页证明。沿着页码查一遍，看看每一行的两份材料说的是不是同一个项目。</p>
-  <a class="begin" href="examples/lab/教育标.html">开始核稿　→</a> <span>约 30 分钟 · 无需安装</span>
-</section>
-<nav class="paths" aria-label="学习路线">
-  <a href="book/00-如何使用本书.html"><small>01　主书</small><b>从零学建模</b><span>跟随一家企业做两次投标</span></a>
-  <a href="book/practice/README.html"><small>02　进阶读本</small><b>换个行业试一试</b><span>马金龙《本体驱动智能》</span></a>
-  <a href="examples/lab/README.html"><small>03　实验室</small><b>动手改一个条件</b><span>逐章复算，带走七份工作表</span></a>
-</nav>
-<p class="quick"><a href="#下载与版本">下载与版本</a>　<a href="#微信读者群">微信读者群</a>　<a href="README.en.html">English</a>　<a href="https://github.com/utopian-yuan/ontology-book">GitHub</a></p>
+<div class="bookshelf">{''.join(cards)}</div>
+<div class="shared-lab"><div><a href="examples/lab/README.html">{lab} ↗</a><small>{cases}</small></div>
+<a download href="{NAME}">{download}</a></div>
 {tail}"""
 
 
@@ -191,21 +225,18 @@ def case_panels(article):
 
 def enhance(source, article):
     rel = source.relative_to(ROOT).as_posix()
-    if rel == "README.md":
-        article = study_home(article)
+    if rel in ("README.md", "README.en.md"):
+        article = study_home(article, rel == "README.en.md")
     elif rel == "examples/lab/教育标.md":
         article = article.replace('<div id="bid-desk">', bid_form() + "<div>")
     elif rel == "examples/lab/证据实验.md":
         article = evidence_panels(article)
     elif rel == "examples/lab/迁移练习.md":
         article = case_panels(article)
-    if rel in {"README.md", "README.en.md", "examples/lab/README.md"}:
-        up = "../../" if rel.startswith("examples/") else ""
-        label = "Download lab files" if rel == "README.en.md" else "下载独立实验包"
-        desc = ("Exercises, data and templates. Includes solutions." if rel == "README.en.md"
-                else "含程序、题袋与空表，另有参考答案。首次试做请由保管人单独发卷。")
-        link = f'<p class="kit"><a download href="{up}{NAME}">{label} · {REVISION}</a>　{desc}</p>'
-        pos = article.index("</h1>") if up else article.index("</h2>", article.index(
-            'id="editions-and-downloads"' if rel == "README.en.md" else 'id="下载与版本"'))
-        article = article[:pos+5] + link + article[pos+5:]
+    # Use same-origin downloads, including when opened locally from disk.
+    for asset in [NAME, *(v["pdf"] for v in BOOKS)]:
+        local = "../" * (len(Path(rel).parts) - 1) + asset
+        pattern = r'href="' + re.escape(SITE) + r'([^"]+)"'
+        article = re.sub(pattern, lambda m: f'download href="{local}"'
+                         if unquote(m[1]) == asset else m[0], article)
     return article
