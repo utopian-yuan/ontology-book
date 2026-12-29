@@ -46,3 +46,23 @@ python scripts/print_series.py --proof
 检查 `dist/series` 的样书、目录和封面。确认后运行 `python scripts/print_series.py`，同时生成 `books/` 下的两册 PDF、出版清单和 `images/` 下的两个封面缩略图。再按上面的本地复核命令建站和校验。正式发行新版本时同步更新两份书稿清单中的出版号。
 
 已装浏览器可通过 `CHROMIUM` 指定可执行文件。本次排印用 macOS 宋体和黑体。其他平台可装思源宋体和思源黑体的 Noto CJK SC 版本。字体和浏览器版本会影响分页，换环境后需要重新查看样页。`ontology-book.pdf` 和同号旧资料按历史出版记录保留。
+
+## 双册实验包与阅读站回归
+
+首次双册 PDF 固定配套 OE-LAB-02。阅读站和源码目前推荐 OE-LAB-03。两册 PDF、首发标签、附件名与各版摘要见[发行清单](books/releases.json)。`book/manifest.json` 内的 `online_revision` 仍用于生成当时的 PDF。提交程序前，在新目录解压对应 ZIP，执行 `python lab.py verify`。01 册使用 `python lab.py guide 4`，02 册使用 `python lab.py guide 12 --volume 02`。
+
+更新已发行的练习时，在发行清单中选用新编号 `current_lab`，保留旧版归档和摘要。先将新输入文件加入 Git 索引，运行 `python scripts/build_lab.py`，检查 `dist/` 下的 ZIP。确认后将新包复制到仓库根目录，把脚本输出的 SHA-256 记入清单的 `labs`，同步两份 README 的入口并加入 Git。构建时逐个核对所有归档，再按源码检查当前包的成员。发布后不要重写同名文件。
+
+建站后可在本机使用 Chromium 检查两个视口的首页、下载、搜索、插图和案例。已有 Chrome 可设置环境变量 `CHROMIUM` 指向可执行文件，跳过浏览器安装。
+
+```sh
+python -m pip install playwright==1.58.0
+python -m playwright install chromium
+python scripts/test_reader.py
+```
+
+PR 只执行检查。主分支检查通过后，Pages 部署同一份产物，随后核对线上双语首页、两册 PDF、实验包、群码图片与阅读脚本。浏览器测试仅请求本机站点，不提交入群申请。
+
+## 首次试读记录
+
+可邀请初学者和工程读者各三位独立试读。先请对方从首页选册下载，再只领 01 袋并保存首答，最后从 02 册第 12 章找到发票案例，解释送审与支付的区别。只记录匿名代号、任务用时、首次走错的位置、是否提前看到答案和需要的提示。两人以上在同一步遇阻时，先改提示，再请新读者复测。程序检查、作者审阅、真人试读分别记录。反馈中不要提供个人资料或业务原件。

@@ -68,30 +68,53 @@
   const input = finder.querySelector('input');
   const status = finder.querySelector('p');
   const list = finder.querySelector('ol');
-  input.placeholder = en ? 'Search the Chinese book and lab' : '搜索主书、进阶读本和实验室';
+  input.placeholder = en ? 'Search the Chinese book and lab' : '搜索两册正文与实验室';
   input.setAttribute('aria-label', input.placeholder);
   finder.querySelector('button').setAttribute('aria-label', en ? 'Close' : '关闭搜索');
   input.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
   const practice = document.querySelector('#bid-desk');
+  const scope = document.createElement('select');
+  scope.setAttribute('aria-label', en ? 'Search in' : '搜索范围');
+  const labels = en ? ['All', '01 · Foundations', '02 · Enterprise', 'Lab']
+                    : ['全部', '01 · 基础与实战', '02 · 企业进阶', '实验室'];
+  ['all', '01', '02', 'lab'].forEach((key, i) => scope.add(new Option(labels[i], key)));
+  status.before(scope);
+  scope.onchange = search;
+  const more = document.createElement('button');
+  more.className = 'more';
+  more.type = 'button';
+  more.hidden = true;
+  more.textContent = en ? 'Show more' : '显示更多';
+  list.after(more);
   const expandSearch = document.createElement('input');
+  scope.hidden = Boolean(practice);
   if (practice) {
     const opt = document.createElement('label');
     expandSearch.type = 'checkbox';
     opt.append(expandSearch, ' 搜索全书（含后续解答）');
     status.before(opt);
-    expandSearch.onchange = search;
+    expandSearch.onchange = () => {
+      scope.hidden = !expandSearch.checked;
+      scope.value = 'all';
+      search();
+    };
   }
+  let composing = false;
+  let results = [];
   function search() {
-    if (!window.bookSections) return;
+    if (!window.bookSections || composing) return;
+    results = [];
+    more.hidden = true;
     const query = input.value.trim().toLowerCase();
     list.replaceChildren();
     if (!query) {
       status.textContent = practice && !expandSearch.checked ? '当前只搜本题。' : en ? 'Try SHACL, 终验 or 发票.' : '例如 终验、发票、SHACL。结果可能包含答案。';
       return;
     }
-    const results = [];
     for (const [url, title, heading, text] of window.bookSections) {
       if (practice && !expandSearch.checked && !url.split('#')[0].endsWith('/教育标.html')) continue;
+      const volume = url.startsWith('book/practice/') ? '02' : url.startsWith('book/') ? '01' : 'lab';
+      if (scope.value !== 'all' && scope.value !== volume) continue;
       const offset = text.toLowerCase().indexOf(query);
       const direct = heading.toLowerCase().includes(query);
       if (!direct && offset < 0) continue;
@@ -100,7 +123,12 @@
     results.sort((a,b) => Number(b.direct)-Number(a.direct));
     status.textContent = en ? results.length + ' sections' : '找到 ' + results.length + ' 处' +
       (results.length ? '' : '，请换一个词试试');
-    for (const {url, title, heading, sample} of results) {
+    showBatch();
+    list.scrollTop = 0;
+  }
+  function showBatch() {
+    const start = list.childElementCount;
+    for (const {url, title, heading, sample} of results.slice(start, start + 30)) {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = new URL(url, root).href;
@@ -111,7 +139,12 @@
       li.append(a, summary);
       list.append(li);
     }
+    more.hidden = list.childElementCount >= results.length;
+    if (start) list.children[start].querySelector('a').focus();
   }
+  more.onclick = showBatch;
+  input.addEventListener('compositionstart', () => { composing = true; });
+  input.addEventListener('compositionend', () => { composing = false; search(); });
   input.oninput = search;
   let loading = false;
   $('#search').onclick = () => {

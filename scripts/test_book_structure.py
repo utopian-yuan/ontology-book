@@ -24,6 +24,8 @@ class BookValidation(unittest.TestCase):
         (self.root / "references").mkdir()
         for path in ("references/research-notes.md", "LICENSE", "requirements.txt", "先读我.md", "lab.py"):
             shutil.copy2(ROOT / path, self.root / path)
+        for archive in ROOT.glob("OE-LAB-*.zip"):
+            shutil.copy2(archive, self.root / archive.name)
         self.manifest = self.root / "book/manifest.json"
         self.book = json.loads(self.manifest.read_text(encoding="utf-8"))
         self.index = {i["id"]: i for i in self.book["items"]}

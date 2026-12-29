@@ -978,7 +978,7 @@ def report() -> dict:
         "practice_v213": json.loads(run("examples/practice/replay.py")),
         "learning_lab": {key: json.loads(run("lab.py", "case", key)) for key in
                          ("trace", "compare", "invoice", "pump", "scope", "batch", "retrieval",
-                          "delay", "timeout", "tool", "pilot")},
+                          "delay", "timeout", "tool", "pilot", "delivery", "correction", "alias", "device", "ontime")},
         "bids": {
             "chapters_replayed": replayed,
             "originals": len(json.loads((HERE / "bids/inventory.json").read_text(encoding="utf-8"))),

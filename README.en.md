@@ -4,7 +4,9 @@
 
 # Ontology Engineering Series
 
-[简体中文](README.md) · **English**　｜　[Read online](https://utopian-yuan.github.io/ontology-book/) · [Downloads](#editions-and-downloads) · [WeChat](#wechat-reader-group) · [VENAEON](#about-venaeon)
+[简体中文](README.md) · **English**　｜　[Read online](https://utopian-yuan.github.io/ontology-book/) · [Downloads](#editions-and-downloads) · [QQ](#qq-group) · [WeChat](#wechat-reader-group)
+
+[Volume 01](#main-book)　·　[Volume 02](#companion)　·　[Try the lab](#run-the-examples)　·　[VENAEON](#about-venaeon)
 
 </div>
 
@@ -12,11 +14,15 @@
 | :---: | :---: |
 | [<img src="images/series-01.png" width="164" alt="Volume 01 cover">](book/目录.md) | [<img src="images/series-02.png" width="164" alt="Volume 02 cover">](book/practice/README.md) |
 | **Ontology Engineering · 本体工程**<br>From Business Semantics to Trustworthy Intelligent Systems | **Ontology-Driven Intelligence · 本体驱动智能**<br>Enterprise Knowledge Foundations and Governable Agent Engineering |
-| Mengwei Yuan and Jinlong Ma · 39 chapters | Written and edited by Jinlong Ma · 14 chapters |
+| <span class="byline">Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie</span><br>39 chapters | <span class="byline">Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie</span><br>14 chapters |
 | Learn modeling by working through two bids. | Review enterprise architecture, permissions and industry cases. |
 | [**Download PDF 01**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Read online](book/目录.md) | [**Download PDF 02**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Read online](book/practice/README.md) |
 
-**Shared lab**　[Open exercises](examples/lab/README.md) · [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip) · [Seven worksheets](examples/lab/templates/README.md)
+<div align="center">
+
+**Shared lab**　[Open exercises](examples/lab/README.md) · [Download ZIP](OE-LAB-03.zip) · [Seven worksheets](examples/lab/templates/README.md)
+
+</div>
 
 ## Choosing a volume
 
@@ -42,6 +48,8 @@ Open the directory containing `lab.py` in the extracted lab kit or the repositor
 python3 lab.py take 01 ../first-review
 # Save your answers before checking V2. Later packets stay separate.
 python3 lab.py chapter 4
+# Volume 02, Chapter 12. Write your answer before running the case.
+python3 lab.py guide 12 --volume 02
 python3 lab.py case invoice
 ```
 
@@ -49,13 +57,15 @@ See the [lab guide](examples/lab/README.md) for chapter commands and [contributi
 
 ## Editions and downloads
 
-Both PDFs in `OE-SERIES-20261229-01` use the same separate lab kit. The kit includes solutions. Give first-time readers only their assigned packet.
+Use **OE-LAB-03** for the updated exercises. The kit includes solutions. Give first-time readers only their assigned packet.
+
+The [original release](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) of `OE-SERIES-20261229-01` links to [OE-LAB-02](OE-LAB-02.zip) in both PDFs. Keep each kit in its own directory. [File checksums](books/releases.json)
 
 | Current edition | Download | Read online |
 | --- | --- | --- |
 | 01 · Foundations & Practice | [Ontology Engineering PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) | [Seven parts and 39 chapters](book/目录.md) |
 | 02 · Advanced Enterprise Applications | [Ontology-Driven Intelligence PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) | [14 chapters](book/practice/README.md) |
-| Lab `OE-LAB-02` | [Lab ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip) | [39 chapter exercises, 13 cases and 7 worksheets](examples/lab/README.md) |
+| Lab `OE-LAB-03` | [Lab ZIP](OE-LAB-03.zip) | [39 chapter exercises, 18 cases and 7 worksheets](examples/lab/README.md) |
 
 <details>
 <summary>Earlier editions of Volume 01 and their matching materials</summary>
@@ -71,7 +81,9 @@ Both PDFs in `OE-SERIES-20261229-01` use the same separate lab kit. The kit incl
 
 ## 01 · Foundations & Practice · Ontology Engineering
 
-[Download PDF 01](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](book/目录.md) · Yuan and Ma · Seven parts, 39 chapters, 294 sections.
+**Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie**<br>Seven parts, 39 chapters, 294 sections
+
+[Download PDF 01](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](book/目录.md)
 
 <details>
 <summary>Browse titles in English</summary>
@@ -154,7 +166,9 @@ Both PDFs in `OE-SERIES-20261229-01` use the same separate lab kit. The kit incl
 
 ## 02 · Advanced Enterprise Applications · Ontology-Driven Intelligence
 
-[Download PDF 02](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](book/practice/README.md) · Jinlong Ma · V2.13 · [Separate terms](book/practice/LICENSE.md)
+**Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie**<br>V2.13
+
+[Download PDF 02](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](book/practice/README.md) · [Separate terms](book/practice/LICENSE.md)
 
 <details>
 <summary>Browse all 14 chapters</summary>
@@ -220,6 +234,14 @@ The table connects [VENAEON’s product areas](https://www.venaeon.com/#solution
 
 </details>
 
+## QQ group
+
+Join **本体工程** in QQ using group number **1135415755** or [open the invitation in QQ](https://qm.qq.com/q/JslKg0rYEQ). On a phone, [save the full-size image](images/qq-group.webp) and select it in the QQ scanner.
+
+<p align="center">
+  <a href="images/qq-group.webp"><img src="images/qq-group.webp" width="300" alt="QQ invitation for 本体工程, group 1135415755"></a>
+</p>
+
 ## WeChat reader group
 
 Join other readers of *Ontology Engineering* to discuss ontology modeling, knowledge graphs and agent engineering. Scan the QR code with WeChat. On a phone, [open the full-size image](images/wechat-group.jpg), save it and select it from your photo album in WeChat’s scanner.
@@ -239,5 +261,5 @@ Use this code **before January 3, 2027**.
 ## Sources and licenses
 
 - The original project uses the [MIT License](LICENSE). See [NOTICE](NOTICE) for attribution. Keep the copyright and license notices when reusing MIT-covered files.
-- Separate [terms of use](book/practice/LICENSE.md) apply to Jinlong Ma’s companion and its illustrations. Cited literature, standards and third-party materials retain their own terms.
+- Separate [terms of use](book/practice/LICENSE.md) apply to the original V2.13 manuscript and its illustrations. Cited literature, standards and third-party materials retain their own terms.
 - [Research notes](references/research-notes.md) · [Companion references](book/practice/references.md) · [Contribution guide](CONTRIBUTING.md)

@@ -4,7 +4,9 @@
 
 # 本体工程系列
 
-**简体中文** · [English](README.en.md)　｜　[在线阅读](https://utopian-yuan.github.io/ontology-book/)　·　[下载与版本](#下载与版本)　·　[微信读者群](#微信读者群)　·　[启明致远 VENAEON](#关于启明致远)
+**简体中文** · [English](README.en.md)　｜　[在线阅读](https://utopian-yuan.github.io/ontology-book/)　·　[下载与版本](#下载与版本)　·　[QQ群](#qq群)　·　[微信读者群](#微信读者群)
+
+[01 基础与实战](#全书目录)　·　[02 企业进阶](#实践篇目录)　·　[动手实验](#动手实验)　·　[启明致远](#关于启明致远)
 
 </div>
 
@@ -12,11 +14,15 @@
 | :---: | :---: |
 | [<img src="images/series-01.png" width="164" alt="01 基础与实战篇 本体工程封面">](book/目录.md) | [<img src="images/series-02.png" width="164" alt="02 企业进阶篇 本体驱动智能封面">](book/practice/README.md) |
 | **《本体工程》**<br>从业务语义到可信智能系统 | **《本体驱动智能》**<br>企业知识底座与可治理 Agent 工程实践 |
-| 袁梦伟、马金龙 著　·　七篇 39 章 | 马金龙 编著　·　14 章 |
+| <span class="byline">袁梦伟、马金龙、徐志坚、谢睿 编著</span><br>七篇 39 章 | <span class="byline">马金龙、袁梦伟、徐志坚、谢睿 编著</span><br>14 章 |
 | 从零建模，跟着一家企业做完两次投标 | 已有系统，查架构、授权和跨行业案例 |
 | [**下载 01 PDF**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf)　·　[在线阅读](book/目录.md) | [**下载 02 PDF**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)　·　[在线阅读](book/practice/README.md) |
 
-**配套实验室**　[领题与复算](examples/lab/README.md)　·　[下载实验包 ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip)　·　[七份工作表](examples/lab/templates/README.md)
+<div align="center">
+
+**配套实验室**　[领题与复算](examples/lab/README.md)　·　[下载实验包 ZIP](OE-LAB-03.zip)　·　[七份工作表](examples/lab/templates/README.md)
+
+</div>
 
 ## 两本书怎么选
 
@@ -41,6 +47,9 @@
 ```sh
 python3 lab.py take 01 ../我的初审
 python3 lab.py chapter 4
+
+# 02 册第 12 章，先领题，写下判断再复算
+python3 lab.py guide 12 --volume 02
 python3 lab.py case invoice
 ```
 
@@ -48,13 +57,15 @@ python3 lab.py case invoice
 
 ## 下载与版本
 
-[系列阅读站](https://utopian-yuan.github.io/ontology-book/)提供两册全文。当前双册版 `OE-SERIES-20261229-01` 共用单独下载的实验包，包含参考结果。首次作答时请只取当次题袋。
+[系列阅读站](https://utopian-yuan.github.io/ontology-book/)提供两册全文。建议新读者下载 **OE-LAB-03**，两册均可使用。包内含参考结果，首次作答请只取当次题袋。
+
+[双册首发版](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) `OE-SERIES-20261229-01` 的 PDF 保留 [OE-LAB-02 原包](OE-LAB-02.zip) 链接。复现旧练习时请分目录解压。[核对文件摘要](books/releases.json)
 
 | 当前版本 | PDF 与资料 | 在线阅读 |
 | --- | --- | --- |
 | 01｜基础与实战篇 | [下载《本体工程》PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) | [七篇 39 章与附录 A—F](book/目录.md) |
 | 02｜企业进阶篇 | [下载《本体驱动智能》PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) | [14 章与附录 A—C](book/practice/README.md) |
-| 配套实验室 `OE-LAB-02` | [下载独立实验包 ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip) | [39 章复算、13 个案例、7 份工作表](examples/lab/README.md) |
+| 配套实验室 `OE-LAB-03` | [下载独立实验包 ZIP](OE-LAB-03.zip) | [39 章复算、18 个案例、7 份工作表](examples/lab/README.md) |
 
 <details>
 <summary>《本体工程》历史版本和各自的附件</summary>
@@ -72,7 +83,9 @@ python3 lab.py case invoice
 
 ## 01｜基础与实战篇 ·《本体工程》
 
-[下载 01 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf)　·　[按小节查阅](book/目录.md)　·　袁梦伟、马金龙 著　·　七篇 39 章，294 节
+**袁梦伟、马金龙、徐志坚、谢睿 编著**<br>七篇 39 章，294 节
+
+[下载 01 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [按小节查阅](book/目录.md)
 
 <details>
 <summary>展开基础与实战篇章节、附录与后言</summary>
@@ -155,7 +168,9 @@ python3 lab.py case invoice
 
 ## 02｜企业进阶篇 ·《本体驱动智能》
 
-[下载 02 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)　·　[按问题对读](book/practice/README.md)　·　马金龙 编著　·　底稿 V2.13　·　[独立使用说明](book/practice/LICENSE.md)
+**马金龙、袁梦伟、徐志坚、谢睿 编著**<br>底稿 V2.13
+
+[下载 02 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [按问题对读](book/practice/README.md) · [独立使用说明](book/practice/LICENSE.md)
 
 <details>
 <summary>展开 14 章、附录与资料来源</summary>
@@ -221,6 +236,18 @@ python3 lab.py case invoice
 
 </details>
 
+## QQ群
+
+**本体工程 · 群号 1135415755**
+
+[用 QQ 打开加群邀请](https://qm.qq.com/q/JslKg0rYEQ)　·　[查看二维码原图](images/qq-group.webp)
+
+用 QQ 扫描下方二维码，或保存原图后在 QQ 扫一扫中从相册选择。也可以在 QQ 中搜索群号。
+
+<p align="center">
+  <a href="images/qq-group.webp"><img src="images/qq-group.webp" width="300" alt="本体工程 QQ 群二维码，群号 1135415755"></a>
+</p>
+
 ## 微信读者群
 
 欢迎加入《本体工程》读者群，一起讨论本体建模、知识图谱和 Agent 工程实践。用微信扫一扫下方二维码，或在手机上[打开原图](images/wechat-group.jpg)，保存后从微信扫一扫的相册中选择。
@@ -240,4 +267,5 @@ python3 lab.py case invoice
 ## 资料与许可
 
 - 原项目采用 [MIT 许可](LICENSE)，版权声明与出处见 [NOTICE](NOTICE)。复用适用 MIT 的文件时，请保留版权及许可声明。
+- 02 册《本体驱动智能》V2.13 底稿及插图的复用范围见[独立使用说明](book/practice/LICENSE.md)。
 - [基础与实战篇资料核查记录](references/research-notes.md) · [企业进阶篇参考文献](book/practice/references.md) · [贡献指南](CONTRIBUTING.md)

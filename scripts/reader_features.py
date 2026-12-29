@@ -5,15 +5,20 @@ import json
 from pathlib import Path
 import re
 import sys
+import struct
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
-from build_lab import NAME, ROOT
+from bs4 import BeautifulSoup
+
+from build_lab import NAME, ROOT, REVISION, RELEASE
 from series import SITE, volumes
 
 BOOKS = volumes()
 
 sys.path.insert(0, str(ROOT / "examples/lab"))
 import workbench  # noqa: E402
+from enterprise import ENTERPRISE  # noqa: E402
 
 
 class Sections(HTMLParser):
@@ -77,30 +82,35 @@ def study_home(article, english):
     tail = article[article.index(f'<h2 id="{start}"'):]
     heading = "Ontology Engineering Series" if english else "本体工程系列"
     if english:
-        quick = ('<a href="index.html">简体中文</a>　<a href="#editions-and-downloads">Downloads</a>　'
-                 '<a href="#wechat-reader-group">WeChat</a>')
-        lab = "Shared lab"
-        cases = "39 chapter exercises · 13 cases · 7 worksheets"
+        quick = ('<a href="index.html">简体中文</a><a href="#editions-and-downloads">Downloads</a>'
+                 '<a href="#qq-group">QQ</a><a href="#wechat-reader-group">WeChat</a>')
+        lab = f"Shared lab · {REVISION}"
+        cases = "39 chapter exercises · 18 cases · 7 worksheets"
         download = "Download lab ZIP"
     else:
-        quick = ('<a href="README.en.html">English</a>　<a href="#下载与版本">下载与版本</a>　'
-                 '<a href="#微信读者群">微信读者群</a>')
-        lab = "本体工程实验室"
-        cases = "39 章复算 · 13 个案例 · 7 份工作表"
+        quick = ('<a href="README.en.html">English</a><a href="#下载与版本">下载与版本</a>'
+                 '<a href="#qq群">QQ群</a><a href="#微信读者群">微信读者群</a>')
+        lab = f"本体工程实验室 · {REVISION}"
+        cases = "39 章复算 · 18 个案例 · 7 份工作表"
         download = "下载实验包 ZIP"
+    # The online bylines belong to the bilingual guides. Printed editions keep their metadata.
+    guide = BeautifulSoup(article, "html.parser")
+    bylines = guide.select("table .byline")
+    if len(bylines) != len(BOOKS):
+        raise ValueError("Expected one byline per volume in the README comparison table")
     cards = []
     for i, vol in enumerate(BOOKS):
+        by = html.escape(bylines[i].get_text(" ", strip=True))
         n = vol["volume"]
         if english:
             label = ["Foundations & Practice", "Advanced Enterprise Applications"][i]
             title = ["Ontology Engineering", "Ontology-Driven Intelligence"][i]
-            by = ["Mengwei Yuan and Jinlong Ma", "Written and edited by Jinlong Ma"][i]
             desc = ["Model a business problem and follow two bids from evidence to handover.",
                     "Review enterprise architecture and govern actions across industries."][i]
             count = ["39 chapters", "14 chapters"][i]
             action, read = f"Download PDF {n}", "Read online"
         else:
-            label, title, by = vol["label"], vol["title"], vol["by"]
+            label, title = vol["label"], vol["title"]
             desc = vol["subtitle"] + "<br>" + [
                 "从零建模，跟着一家企业做完两次投标",
                 "已有系统，查架构、授权和跨行业案例"][i]
@@ -111,7 +121,7 @@ def study_home(article, english):
           <a class="jacket" href="{vol['contents']}"><img src="{vol['cover']}" alt="{n} {title}"></a>
           <div class="series-text">
             <div class="number">{n} ｜ {label}</div>
-            <h2>{title}</h2><p>{desc}</p><small>{by} · {count}</small>
+            <h2>{title}</h2><p>{desc}</p><small class="byline">{by}</small><small>{count}</small>
           </div>
           <div class="actions"><a download class="pdf" href="{vol['pdf']}">{action}</a>
             <a href="{vol['contents']}">{read} ↗</a></div>
@@ -120,7 +130,7 @@ def study_home(article, english):
 <header class="series-head">
   <div class="bookline">广州启明致远　 /　 VENAEON</div>
   <h1>{heading}</h1>
-  <div class="quick">{quick}　<a href="https://github.com/utopian-yuan/ontology-book">GitHub</a></div>
+  <div class="quick">{quick}<a href="https://github.com/utopian-yuan/ontology-book">GitHub</a></div>
 </header>
 <div class="bookshelf">{''.join(cards)}</div>
 <div class="shared-lab"><div><a href="examples/lab/README.html">{lab} ↗</a><small>{cases}</small></div>
@@ -198,7 +208,7 @@ def evidence_panels(article):
 
 def case_panels(article):
     # These are build-time results, available on file:// without Python or a service.
-    for key in ("delay", "scope", "batch", "pump", "timeout", "retrieval", "invoice", "tool", "pilot"):
+    for key in ENTERPRISE:
         result = workbench.experiment(key)
         if key == "pump":
             body = comparison("先数目标，再读校验结论", ("条件", "应查", "实查", "违规", "形状通过", "复核意见"),
@@ -223,6 +233,25 @@ def case_panels(article):
     return article
 
 
+def chapter_images(source, article):
+    """Reserve the native aspect ratio without changing the print source."""
+    def size(match):
+        path = source.parent / unquote(html.unescape(match[1]))
+        if path.suffix == ".svg":
+            svg = ET.parse(path).getroot()
+            width, height = svg.attrib["viewBox"].split()[-2:]
+        elif path.suffix == ".png":
+            with path.open("rb") as f:
+                width, height = struct.unpack(">II", f.read(24)[16:24])
+        else:
+            return match[0]
+        loading = "eager" if match.start() == first else "lazy"
+        return f'<img width="{width}" height="{height}" loading="{loading}" decoding="async" src="{match[1]}"'
+
+    first = article.find("<img")
+    return re.sub(r'<img\s+src="([^"]+)"', size, article)
+
+
 def enhance(source, article):
     rel = source.relative_to(ROOT).as_posix()
     if rel in ("README.md", "README.en.md"):
@@ -233,8 +262,14 @@ def enhance(source, article):
         article = evidence_panels(article)
     elif rel == "examples/lab/迁移练习.md":
         article = case_panels(article)
+    if rel.startswith("book/") and "<img" in article:
+        article = chapter_images(source, article)
+    if re.fullmatch(r"book/practice/[0-9]{2}\.md", rel):
+        key = ENTERPRISE[int(source.stem) - 1]
+        marker = f'<p><a id="focus-{source.stem}"></a></p>'
+        article = article.replace(marker, marker + f'<aside><a class="case-link" href="../../examples/lab/迁移练习.html#{key}">试做本章实验 ↗</a></aside>')
     # Use same-origin downloads, including when opened locally from disk.
-    for asset in [NAME, *(v["pdf"] for v in BOOKS)]:
+    for asset in [*(rev + ".zip" for rev in RELEASE["labs"]), *(v["pdf"] for v in BOOKS)]:
         local = "../" * (len(Path(rel).parts) - 1) + asset
         pattern = r'href="' + re.escape(SITE) + r'([^"]+)"'
         article = re.sub(pattern, lambda m: f'download href="{local}"'

@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 import pymupdf as fitz
 
+from build_lab import NAME, RELEASE
 from series import BOOK, ROOT, SITE, source_digest, volumes
 
 WEB = ROOT / "site"
@@ -101,7 +102,13 @@ def verify_volume(vol, other, record):
                 require(value in sections, f"Missing section bookmark {source.name}: {value}")
             counts[tag.name] += 1
         counts["table"] += len(html.article.select("table"))
-        counts["img"] += len(html.article.select("img"))
+        images = html.article.select("img")
+        for i, image in enumerate(images):
+            require(all(int(image.get(dim, 0)) > 0 for dim in ("width", "height")), f"Image size: {source}")
+            require(image.get("loading") == ("lazy" if i else "eager"), f"Image loading: {source}")
+        if n == "02" and source.stem.isdigit():
+            require(len(html.article.select("a.case-link")) == 1, f"Missing exercise: {source}")
+        counts["img"] += len(images)
     figures, tables, examples = (120, 296, 132) if n == "01" else (80, 132, 45)
     require((counts["img"], counts["table"], counts["pre"]) == (figures, tables, examples),
             f"Check images, tables or code samples {counts}")
@@ -114,12 +121,18 @@ def verify_volume(vol, other, record):
 def main():
     pair = volumes()
     records = json.loads(INDEX.read_text(encoding="utf-8"))
+    require(KIT == RELEASE["pdf_lab"] + ".zip" and RELEASE["pdf_lab"] in RELEASE["labs"], "Check the printed lab edition")
+    require(all(vol["edition"] == RELEASE["series"] for vol in pair), "Series edition mismatch")
+    for entry, record in zip(RELEASE["volumes"], records, strict=True):
+        require(entry["path"] == record["file"] and entry["sha256"] == record["sha256"], "Volume digest")
+    for revision, digest in RELEASE["labs"].items():
+        require(sha256((WEB / (revision + ".zip")).read_bytes()).hexdigest() == digest, revision)
     for i, (vol, record) in enumerate(zip(pair, records, strict=True)):
         verify_volume(vol, pair[1-i], record)
     for page in ("index.html", "README.en.html"):
         parsed = BeautifulSoup((WEB / page).read_text(encoding="utf-8"), "html.parser")
         downloads = [unquote(a["href"]) for a in parsed.select(".bookshelf a[download], .shared-lab a[download]")]
-        require(downloads == [b["pdf"] for b in pair] + [KIT], f"Download order in {page}")
+        require(downloads == [b["pdf"] for b in pair] + [NAME], f"Download order in {page}")
 
 
 if __name__ == "__main__":
