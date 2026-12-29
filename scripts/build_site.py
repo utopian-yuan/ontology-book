@@ -14,8 +14,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from build_materials import EDITION
-from build_lab import REVISION, build as build_lab
-from reader_features import enhance, search_index
+from build_lab import NAME, build as build_lab
+from reader_features import BOOKS, enhance, search_index
+from series import SITE
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,20 +91,21 @@ def item_label(item: dict) -> str:
 def navigation(current: Path, book_title: str, parts: list[dict], items: list[dict]) -> str:
     if current == OUT / "README.en.html":
         return f"""
-        <a class="nav-home" href="README.en.html"><img src="images/logo.svg" width="44" height="44" alt="">Ontology Engineering</a>
+        <a class="nav-home" href="README.en.html"><img src="images/logo.svg" width="44" height="44" alt="">Ontology Engineering Series</a>
         <a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
         <a href="#where-to-start">Where to start</a>
         <a href="#run-the-examples">Run the examples</a>
         <a href="#editions-and-downloads">Editions and downloads</a>
-        <a href="#main-book">Main book · 39 chapters</a>
-        <a href="#companion">Companion · 14 chapters</a>
+        <a href="#main-book">01 · Foundations &amp; Practice</a>
+        <a href="#companion">02 · Enterprise Applications</a>
         <a href="#repository-guide">Repository guide</a>
         <a href="#about-venaeon">About VENAEON</a>
         <a href="#contributing">Contributing</a>
         <a href="#sources-and-licenses">Sources and licenses</a>
-        <span class="nav-group">Original Chinese edition</span>
-        <a href="ontology-book.pdf" download>Download PDF</a>
-        <a href="{EDITION}.zip" download>Download ZIP</a>
+        <span class="nav-group">Chinese editions</span>
+        <a href="{BOOKS[0]['pdf']}" download>Download PDF 01</a>
+        <a href="{BOOKS[1]['pdf']}" download>Download PDF 02</a>
+        <a href="{NAME}" download>Download lab ZIP</a>
         """
     part_titles = {part["id"]: part["title"] for part in parts}
     group_titles = {
@@ -115,33 +117,29 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         '<a class="nav-home" href="{}"><img src="{}" width="44" height="44" alt="">{}</a>'.format(
             html.escape(relative_link(current, OUT / "index.html"), quote=True),
             html.escape(relative_link(current, OUT / "images/logo.svg"), quote=True),
-            html.escape(book_title.split("：", 1)[0]),
+            "本体工程系列",
         ),
         '<a href="{}" lang="en" hreflang="en">English guide</a>'.format(
             html.escape(relative_link(current, OUT / "README.en.html"), quote=True)
         ),
-        '<a href="{}">主书目录 · 七篇 39 章</a>'.format(
-            html.escape(relative_link(current, OUT / "book" / "目录.html"), quote=True)
-        ),
-        '<a href="{}">进阶读本 · 14 章对读</a>'.format(
-            html.escape(relative_link(current, OUT / "book/practice/README.html"), quote=True)
-        ),
-        '<a href="{}">实验室 · 领题与复算</a>'.format(
-            html.escape(relative_link(current, OUT / "examples/lab/README.html"), quote=True)
-        ),
-        '<a href="{}" download>主书原版 PDF</a>'.format(
-            html.escape(relative_link(current, OUT / "ontology-book.pdf"), quote=True)
-        ),
-        '<a href="{}" download>主书原版资料 ZIP</a>'.format(
-            html.escape(relative_link(current, OUT / (EDITION + ".zip")), quote=True)
-        ),
-        '<a href="{}">先读我 · 取题方法</a>'.format(
-            html.escape(relative_link(current, OUT / "先读我.html"), quote=True)
-        ),
     ]
-    if current.is_relative_to(OUT / "book/practice"):
+    practice = current.is_relative_to(OUT / "book/practice")
+    for v in (reversed(BOOKS) if practice else BOOKS):
+        href = relative_link(current, OUT / v["contents"])
+        pdf = relative_link(current, OUT / v["pdf"])
+        n = v["volume"]
+        output.append(f'<a class="volume" href="{href}">{n}｜{v["label"]} · {v["title"]}</a>')
+        output.append(f'<a class="download" href="{pdf}" download>↓ 下载 {n} PDF</a>')
+    lab = relative_link(current, OUT / "examples/lab/README.html")
+    kit = relative_link(current, OUT / NAME)
+    versions = relative_link(current, OUT / "index.html") + "#下载与版本"
+    output.extend([f'<a class="volume" href="{lab}">本体工程实验室</a>',
+                   f'<a class="download" download href="{kit}">↓ 下载实验包 ZIP</a>',
+                   f'<a href="{versions}">下载与历史版本</a>'])
+    if practice:
         companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
-        output.append('<span class="nav-group">本体驱动智能 · 实践篇</span>')
+        output.append('<span class="nav-group">02 ｜ 企业进阶篇</span>')
+        output.append('<a href="00-卷首.html">自序、编者按与前言</a>')
         for chapter in companion["chapters"]:
             target = Path(chapter["path"]).with_suffix(".html")
             active = ' aria-current="page"' if target.name == current.name else ""
@@ -151,7 +149,11 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
                 f'{html.escape(chapter["title"])}</a>'
             )
         output.append('<a class="nav-group" href="appendix.html">附录 A—C</a>')
-        output.append('<a href="references.html">实践篇参考文献</a>')
+        output.append('<a href="references.html">参考文献</a>')
+        output.append('<a href="thanks.html">致谢</a>')
+        output.append('<a href="LICENSE.html">本册使用说明</a>')
+        return "".join(output)
+    output.append('<span class="nav-group">01 ｜ 基础与实战篇</span>')
     grouped: dict[str, list[dict]] = {}
     for item in items:
         if item["kind"] == "front":
@@ -191,6 +193,9 @@ def validate_guide(source: Path, markup: str, items: list[dict]) -> None:
     guide.feed(markup)
     companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
     required = {"images/logo.svg", "README.html" if source.stem == "README.en" else "README.en.html"}
+    for volume in BOOKS:
+        required.update([SITE + volume["pdf"], volume["cover"]])
+    required.add(SITE + NAME)
     required.update("book/" + Path(item["path"]).with_suffix(".html").as_posix() for item in items)
     required.update("book/practice/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
     missing = required.difference(unquote(href) for href in guide.hrefs)
@@ -214,25 +219,28 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     css = relative_link(destination, OUT / "style.css")
     nav = navigation(destination, book_title, parts, items)
     icon = html.escape(relative_link(destination, OUT / "images/logo.svg"), quote=True)
-    footer = f"袁梦伟、马金龙 · 广州启明致远 · 在线试读 {REVISION} · 原版 {EDITION}"
+    footer = "本体工程系列 · 广州启明致远 · " + BOOKS[0]["edition"]
+    if source.is_relative_to(BOOK):
+        footer = "01｜基础与实战篇 · 《本体工程》 · 袁梦伟、马金龙 著 · 广州启明致远"
     if source.is_relative_to(BOOK / "practice"):
-        footer = "《本体驱动智能》 · 马金龙 编著 · V2.13 进阶读本 · 协作修订稿 · <a href='LICENSE.html'>使用说明</a>"
+        footer = "02｜企业进阶篇 · 《本体驱动智能》 · 马金龙 编著 · 底稿 V2.13 · <a href='LICENSE.html'>使用说明</a>"
     article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
     english = source == ROOT / "README.en.md"
-    page_title = f"{title} · {book_title}" if source != ROOT / "README.md" else book_title
-    description = f"{book_title} · 中文开源书与随书练习"
+    volume = BOOKS[int(source.is_relative_to(BOOK / "practice"))]
+    page_title = f"{title} · {volume['title']}" if source.is_relative_to(BOOK) and volume["title"] not in title else title
+    description = "本体工程系列 · 基础与实战篇《本体工程》、企业进阶篇《本体驱动智能》与配套实验室"
     home = relative_link(destination, OUT / "index.html")
     materials = relative_link(destination, OUT / "examples/lab/README.html")
     reader_js = relative_link(destination, OUT / "scripts/reader.js")
     root = relative_link(destination, OUT)
     if source.is_relative_to(BOOK / "practice"):
-        description = "马金龙编著《本体驱动智能》V2.13 协作修订稿。请参阅进阶读本独立使用说明。"
+        description = "马金龙编著《本体驱动智能》V2.13 协作修订稿。请参阅企业进阶篇独立使用说明。"
     if english:
         page_title = f"{title} · English guide"
         description = "English guide to the Chinese book on ontology engineering, its companion and exercises."
         home, materials = "README.en.html", "#editions-and-downloads"
-        footer = f"Mengwei Yuan and Jinlong Ma · VENAEON · Revision of {EDITION}"
-    page_kind = "home" if source == ROOT / "README.md" else "reader"
+        footer = "Ontology Engineering Series · VENAEON · " + BOOKS[0]["edition"]
+    page_kind = "home" if source == ROOT / "README.md" or english else "reader"
     local_title = "This page" if english else "本页目录"
     find = "Search Chinese text" if english else "搜索全书"
     document = f"""<!doctype html>
@@ -255,7 +263,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
         <summary>{'Contents' if english else '目录与下载'}</summary>
         <nav class="sidebar" aria-label="{'Sections and downloads' if english else '章节与文件'}">{nav}</nav>
       </details>
-      <a href="{html.escape(home, quote=True)}">{'English guide' if english else '本体工程'}</a>
+      <a href="{html.escape(home, quote=True)}">{'English guide' if english else '本体工程系列'}</a>
       <a href="{html.escape(materials, quote=True)}">{'Downloads' if english else '实验室'}</a>
     </div>
     <main id="content">
@@ -317,7 +325,7 @@ def validate_links(html_files: list[Path]) -> None:
 
 
 def copy_assets(tracked: list[Path]) -> list[Path]:
-    asset_roots = {"book", "examples", "references", "scripts", "figures", "images"}
+    asset_roots = {"books", "book", "examples", "references", "scripts", "figures", "images"}
     # Online errata can postdate the PDF. Publish its original kit alongside it.
     root_files = {"LICENSE", "NOTICE", "requirements.txt", "ontology-book.pdf",
                   EDITION + ".zip", "verify_materials.py"}

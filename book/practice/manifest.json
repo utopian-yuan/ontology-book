@@ -144,5 +144,12 @@
       "companion_section": "14.4.1",
       "lab": "pilot"
     }
-  ]
+  ],
+  "series": {
+    "name": "本体工程系列",
+    "volume": "02",
+    "label": "企业进阶篇",
+    "edition": "OE-SERIES-20261229-01",
+    "pdf": "books/02-本体驱动智能-企业进阶篇.pdf"
+  }
 }

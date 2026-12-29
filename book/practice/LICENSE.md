@@ -8,4 +8,4 @@
 
 案例经过教学改编。示意图用于解释功能和核验步骤，不能作为产品承诺或现场验收凭证。
 
-[实践篇目录](README.md) · [主书 MIT 许可](../../LICENSE) · [文献与来源](references.md)
+[02｜企业进阶篇目录](README.md) · [01｜基础与实战篇 MIT 许可](../../LICENSE) · [文献与来源](references.md)

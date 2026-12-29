@@ -12,22 +12,37 @@
 
 ## 提交案例与勘误
 
-请写明主书资料号或实践篇底稿版本、章节和原句。改动判断规则时，附一条能让新旧规则给出不同结果的合成记录，并说明预期差异。涉及插图和摘录时，请写清出处和许可范围，见 [NOTICE](NOTICE) 与[实践篇使用说明](book/practice/LICENSE.md)。
+请写明册号与出版号、章节和原句。改动判断规则时，附一条能让新旧规则给出不同结果的合成记录，并说明预期差异。涉及插图和摘录时，请写清出处和许可范围，见 [NOTICE](NOTICE) 与[企业进阶篇使用说明](book/practice/LICENSE.md)。
 
 ## 本地复核
 
 使用 Python 3.12、Pandoc 和 Poppler。在独立环境中安装依赖，新增的站点文件须先加入 Git 索引，构建程序只读取受版本管理的文件。
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt pymupdf==1.26.7 beautifulsoup4==4.14.3
 python scripts/check_book_structure.py
 python scripts/check_practice.py
 python scripts/test_book_structure.py
 python scripts/test_lab.py
 python examples/verify_all.py --check
 python scripts/build_site.py
+python scripts/check_series.py
 python scripts/check_reader_edition.py
 python scripts/check_publication_files.py
 ```
 
-生成的阅读站入口为 `site/index.html`。进阶读本保留独立署名和许可。网页构建会生成与纸书分开的实验包，交付检查会逐一核对两种资料。旧版整书和内嵌资料按同一资料号保存，新修订以 Markdown 为准。
+生成的阅读站入口为 `site/index.html`。`check_series.py` 对照书稿、网页和两册 PDF，逐章检查书签、正文段落、表格和程序。`check_reader_edition.py` 核对单独下载的实验包以及历史版整书和内嵌资料。两册的署名和许可各自保留。
+
+## 重新排版
+
+两册共用 `scripts/print.css`，分别读取两份书稿清单。用 Python 3.12、Pandoc 和 Chromium 排印。只做网页检查无需安装浏览器。初次排版先安装以下依赖。
+
+```sh
+python -m pip install -r scripts/requirements-print.txt
+python -m playwright install chromium
+python scripts/print_series.py --proof
+```
+
+检查 `dist/series` 的样书、目录和封面。确认后运行 `python scripts/print_series.py`，同时生成 `books/` 下的两册 PDF、出版清单和 `images/` 下的两个封面缩略图。再按上面的本地复核命令建站和校验。正式发行新版本时同步更新两份书稿清单中的出版号。
+
+已装浏览器可通过 `CHROMIUM` 指定可执行文件。本次排印用 macOS 宋体和黑体。其他平台可装思源宋体和思源黑体的 Noto CJK SC 版本。字体和浏览器版本会影响分页，换环境后需要重新查看样页。`ontology-book.pdf` 和同号旧资料按历史出版记录保留。

@@ -1,0 +1,91 @@
+@page {size: 188mm 258mm; margin: 17mm 17mm 18mm; @bottom-center {content:counter(page); color:#465d74; font:9.5pt Georgia,serif}}
+@page :first {margin:0; @bottom-center {content:none}}
+*{box-sizing:border-box}
+body{margin:0;color:#172433;font:11.3pt/1.66 "Songti SC","Noto Serif CJK SC",serif;--ink:#154d91;--line:#bdd4ec;--pale:#eff6fe;--night:#062652;--light:#93ddff;--glow:#90efef;--sans:"Heiti SC","PingFang SC","Noto Sans CJK SC",sans-serif;print-color-adjust:exact;overflow-wrap:anywhere}
+body.v02{--ink:#006e64;--line:#addbd1;--pale:#edf9f6;--night:#003c3d;--light:#94f2d9;--glow:#d4f98d}
+h1,h2,h3,h4,h5,th,.display,.toc,.flag,.intro,.front{font-family:var(--sans)}
+h1,h2,h3,h4,h5,.flag{break-after:avoid;line-height:1.38;text-wrap:balance}
+h1{font-size:22pt;color:var(--night);margin:0 0 7mm;letter-spacing:.01em}
+h2{font-size:15pt;color:var(--ink);margin:6.4mm 0 3mm}
+h3,h4,h5{font-size:12.2pt;color:#172d42;margin:5mm 0 2mm}
+a{color:var(--ink);text-decoration:none}
+sup{line-height:0;font:7.5pt Arial;vertical-align:super}
+p{margin:1.7mm 0;text-align:justify;text-indent:2em;orphans:2;widows:2}
+li p,td p,th p,.chapter-aside p,.chapter-display p,blockquote p,.refs p,.actions p,.intro p,.sign p{margin:0;text-indent:0}
+li{margin:1.4mm 0}
+ol,ul{padding-left:1.7em;margin:1.8mm 0}
+li::marker{color:var(--ink);font:9pt var(--sans)}
+img{max-width:100%;max-height:152mm;object-fit:contain}
+.chapter-display p{font:9pt/1.5 var(--sans);text-align:center;color:#2f485f}
+.chapter-display p a:has(img){display:block;line-height:0;margin:0 auto 2mm}
+.chapter-display img{display:block;margin:auto;width:100%}
+.chapter-display br{display:none}
+.chapter-display{margin:4mm 0;break-inside:avoid}
+.chapter-display:has(table) p{margin:1.8mm 0 0}
+.chapter-display em{font-style:normal}
+table{width:100%;border-collapse:collapse;font:9.35pt/1.47 var(--sans);font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:1.55mm 2mm;border-bottom:.6pt solid #cbd7e2}
+th{background:var(--ink);color:white;font-weight:500}
+th a{color:white}
+tr{break-inside:avoid}
+tr:nth-child(even){background:var(--pale)}
+table.dense{font-size:8.45pt;line-height:1.4}
+table.dense td,table.dense th{padding:1.25mm 1.4mm}
+tr:last-child,table,tbody{break-after:avoid}
+tr:has(th){break-after:avoid}
+.footnotes li:nth-last-child(-n+3){break-before:avoid}
+pre,code{font-family:Menlo,Consolas,monospace;font-variant-ligatures:none}
+code{font-size:.86em;color:#113f55;word-break:normal}
+pre{white-space:pre-wrap;margin:3mm 0;font-size:8.3pt;line-height:1.55;break-inside:avoid;border-left:2pt solid var(--ink);padding:2.6mm 3.2mm;background:#f3f6fa;tab-size:4}
+pre code{font-size:inherit}
+pre span{font-style:normal!important}
+pre .kw,pre .dt{color:var(--ink);font-weight:600}
+pre .co{color:#566e7c}
+pre .st{color:#0a7162}
+blockquote{margin:3mm 0;padding:3mm 4mm;color:#163854;background:var(--pale);border-left:2pt solid var(--ink);font-size:10.4pt;break-inside:avoid}
+blockquote p+p{margin-top:1.7mm}
+hr{height:0;border:0;border-top:.7pt solid var(--line);margin:4.5mm 0;break-after:avoid}
+.footnotes,.refs p{font-size:9.3pt;line-height:1.5}
+.footnotes li,.refs p{break-inside:avoid;text-align:left;margin:2mm 0}
+.footnotes::before{display:block;content:"注释";font:12pt var(--sans);color:var(--ink);margin-top:6mm;break-after:avoid}
+.chapter-aside{font:10.4pt/1.55 var(--sans);color:var(--night);margin:2.6mm 0;break-inside:avoid}
+.chapter-aside:has(strong){break-after:avoid}
+.flag{display:flex;align-items:center;gap:3mm;font-size:10pt;color:var(--ink);letter-spacing:.08em;margin:0 0 5mm}
+.flag::after{content:"";flex:1;height:1px;background:var(--line)}
+.unit,.intro,.toc{break-before:page}
+.front{height:257.8mm;width:188mm;position:relative;background:var(--night);color:white;overflow:hidden;line-height:1.25}
+.front .top,.front .bottom{position:absolute;left:16mm;right:16mm;display:flex;align-items:center;justify-content:space-between;letter-spacing:.1em}
+.front .top{top:14mm;font-size:12pt}
+.front .top span{font:8pt/1.2 Helvetica,Arial;letter-spacing:.22em;color:var(--light)}
+.front .label{position:absolute;top:35mm;left:16mm;display:flex;align-items:center;gap:4mm;font-size:17pt;letter-spacing:.09em;color:var(--light)}
+.front .label b{font:bold 27pt/1 Helvetica,Arial;letter-spacing:0;color:var(--night);background:var(--light);padding:1.5mm 3mm}
+.front .name{position:absolute;left:15mm;top:58mm;font-size:49pt;font-weight:700;letter-spacing:.055em}
+.front .tagline{position:absolute;left:16mm;top:84mm;font-size:16pt;letter-spacing:.015em}
+.front .author{position:absolute;left:16mm;top:101mm;font-size:13pt;letter-spacing:.08em}
+.front svg{position:absolute;top:116mm;left:0;width:100%;height:110mm}
+.front .bottom{bottom:12mm;padding-top:4.8mm;border-top:1px solid #ffffff70;font-size:11pt}
+.front .bottom span{font:8.4pt Helvetica,Arial;letter-spacing:.09em;color:var(--light)}
+.intro{font-size:11pt;line-height:1.7}
+.intro p{margin:3mm 0}
+.intro .box{margin:6mm 0;padding:4.5mm 5mm;background:var(--pale);border-top:2px solid var(--ink);display:flex;gap:6mm;align-items:center}
+.intro img{width:30mm;flex:none}
+.guide-links{font-size:10pt;text-align:left!important}
+.unit.compact{line-height:1.62}
+.compact .chapter-text>p{margin-block:1.5mm}
+.compact .footnotes li{margin:1mm 0;line-height:1.42}
+.compact .footnotes p,.compact .chapter-aside p{margin:0}
+.compact .footnotes::before{margin:2mm 0}
+.compact .footnotes hr{margin:1.8mm 0}
+.compact h2{margin:5mm 0 2.5mm}
+.compact pre{margin:2mm 0;padding-block:2.2mm}
+.compact .chapter-display{margin:3mm 0}
+.compact .chapter-text>ul li{margin-block:1mm}
+.compact .chapter-text>ol li{margin-block:1mm}
+.intro .small{font-size:9.6pt;color:#536575}
+.intro .brand{color:var(--ink);font-size:13pt;font-weight:bold}
+.intro a{border-bottom:.65pt solid var(--line)}
+.toc .group{font-size:11pt;color:var(--ink);margin:4mm 0 1mm;letter-spacing:.07em}
+.toc .row{display:flex;justify-content:space-between;gap:3mm;align-items:center;color:#182e42;font-size:10.6pt;line-height:7.45mm;break-inside:avoid}
+.toc .row::after{content:"";flex:1;border-bottom:.6pt dotted #acbccb}
+.toc .row span{order:1;color:var(--ink);font:10pt Helvetica,Arial;width:8mm;text-align:right}
+.toc h1{margin-bottom:4mm}

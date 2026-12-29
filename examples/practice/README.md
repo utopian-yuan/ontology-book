@@ -1,6 +1,6 @@
 # 六组案例复算
 
-先读[实践篇](../../book/practice/README.md)的题面，在纸上写下预测。各行独立开始，数据为教学假设。只需 Python 3.10 或以上版本，在仓库根目录运行 [replay.py](replay.py)。
+先读[企业进阶篇](../../book/practice/README.md)的题面，在纸上写下预测。各行独立开始，数据为教学假设。只需 Python 3.10 或以上版本，在仓库根目录运行 [replay.py](replay.py)。
 
 ```sh
 python3 examples/practice/replay.py

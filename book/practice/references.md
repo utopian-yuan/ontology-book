@@ -1,6 +1,6 @@
 # 参考文献
 
-《本体驱动智能》 · 马金龙 编著 · [实践篇目录](README.md) · [使用说明](LICENSE.md)
+《本体驱动智能》 · 马金龙 编著 · [02｜企业进阶篇目录](README.md) · [使用说明](LICENSE.md)
 
 <a id="ref-1"></a>
 
@@ -280,4 +280,4 @@
 
 ---
 
-[← 附录](appendix.md)　·　[实践篇目录](README.md)　·　[致谢 →](thanks.md)
+[← 附录](appendix.md)　·　[企业进阶篇目录](README.md)　·　[致谢 →](thanks.md)

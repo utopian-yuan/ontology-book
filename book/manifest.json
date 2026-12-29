@@ -580,5 +580,12 @@
       "deliverable": "回到第一次判断和接手人的工作"
     }
   ],
-  "online_revision": "OE-LAB-02"
+  "online_revision": "OE-LAB-02",
+  "series": {
+    "name": "本体工程系列",
+    "volume": "01",
+    "label": "基础与实战篇",
+    "edition": "OE-SERIES-20261229-01",
+    "pdf": "books/01-本体工程-基础与实战篇.pdf"
+  }
 }
