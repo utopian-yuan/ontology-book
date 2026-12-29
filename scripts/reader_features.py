@@ -9,6 +9,8 @@ import struct
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
+from bs4 import BeautifulSoup
+
 from build_lab import NAME, ROOT, REVISION, RELEASE
 from series import SITE, volumes
 
@@ -91,19 +93,24 @@ def study_home(article, english):
         lab = f"本体工程实验室 · {REVISION}"
         cases = "39 章复算 · 18 个案例 · 7 份工作表"
         download = "下载实验包 ZIP"
+    # The online bylines belong to the bilingual guides. Printed editions keep their metadata.
+    guide = BeautifulSoup(article, "html.parser")
+    bylines = guide.select("table .byline")
+    if len(bylines) != len(BOOKS):
+        raise ValueError("Expected one byline per volume in the README comparison table")
     cards = []
     for i, vol in enumerate(BOOKS):
+        by = html.escape(bylines[i].get_text(" ", strip=True))
         n = vol["volume"]
         if english:
             label = ["Foundations & Practice", "Advanced Enterprise Applications"][i]
             title = ["Ontology Engineering", "Ontology-Driven Intelligence"][i]
-            by = ["Mengwei Yuan and Jinlong Ma", "Written and edited by Jinlong Ma"][i]
             desc = ["Model a business problem and follow two bids from evidence to handover.",
                     "Review enterprise architecture and govern actions across industries."][i]
             count = ["39 chapters", "14 chapters"][i]
             action, read = f"Download PDF {n}", "Read online"
         else:
-            label, title, by = vol["label"], vol["title"], vol["by"]
+            label, title = vol["label"], vol["title"]
             desc = vol["subtitle"] + "<br>" + [
                 "从零建模，跟着一家企业做完两次投标",
                 "已有系统，查架构、授权和跨行业案例"][i]
@@ -114,7 +121,7 @@ def study_home(article, english):
           <a class="jacket" href="{vol['contents']}"><img src="{vol['cover']}" alt="{n} {title}"></a>
           <div class="series-text">
             <div class="number">{n} ｜ {label}</div>
-            <h2>{title}</h2><p>{desc}</p><small>{by} · {count}</small>
+            <h2>{title}</h2><p>{desc}</p><small class="byline">{by}</small><small>{count}</small>
           </div>
           <div class="actions"><a download class="pdf" href="{vol['pdf']}">{action}</a>
             <a href="{vol['contents']}">{read} ↗</a></div>

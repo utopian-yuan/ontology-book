@@ -259,3 +259,11 @@ dialog form { display: flex; align-items: center; justify-content: space-between
 .series-head .quick { display: flex; flex-wrap: wrap; gap: .2rem .75rem; }
 .case-link { display: inline-block; font-size: .9rem; padding: .3rem 0; }
 .home article img[src="images/qq-group.webp"] { border-radius: .75rem; }
+
+/* Keep each name and each download link together in the volume summaries. */
+.home .byline, .home article > h2 + p > strong:first-child { word-break: keep-all; text-wrap: balance; }
+.home article > h2:has(+ p strong:first-child) {
+  font-size: clamp(1.05rem, 5.15vw, 1.5rem); text-wrap: balance; word-break: keep-all;
+}
+.home article > h2 + p:has(> strong:first-child) + p { font-size: .9rem; }
+.home article > h2 + p:has(> strong:first-child) + p a { display: inline-block; }

@@ -14,7 +14,7 @@
 | :---: | :---: |
 | [<img src="images/series-01.png" width="164" alt="01 基础与实战篇 本体工程封面">](book/目录.md) | [<img src="images/series-02.png" width="164" alt="02 企业进阶篇 本体驱动智能封面">](book/practice/README.md) |
 | **《本体工程》**<br>从业务语义到可信智能系统 | **《本体驱动智能》**<br>企业知识底座与可治理 Agent 工程实践 |
-| 袁梦伟、马金龙 著　·　七篇 39 章 | 马金龙 编著　·　14 章 |
+| <span class="byline">袁梦伟、马金龙、徐志坚、谢睿 编著</span><br>七篇 39 章 | <span class="byline">马金龙、袁梦伟、徐志坚、谢睿 编著</span><br>14 章 |
 | 从零建模，跟着一家企业做完两次投标 | 已有系统，查架构、授权和跨行业案例 |
 | [**下载 01 PDF**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf)　·　[在线阅读](book/目录.md) | [**下载 02 PDF**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)　·　[在线阅读](book/practice/README.md) |
 
@@ -83,7 +83,9 @@ python3 lab.py case invoice
 
 ## 01｜基础与实战篇 ·《本体工程》
 
-[下载 01 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf)　·　[按小节查阅](book/目录.md)　·　袁梦伟、马金龙 著　·　七篇 39 章，294 节
+**袁梦伟、马金龙、徐志坚、谢睿 编著**<br>七篇 39 章，294 节
+
+[下载 01 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [按小节查阅](book/目录.md)
 
 <details>
 <summary>展开基础与实战篇章节、附录与后言</summary>
@@ -166,7 +168,9 @@ python3 lab.py case invoice
 
 ## 02｜企业进阶篇 ·《本体驱动智能》
 
-[下载 02 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)　·　[按问题对读](book/practice/README.md)　·　马金龙 编著　·　底稿 V2.13　·　[独立使用说明](book/practice/LICENSE.md)
+**马金龙、袁梦伟、徐志坚、谢睿 编著**<br>底稿 V2.13
+
+[下载 02 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [按问题对读](book/practice/README.md) · [独立使用说明](book/practice/LICENSE.md)
 
 <details>
 <summary>展开 14 章、附录与资料来源</summary>
@@ -263,5 +267,5 @@ python3 lab.py case invoice
 ## 资料与许可
 
 - 原项目采用 [MIT 许可](LICENSE)，版权声明与出处见 [NOTICE](NOTICE)。复用适用 MIT 的文件时，请保留版权及许可声明。
-- 02 册《本体驱动智能》及插图由马金龙编著，复用前请查阅[独立使用说明](book/practice/LICENSE.md)。
+- 02 册《本体驱动智能》V2.13 底稿及插图的复用范围见[独立使用说明](book/practice/LICENSE.md)。
 - [基础与实战篇资料核查记录](references/research-notes.md) · [企业进阶篇参考文献](book/practice/references.md) · [贡献指南](CONTRIBUTING.md)

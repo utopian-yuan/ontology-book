@@ -220,10 +220,11 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     nav = navigation(destination, book_title, parts, items)
     icon = html.escape(relative_link(destination, OUT / "images/logo.svg"), quote=True)
     footer = "本体工程系列 · 广州启明致远 · " + BOOKS[0]["edition"]
-    if source.is_relative_to(BOOK):
-        footer = "01｜基础与实战篇 · 《本体工程》 · 袁梦伟、马金龙 著 · 广州启明致远"
-    if source.is_relative_to(BOOK / "practice"):
-        footer = "02｜企业进阶篇 · 《本体驱动智能》 · 马金龙 编著 · 底稿 V2.13 · <a href='LICENSE.html'>使用说明</a>"
+    if source.is_relative_to(BOOK) and source not in (BOOK / "目录.md", BOOK / "practice/README.md"):
+        if source.is_relative_to(BOOK / "practice"):
+            footer = "02｜企业进阶篇 · 《本体驱动智能》 · 马金龙 编著 · 底稿 V2.13 · <a href='LICENSE.html'>使用说明</a>"
+        else:
+            footer = "01｜基础与实战篇 · 《本体工程》 · 袁梦伟、马金龙 著 · 广州启明致远"
     article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
     english = source == ROOT / "README.en.md"
     volume = BOOKS[int(source.is_relative_to(BOOK / "practice"))]
@@ -234,7 +235,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     reader_js = relative_link(destination, OUT / "scripts/reader.js")
     root = relative_link(destination, OUT)
     if source.is_relative_to(BOOK / "practice"):
-        description = "马金龙编著《本体驱动智能》V2.13 协作修订稿。请参阅企业进阶篇独立使用说明。"
+        description = "《本体驱动智能》V2.13 协作修订稿。请参阅企业进阶篇独立使用说明。"
     if english:
         page_title = f"{title} · English guide"
         description = "English guide to the Chinese book on ontology engineering, its companion and exercises."

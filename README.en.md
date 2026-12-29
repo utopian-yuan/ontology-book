@@ -14,7 +14,7 @@
 | :---: | :---: |
 | [<img src="images/series-01.png" width="164" alt="Volume 01 cover">](book/目录.md) | [<img src="images/series-02.png" width="164" alt="Volume 02 cover">](book/practice/README.md) |
 | **Ontology Engineering · 本体工程**<br>From Business Semantics to Trustworthy Intelligent Systems | **Ontology-Driven Intelligence · 本体驱动智能**<br>Enterprise Knowledge Foundations and Governable Agent Engineering |
-| Mengwei Yuan and Jinlong Ma · 39 chapters | Written and edited by Jinlong Ma · 14 chapters |
+| <span class="byline">Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie</span><br>39 chapters | <span class="byline">Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie</span><br>14 chapters |
 | Learn modeling by working through two bids. | Review enterprise architecture, permissions and industry cases. |
 | [**Download PDF 01**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Read online](book/目录.md) | [**Download PDF 02**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Read online](book/practice/README.md) |
 
@@ -81,7 +81,9 @@ The [original release](https://github.com/utopian-yuan/ontology-book/releases/ta
 
 ## 01 · Foundations & Practice · Ontology Engineering
 
-[Download PDF 01](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](book/目录.md) · Yuan and Ma · Seven parts, 39 chapters, 294 sections.
+**Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie**<br>Seven parts, 39 chapters, 294 sections
+
+[Download PDF 01](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](book/目录.md)
 
 <details>
 <summary>Browse titles in English</summary>
@@ -164,7 +166,9 @@ The [original release](https://github.com/utopian-yuan/ontology-book/releases/ta
 
 ## 02 · Advanced Enterprise Applications · Ontology-Driven Intelligence
 
-[Download PDF 02](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](book/practice/README.md) · Jinlong Ma · V2.13 · [Separate terms](book/practice/LICENSE.md)
+**Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie**<br>V2.13
+
+[Download PDF 02](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](book/practice/README.md) · [Separate terms](book/practice/LICENSE.md)
 
 <details>
 <summary>Browse all 14 chapters</summary>
@@ -257,5 +261,5 @@ Use this code **before January 3, 2027**.
 ## Sources and licenses
 
 - The original project uses the [MIT License](LICENSE). See [NOTICE](NOTICE) for attribution. Keep the copyright and license notices when reusing MIT-covered files.
-- Separate [terms of use](book/practice/LICENSE.md) apply to Jinlong Ma’s companion and its illustrations. Cited literature, standards and third-party materials retain their own terms.
+- Separate [terms of use](book/practice/LICENSE.md) apply to the original V2.13 manuscript and its illustrations. Cited literature, standards and third-party materials retain their own terms.
 - [Research notes](references/research-notes.md) · [Companion references](book/practice/references.md) · [Contribution guide](CONTRIBUTING.md)

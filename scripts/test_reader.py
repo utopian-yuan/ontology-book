@@ -40,6 +40,26 @@ class ReaderTest(unittest.TestCase):
     def test_publication_assets(self):
         verify(f"http://127.0.0.1:{self.server.server_port}/")
 
+    def test_volume_credits(self):
+        for path, credits in (
+            ("index.html", ("袁梦伟、马金龙、徐志坚、谢睿 编著", "马金龙、袁梦伟、徐志坚、谢睿 编著")),
+            ("README.en.html", ("Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie",
+                                "Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie")),
+        ):
+            page = self.open_page(path, 375)
+            guide = SITE.parent / ("README.md" if path == "index.html" else "README.en.md")
+            table = next(block for block in guide.read_text(encoding="utf-8").split("\n\n") if block.startswith("| **01"))
+            for i, credit in enumerate(credits, 1):
+                with self.subTest(path=path, volume=i):
+                    self.assertTrue(any(credit in row.split("|")[i] for row in table.splitlines()))
+                    expect(page.locator(f".vol-{i:02} .series-text")).to_contain_text(credit)
+                    section = page.locator("article > h2").filter(has_text=f"{i:02}").first
+                    expect(section.locator("xpath=following-sibling::p[1]")).to_contain_text(credit)
+                    if path == "index.html":
+                        contents = page.locator(f".vol-{i:02} .jacket").get_attribute("href")
+                        directory = self.open_page(contents, 375)
+                        expect(directory.locator("article > p").first).to_contain_text(credit)
+
     def test_groups_and_downloads(self):
         for width in (375, 1366):
             for path, anchor in (("index.html", "qq群"), ("README.en.html", "qq-group")):
