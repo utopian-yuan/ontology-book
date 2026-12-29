@@ -10,15 +10,19 @@ BIDS = HERE.parent / "bids"
 sys.path.insert(0, str(BIDS))
 sys.path.insert(0, str(HERE.parent / "practice"))
 
+import enterprise
 import replay
 import score
 
 
 def draft_fields(text):
     fields = [part.strip().split("\n\n", 1) for part in text.split("\n## ")[1:]]
-    if len(dict(fields)) != len(fields):
-        raise ValueError("页或行标题重复")
-    return dict(fields)
+    pages = {}
+    for title, body in fields:
+        if title in pages:
+            raise ValueError(f"{title}重复，请核对副本")
+        pages[title] = body
+    return pages
 
 
 def education(names=("V2", "V1", "V3", "试卷甲", "试卷乙"), copy=None):
@@ -85,19 +89,39 @@ def review(stage, copy=None):
 
 def invoice(data):
     """One contract, one stage, positive integral yuan, one line per work package."""
-    lines, receipts = data["发票行"], data["验收单"]
-    if (data["结算方式"] not in ("分项", "整体") or not lines
-            or not all(type(l["金额"]) is int and l["金额"] > 0 for l in lines)
-            or sum(l["金额"] for l in lines) != data["票面金额"]
-            or len({l["工作包"] for l in lines}) != len(lines)
-            or len({l["行"] for l in lines}) != len(lines)
-            or len({r["单号"] for r in receipts}) != len(receipts)):
-        raise ValueError("请核对结算方式、合计、行号、工作包与单号。每包限一行，金额以正整数元填写。")
-    if any(not isinstance(v, str) or not v.strip() for v in (
-            data["合同"], data["本期节点"],
-            *(l[k] for l in lines for k in ("行", "工作包")),
-            *(r[k] for r in receipts for k in ("合同", "节点", "工作包", "单号")))):
-        raise ValueError("合同、节点、行号、工作包和单号均需填写")
+    def identifiers(record, label, keys):
+        if not isinstance(record, dict):
+            raise ValueError(f"{label}须为对象")
+        for key in keys:
+            value = record.get(key)
+            if not isinstance(value, str) or not value or value != value.strip():
+                raise ValueError(f"{label}的{key}须为非空文本且首尾不能有空白")
+
+    def amount(value, label):
+        if type(value) is not int or value <= 0:
+            raise ValueError(f"{label}须为正整数元")
+
+    identifiers(data, "发票", ("合同", "本期节点"))
+    amount(data.get("票面金额"), "票面金额")
+    if data.get("结算方式") not in ("分项", "整体"):
+        raise ValueError("结算方式须为分项或整体")
+    lines, receipts = data.get("发票行"), data.get("验收单")
+    if not isinstance(lines, list) or not lines:
+        raise ValueError("发票行须为非空数组")
+    if not isinstance(receipts, list):
+        raise ValueError("验收单须为数组，缺证时请填 []")
+    for i, line in enumerate(lines, 1):
+        identifiers(line, f"发票行 {i}", ("行", "工作包"))
+        amount(line.get("金额"), f"发票行 {i} 的金额")
+    for i, receipt in enumerate(receipts, 1):
+        identifiers(receipt, f"验收单 {i}", ("合同", "节点", "工作包", "单号"))
+        if type(receipt.get("有效")) is not bool:
+            raise ValueError(f"验收单 {i} 的有效字段须为布尔值 true 或 false")
+    for rows, key in ((lines, "行"), (lines, "工作包"), (receipts, "单号")):
+        if len({row[key] for row in rows}) != len(rows):
+            raise ValueError(f"{key}重复，请核对原始记录")
+    if sum(line["金额"] for line in lines) != data["票面金额"]:
+        raise ValueError("发票行合计与票面金额不符")
     matches = {}
     amounts = []
     for line in lines:
@@ -222,7 +246,7 @@ def experiment(key):
     if key == "two-scans":
         import claims
         return claims.replay()
-    runners = {"invoice": invoices, "pump": pump, "trace": trace, "compare": compare,
+    runners = {**enterprise.EXPERIMENTS, "invoice": invoices, "pump": pump, "trace": trace, "compare": compare,
                "retrieval": retrieval, "education": education}
     if key in runners:
         return runners[key]()

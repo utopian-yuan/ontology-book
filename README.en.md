@@ -4,7 +4,9 @@
 
 # Ontology Engineering Series
 
-[简体中文](README.md) · **English**　｜　[Read online](https://utopian-yuan.github.io/ontology-book/) · [Downloads](#editions-and-downloads) · [WeChat](#wechat-reader-group) · [VENAEON](#about-venaeon)
+[简体中文](README.md) · **English**　｜　[Read online](https://utopian-yuan.github.io/ontology-book/) · [Downloads](#editions-and-downloads) · [QQ](#qq-group) · [WeChat](#wechat-reader-group)
+
+[Volume 01](#main-book)　·　[Volume 02](#companion)　·　[Try the lab](#run-the-examples)　·　[VENAEON](#about-venaeon)
 
 </div>
 
@@ -16,7 +18,11 @@
 | Learn modeling by working through two bids. | Review enterprise architecture, permissions and industry cases. |
 | [**Download PDF 01**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Read online](book/目录.md) | [**Download PDF 02**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Read online](book/practice/README.md) |
 
-**Shared lab**　[Open exercises](examples/lab/README.md) · [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip) · [Seven worksheets](examples/lab/templates/README.md)
+<div align="center">
+
+**Shared lab**　[Open exercises](examples/lab/README.md) · [Download ZIP](OE-LAB-03.zip) · [Seven worksheets](examples/lab/templates/README.md)
+
+</div>
 
 ## Choosing a volume
 
@@ -42,6 +48,8 @@ Open the directory containing `lab.py` in the extracted lab kit or the repositor
 python3 lab.py take 01 ../first-review
 # Save your answers before checking V2. Later packets stay separate.
 python3 lab.py chapter 4
+# Volume 02, Chapter 12. Write your answer before running the case.
+python3 lab.py guide 12 --volume 02
 python3 lab.py case invoice
 ```
 
@@ -49,13 +57,15 @@ See the [lab guide](examples/lab/README.md) for chapter commands and [contributi
 
 ## Editions and downloads
 
-Both PDFs in `OE-SERIES-20261229-01` use the same separate lab kit. The kit includes solutions. Give first-time readers only their assigned packet.
+Use **OE-LAB-03** for the updated exercises. The kit includes solutions. Give first-time readers only their assigned packet.
+
+The [original release](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) of `OE-SERIES-20261229-01` links to [OE-LAB-02](OE-LAB-02.zip) in both PDFs. Keep each kit in its own directory. [File checksums](books/releases.json)
 
 | Current edition | Download | Read online |
 | --- | --- | --- |
 | 01 · Foundations & Practice | [Ontology Engineering PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) | [Seven parts and 39 chapters](book/目录.md) |
 | 02 · Advanced Enterprise Applications | [Ontology-Driven Intelligence PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) | [14 chapters](book/practice/README.md) |
-| Lab `OE-LAB-02` | [Lab ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip) | [39 chapter exercises, 13 cases and 7 worksheets](examples/lab/README.md) |
+| Lab `OE-LAB-03` | [Lab ZIP](OE-LAB-03.zip) | [39 chapter exercises, 18 cases and 7 worksheets](examples/lab/README.md) |
 
 <details>
 <summary>Earlier editions of Volume 01 and their matching materials</summary>
@@ -219,6 +229,14 @@ The table connects [VENAEON’s product areas](https://www.venaeon.com/#solution
 [Industries](https://www.venaeon.com/#industries) · [Project inquiries](https://www.venaeon.com/#contact) · [contact@venaeon.com](mailto:contact@venaeon.com)
 
 </details>
+
+## QQ group
+
+Join **本体工程** in QQ using group number **1135415755** or [open the invitation in QQ](https://qm.qq.com/q/JslKg0rYEQ). On a phone, [save the full-size image](images/qq-group.webp) and select it in the QQ scanner.
+
+<p align="center">
+  <a href="images/qq-group.webp"><img src="images/qq-group.webp" width="300" alt="QQ invitation for 本体工程, group 1135415755"></a>
+</p>
 
 ## WeChat reader group
 

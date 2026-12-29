@@ -195,7 +195,7 @@ def validate_guide(source: Path, markup: str, items: list[dict]) -> None:
     required = {"images/logo.svg", "README.html" if source.stem == "README.en" else "README.en.html"}
     for volume in BOOKS:
         required.update([SITE + volume["pdf"], volume["cover"]])
-    required.add(SITE + NAME)
+    required.update({NAME, "images/qq-group.webp", "images/wechat-group.jpg", "https://qm.qq.com/q/JslKg0rYEQ"})
     required.update("book/" + Path(item["path"]).with_suffix(".html").as_posix() for item in items)
     required.update("book/practice/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
     missing = required.difference(unquote(href) for href in guide.hrefs)

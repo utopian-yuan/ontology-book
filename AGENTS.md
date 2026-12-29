@@ -15,7 +15,7 @@
 
 出版号 `OE-SERIES-20261229-01`。[01｜基础与实战篇 ·《本体工程》](book/目录.md)由袁梦伟、马金龙著，七篇 39 章。[02｜企业进阶篇 ·《本体驱动智能》](book/practice/README.md)由马金龙编著，底稿 V2.13，14 章，图文沿用[独立说明](book/practice/LICENSE.md)。两册分别编号。[出版清单](books/series.json)记录两份 PDF 的页数、目录页码和文件摘要。按[双册检查](CONTRIBUTING.md#本地复核)核对书页、站点和历史附件，参阅[本次记录](docs/tasks/TASK-20261229-双册出版/evidence.md)。
 
-配套资料沿用 [OE-LAB-02](docs/tasks/TASK-20261228-逐章复算与独立作答/evidence.md)。[实验室](examples/lab/README.md)与两册 PDF 分开下载。`python lab.py guide 章号` 只给问题。`python lab.py chapter 4` 默认只核 01，完整对照放在两份独立卷之后。
+[在线实验包 OE-LAB-03](books/releases.json) 支持两册领题。02 册用 `python lab.py guide 章号 --volume 02`。PDF 内的配套资料沿用 [OE-LAB-02](docs/tasks/TASK-20261228-逐章复算与独立作答/evidence.md)。[实验室](examples/lab/README.md)与两册 PDF 分开下载。`python lab.py guide 章号` 只给问题。`python lab.py chapter 4` 默认只核 01，完整对照放在两份独立卷之后。
 
 ## 01 册历史版与原始配套资料
 

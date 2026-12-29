@@ -246,6 +246,16 @@ dialog form { display: flex; align-items: center; justify-content: space-between
   .series-text small { font-size: .78rem; }
   .actions { grid-column: 1/-1; gap: 1.4rem; }
   .actions .pdf { text-align: center; min-width: 43%; }
-  .series-head .quick { font-size: .79rem; }
+  .series-head .quick { width: 100%; justify-content: space-between; font-size: .79rem; }
   .shared-lab { margin-top: 1.25rem; }
 }
+
+/* Volume filters and reader groups */
+.finder select, .finder .more { margin-top: .75rem; }
+.finder select { font: inherit; font-size: .9rem; }
+.finder label { display: block; margin-top: .65rem; }
+.finder ol { max-height: min(48dvh, 32rem); overscroll-behavior: contain; }
+.finder li:focus-within { background: var(--wash); }
+.series-head .quick { display: flex; flex-wrap: wrap; gap: .2rem .75rem; }
+.case-link { display: inline-block; font-size: .9rem; padding: .3rem 0; }
+.home article img[src="images/qq-group.webp"] { border-radius: .75rem; }

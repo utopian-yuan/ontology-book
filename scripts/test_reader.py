@@ -1,0 +1,111 @@
+"""Loopback downloads and offline reading-site regression checks. Run after build_site.py."""
+import os
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from pathlib import Path
+import unittest
+
+from check_deployment import verify
+
+from playwright.sync_api import sync_playwright, expect
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+
+
+class ReaderTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.runtime = sync_playwright().start()
+        cls.browser = cls.runtime.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(SITE)))
+        Thread(target=cls.server.serve_forever, daemon=True).start()
+        expect.set_options(timeout=5000)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.browser.close()
+        cls.runtime.stop()
+
+    def open_page(self, path, width, http=False):
+        page = self.browser.new_page(viewport={"width": width, "height": 820}, offline=not http)
+        self.addCleanup(page.close)
+        page.set_default_timeout(10000)
+        page.goto(f"http://127.0.0.1:{self.server.server_port}/{path}" if http else (SITE / path).as_uri())
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+        return page
+
+    def test_publication_assets(self):
+        verify(f"http://127.0.0.1:{self.server.server_port}/")
+
+    def test_groups_and_downloads(self):
+        for width in (375, 1366):
+            for path, anchor in (("index.html", "qq群"), ("README.en.html", "qq-group")):
+                with self.subTest(path=path, width=width):
+                    page = self.open_page(path, width, http=True)
+                    page.locator(f'.quick a[href="#{anchor}"]').click()
+                    expect(page.locator(f"#{anchor}")).to_be_in_viewport()
+                    expect(page.locator('article a[href="https://qm.qq.com/q/JslKg0rYEQ"]')).to_be_visible()
+                    for image in ("qq-group.webp", "wechat-group.jpg"):
+                        img = page.locator(f'article a[href="images/{image}"] img')
+                        img.scroll_into_view_if_needed()
+                        page.wait_for_function("img => img.naturalWidth > 0", arg=img.element_handle())
+                    for link in page.locator(".bookshelf a[download], .shared-lab a[download]").all():
+                        link.scroll_into_view_if_needed()
+                        with page.expect_download() as download:
+                            link.click()
+                        self.assertEqual(download.value.path().read_bytes(),
+                                         (SITE / link.get_attribute("href")).read_bytes())
+
+    def test_search_and_composition(self):
+        page = self.open_page("index.html", 375)
+        page.locator("#search").click()
+        finder = page.locator(".finder")
+        query = finder.locator("input[type=search]")
+        query.fill("业务")
+        expect(finder.locator("li")).to_have_count(30)
+        finder.locator("button.more").click()
+        expect(finder.locator("li")).to_have_count(60)
+        query.dispatch_event("compositionstart")
+        query.fill("abc")
+        expect(finder.locator("li")).to_have_count(60)
+        query.dispatch_event("compositionend")
+        expect(finder.locator("li")).to_have_count(0)
+        query.fill("发票")
+        for value, prefix in [("01", "book/0"), ("02", "book/practice/"), ("lab", "examples/lab/")]:
+            finder.locator("select").select_option(value)
+            urls = finder.locator("li a").evaluate_all("links => links.map(a => decodeURI(a.href))")
+            self.assertTrue(urls and all(prefix in url for url in urls), urls)
+        finder.locator("li a").first.click()
+        expect(finder).not_to_be_visible()
+
+    def test_first_attempt_search(self):
+        page = self.open_page("examples/lab/教育标.html", 375)
+        page.locator("#search").click()
+        page.locator('.finder input[type="search"]').fill("发票")
+        expect(page.locator(".finder [role=status]")).to_contain_text("找到 0 处")
+        expect(page.locator(".finder select")).not_to_be_visible()
+        page.locator('.finder input[type="checkbox"]').check()
+        expect(page.locator(".finder li").first).to_be_visible()
+
+    def test_figures_and_cases(self):
+        for width in (375, 1366):
+            page = self.open_page("book/practice/11.html", width)
+            figures = page.locator(".chapter-display img")
+            expect(figures).to_have_count(17)
+            expect(figures.first).to_have_attribute("loading", "eager")
+            expect(figures.last).to_have_attribute("loading", "lazy")
+            figures.last.click()
+            expect(page.locator("dialog.zoom")).to_be_visible()
+            page.keyboard.press("Escape")
+            page = self.open_page("examples/lab/迁移练习.html", width)
+            expect(page.locator(".replay")).to_have_count(14)
+            page.locator(".invoice select").evaluate("el => el.closest('details').open = true")
+            page.locator(".invoice select").select_option(index=1)
+            expect(page.locator(".invoice p:visible")).to_contain_text("待复核")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

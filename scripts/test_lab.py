@@ -59,6 +59,95 @@ class LabTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             workbench.invoice(data)
 
+    def test_ambiguous_references_do_not_depend_on_order(self):
+        score = workbench.score
+        for first, second in (("HT-A", "HT-B"), ("HT-B", "HT-A"), ("HT-A", "HT-A")):
+            draft = score.read_draft("Z1-V2")
+            draft.pages["11"] = draft.pages["11"].replace(
+                "依据合同 HT-A。", f"依据合同 {first}。依据合同 {second}。")
+            result = score.audit(draft)
+            row = result["rows"][0]
+            if first == second:
+                self.assertEqual(row["status"], "确认")
+            else:
+                self.assertEqual((row["status"], result["S01"]), ("待核", 2))
+                for detail in ("11", "HT-A", "HT-B"):
+                    self.assertIn(detail, row["reason"])
+
+    def test_project_conflicts_and_page_numbers(self):
+        score = workbench.score
+        draft = score.read_draft("Z1-V2")
+        report = draft.pages["11"]
+        draft.pages["11"] = report.replace("001", "002", 1)
+        row = score.audit(draft)["rows"][0]
+        self.assertEqual(row["status"], "退回")
+        for pid in ("PRJ-2024-001", "PRJ-2024-002"):
+            self.assertIn(pid, row["reason"])
+        draft.pages["11"] = report + "项目 PRJ-2024-002　另一项目。"
+        self.assertEqual(score.audit(draft)["rows"][0]["status"], "待核")
+
+    def test_conflicting_project_numbers_on_contract(self):
+        score = workbench.score
+        draft = score.read_draft("Z1-V2")
+        draft.pages["10"] = "HT-A，PRJ-2024-002。" + draft.pages["10"]
+        row = score.audit(draft)["rows"][0]
+        self.assertEqual(row["status"], "待核")
+        self.assertIn("第 10 页", row["reason"])
+
+    def test_duplicate_page_is_an_input_error(self):
+        with TemporaryDirectory() as tmp:
+            f = Path(tmp) / "copy.md"
+            f.write_text(lab.issue.raw("Z1-V2") + "\n\n## 第 10 页　补记\n\n签署页。", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "lab.py"), "chapter", "4", "--draft", str(f)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("第 10 页", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
+    def test_invoice_rejects_bad_shapes_and_ambiguous_identifiers(self):
+        raw = (lab.LAB / "invoice.json").read_text(encoding="utf-8")
+        for field, invalid in (("验收单", {}), ("发票行", "A"), ("票面金额", 100000.0), ("合同", "教合-09 ")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                workbench.invoice(dict(json.loads(raw), **{field: invalid}))
+        for field, bad in (("有效", "true"), ("有效", 1), ("单号", "验-17 "), ("单号", "验-17"),
+                           ("工作包", " 包乙"), ("节点", "阶段成果　")):
+            data = json.loads(raw)
+            second = dict(data["验收单"][0], 单号="验-18", 工作包="包乙")
+            second[field] = bad
+            data["验收单"].append(second)
+            with self.subTest(field=field, bad=bad), self.assertRaisesRegex(ValueError, field):
+                workbench.invoice(data)
+
+    def test_enterprise_decisions(self):
+        for key in ("delivery", "correction", "alias", "device", "ontime"):
+            self.assertIn(key, lab.CASES)
+        run = workbench.experiment
+        self.assertEqual([r["已证实送达"] for r in run("delivery")], [False, False, True])
+        self.assertEqual([r["候选值"] for r in run("correction")], [10, 36, 36])
+        self.assertEqual([r["当前版本"] for r in run("correction")], [1, 1, 2])
+        self.assertEqual([r["候选"] for r in run("alias")], [["P-101"], [], ["P-101", "P-107"], ["P-107"]])
+        self.assertEqual([r["升级响应"] for r in run("device")], [["甲"], [], []])
+        self.assertEqual([r["按时率范围（%）"] for r in run("ontime")], [[80, 90], [86, 90], [90, 90]])
+
+    def test_volume_routes_and_blind_guide(self):
+        chapters = json.loads((ROOT / "book/practice/manifest.json").read_text(encoding="utf-8"))["chapters"]
+        self.assertEqual(len(getattr(lab, "ENTERPRISE", [])), 14)
+        for chapter, key in zip(chapters, lab.ENTERPRISE, strict=True):
+            if chapter["lab"]:
+                self.assertEqual(chapter["lab"], key)
+            cmd = [sys.executable, "lab.py", "guide", str(chapter["chapter"]), "--volume", "02"]
+            text = subprocess.check_output(cmd, cwd=ROOT, text=True)
+            self.assertIn(f"case {key}", text)
+            self.assertNotIn("可送审金额（元）", text)
+        self.assertIn("01 册", subprocess.check_output(
+            [sys.executable, "lab.py", "guide", "12"], cwd=ROOT, text=True))
+
+    def test_historical_download_survives_new_build(self):
+        with TemporaryDirectory() as tmp:
+            build(Path(tmp), self.files)
+            self.assertNotEqual(NAME, "OE-LAB-02.zip")
+            self.assertEqual((Path(tmp) / "OE-LAB-02.zip").read_bytes(), (ROOT / "OE-LAB-02.zip").read_bytes())
+
     def test_trace_stops_for_different_reasons(self):
         rows = list(workbench.trace().values())
         self.assertEqual(rows[0]["服务返回"], [["YS-B", "2025-08-22"]])
@@ -194,11 +283,32 @@ class LabTest(unittest.TestCase):
                         self.assertTrue((package / wd / command[1]).is_file(), command)
             commands = ["verify", "guide 4", "take 01 first", "chapter 4 --draft first/Z1-V2.md"]
             commands += [f"chapter 4 --stage {stage}" for stage in ("02a", "02b1", "02b2", "试卷甲", "试卷乙", "all")]
-            commands += [f"chapter {n}" for n in range(1, 40)]
+            commands += [f"{action} {n}" for n in range(1, 40) for action in ("guide", "chapter")]
+            commands += [f"{action} {n} --volume 02" for n in range(1, 15) for action in ("guide", "chapter")]
             commands += [f"case {case}" for case in lab.CASES]
             for cmd in commands:
                 subprocess.run([sys.executable, "lab.py", *cmd.split()], cwd=root/REVISION,
                                check=True, stdout=subprocess.DEVNULL)
+
+            for invalid in ("chapter 15 --volume 02", "chapter 4 --volume 02 --stage all"):
+                result = subprocess.run([sys.executable, "lab.py", *invalid.split()], cwd=package,
+                                        capture_output=True)
+                self.assertEqual(result.returncode, 2)
+            invoice = json.loads((package / "examples/lab/invoice.json").read_text(encoding="utf-8"))
+            invoice["验收单"].append(dict(invoice["验收单"][0], 单号="验-17 ", 工作包="包乙"))
+            (root / "bad.json").write_text(json.dumps(invoice), encoding="utf-8")
+            result = subprocess.run([sys.executable, "lab.py", "case", "invoice", "--input", "../bad.json"],
+                                    cwd=package, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("单号", result.stderr)
+            first = (package / "first/Z1-V2.md").read_text(encoding="utf-8")
+            for pair in (("HT-A", "HT-B"), ("HT-B", "HT-A")):
+                patch_text = "".join(f"依据合同 {ref}。" for ref in pair)
+                (root / "copy.md").write_text(first.replace("依据合同 HT-A。", patch_text), encoding="utf-8")
+                output = subprocess.check_output([sys.executable, "lab.py", "chapter", "4", "--draft", "../copy.md"],
+                                                 cwd=package, text=True)
+                data, _ = json.JSONDecoder().raw_decode(output)
+                self.assertEqual(data["V2 练习副本"]["逐行核对"][0]["判断"], "待核")
 
 
 if __name__ == "__main__":

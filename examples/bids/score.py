@@ -72,7 +72,8 @@ def read_draft(code, fields=None):
                 raise ValueError(label + "不符合本练习的页码写法")
             entries.append((row[1], *m.groups()))
         elif part := re.match(r"第 (\d+) 页", label):
-            assert part[1] not in pages
+            if part[1] in pages:
+                raise ValueError(f"第 {part[1]} 页重复，请保留一份正文")
             pages[part[1]] = text
     if not entries:
         raise ValueError("未取得业绩表，不能按零分处理")
@@ -139,15 +140,19 @@ SCOPES = (
 )
 
 
+def cited_values(contract, report):
+    """Keep all distinct values in this exercise's fixed page format."""
+    def values(pattern, text):
+        return sorted(set(re.findall(pattern, text or "")))
+
+    return dict(contract=values(r"(?:^|(?<=。))(HT-\w+)，", contract),
+                project=values(r"(?:^|(?<=。))HT-\w+，(PRJ-\d+-\d+)。", contract),
+                basis=values(r"(?<=。)依据合同 (HT-\w+)。", report),
+                target=values(r"(?<=。)项目 (PRJ-\d+-\d+)　", report))
+
+
 def cited_ids(contract, report):
-    """从各自页内取证，供初审和网页逐栏对照。不存在的值留空。"""
-    def value(pattern, text):
-        m = re.search(pattern, text or "")
-        return m[1] if m else ""
-    return dict(contract=value(r"^(HT-\w+)，", contract),
-                project=value(r"^HT-\w+，(PRJ-\d+-\d+)。", contract),
-                basis=value(r"。依据合同 (HT-\w+)。", report),
-                target=value(r"。项目 (PRJ-\d+-\d+)　", report))
+    return {key: "、".join(ids) for key, ids in cited_values(contract, report).items()}
 
 
 def final_day(report):
@@ -168,7 +173,9 @@ def initial_row(title, contract, report, ids, restrict, as_of):
     if (not all(ids.values()) or not parties or len(actors) != 2 or len(dict(actors)) != 2
             or not registered):
         return "待核", "请补核编号、签约方和验收双方的角色"
-    if ids["basis"] != ids["contract"] or ids["project"] != ids["target"]:
+    if ids["basis"] == ids["contract"] and ids["project"] != ids["target"]:
+        return "退回", f"立项号不符，合同为{ids['project']}，报告为{ids['target']}"
+    if ids["basis"] != ids["contract"]:
         return "退回", "报告对象不符，实见" + ids["basis"]
     actors = dict(actors)
     if (actors["承接方"] != FIRM or actors["委托方"] == FIRM
@@ -203,13 +210,20 @@ def initial(draft, facts=None):
     findings, accepted, pending = [], {}, set()
     for line, title, a, b, _ in draft.rows:
         contract, report = draft.pages.get(a), draft.pages.get(b)
-        ids = cited_ids(contract, report)
+        values = cited_values(contract, report)
+        ids = {key: "、".join(items) for key, items in values.items()}
+        conflicts = [f"第 {page} 页{label}冲突，{ids[key]}"
+                     for key, page, label in (("contract", a, "合同号"), ("project", a, "立项号"),
+                                              ("basis", b, "依据合同"), ("target", b, "立项号"))
+                     if len(values[key]) > 1]
         k = ids["contract"].removeprefix("HT-") or "?"
         pid = ids["project"] or ids["target"] or title
         if a not in draft.pages or b not in draft.pages:
             status, reason = "退回", "核全卷内页后未找到所引页"
         elif not contract or not report or "本页影像无法辨认" in contract + report:
             status, reason = "待核", "合同或报告页不可读"
+        elif conflicts:
+            status, reason = "待核", "。".join(conflicts)
         else:
             status, reason = initial_row(title, contract, report, ids, facts.get(k) if facts else None, as_of)
         if status == "确认":

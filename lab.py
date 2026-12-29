@@ -11,14 +11,18 @@ LAB = ROOT / "examples" / "lab"
 sys.path.insert(0, str(LAB))
 import workbench
 import issue
+from enterprise import ENTERPRISE, PROMPTS
 
 CASES = {
     "education": "教育标逐行核对（含独立卷答案）", "two-scans": "两份扫描的七种登记条件",
     "trace": "从验收签署页到查询服务", "compare": "同一行用档案、页码与规则分别判断",
     "delay": "到期、未验收和待查", "pump": "SHACL 目标范围", "scope": "偏差约束的对象",
     "batch": "交接清单和缺号", "timeout": "任务超时后的三次查证", "retrieval": "证据去重与召回",
+    "delivery": "更正提交与通知送达", "correction": "参数更正与版本", "alias": "显式编码与别名",
+    "device": "同一设备与核读时点", "ontime": "缺回执时的按时率范围",
     "invoice": "合同、发票行与验收凭证", "tool": "换刀前后", "pilot": "试点加权得分",
 }
+
 def routes():
     items = json.loads((ROOT / "examples/manifest.json").read_text(encoding="utf-8"))["items"]
     commands = {}
@@ -66,6 +70,8 @@ def main():
     take_cmd.add_argument("target", type=Path)
     chapter = commands.add_parser("chapter", help="按当前章号复算，包含答案")
     chapter.add_argument("number", type=int, choices=range(1, 40))
+    for command in (guide, chapter):
+        command.add_argument("--volume", choices=("01", "02"), default="01", help="册号，默认 01")
     chapter.add_argument("--stage", choices=("01", "02a", "02b1", "02b2", "试卷甲", "试卷乙", "all"),
                          help="第 4 章只看本轮，默认 01。独立卷交完再选 all。")
     chapter.add_argument("--draft", type=Path, help="第 4 章初审可读取另存的 Z1-V2.md")
@@ -77,17 +83,37 @@ def main():
     try:
         if args.action == "list":
             print("先取一袋。可选", "、".join(name for name, _ in issue.envelopes()))
-            print("第 1 至 3 章从馆藏和续订问题入手。第 4 章默认只核 01。后续沿两次投标复算。")
+            print("01 册第 1 至 3 章从馆藏和续订问题入手。第 4 章默认只核 01。后续沿两次投标复算。")
             print("只读题目用 python lab.py guide 章号。交卷后用 python lab.py chapter 章号。")
+            print("02 册领题用 python lab.py guide 章号 --volume 02。写完再按案例名复算。")
+            for number, key in enumerate(ENTERPRISE, 1):
+                print(f"02 册 {number:02} 章  {key:14}{CASES[key]}")
+            print("其他实验")
             for name, title in CASES.items():
+                if name in ENTERPRISE:
+                    continue
                 print(f"{name:14}{title}")
+        elif args.action in ("guide", "chapter") and args.volume == "02":
+            if args.number > len(ENTERPRISE):
+                parser.error("02 册只有 1 至 14 章")
+            key = ENTERPRISE[args.number - 1]
+            if args.action == "guide":
+                print(f"02 册第 {args.number} 章　{PROMPTS[key]}")
+                print(f"写完再运行 python lab.py case {key}")
+            else:
+                if args.stage or args.draft:
+                    parser.error("--stage 和 --draft 只用于 01 册第 4 章")
+                print(f"02 册第 {args.number} 章", file=sys.stderr)
+                print(json.dumps(workbench.experiment(key), ensure_ascii=False, indent=2))
         elif args.action == "guide":
             data = json.loads((ROOT / "examples/manifest.json").read_text(encoding="utf-8"))
+            print(f"01 册第 {args.number} 章")
             print(data["chapter_prompts"][str(args.number)])
             print(f"写完再运行 python lab.py chapter {args.number}")
         elif args.action == "take":
             take(args.number, args.target)
         elif args.action == "chapter":
+            print(f"01 册第 {args.number} 章", file=sys.stderr)
             if args.number == 4:
                 stage = args.stage or "01"
                 if args.draft and stage != "01":

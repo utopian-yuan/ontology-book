@@ -1,0 +1,22 @@
+{
+  "series": "OE-SERIES-20261229-01",
+  "tag": "ontology-series-2026-12-29",
+  "pdf_lab": "OE-LAB-02",
+  "current_lab": "OE-LAB-03",
+  "volumes": [
+    {
+      "path": "books/01-本体工程-基础与实战篇.pdf",
+      "sha256": "401f719edd04bd7677b2a61f1be28425b7cc54dc4af762cc86b88e727c2818f4",
+      "release_asset": "01-Ontology-Engineering-Foundations-and-Practice.pdf"
+    },
+    {
+      "path": "books/02-本体驱动智能-企业进阶篇.pdf",
+      "sha256": "bc866de079b1c94c4292c657f3b611fa026f4638106d9e1da2dedd21f2281804",
+      "release_asset": "02-Ontology-Driven-Intelligence-Enterprise-Applications.pdf"
+    }
+  ],
+  "labs": {
+    "OE-LAB-02": "96a8dfc644415bd1e3b4f774eda1f6d2e0c173ffe378259976971e1929b34f8a",
+    "OE-LAB-03": "01d15c58eea268cfb1faab2d44b4af721dbfb711bd3668c38396e334216ba6d5"
+  }
+}
