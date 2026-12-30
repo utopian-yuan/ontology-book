@@ -59,6 +59,16 @@ def run(command):
     return subprocess.call([sys.executable, *command[1:]], cwd=ROOT)
 
 
+def unique_fields(pairs):
+    # Check each JSON object before constructing a dict discards earlier values.
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"发票输入含重复字段：{key}")
+        fields[key] = value
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -140,7 +150,8 @@ def main():
         elif args.action == "case":
             if args.input and args.key != "invoice":
                 parser.error("只有 invoice 接受 --input")
-            result = (workbench.invoice(json.loads(args.input.read_text(encoding="utf-8")))
+            result = (workbench.invoice(json.loads(args.input.read_text(encoding="utf-8"),
+                                                object_pairs_hook=unique_fields))
                       if args.input else workbench.experiment(args.key))
             print(json.dumps(result, ensure_ascii=False, indent=2))
     except ImportError as err:

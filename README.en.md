@@ -176,7 +176,7 @@ The [online exercises](https://utopian-yuan.github.io/ontology-book/examples/lab
 <details>
 <summary>Check the task timeout exercise locally</summary>
 
-[Download the lab kit](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) and extract it. Open a terminal in the directory containing `lab.py`. This exercise uses only the included records and requires Python 3.10 or later.
+[Download the lab kit](https://utopian-yuan.github.io/ontology-book/OE-LAB-04.zip) and extract it. Open a terminal in the directory containing `lab.py`. This exercise uses only the included records and requires Python 3.10 or later.
 
 ```sh
 python3 lab.py case timeout
@@ -188,18 +188,20 @@ Use the [task records](https://utopian-yuan.github.io/ontology-book/examples/lab
 
 ## Editions and downloads
 
-Download the PDFs separately. Both volumes use the **OE-LAB-03** kit for current exercises.
+Download the PDFs separately. Both volumes use the **OE-LAB-04** kit for current exercises.
 
 | Resource | Download and read |
 | --- | --- |
 | Ontology Engineering | [481-page PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/目录.html) |
 | Ontology-Driven Intelligence | [294-page PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/practice/README.html) |
-| OE-LAB-03 | [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) · [Lab guide](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |
+| OE-LAB-04 | [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-04.zip) · [Lab guide](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |
 
 <details>
 <summary>First release, earlier editions and file checksums</summary>
 
 To reproduce the exercises in the [original two-volume release](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) (`OE-SERIES-20261229-01`), use [OE-LAB-02](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip). Extract it separately from the current kit. Check the [publication manifest](books/series.json) and [checksums](books/releases.json) to identify your edition.
+
+Use [OE-LAB-03](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) to reproduce the previous results. Kit 04 flags conflicting acceptance dates and rejects duplicate keys within a JSON object.
 
 For older releases of Volume 01, use the files from the same row.
 
@@ -266,7 +268,7 @@ When citing the original PDFs, follow the credits on each title page.
 | [references/](references/research-notes.md) | Sources, standards versions and limits of verification |
 | [scripts/](scripts/) | Structure checks, site builder and verification of the original attachments |
 
-[Lab archive](OE-LAB-03.zip) · [Volume 01 research notes](references/research-notes.md) · [Volume 02 references](book/practice/references.md)
+[Lab archive](OE-LAB-04.zip) · [Volume 01 research notes](references/research-notes.md) · [Volume 02 references](book/practice/references.md)
 
 </details>
 

@@ -2,7 +2,7 @@
   "series": "OE-SERIES-20261229-01",
   "tag": "ontology-series-2026-12-29",
   "pdf_lab": "OE-LAB-02",
-  "current_lab": "OE-LAB-03",
+  "current_lab": "OE-LAB-04",
   "volumes": [
     {
       "path": "books/01-本体工程-基础与实战篇.pdf",
@@ -17,6 +17,7 @@
   ],
   "labs": {
     "OE-LAB-02": "96a8dfc644415bd1e3b4f774eda1f6d2e0c173ffe378259976971e1929b34f8a",
-    "OE-LAB-03": "01d15c58eea268cfb1faab2d44b4af721dbfb711bd3668c38396e334216ba6d5"
+    "OE-LAB-03": "01d15c58eea268cfb1faab2d44b4af721dbfb711bd3668c38396e334216ba6d5",
+    "OE-LAB-04": "709677a246473d72fe7911a538d00daf82feb639dd7a4a8e8e3ddef97258a506"
   }
 }

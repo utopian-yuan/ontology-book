@@ -74,6 +74,40 @@ class LabTest(unittest.TestCase):
                 for detail in ("11", "HT-A", "HT-B"):
                     self.assertIn(detail, row["reason"])
 
+    def test_final_days_are_order_independent(self):
+        score = workbench.score
+        original = "本合同范围于 2024-11-15 最终验收通过。"
+        for other, reason in (("2026-09-30", "冲突"), ("2024-02-31", "无效"), ("日期未填", "无效")):
+            second = original.replace("2024-11-15", other)
+            for pair in (original + second, second + original):
+                with self.subTest(pair=pair):
+                    draft = score.read_draft("Z1-V2")
+                    draft.pages["11"] = draft.pages["11"].replace(original, pair)
+                    result = score.audit(draft)
+                    row = result["rows"][0]
+                    self.assertEqual((row["status"], result["S01"]), ("待核", 2))
+                    for value in ("第 11 页", reason, other):
+                        self.assertIn(value, row["reason"])
+        draft = score.read_draft("Z1-V2")
+        draft.pages["11"] = draft.pages["11"].replace(original, original * 2)
+        self.assertEqual(score.audit(draft)["S01"], 4)
+
+    def test_invoice_duplicate_keys_from_raw_text(self):
+        raw = (lab.LAB / "invoice.json").read_text(encoding="utf-8")
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "copy.json"
+            for key, old, new in (("有效", "true", "false"), ("金额", "60000", "60000"),
+                                  ("单号", '"验-17"', '"验-18"'), ("票面金额", "100000", "1")):
+                a, b = f'"{key}": {old}', f'"{key}": {new}'
+                for pair in (a + ", " + b, b + ", " + a):
+                    with self.subTest(pair=pair):
+                        path.write_text(raw.replace(a, pair, 1), encoding="utf-8")
+                        result = subprocess.run([sys.executable, str(ROOT / "lab.py"), "case", "invoice",
+                                                 "--input", str(path)], text=True, capture_output=True)
+                        self.assertEqual(result.returncode, 2)
+                        self.assertIn(f"重复字段：{key}", result.stderr)
+                        self.assertEqual(result.stdout, "")
+
     def test_project_conflicts_and_page_numbers(self):
         score = workbench.score
         draft = score.read_draft("Z1-V2")
