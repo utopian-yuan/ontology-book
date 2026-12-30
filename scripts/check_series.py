@@ -118,7 +118,47 @@ def verify_volume(vol, other, record):
     print(f"{n}: {len(doc)} pages, {len(toc)} bookmarks, {local_links} local links, {dict(counts)}")
 
 
+def check_v216():
+    """Validate the public reading copy independently of the frozen first edition."""
+    folder = BOOK / "practice/v216"
+    record = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    pdf = ROOT / record["pdf"]
+    for path in (pdf, WEB / record["pdf"]):
+        require(sha256(path.read_bytes()).hexdigest() == record["sha256"], f"V2.16 checksum: {path}")
+    with fitz.open(pdf) as doc:
+        require(len(doc) == record["pages"] == 360 and len(doc.get_toc()) == 213, "V2.16 pages/bookmarks")
+        require(doc.metadata["author"].split() == record["authors"], "V2.16 byline")
+        require(not doc[1].get_image_info() and "马金龙" in doc[1].get_text(), "Use a typed preface credit")
+        require(not doc.embfile_names(), "Unexpected embedded files")
+        destinations = []
+        for i, page in enumerate(doc):
+            require(page.get_text().strip(), f"Empty V2.16 page {i + 1}")
+            for link in page.get_links():
+                if link["kind"] == fitz.LINK_GOTO:
+                    destinations.append(link["page"])
+                else:
+                    require(link.get("uri", "").startswith(("https://", "http://")), "Unexpected PDF link")
+        require(len(destinations) == 198 and all(0 <= i < len(doc) for i in destinations), "V2.16 contents")
+
+    keys = [f"{i:02}" for i in range(15)] + ["A", "B", "C", "references", "thanks"]
+    require([item["path"] for item in record["items"]] == [key + ".md" for key in keys], "V2.16 order")
+    counts = Counter()
+    for key in keys:
+        article = BeautifulSoup((WEB / "book/practice/v216" / (key + ".html")).read_text(
+            encoding="utf-8"), "html.parser").article
+        for tag in ("table", "tr", "img", "pre"):
+            counts[tag] += len(article.select(tag))
+        if key.isdigit() and key != "00":
+            require(article.select_one(f'a[href="../{key}.html#focus-{key}"]'), f"Lost exercise {key}")
+        for i, image in enumerate(article.select("img")):
+            require(image.get("loading") == ("lazy" if i else "eager"), f"V2.16 figure loading {key}")
+            require(image.find_parent(class_="chapter-display"), f"V2.16 figure caption {key}")
+    require(counts == Counter(table=132, tr=892, img=80, pre=45), f"V2.16 rendered counts {counts}")
+    print(f"V2.16: 360 pages, 198 destinations, 20 sections, {dict(counts)}")
+
+
 def main():
+    check_v216()
     pair = volumes()
     records = json.loads(INDEX.read_text(encoding="utf-8"))
     require(KIT == RELEASE["pdf_lab"] + ".zip" and RELEASE["pdf_lab"] in RELEASE["labs"], "Check the printed lab edition")
@@ -132,7 +172,7 @@ def main():
     for page in ("index.html", "README.en.html"):
         parsed = BeautifulSoup((WEB / page).read_text(encoding="utf-8"), "html.parser")
         downloads = [unquote(a["href"]) for a in parsed.select(".bookshelf a[download], .shared-lab a[download]")]
-        require(downloads == [b["pdf"] for b in pair] + [NAME], f"Download order in {page}")
+        require(downloads == [pair[0]["pdf"], "books/02-enterprise-v2.16.pdf", NAME], f"Download order in {page}")
 
 
 if __name__ == "__main__":

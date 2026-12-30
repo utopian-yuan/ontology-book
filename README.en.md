@@ -6,7 +6,7 @@
 
 [**Books**](#contents) · [**Lab**](#run-the-examples) · [**Downloads**](#editions-and-downloads) · [**Groups**](#reader-groups) · [简体中文](README.md)
 
-**2 volumes** · **53 chapters** · **775 pages** · **18 cases** · **7 worksheets**
+**2 volumes** · **53 chapters** · **841 pages** · **18 cases** · **7 worksheets**
 
 </div>
 
@@ -114,29 +114,31 @@ Start with interviews and terminology. Learn to define objects, describe relatio
 
 Learn to align business definitions across existing systems, track changes to shared knowledge, set limits on agent actions and verify the results against business records. The book draws on office automation, accounting and manufacturing.
 
-[**Start reading**](https://utopian-yuan.github.io/ontology-book/book/practice/01.html) · [Preface](book/practice/00-卷首.md) · [Contents](book/practice/README.md) · [Download PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)
+The December 30 manuscript has 72 references. The public copy uses a typed name in the preface. The paired questions still link to the original exercises.
+
+[**Read V2.16**](book/practice/v216/01.md) · [Contents](book/practice/v216/README.md) · [360-page PDF](books/02-enterprise-v2.16.pdf) · [Paired exercises](book/practice/README.md)
 
 <details>
 <summary>Advanced Enterprise Applications · 14 chapters and appendices</summary>
 
 | Chapter | Question to explore |
 | --- | --- |
-| [01 · From semantic silos to ontology-driven intelligence](book/practice/01.md) | [Can we count two deliveries to the same customer as a single delay?](book/practice/01.md#focus-01) |
-| [02 · Palantir Ontology and AIP](book/practice/02.md) | [The action was submitted. Was the notification sent?](book/practice/02.md#focus-02) |
-| [03 · Ontology, knowledge engineering and enterprise knowledge foundations](book/practice/03.md) | [The validation report shows no violations. Are all pump parameters present?](book/practice/03.md#focus-03) |
-| [04 · Modeling an enterprise ontology](book/practice/04.md) | [How do the six modeling elements apply to one parameter correction?](book/practice/04.md#focus-04) |
-| [05 · Objects, states and lifecycles](book/practice/05.md) | [If an ID lookup fails, is it safe to fall back to an alias?](book/practice/05.md#focus-05) |
-| [06 · Relationships, events, rules and processes](book/practice/06.md) | [Do the two records refer to the same machine?](book/practice/06.md#focus-06) |
-| [07 · Knowledge engineering for agent governance](book/practice/07.md) | [Which measurement does the ±5% tolerance apply to?](book/practice/07.md#focus-07) |
-| [08 · Ontology platforms, agent runtimes and governance](book/practice/08.md) | [Does receiving the latest event prove that all previous events arrived?](book/practice/08.md#focus-08) |
-| [09 · Ontology-driven agent execution](book/practice/09.md) | [The task creation request timed out. Why is the account manager still waiting?](book/practice/09.md#focus-09) |
-| [10 · Agent governance across industries](book/practice/10.md) | [The on-time rate fell from 92% to 80%. Should we assign more staff?](book/practice/10.md#focus-10) |
-| [11 · Office automation](book/practice/11.md) | [The search returned five documents. How do we know what it missed?](book/practice/11.md#focus-11) |
-| [12 · Financial accounting](book/practice/12.md) | [How much of a ¥100,000 invoice can go for approval today?](book/practice/12.md#focus-12) |
-| [13 · Smart manufacturing](book/practice/13.md) | [After a tool change, how can we reconstruct the machining conditions?](book/practice/13.md#focus-13) |
-| [14 · The evolution of ontology engineering](book/practice/14.md) | [Is a pilot score of 3.90 enough to go live?](book/practice/14.md#focus-14) |
+| [01 · From semantic silos to ontology-driven intelligence](book/practice/v216/01.md) | [Can we count two deliveries to the same customer as a single delay?](book/practice/01.md#focus-01) |
+| [02 · Palantir Ontology and AIP](book/practice/v216/02.md) | [The action was submitted. Was the notification sent?](book/practice/02.md#focus-02) |
+| [03 · Ontology, knowledge engineering and enterprise knowledge foundations](book/practice/v216/03.md) | [The validation report shows no violations. Are all pump parameters present?](book/practice/03.md#focus-03) |
+| [04 · Modeling an enterprise ontology](book/practice/v216/04.md) | [How do the six modeling elements apply to one parameter correction?](book/practice/04.md#focus-04) |
+| [05 · Objects, states and lifecycles](book/practice/v216/05.md) | [If an ID lookup fails, is it safe to fall back to an alias?](book/practice/05.md#focus-05) |
+| [06 · Relationships, events, rules and processes](book/practice/v216/06.md) | [Do the two records refer to the same machine?](book/practice/06.md#focus-06) |
+| [07 · Knowledge engineering for agent governance](book/practice/v216/07.md) | [Which measurement does the ±5% tolerance apply to?](book/practice/07.md#focus-07) |
+| [08 · Ontology platforms, agent runtimes and governance](book/practice/v216/08.md) | [Does receiving the latest event prove that all previous events arrived?](book/practice/08.md#focus-08) |
+| [09 · Ontology-driven agent execution](book/practice/v216/09.md) | [The task creation request timed out. Why is the account manager still waiting?](book/practice/09.md#focus-09) |
+| [10 · Agent governance across industries](book/practice/v216/10.md) | [The on-time rate fell from 92% to 80%. Should we assign more staff?](book/practice/10.md#focus-10) |
+| [11 · Office automation](book/practice/v216/11.md) | [The search returned five documents. How do we know what it missed?](book/practice/11.md#focus-11) |
+| [12 · Financial accounting](book/practice/v216/12.md) | [How much of a ¥100,000 invoice can go for approval today?](book/practice/12.md#focus-12) |
+| [13 · Smart manufacturing](book/practice/v216/13.md) | [After a tool change, how can we reconstruct the machining conditions?](book/practice/13.md#focus-13) |
+| [14 · The evolution of ontology engineering](book/practice/v216/14.md) | [Is a pilot score of 3.90 enough to go live?](book/practice/14.md#focus-14) |
 
-[Appendices A–C](book/practice/appendix.md) · [References](book/practice/references.md) · [Acknowledgments](book/practice/thanks.md)
+[Appendices A–C](book/practice/v216/README.md) · [References](book/practice/v216/references.md) · [Acknowledgments](book/practice/v216/thanks.md)
 
 </details>
 
@@ -192,6 +194,7 @@ Download the PDFs separately. Both volumes use the **OE-LAB-03** kit for current
 
 | Resource | Download and read |
 | --- | --- |
+| **Ontology-Driven Intelligence · V2.16** | [360-page PDF](books/02-enterprise-v2.16.pdf) · [Chapters](book/practice/v216/README.md) |
 | Ontology Engineering | [481-page PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/目录.html) |
 | Ontology-Driven Intelligence | [294-page PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/practice/README.html) |
 | OE-LAB-03 | [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) · [Lab guide](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |

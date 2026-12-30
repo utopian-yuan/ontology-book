@@ -34,6 +34,8 @@ def verify(base):
     for path in ("books/releases.json", "images/qq-group.webp", "images/wechat-group.jpg", "scripts/reader.js", *artwork):
         assets[path] = sha256((ROOT / path).read_bytes()).hexdigest()
     assets["style.css"] = sha256((ROOT / "scripts/style.css").read_bytes()).hexdigest()
+    current = json.loads((ROOT / "book/practice/v216/manifest.json").read_text(encoding="utf-8"))
+    assets[current["pdf"]] = current["sha256"]
     for path, digest in assets.items():
         if sha256(read(path)).hexdigest() != digest:
             raise ValueError(f"Different published bytes for {path}")

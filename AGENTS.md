@@ -17,6 +17,10 @@
 
 [在线实验包 OE-LAB-03](books/releases.json) 支持两册领题。02 册用 `python lab.py guide 章号 --volume 02`。PDF 内的配套资料沿用 [OE-LAB-02](docs/tasks/TASK-20261228-逐章复算与独立作答/evidence.md)。[实验室](examples/lab/README.md)与两册 PDF 分开下载。`python lab.py guide 章号` 只给问题。`python lab.py chapter 4` 默认只核 01，完整对照放在两份独立卷之后。
 
+### 02 册在线更新
+
+[V2.16](book/practice/v216/README.md)采用四人署名，公开阅读 PDF 为 360 页。保留 V2.13 的对读题、脚本、原始出版清单和 294 页首发 PDF。交稿原件、编辑稿和自序签名图不进入仓库。建站后运行双册核验时一并复核新版。
+
 ## 01 册历史版与原始配套资料
 
 资料号 `OE39-20261226-01`。署名袁梦伟、马金龙，公司广州启明致远。[整书](ontology-book.pdf)与[同版资料](OE39-20261226-01.zip)含前言、阅读指南、七篇 39 章、附录 A—F 和后言。开新窗口先读[交付记录](docs/tasks/TASK-20261226-七篇正式改稿与复验/交付.md)、[读者目录](book/目录.md)和[实验路线](examples/实验路线.md)。

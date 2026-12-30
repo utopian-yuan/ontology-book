@@ -60,6 +60,7 @@ def search_index(out):
     entries = []
     manifest = json.loads((ROOT / "book/manifest.json").read_text(encoding="utf-8"))
     sources = [ROOT / "book" / item["path"] for item in manifest["items"]]
+    sources += sorted((ROOT / "book/practice/v216").glob("*.md"))
     sources += sorted((ROOT / "book/practice").glob("*.md"))
     sources += sorted((ROOT / "examples/lab").rglob("*.md"))
     for src in sources:
@@ -67,6 +68,8 @@ def search_index(out):
         page = (out / rel).read_text(encoding="utf-8")
         article = page.split("<article", 1)[1].split(">", 1)[1].split("</article>", 1)[0]
         title = src.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
+        if src.parent.name == "v216":
+            title = "V2.16 · " + title
         sections = Sections(title)
         sections.feed(article)
         for anchor, heading, text in sections.sections:
@@ -125,6 +128,8 @@ def study_home(article, english):
     guide.select_one(f'td a[href="{SITE}{NAME}"]').find_parent("tr")["class"] = "shared-lab"
     for link in guide.select("a[href]"):
         target = link["href"]
+        if target == "books/02-enterprise-v2.16.pdf":
+            link["download"] = ""
         if target == "README.html":
             link["href"] = "index.html"
         elif target.startswith(SITE) and not target.endswith((".zip", ".pdf")):
@@ -234,6 +239,10 @@ def chapter_images(source, article):
         if path.suffix == ".svg":
             svg = ET.parse(path).getroot()
             width, height = svg.attrib["viewBox"].split()[-2:]
+        elif path.suffix == ".jpg":
+            import pymupdf
+            image = pymupdf.Pixmap(str(path))
+            width, height = image.width, image.height
         elif path.suffix == ".png":
             with path.open("rb") as f:
                 width, height = struct.unpack(">II", f.read(24)[16:24])
