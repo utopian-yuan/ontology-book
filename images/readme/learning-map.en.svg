@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="learning-map.en-title learning-map.en-desc">
+<title id="learning-map.en-title">Reading the two volumes together</title>
+<desc id="learning-map.en-desc">Seven parts of Volume 01 paired with questions from Volume 02.</desc>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#f6f9fc" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="960" height="84" rx="0" fill="#142e4a" stroke="none" stroke-width="1"/>
+<text x="30" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="30" fill="#ffffff" text-anchor="start">Vol. 01</text>
+<text x="153" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#c4daee" text-anchor="start">Part, chapters and topic</text>
+<text x="493" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="30" fill="#ffffff" text-anchor="start">Vol. 02</text>
+<text x="612" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#b5eee7" text-anchor="start">Chapter and question</text>
+<line x1="470" y1="104" x2="470" y2="576" stroke="#bacddd" stroke-width="2"/>
+<line x1="92" y1="170" x2="448" y2="170" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="170" x2="935" y2="170" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="152" x2="50" y2="188" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="136" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="144" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">01</text>
+<text x="90" y="144" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">01–04</text>
+<text x="176" y="144" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">Business questions</text>
+<text x="494" y="144" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">01</text>
+<text x="550" y="144" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Which delivery was late?</text>
+<line x1="92" y1="238" x2="448" y2="238" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="238" x2="935" y2="238" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="220" x2="50" y2="256" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="204" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="212" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">02</text>
+<text x="90" y="212" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">05–11</text>
+<text x="176" y="212" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">Conceptual models</text>
+<text x="494" y="212" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">06</text>
+<text x="550" y="212" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Is it the same machine?</text>
+<line x1="92" y1="306" x2="448" y2="306" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="306" x2="935" y2="306" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="288" x2="50" y2="324" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="272" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="280" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">03</text>
+<text x="90" y="280" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">12–17</text>
+<text x="176" y="280" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">Queries and validation</text>
+<text x="494" y="280" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">03</text>
+<text x="550" y="280" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Which pump went unchecked?</text>
+<line x1="92" y1="374" x2="448" y2="374" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="374" x2="935" y2="374" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="356" x2="50" y2="392" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="340" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="348" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">04</text>
+<text x="90" y="348" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">18–23</text>
+<text x="176" y="348" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">Knowledge graphs</text>
+<text x="494" y="348" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">07</text>
+<text x="550" y="348" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Which value has a tolerance?</text>
+<line x1="92" y1="442" x2="448" y2="442" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="442" x2="935" y2="442" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="424" x2="50" y2="460" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="408" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="416" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">05</text>
+<text x="90" y="416" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">24–29</text>
+<text x="176" y="416" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">Retrieval and actions</text>
+<text x="494" y="416" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">09</text>
+<text x="550" y="416" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Who received the new task?</text>
+<line x1="92" y1="510" x2="448" y2="510" stroke="#bacddd" stroke-width="1"/>
+<line x1="495" y1="510" x2="935" y2="510" stroke="#bacddd" stroke-width="1"/>
+<line x1="50" y1="492" x2="50" y2="528" stroke="#6385a4" stroke-width="3"/>
+<circle cx="50" cy="476" r="20" fill="#ffffff" stroke="#104d8d" stroke-width="2"/>
+<text x="50" y="484" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#104d8d" text-anchor="middle">06</text>
+<text x="90" y="484" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#344e6a" text-anchor="start">30–35</text>
+<text x="176" y="484" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#142e4a" text-anchor="start">System governance</text>
+<text x="494" y="484" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#344e6a" text-anchor="start">10</text>
+<text x="550" y="484" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#142e4a" text-anchor="start">Would more staff cut delays?</text>
+<rect x="0" y="512" width="960" height="64" rx="0" fill="#dff3ee" stroke="none" stroke-width="1"/>
+<circle cx="50" cy="544" r="20" fill="#006e65" stroke="#006e65" stroke-width="2"/>
+<text x="50" y="552" font-family="Menlo,Consolas,monospace" font-weight="650" font-size="22" fill="#ffffff" text-anchor="middle">07</text>
+<text x="90" y="552" font-family="Menlo,Consolas,monospace" font-weight="500" font-size="22" fill="#006e65" text-anchor="start">36–39</text>
+<text x="176" y="552" font-family="Arial,Helvetica,sans-serif" font-weight="650" font-size="23" fill="#006e65" text-anchor="start">Testing and handover</text>
+<text x="494" y="552" font-family="Menlo,Consolas,monospace" font-weight="600" font-size="23" fill="#006e65" text-anchor="start">14</text>
+<text x="550" y="552" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="23" fill="#006e65" text-anchor="start">Is the pilot ready to launch?</text>
+</svg>

@@ -18,16 +18,22 @@ def verify(base):
         with urlopen(url, timeout=45) as response:
             return response.read()
 
-    for path in ("index.html", "README.en.html"):
+    artwork = []
+    for path, suffix in (("index.html", ""), ("README.en.html", ".en")):
         page = read(path).decode("utf-8")
+        images = (f"images/readme/series{suffix}.png", f"images/readme/learning-map{suffix}.svg")
+        artwork.extend(images)
         for expected in (release["series"], release["current_lab"] + ".zip", "images/qq-group.webp",
-                         "images/wechat-group.jpg", "1135415755"):
+                         "images/wechat-group.jpg", "1135415755", *images):
             if expected not in page:
                 raise ValueError(f"{path} is missing {expected}")
+        if page.index("images/wechat-group.jpg") > page.index("images/qq-group.webp"):
+            raise ValueError(f"{path} must list WeChat before QQ")
     assets = {v["path"]: v["sha256"] for v in release["volumes"]}
     assets.update({name + ".zip": digest for name, digest in release["labs"].items()})
-    for path in ("books/releases.json", "images/qq-group.webp", "images/wechat-group.jpg", "scripts/reader.js"):
+    for path in ("books/releases.json", "images/qq-group.webp", "images/wechat-group.jpg", "scripts/reader.js", *artwork):
         assets[path] = sha256((ROOT / path).read_bytes()).hexdigest()
+    assets["style.css"] = sha256((ROOT / "scripts/style.css").read_bytes()).hexdigest()
     for path, digest in assets.items():
         if sha256(read(path)).hexdigest() != digest:
             raise ValueError(f"Different published bytes for {path}")

@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
-from build_lab import NAME, ROOT, REVISION, RELEASE
+from build_lab import NAME, ROOT, RELEASE
 from series import SITE, volumes
 
 BOOKS = volumes()
@@ -77,65 +77,59 @@ def search_index(out):
 
 
 def study_home(article, english):
-    """Keep the comparison and reading routes in the README as the source of truth."""
-    start = "choosing-a-volume" if english else "两本书怎么选"
-    tail = article[article.index(f'<h2 id="{start}"'):]
-    heading = "Ontology Engineering Series" if english else "本体工程系列"
-    if english:
-        quick = ('<a href="index.html">简体中文</a><a href="#editions-and-downloads">Downloads</a>'
-                 '<a href="#qq-group">QQ</a><a href="#wechat-reader-group">WeChat</a>')
-        lab = f"Shared lab · {REVISION}"
-        cases = "39 chapter exercises · 18 cases · 7 worksheets"
-        download = "Download lab ZIP"
-    else:
-        quick = ('<a href="README.en.html">English</a><a href="#下载与版本">下载与版本</a>'
-                 '<a href="#qq群">QQ群</a><a href="#微信读者群">微信读者群</a>')
-        lab = f"本体工程实验室 · {REVISION}"
-        cases = "39 章复算 · 18 个案例 · 7 份工作表"
-        download = "下载实验包 ZIP"
-    # The online bylines belong to the bilingual guides. Printed editions keep their metadata.
+    """Add reader controls to the two README guides without replacing their content."""
     guide = BeautifulSoup(article, "html.parser")
-    bylines = guide.select("table .byline")
-    if len(bylines) != len(BOOKS):
-        raise ValueError("Expected one byline per volume in the README comparison table")
-    cards = []
-    for i, vol in enumerate(BOOKS):
-        by = html.escape(bylines[i].get_text(" ", strip=True))
-        n = vol["volume"]
-        if english:
-            label = ["Foundations & Practice", "Advanced Enterprise Applications"][i]
-            title = ["Ontology Engineering", "Ontology-Driven Intelligence"][i]
-            desc = ["Model a business problem and follow two bids from evidence to handover.",
-                    "Review enterprise architecture and govern actions across industries."][i]
-            count = ["39 chapters", "14 chapters"][i]
-            action, read = f"Download PDF {n}", "Read online"
+    header = guide.h1.parent
+    header.name = "header"
+    header["class"] = "series-head"
+    banner = header.find("img")
+    banner.parent["href"] = "#choosing-a-volume" if english else "#两本书怎么选"
+    banner["width"], banner["height"] = "1200", "344"
+
+    # Keep the README shortcuts, but let readers jump straight to either QR code.
+    groups = header.find("a", href="#reader-groups" if english else "#读者交流")
+    quick = guide.new_tag("nav", attrs={"class": "quick", "aria-label": "Shortcuts" if english else "快捷入口"})
+    group_links = (("wechat-reader-group", "WeChat"), ("qq-group", "QQ")) if english else (
+        ("微信读者群", "微信读者群"), ("qq群", "QQ群"))
+    links = groups.parent
+    links.replace_with(quick)
+    for link in links.find_all("a"):
+        if link is groups:
+            for target, title in group_links:
+                quick.append(guide.new_tag("a", href="#" + target, string=title))
         else:
-            label, title = vol["label"], vol["title"]
-            desc = vol["subtitle"] + "<br>" + [
-                "从零建模，跟着一家企业做完两次投标",
-                "已有系统，查架构、授权和跨行业案例"][i]
-            count = ["七篇 39 章", "14 章"][i]
-            action, read = f"下载 {n} PDF", "在线阅读"
-        cards.append(f"""
-        <section class="series-card vol-{n}">
-          <a class="jacket" href="{vol['contents']}"><img src="{vol['cover']}" alt="{n} {title}"></a>
-          <div class="series-text">
-            <div class="number">{n} ｜ {label}</div>
-            <h2>{title}</h2><p>{desc}</p><small class="byline">{by}</small><small>{count}</small>
-          </div>
-          <div class="actions"><a download class="pdf" href="{vol['pdf']}">{action}</a>
-            <a href="{vol['contents']}">{read} ↗</a></div>
-        </section>""")
-    return f"""
-<header class="series-head">
-  <div class="bookline">广州启明致远　 /　 VENAEON</div>
-  <h1>{heading}</h1>
-  <div class="quick">{quick}<a href="https://github.com/utopian-yuan/ontology-book">GitHub</a></div>
-</header>
-<div class="bookshelf">{''.join(cards)}</div>
-<div class="shared-lab"><div><a href="examples/lab/README.html">{lab} ↗</a><small>{cases}</small></div>
-<a download href="{NAME}">{download}</a></div>
-{tail}"""
+            quick.append(link)
+    quick.append(guide.new_tag("a", href="https://github.com/utopian-yuan/ontology-book", string="GitHub"))
+
+    # Use the guide's own heading, credits, links and expandable contents for each volume.
+    for vol in BOOKS:
+        n = vol["volume"]
+        title = guide.find("h2", id=re.compile("^" + n))
+        contents = title.find_next_sibling("details")
+        section = guide.new_tag("section", attrs={"class": f"bookshelf vol-{n}", "aria-labelledby": title["id"]})
+        cover = guide.new_tag("a", href=vol["contents"], attrs={"class": "jacket"})
+        cover.append(guide.new_tag("img", src=vol["cover"], alt=title.get_text(strip=True)))
+        section.append(cover)
+        title.insert_before(section)
+        for node in [title, *title.find_next_siblings()]:
+            section.append(node)
+            if node is contents:
+                break
+        title.find_next_sibling("p")["class"] = "series-text"
+        actions = contents.find_previous_sibling("p")
+        actions["class"] = "actions"
+        for sep in actions.find_all(string=lambda t: t.strip() == "·", recursive=False):
+            sep.extract()
+
+    # Make the current kit accessible without expanding the local exercise instructions.
+    guide.select_one(f'td a[href="{SITE}{NAME}"]').find_parent("tr")["class"] = "shared-lab"
+    for link in guide.select("a[href]"):
+        target = link["href"]
+        if target == "README.html":
+            link["href"] = "index.html"
+        elif target.startswith(SITE) and not target.endswith((".zip", ".pdf")):
+            link["href"] = target.removeprefix(SITE) or "index.html"
+    return str(guide)
 
 
 def bid_form():

@@ -93,13 +93,15 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
         return f"""
         <a class="nav-home" href="README.en.html"><img src="images/logo.svg" width="44" height="44" alt="">Ontology Engineering Series</a>
         <a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
-        <a href="#where-to-start">Where to start</a>
-        <a href="#run-the-examples">Run the examples</a>
+        <a href="#choosing-a-volume">Choosing a volume</a>
+        <a href="#main-book">01 · Ontology Engineering</a>
+        <a href="#companion">02 · Ontology-Driven Intelligence</a>
+        <a href="#reading-the-volumes-together">Reading both volumes</a>
+        <a href="#run-the-examples">Lab exercises</a>
         <a href="#editions-and-downloads">Editions and downloads</a>
-        <a href="#main-book">01 · Foundations &amp; Practice</a>
-        <a href="#companion">02 · Enterprise Applications</a>
-        <a href="#repository-guide">Repository guide</a>
-        <a href="#about-venaeon">About VENAEON</a>
+        <a href="#wechat-reader-group">WeChat reader group</a>
+        <a href="#qq-group">QQ group</a>
+        <a href="#authors-and-project-team">Authors and project team</a>
         <a href="#contributing">Contributing</a>
         <a href="#sources-and-licenses">Sources and licenses</a>
         <span class="nav-group">Chinese editions</span>
@@ -136,6 +138,9 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     output.extend([f'<a class="volume" href="{lab}">本体工程实验室</a>',
                    f'<a class="download" download href="{kit}">↓ 下载实验包 ZIP</a>',
                    f'<a href="{versions}">下载与历史版本</a>'])
+    if current in (OUT / "index.html", OUT / "README.html"):
+        output.extend(['<a href="#两册对读">两册对读</a>', '<a href="#微信读者群">微信读者群</a>',
+                       '<a href="#qq群">QQ群</a>'])
     if practice:
         companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
         output.append('<span class="nav-group">02 ｜ 企业进阶篇</span>')
@@ -238,7 +243,7 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
         description = "《本体驱动智能》V2.13 协作修订稿。请参阅企业进阶篇独立使用说明。"
     if english:
         page_title = f"{title} · English guide"
-        description = "English guide to the Chinese book on ontology engineering, its companion and exercises."
+        description = "English guide to two Chinese volumes on ontology engineering, their chapters and the shared lab."
         home, materials = "README.en.html", "#editions-and-downloads"
         footer = "Ontology Engineering Series · VENAEON · " + BOOKS[0]["edition"]
     page_kind = "home" if source == ROOT / "README.md" or english else "reader"

@@ -1,94 +1,38 @@
 <div align="center">
 
-<img src="images/logo.svg" width="80" alt="Ontology Engineering Series">
-
 # Ontology Engineering Series
 
-[简体中文](README.md) · **English**　｜　[Read online](https://utopian-yuan.github.io/ontology-book/) · [Downloads](#editions-and-downloads) · [QQ](#qq-group) · [WeChat](#wechat-reader-group)
+[![From Business Semantics to Trustworthy Intelligent Systems. Covers of the two Chinese volumes.](images/readme/series.en.png)](https://utopian-yuan.github.io/ontology-book/README.en.html)
 
-[Volume 01](#main-book)　·　[Volume 02](#companion)　·　[Try the lab](#run-the-examples)　·　[VENAEON](#about-venaeon)
+[**Books**](#contents) · [**Lab**](#run-the-examples) · [**Downloads**](#editions-and-downloads) · [**Groups**](#reader-groups) · [简体中文](README.md)
 
-</div>
-
-| **01 · Foundations & Practice** | **02 · Advanced Enterprise Applications** |
-| :---: | :---: |
-| [<img src="images/series-01.png" width="164" alt="Volume 01 cover">](book/目录.md) | [<img src="images/series-02.png" width="164" alt="Volume 02 cover">](book/practice/README.md) |
-| **Ontology Engineering · 本体工程**<br>From Business Semantics to Trustworthy Intelligent Systems | **Ontology-Driven Intelligence · 本体驱动智能**<br>Enterprise Knowledge Foundations and Governable Agent Engineering |
-| <span class="byline">Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie</span><br>39 chapters | <span class="byline">Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie</span><br>14 chapters |
-| Learn modeling by working through two bids. | Review enterprise architecture, permissions and industry cases. |
-| [**Download PDF 01**](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Read online](book/目录.md) | [**Download PDF 02**](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Read online](book/practice/README.md) |
-
-<div align="center">
-
-**Shared lab**　[Open exercises](examples/lab/README.md) · [Download ZIP](OE-LAB-03.zip) · [Seven worksheets](examples/lab/templates/README.md)
+**2 volumes** · **53 chapters** · **775 pages** · **18 cases** · **7 worksheets**
 
 </div>
+
+**Ontology engineering** gives teams and software a shared model of business concepts and rules. These books cover modeling, knowledge graphs, retrieval-augmented generation (RAG) and AI agents.
+
+**The chapters, PDFs and exercises are in Chinese.** This guide includes English chapter titles and reading paths.
 
 ## Choosing a volume
 
-Both books are in Chinese. Each stands on its own and starts at Chapter 1.
+New to ontologies? Start with [*Ontology Engineering*](#main-book). If you already work on an enterprise knowledge base or an AI agent, go straight to [*Ontology-Driven Intelligence*](#companion).
 
-| | 01 · Foundations & Practice | 02 · Advanced Enterprise Applications |
-| --- | --- | --- |
-| Focus | Turn business judgments into a testable model and hand it over. | Share knowledge across systems and govern agent actions. |
-| Cases | Follow one team through two bids. | Compare office workflows, accounting and manufacturing. |
-| Practice | Trace evidence, write queries and test a handover. | Check authorization, execution receipts and accountability. |
-
-## Where to start
-
-- **New to ontologies** · Read the [guide](book/00-如何使用本书.md) and Chapters 1–4 of Volume 01. Start with pen and paper.
-- **Building a system** · Try [Volume 01, Chapter 4](book/01-理解问题/04-本体工程的生命周期与整体架构.md), then Chapters 19, 20 and 28. Test your reasoning on [an invoice in Volume 02](book/practice/12.md#focus-12).
-- **Planning architecture or investment** · Start with Volume 02, [Chapters 8](book/practice/08.md) and [9](book/practice/09.md). Check costs and handover in Volume 01, Chapters 34 and 39.
-
-## Run the examples
-
-Open the directory containing `lab.py` in the extracted lab kit or the repository. Python 3.10 or later can issue the first packet and run the invoice example. Save your own answer before requesting a replay. Use Python 3.12 and `requirements.txt` for graph tests.
-
-```sh
-python3 lab.py take 01 ../first-review
-# Save your answers before checking V2. Later packets stay separate.
-python3 lab.py chapter 4
-# Volume 02, Chapter 12. Write your answer before running the case.
-python3 lab.py guide 12 --volume 02
-python3 lab.py case invoice
-```
-
-See the [lab guide](examples/lab/README.md) for chapter commands and [contribution notes](CONTRIBUTING.md) for build instructions.
-
-## Editions and downloads
-
-Use **OE-LAB-03** for the updated exercises. The kit includes solutions. Give first-time readers only their assigned packet.
-
-The [original release](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) of `OE-SERIES-20261229-01` links to [OE-LAB-02](OE-LAB-02.zip) in both PDFs. Keep each kit in its own directory. [File checksums](books/releases.json)
-
-| Current edition | Download | Read online |
-| --- | --- | --- |
-| 01 · Foundations & Practice | [Ontology Engineering PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) | [Seven parts and 39 chapters](book/目录.md) |
-| 02 · Advanced Enterprise Applications | [Ontology-Driven Intelligence PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) | [14 chapters](book/practice/README.md) |
-| Lab `OE-LAB-03` | [Lab ZIP](OE-LAB-03.zip) | [39 chapter exercises, 18 cases and 7 worksheets](examples/lab/README.md) |
-
-<details>
-<summary>Earlier editions of Volume 01 and their matching materials</summary>
-
-| Edition | Read or download | Coverage |
-| --- | --- | --- |
-| Original `OE39-20261226-01` | [464-page PDF](ontology-book.pdf) · [ZIP](OE39-20261226-01.zip) | The PDF embeds the same ZIP. Both downloads predate this revision. |
-| Earlier `BPLUS-20261221-01` | [643-page PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | Six parts and 30 chapters. Use the exercise numbers and materials from that edition. |
-
-</details>
-
+<a id="contents"></a>
 <a id="main-book"></a>
 
-## 01 · Foundations & Practice · Ontology Engineering
+## 01 · Ontology Engineering
 
-**Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie**<br>Seven parts, 39 chapters, 294 sections
+<sub>Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie</sub>
 
-[Download PDF 01](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](book/目录.md)
+Start with interviews and terminology. Learn to define objects, describe relationships, write rules and test a model with queries and counterexamples. Later chapters cover knowledge management, AI applications and project handover. All you need for the first four chapters is a pen and paper.
+
+[**Start reading**](https://utopian-yuan.github.io/ontology-book/book/01-理解问题/01-从信息孤岛到可计算语义.html) · [Preface](book/00-前言.md) · [Contents](book/目录.md) · [Download PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf)
 
 <details>
-<summary>Browse titles in English</summary>
+<summary>Foundations and Practice · 39 chapters and appendices</summary>
 
-[Preface](book/00-前言.md) · [How to use this book](book/00-如何使用本书.md) · [Detailed contents by section](book/目录.md)
+[How to use this book](book/00-如何使用本书.md) · [Browse all 294 sections](book/目录.md)
 
 ### Part I · Foundations of ontology engineering
 
@@ -164,102 +108,190 @@ The [original release](https://github.com/utopian-yuan/ontology-book/releases/ta
 
 <a id="companion"></a>
 
-## 02 · Advanced Enterprise Applications · Ontology-Driven Intelligence
+## 02 · Ontology-Driven Intelligence
 
-**Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie**<br>V2.13
+<sub>Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie</sub>
 
-[Download PDF 02](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](book/practice/README.md) · [Separate terms](book/practice/LICENSE.md)
+Learn to align business definitions across existing systems, track changes to shared knowledge, set limits on agent actions and verify the results against business records. The book draws on office automation, accounting and manufacturing.
+
+[**Start reading**](https://utopian-yuan.github.io/ontology-book/book/practice/01.html) · [Preface](book/practice/00-卷首.md) · [Contents](book/practice/README.md) · [Download PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)
 
 <details>
-<summary>Browse all 14 chapters</summary>
-
-[Opening pages and preface](book/practice/00-卷首.md) · [Chapter cross-references](book/practice/README.md)
+<summary>Advanced Enterprise Applications · 14 chapters and appendices</summary>
 
 | Chapter | Question to explore |
 | --- | --- |
-| [01 · From semantic silos to ontology-driven intelligence](book/practice/01.md) | Can we count two deliveries to the same customer as a single delay? |
-| [02 · Palantir Ontology and AIP](book/practice/02.md) | The action was submitted. Was the notification sent? |
-| [03 · Ontology, knowledge engineering and enterprise knowledge foundations](book/practice/03.md) | The validation report shows no violations. Are all pump parameters present? |
-| [04 · Modeling an enterprise ontology](book/practice/04.md) | How do the six modeling elements apply to one parameter correction? |
-| [05 · Objects, states and lifecycles](book/practice/05.md) | If an ID lookup fails, is it safe to fall back to an alias? |
-| [06 · Relationships, events, rules and processes](book/practice/06.md) | Do the two records refer to the same machine? |
-| [07 · Knowledge engineering for agent governance](book/practice/07.md) | Which measurement does the ±5% tolerance apply to? |
-| [08 · Ontology platforms, agent runtimes and governance](book/practice/08.md) | Does receiving the latest event prove that all previous events arrived? |
-| [09 · Ontology-driven agent execution](book/practice/09.md) | The task creation request timed out. Why is the account manager still waiting? |
-| [10 · Agent governance across industries](book/practice/10.md) | The on-time rate fell from 92% to 80%. Should we assign more staff? |
-| [11 · Office automation](book/practice/11.md) | The search returned five documents. How do we know what it missed? |
-| [12 · Financial accounting](book/practice/12.md) | How much of a ¥100,000 invoice can go for approval today? |
-| [13 · Smart manufacturing](book/practice/13.md) | After a tool change, how can we reconstruct the machining conditions? |
-| [14 · The evolution of ontology engineering](book/practice/14.md) | Is a pilot score of 3.90 enough to go live? |
+| [01 · From semantic silos to ontology-driven intelligence](book/practice/01.md) | [Can we count two deliveries to the same customer as a single delay?](book/practice/01.md#focus-01) |
+| [02 · Palantir Ontology and AIP](book/practice/02.md) | [The action was submitted. Was the notification sent?](book/practice/02.md#focus-02) |
+| [03 · Ontology, knowledge engineering and enterprise knowledge foundations](book/practice/03.md) | [The validation report shows no violations. Are all pump parameters present?](book/practice/03.md#focus-03) |
+| [04 · Modeling an enterprise ontology](book/practice/04.md) | [How do the six modeling elements apply to one parameter correction?](book/practice/04.md#focus-04) |
+| [05 · Objects, states and lifecycles](book/practice/05.md) | [If an ID lookup fails, is it safe to fall back to an alias?](book/practice/05.md#focus-05) |
+| [06 · Relationships, events, rules and processes](book/practice/06.md) | [Do the two records refer to the same machine?](book/practice/06.md#focus-06) |
+| [07 · Knowledge engineering for agent governance](book/practice/07.md) | [Which measurement does the ±5% tolerance apply to?](book/practice/07.md#focus-07) |
+| [08 · Ontology platforms, agent runtimes and governance](book/practice/08.md) | [Does receiving the latest event prove that all previous events arrived?](book/practice/08.md#focus-08) |
+| [09 · Ontology-driven agent execution](book/practice/09.md) | [The task creation request timed out. Why is the account manager still waiting?](book/practice/09.md#focus-09) |
+| [10 · Agent governance across industries](book/practice/10.md) | [The on-time rate fell from 92% to 80%. Should we assign more staff?](book/practice/10.md#focus-10) |
+| [11 · Office automation](book/practice/11.md) | [The search returned five documents. How do we know what it missed?](book/practice/11.md#focus-11) |
+| [12 · Financial accounting](book/practice/12.md) | [How much of a ¥100,000 invoice can go for approval today?](book/practice/12.md#focus-12) |
+| [13 · Smart manufacturing](book/practice/13.md) | [After a tool change, how can we reconstruct the machining conditions?](book/practice/13.md#focus-13) |
+| [14 · The evolution of ontology engineering](book/practice/14.md) | [Is a pilot score of 3.90 enough to go live?](book/practice/14.md#focus-14) |
 
 [Appendices A–C](book/practice/appendix.md) · [References](book/practice/references.md) · [Acknowledgments](book/practice/thanks.md)
 
 </details>
 
-## Repository guide
+## Reading the volumes together
+
+Each row pairs one of the seven parts of Volume 01 with a question from Volume 02.
+
+[![Reading map linking business questions, modeling, validation, knowledge graphs, agents, governance and handover to seven chapters in Volume 02.](images/readme/learning-map.en.svg)](images/readme/learning-map.en.svg)
+
+[All 14 chapter pairings](book/practice/README.md) · [Enlarge the map](images/readme/learning-map.en.svg)
 
 <details>
-<summary>Files and checks</summary>
+<summary>Nine reading paths by topic</summary>
+
+Links marked “II” lead to Volume 02.
+
+| Topic | Question and suggested chapters |
+| --- | --- |
+| **Getting started** | Which problems are worth modeling?<br>[Semantics](book/01-理解问题/01-从信息孤岛到可计算语义.md) · [Scope](book/01-理解问题/03-用业务问题定义项目范围.md) |
+| **Business analysis** | How do you turn an interview into a model?<br>[Interviews](book/02-建立模型/05-企业业务调研与领域分析.md) · [Concepts](book/02-建立模型/07-概念模型：类、个体、属性与关系.md) · [Rules](book/02-建立模型/10-规则、约束与跨部门流程建模.md) |
+| **Knowledge graphs** | Why might a query miss records that passed validation?<br>[RDF](book/03-形式化与验证/12-RDF：用三元组表达知识.md) · [OWL](book/03-形式化与验证/13-RDFS与OWL：赋予本体形式语义.md) · [SPARQL](book/03-形式化与验证/14-SPARQL：查询知识与发现关系.md) · [Validation](book/03-形式化与验证/15-语义推理与数据校验.md) |
+| **Knowledge management** | How can you trace a claim to its source?<br>[Parsing](book/04-企业知识工程/19-企业文档解析与结构化处理.md) · [Extraction](book/04-企业知识工程/20-本体驱动的知识抽取.md) · [Provenance](book/04-企业知识工程/22-知识审核、发布与证据追溯.md) |
+| **RAG** | Do the retrieved passages support the answer?<br>[Retrieval](book/05-本体与人工智能/25-本体驱动的检索增强生成.md) · [Graphs](book/05-本体与人工智能/26-知识图谱增强的检索与推理.md) · [II · Answers](book/practice/11.md#focus-11) |
+| **AI agents** | Is it safe to retry a tool call after a timeout?<br>[Actions](book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md) · [Runtime](book/05-本体与人工智能/29-Agent运行时怎样使用本体.md) · [II · Verification](book/practice/09.md#focus-09) |
+| **Platforms** | How do Palantir Ontology, Foundry and AIP work together?<br>[Platform](book/06-企业架构与治理/31-深入理解PalantirOntology、Foundry与AIP.md) · [II · Receipts](book/practice/02.md#focus-02) |
+| **Architecture** | How do you connect systems and manage permissions and changes?<br>[Design](book/06-企业架构与治理/30-企业本体系统的架构与技术选型.md) · [Integration](book/06-企业架构与治理/32-国内企业的本体建设与系统集成.md) · [II · Governance](book/practice/08.md) |
+| **Project acceptance** | Is a pilot ready for handover?<br>[Costs](book/06-企业架构与治理/34-企业本体工程的实施与持续运营.md) · [II · Readiness](book/practice/14.md#focus-14) · [Acceptance](book/07-综合实战/39-综合验收、价值评估与项目交付.md) |
+
+</details>
+
+## Run the examples
+
+The [online exercises](https://utopian-yuan.github.io/ontology-book/examples/lab/迁移练习.html) use synthetic data. Start in your browser, record your reasoning on the [worksheets](examples/lab/templates/README.md) and check your results with the lab kit.
+
+[Task timeout](https://utopian-yuan.github.io/ontology-book/examples/lab/迁移练习.html#timeout) · [Invoice review](https://utopian-yuan.github.io/ontology-book/examples/lab/迁移练习.html#invoice) · [Machining records](https://utopian-yuan.github.io/ontology-book/examples/lab/迁移练习.html#tool) · [Lab guide](examples/lab/README.md)
+
+<details>
+<summary>Check the task timeout exercise locally</summary>
+
+[Download the lab kit](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) and extract it. Open a terminal in the directory containing `lab.py`. This exercise uses only the included records and requires Python 3.10 or later.
+
+```sh
+python3 lab.py case timeout
+```
+
+Use the [task records](https://utopian-yuan.github.io/ontology-book/examples/lab/迁移练习.html#timeout) to explain the difference between a task that exists but has no assignee and a request whose outcome is still unknown.
+
+</details>
+
+## Editions and downloads
+
+Download the PDFs separately. Both volumes use the **OE-LAB-03** kit for current exercises.
+
+| Resource | Download and read |
+| --- | --- |
+| Ontology Engineering | [481-page PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/目录.html) |
+| Ontology-Driven Intelligence | [294-page PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [Contents](https://utopian-yuan.github.io/ontology-book/book/practice/README.html) |
+| OE-LAB-03 | [Download ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) · [Lab guide](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |
+
+<details>
+<summary>First release, earlier editions and file checksums</summary>
+
+To reproduce the exercises in the [original two-volume release](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29) (`OE-SERIES-20261229-01`), use [OE-LAB-02](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip). Extract it separately from the current kit. Check the [publication manifest](books/series.json) and [checksums](books/releases.json) to identify your edition.
+
+For older releases of Volume 01, use the files from the same row.
+
+| Edition | Read or download | Coverage |
+| --- | --- | --- |
+| Original `OE39-20261226-01` | [464-page PDF](https://utopian-yuan.github.io/ontology-book/ontology-book.pdf) · [ZIP](https://utopian-yuan.github.io/ontology-book/OE39-20261226-01.zip) | The PDF embeds the same ZIP. Both downloads predate this revision. |
+| Earlier `BPLUS-20261221-01` | [643-page PDF](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/ontology-book.pdf) · [ZIP](https://github.com/utopian-yuan/ontology-book/raw/refs/tags/reading-edition-2026-12-21/BPLUS-20261221-01.zip) | Six parts and 30 chapters. Use the exercise numbers and materials from that edition. |
+
+</details>
+
+## Reader groups
+
+### WeChat reader group
+
+Scan the code in WeChat **before January 3, 2027**.<br>
+[Full-size WeChat code](images/wechat-group.jpg) · [Join the QQ group if the code expires](#qq-group)
+
+<p align="center">
+  <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="208" alt="WeChat invitation for the Ontology Engineering reader group"></a>
+</p>
+
+### QQ group
+
+Group number **1135415755**<br>
+[Open the QQ invitation](https://qm.qq.com/q/JslKg0rYEQ) · [Full-size QQ code](images/qq-group.webp)
+
+<p align="center">
+  <a href="images/qq-group.webp"><img src="images/qq-group.webp" width="192" alt="QQ reader group 1135415755"></a>
+</p>
+
+## Authors and project team
+
+The [VENAEON](https://www.venaeon.com/#overview) team in Guangzhou wrote this series.
+
+[Contact us](mailto:contact@venaeon.com) about working together on enterprise knowledge bases, automated document review or AI agents.
+
+<details>
+<summary>Book covers and credits for the online editions</summary>
+
+| **01 · Foundations and Practice** | **02 · Advanced Enterprise Applications** |
+| :---: | :---: |
+| [<img src="images/series-01.png" width="94" alt="Ontology Engineering">](book/目录.md) | [<img src="images/series-02.png" width="94" alt="Ontology-Driven Intelligence">](book/practice/README.md) |
+| <span class="byline"><sub>Written and edited by Mengwei Yuan, Jinlong Ma, Zhijian Xu, and Rui Xie</sub></span> | <span class="byline"><sub>Written and edited by Jinlong Ma, Mengwei Yuan, Zhijian Xu, and Rui Xie</sub></span> |
+
+When citing the original PDFs, follow the credits on each title page.
+
+</details>
+
+## Contributing
+
+[Report an error or suggest a change](https://github.com/utopian-yuan/ontology-book/issues) or open a pull request. For corrections, include the volume, edition, chapter and original wording. Use synthetic data and keep customer records, credentials and materials you lack permission to share out of submissions.
+
+[Contribution guide](CONTRIBUTING.md) · [Local checks](CONTRIBUTING.md#本地复核) · [Experiment results](examples/results.json)
+
+<details>
+<summary>Repository files and maintenance</summary>
 
 | Directory | Contents |
 | --- | --- |
 | [books/](books/) | Both PDFs and the [release manifest](books/series.json) |
 | [book/](book/) | Volume 01 text, appendices, illustrations and [book manifest](book/manifest.json) |
 | [book/practice/](book/practice/README.md) | Volume 02 chapters, original figures, references and [cross-reference manifest](book/practice/manifest.json) |
-| [examples/](examples/实验路线.md) | Bid exercise packets, graph queries, industry cases and results |
+| [examples/](examples/实验路线.md) | Exercise materials, graph queries, industry cases and results |
 | [references/](references/research-notes.md) | Sources, standards versions and limits of verification |
 | [scripts/](scripts/) | Structure checks, site builder and verification of the original attachments |
 
-</details>
-
-## About VENAEON
-
-[VENAEON (广州启明致远智能技术有限公司)](https://www.venaeon.com/#overview) is based in Guangzhou. Its enterprise AI and digital solutions serve aviation, nuclear power, energy, finance and advanced manufacturing. Three questions recur across these sectors. Where did the knowledge come from? Who can use it? How can we verify the outcome of an action?
-
-<details>
-<summary>Product areas and teaching examples</summary>
-
-The table connects [VENAEON’s product areas](https://www.venaeon.com/#solutions) to questions in the book. You can run the exercises without a subscription or access to any of these services.
-
-| Product area | Question | Suggested reading |
-| --- | --- | --- |
-| **AuraAsk 璟问** · Enterprise Q&A | Is the cited procedure still valid, and may the reader see it? | [Chapter 25 · Retrieval-augmented generation](book/05-本体与人工智能/25-本体驱动的检索增强生成.md) |
-| **AuraMeet 璟疏** · Meeting minutes | How do we distinguish statements, decisions, owners and tasks? | [Companion 11 · Office automation](book/practice/11.md) |
-| **AuraAudit 璟审** · Automated review | Who should review missing evidence and who should review conflicting evidence? | [Companion 10 · Industry cases](book/practice/10.md) |
-| **AuraAgent 璟智** · Agent orchestration | Which step needs authorization? What should we check after a timeout? | [Chapter 28 · Controlled actions](book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md) |
-| **AuraToken 璟萃** · AI usage governance | Which task incurred each model call and its token usage? | [Companion 08 · Platform governance](book/practice/08.md) |
-| **AuraOps 璟维** · IT operations | Does the order of an alert and a change establish the cause of a failure? | [Companion 06 · Events and rules](book/practice/06.md) |
-
-[Industries](https://www.venaeon.com/#industries) · [Project inquiries](https://www.venaeon.com/#contact) · [contact@venaeon.com](mailto:contact@venaeon.com)
+[Lab archive](OE-LAB-03.zip) · [Volume 01 research notes](references/research-notes.md) · [Volume 02 references](book/practice/references.md)
 
 </details>
-
-## QQ group
-
-Join **本体工程** in QQ using group number **1135415755** or [open the invitation in QQ](https://qm.qq.com/q/JslKg0rYEQ). On a phone, [save the full-size image](images/qq-group.webp) and select it in the QQ scanner.
-
-<p align="center">
-  <a href="images/qq-group.webp"><img src="images/qq-group.webp" width="300" alt="QQ invitation for 本体工程, group 1135415755"></a>
-</p>
-
-## WeChat reader group
-
-Join other readers of *Ontology Engineering* to discuss ontology modeling, knowledge graphs and agent engineering. Scan the QR code with WeChat. On a phone, [open the full-size image](images/wechat-group.jpg), save it and select it from your photo album in WeChat’s scanner.
-
-<p align="center">
-  <a href="images/wechat-group.jpg"><img src="images/wechat-group.jpg" width="328" alt="WeChat invitation QR code for the Ontology Engineering reader group"></a>
-</p>
-
-Use this code **before January 3, 2027**.
-
-## Contributing
-
-[Report an issue](https://github.com/utopian-yuan/ontology-book/issues) or open a pull request. Include the volume number and edition, the chapter and the original sentence. For rule changes, include a synthetic record that produces different outcomes under the two rules. Keep customer data, credentials and materials you lack permission to share out of submissions.
-
-[Contribution guide](CONTRIBUTING.md) · [Verification commands](CONTRIBUTING.md#本地复核) · [Experiment results](examples/results.json)
 
 ## Sources and licenses
 
-- The original project uses the [MIT License](LICENSE). See [NOTICE](NOTICE) for attribution. Keep the copyright and license notices when reusing MIT-covered files.
-- Separate [terms of use](book/practice/LICENSE.md) apply to the original V2.13 manuscript and its illustrations. Cited literature, standards and third-party materials retain their own terms.
-- [Research notes](references/research-notes.md) · [Companion references](book/practice/references.md) · [Contribution guide](CONTRIBUTING.md)
+For an online chapter, cite the volume, chapter, section, URL and access date. For experiments, include the lab kit version.
+
+<details>
+<summary>Citing the first PDF editions</summary>
+
+- Mengwei Yuan and Jinlong Ma. *Ontology Engineering: From Business Semantics to Trustworthy Intelligent Systems*. Foundations and Practice, December 29, 2026. `OE-SERIES-20261229-01`.
+- Jinlong Ma, ed. *Ontology-Driven Intelligence: Enterprise Knowledge Foundations and Governable Agent Engineering*. Advanced Enterprise Applications, manuscript V2.13, December 29, 2026. `OE-SERIES-20261229-01`.
+
+</details>
+
+See [NOTICE](NOTICE) for the scope of the [MIT License](LICENSE). Keep the copyright and license notices when reusing covered files.
+
+**Separate [terms of use](book/practice/LICENSE.md) apply to the Volume 02 manuscript and illustrations.** Check permissions before republishing or redistributing them.
+
+<p align="center">
+  <a href="https://utopian-yuan.github.io/ontology-book/README.en.html"><img src="images/logo.svg" width="42" alt="Ontology Engineering Series reading site"></a>
+</p>
+
+<div align="center">
+
+[Read online](https://utopian-yuan.github.io/ontology-book/README.en.html) · [Books](#contents) · [Downloads](#editions-and-downloads) · [Groups](#reader-groups)
+
+</div>

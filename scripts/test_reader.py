@@ -1,10 +1,12 @@
 """Loopback downloads and offline reading-site regression checks. Run after build_site.py."""
+import json
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from pathlib import Path
 import unittest
+from urllib.parse import unquote
 
 from check_deployment import verify
 
@@ -53,18 +55,56 @@ class ReaderTest(unittest.TestCase):
                 with self.subTest(path=path, volume=i):
                     self.assertTrue(any(credit in row.split("|")[i] for row in table.splitlines()))
                     expect(page.locator(f".vol-{i:02} .series-text")).to_contain_text(credit)
-                    section = page.locator("article > h2").filter(has_text=f"{i:02}").first
+                    section = page.locator(f"article .vol-{i:02} > h2")
+                    expect(section).to_contain_text(f"{i:02}")
                     expect(section.locator("xpath=following-sibling::p[1]")).to_contain_text(credit)
                     if path == "index.html":
                         contents = page.locator(f".vol-{i:02} .jacket").get_attribute("href")
                         directory = self.open_page(contents, 375)
                         expect(directory.locator("article > p").first).to_contain_text(credit)
 
+    def test_home_guides(self):
+        book = SITE.parent / "book"
+        first = json.loads((book / "manifest.json").read_text(encoding="utf-8"))
+        second = json.loads((book / "practice/manifest.json").read_text(encoding="utf-8"))
+        volumes = (
+            ("book", [item for item in first["items"] if item["kind"] == "chapter"]),
+            ("book/practice", second["chapters"]),
+        )
+        for path, suffix, title in (("index.html", "", "两本书怎么选"),
+                                    ("README.en.html", ".en", "Choosing a volume")):
+            with self.subTest(path=path):
+                page = self.open_page(path, 375)
+                header = page.locator(".series-head")
+                expect(header.locator(f'img[src="images/readme/series{suffix}.png"]')).to_be_visible()
+                expect(page.locator("article > h2").first).to_have_text(title)
+                expect(page.locator(f'article img[src="images/readme/learning-map{suffix}.svg"]')).to_be_visible()
+                for phrase in ("两次投标", "同一道题，做三遍", "two bids", "first-review"):
+                    self.assertNotIn(phrase, page.locator("article").inner_text())
+                for i, (root, chapters) in enumerate(volumes, 1):
+                    expected = [(Path(root) / item["path"]).with_suffix(".html").as_posix()
+                                for item in chapters]
+                    volume = page.locator(f".vol-{i:02}")
+                    start = volume.locator(".actions a").first
+                    self.assertEqual(unquote(start.get_attribute("href")), expected[0])
+                    volume.locator("summary").click()
+                    links = volume.locator('details a[href^="book/"]').evaluate_all(
+                        "links => links.map(a => decodeURI(a.getAttribute('href')))")
+                    self.assertEqual([href for href in links if href in expected], expected)
+                    volume.locator("summary").click()
+
     def test_groups_and_downloads(self):
         for width in (375, 1366):
             for path, anchor in (("index.html", "qq群"), ("README.en.html", "qq-group")):
                 with self.subTest(path=path, width=width):
                     page = self.open_page(path, width, http=True)
+                    wechat = "微信读者群" if anchor == "qq群" else "wechat-reader-group"
+                    for selector in (".quick a", "article h3"):
+                        order = page.locator(selector).evaluate_all(
+                            "els => els.map(e => e.id || decodeURIComponent(e.hash.slice(1)))")
+                        self.assertLess(order.index(wechat), order.index(anchor))
+                    page.locator(f'.quick a[href="#{wechat}"]').click()
+                    expect(page.locator(f"#{wechat}")).to_be_in_viewport()
                     page.locator(f'.quick a[href="#{anchor}"]').click()
                     expect(page.locator(f"#{anchor}")).to_be_in_viewport()
                     expect(page.locator('article a[href="https://qm.qq.com/q/JslKg0rYEQ"]')).to_be_visible()
