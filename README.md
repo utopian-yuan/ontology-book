@@ -147,6 +147,19 @@
 [查看全部 14 组对读章节](book/practice/README.md) · [放大路线图](images/readme/learning-map.svg)
 
 <details>
+<summary>路线图文字版 · 按七篇直接打开第二册的问题</summary>
+
+- 01–04 → [第 01 章 · 哪一笔交付逾期了？](book/practice/01.md#focus-01)
+- 05–11 → [第 06 章 · 两条记录指向同一台设备吗？](book/practice/06.md#focus-06)
+- 12–17 → [第 03 章 · 校验时漏掉了哪台泵？](book/practice/03.md#focus-03)
+- 18–23 → [第 07 章 · 允许偏差约束哪个参数？](book/practice/07.md#focus-07)
+- 24–29 → [第 09 章 · 任务建好就有人接手吗？](book/practice/09.md#focus-09)
+- 30–35 → [第 10 章 · 按时率下降，要加人吗？](book/practice/10.md#focus-10)
+- 36–39 → [第 14 章 · 试点得分高就能上线吗？](book/practice/14.md#focus-14)
+
+</details>
+
+<details>
 <summary>按工作需要选读 · 9 条阅读路线</summary>
 
 标有“进阶”的链接通往第二册。

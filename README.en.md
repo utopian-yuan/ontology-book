@@ -149,6 +149,19 @@ Each row pairs one of the seven parts of Volume 01 with a question from Volume 0
 [All 14 chapter pairings](book/practice/README.md) · [Enlarge the map](images/readme/learning-map.en.svg)
 
 <details>
+<summary>Seven questions from the map · open a chapter</summary>
+
+- 01–04 → [Ch. 01 · Which delivery was late?](book/practice/01.md#focus-01)
+- 05–11 → [Ch. 06 · Do both records identify the same device?](book/practice/06.md#focus-06)
+- 12–17 → [Ch. 03 · Which pump did validation miss?](book/practice/03.md#focus-03)
+- 18–23 → [Ch. 07 · Which parameter does the tolerance apply to?](book/practice/07.md#focus-07)
+- 24–29 → [Ch. 09 · Has anyone picked up the new task?](book/practice/09.md#focus-09)
+- 30–35 → [Ch. 10 · Does a lower on-time rate call for more staff?](book/practice/10.md#focus-10)
+- 36–39 → [Ch. 14 · Is a high pilot score enough to launch?](book/practice/14.md#focus-14)
+
+</details>
+
+<details>
 <summary>Nine reading paths by topic</summary>
 
 Links marked “II” lead to Volume 02.

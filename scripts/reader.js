@@ -101,6 +101,13 @@
   }
   let composing = false;
   let results = [];
+  // Match only spaces at Chinese/Latin boundaries. Keep identifiers, English
+  // word breaks and the original character offsets used in snippets intact.
+  const boundary = /(?<=\p{Script=Han})\s*(?=[A-Za-z0-9])|(?<=[A-Za-z0-9])\s*(?=\p{Script=Han})/u;
+  function queryPattern(query) {
+    const parts = query.split(boundary).map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp(parts.join('\\s*'), 'iu');
+  }
   function search() {
     if (!window.bookSections || composing) return;
     results = [];
@@ -111,16 +118,18 @@
       status.textContent = practice && !expandSearch.checked ? '当前只搜本题。' : en ? 'Try SHACL, 终验 or 发票.' : '例如 终验、发票、SHACL。结果可能包含答案。';
       return;
     }
+    const pattern = queryPattern(query);
     for (const [url, title, heading, text] of window.bookSections) {
       if (practice && !expandSearch.checked && !url.split('#')[0].endsWith('/教育标.html')) continue;
       const volume = url.startsWith('book/practice/') ? '02' : url.startsWith('book/') ? '01' : 'lab';
       if (scope.value !== 'all' && scope.value !== volume) continue;
-      const offset = text.toLowerCase().indexOf(query);
-      const direct = heading.toLowerCase().includes(query);
+      const offset = text.search(pattern);
+      const direct = pattern.test(heading);
       if (!direct && offset < 0) continue;
-      results.push({url, title, heading, direct, sample: text.slice(Math.max(0, offset - 24), offset + 65)});
+      const rank = direct ? (heading === title ? 2 : 1) : 0;
+      results.push({url, title, heading, rank, sample: text.slice(Math.max(0, offset - 24), offset + 65)});
     }
-    results.sort((a,b) => Number(b.direct)-Number(a.direct));
+    results.sort((a,b) => b.rank - a.rank);
     status.textContent = en ? results.length + ' sections' : '找到 ' + results.length + ' 处' +
       (results.length ? '' : '，请换一个词试试');
     showBatch();
@@ -133,7 +142,10 @@
       const a = document.createElement('a');
       a.href = new URL(url, root).href;
       a.textContent = heading && heading !== title ? title + ' · ' + heading : title;
-      a.onclick = () => finder.close();
+      a.onclick = () => {
+        finder.close();
+        if (a.href === location.href) revealProof();
+      };
       const summary = document.createElement('span');
       summary.textContent = sample;
       li.append(a, summary);
@@ -182,8 +194,16 @@
     });
   });
 
+  function revealProof() {
+    const proof = document.getElementById(location.hash.slice(1));
+    if (!proof?.matches('#bid-desk details[data-proof]')) return;
+    proof.open = true;
+    proof.scrollIntoView();
+  }
   const desk = $('#bid-desk');
   if (desk) {
+    revealProof();
+    addEventListener("hashchange", revealProof);
     const rows = [...desk.querySelectorAll('fieldset')];
     const summary = $('#summary');
     let first = null;
