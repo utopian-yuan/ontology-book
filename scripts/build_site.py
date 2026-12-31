@@ -230,6 +230,8 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
             footer = "02｜企业进阶篇 · 《本体驱动智能》 · 马金龙 编著 · 底稿 V2.13 · <a href='LICENSE.html'>使用说明</a>"
         else:
             footer = "01｜基础与实战篇 · 《本体工程》 · 袁梦伟、马金龙 著 · 广州启明致远"
+        credits = relative_link(destination, OUT / "index.html") + "#作者与项目团队"
+        footer = f'首发版署名 · {footer} · <a href="{credits}">在线版编著名单</a>'
     article_class = ' class="practice"' if source.is_relative_to(BOOK / "practice") else ""
     english = source == ROOT / "README.en.md"
     volume = BOOKS[int(source.is_relative_to(BOOK / "practice"))]

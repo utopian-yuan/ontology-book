@@ -11,6 +11,7 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
+from build_materials import EDITION
 from build_lab import NAME, ROOT, RELEASE
 from series import SITE, volumes
 
@@ -69,6 +70,11 @@ def search_index(out):
         title = src.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
         sections = Sections(title)
         sections.feed(article)
+        # Proof excerpts are reader inputs. Keep all other folded material,
+        # verdicts and data-expected attributes out of the search index.
+        if src.name == "教育标.md":
+            for proof in BeautifulSoup(article, "html.parser").select("#bid-desk details[data-proof]"):
+                sections.sections.append([proof["id"], proof.summary.get_text(), proof.p.get_text()])
         for anchor, heading, text in sections.sections:
             entries.append([rel + ("#" + anchor if anchor else ""), title, heading.strip(),
                             re.sub(r"\s+", " ", text).strip()])
@@ -86,6 +92,9 @@ def study_home(article, english):
     banner.parent["href"] = "#choosing-a-volume" if english else "#两本书怎么选"
     banner["width"], banner["height"] = "1200", "344"
 
+    small = banner["src"].replace(".png", "-small.png")
+    banner["srcset"] = f'{small} 800w, {banner["src"]} 2400w'
+    banner["sizes"] = "(max-width: 800px) 95vw, 850px"
     # Keep the README shortcuts, but let readers jump straight to either QR code.
     groups = header.find("a", href="#reader-groups" if english else "#读者交流")
     quick = guide.new_tag("nav", attrs={"class": "quick", "aria-label": "Shortcuts" if english else "快捷入口"})
@@ -129,6 +138,10 @@ def study_home(article, english):
             link["href"] = "index.html"
         elif target.startswith(SITE) and not target.endswith((".zip", ".pdf")):
             link["href"] = target.removeprefix(SITE) or "index.html"
+    for image in guide.select("img"):
+        if image is not banner:
+            image["loading"] = "lazy"
+            image["decoding"] = "async"
     return str(guide)
 
 
@@ -141,7 +154,7 @@ def bid_form():
     for row, finding in zip(draft.rows, findings, strict=True):
         number, title, left, right, _ = row
         pages = "".join(
-            f'<details><summary>{kind}　·　第 {page} 页</summary><p>{html.escape(draft.pages[page])}</p></details>'
+            f'<details data-proof id="proof-{page}"><summary>{kind}　·　第 {page} 页</summary><p>{html.escape(draft.pages[page])}</p></details>'
             for page, kind in ((left, "合同"), (right, "验收")))
         radios = "".join(f'<label><input type="radio" name="line{number}" value="{s}" required> {s}</label>'
                          for s in ("确认", "退回", "待核"))
@@ -263,7 +276,7 @@ def enhance(source, article):
         marker = f'<p><a id="focus-{source.stem}"></a></p>'
         article = article.replace(marker, marker + f'<aside><a class="case-link" href="../../examples/lab/迁移练习.html#{key}">试做本章实验 ↗</a></aside>')
     # Use same-origin downloads, including when opened locally from disk.
-    for asset in [*(rev + ".zip" for rev in RELEASE["labs"]), *(v["pdf"] for v in BOOKS)]:
+    for asset in ["ontology-book.pdf", EDITION + ".zip", *(rev + ".zip" for rev in RELEASE["labs"]), *(v["pdf"] for v in BOOKS)]:
         local = "../" * (len(Path(rel).parts) - 1) + asset
         pattern = r'href="' + re.escape(SITE) + r'([^"]+)"'
         article = re.sub(pattern, lambda m: f'download href="{local}"'

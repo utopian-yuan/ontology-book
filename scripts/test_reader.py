@@ -1,5 +1,6 @@
 """Loopback downloads and offline reading-site regression checks. Run after build_site.py."""
 import json
+import re
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -140,6 +141,63 @@ class ReaderTest(unittest.TestCase):
             self.assertTrue(urls and all(prefix in url for url in urls), urls)
         finder.locator("li a").first.click()
         expect(finder).not_to_be_visible()
+
+    def test_all_chapter_titles(self):
+        page = self.open_page("index.html", 375)
+        page.locator("#search").click()
+        page.wait_for_function("window.bookSections !== undefined")
+        query = page.locator(".finder input[type=search]")
+        for volume, expected in (("01", 39), ("02", 14)):
+            page.locator(".finder select").select_option(volume)
+            links = page.locator(f".vol-{volume} details a").evaluate_all(
+                "links => links.map(a => [a.textContent, a.href])")
+            titles = [(m[1], href) for text, href in links
+                      if (m := re.match(r"^(?:第 \d+ 章|\d\d) (.*)", " ".join(text.split())))]
+            self.assertEqual(len(titles), expected)
+            for title, href in titles:
+                with self.subTest(title=title):
+                    query.fill(title)
+                    results = page.locator(".finder li a").evaluate_all("ls => ls.map(a => a.href)")
+                    self.assertIn(href, results[:3])
+
+    def test_evidence_only_search(self):
+        page = self.open_page("examples/lab/教育标.html", 375)
+        page.locator("#search").click()
+        page.wait_for_function("window.bookSections !== undefined")
+        query = page.locator(".finder input[type=search]")
+        for phrase in ("报告对象不符", "本行证据相符", "发票"):
+            query.fill(phrase)
+            self.assertEqual(page.locator(".finder li").count(), 0)
+        for phrase in ("HT-A", "PRJ-2024-001"):
+            query.fill(phrase)
+            self.assertGreater(page.locator(".finder li").count(), 0)
+        page.locator(".finder li a").first.click()
+        expect(page.locator("#proof-10 p")).to_be_visible()
+        expect(page.locator("#proof-10")).to_be_in_viewport()
+        expect(page.locator("#bid-desk .verdict:visible")).to_have_count(0)
+
+    def test_routes_and_offline_downloads(self):
+        for path in ("index.html", "README.en.html"):
+            page = self.open_page(path, 375)
+            img = page.locator(".series-head img")
+            self.assertIn("-small.png", img.evaluate("i => i.currentSrc"))
+            self.assertGreater(img.evaluate("i => i.naturalWidth"), 0)
+            items = page.locator('article > details:has(a[href$="#focus-14"])')
+            route = items.filter(has=page.locator('a[href$="#focus-06"]')).last
+            route.locator("summary").click()
+            expect(route.locator('a[href*="#focus-"]')).to_have_count(7)
+            self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 375)
+            # file:// origins can open a PDF inline instead of emitting a download.
+            # Resolve the offline target, then test the actual download on loopback.
+            served = self.open_page(path, 375, http=True)
+            for name in ("ontology-book.pdf", "OE39-20261226-01.zip"):
+                selector = f'article a[download][href="{name}"]'
+                self.assertEqual(page.locator(selector).evaluate("a => a.href"), (SITE / name).as_uri())
+                link = served.locator(selector)
+                link.evaluate("e => e.closest('details').open = true")
+                with served.expect_download() as download:
+                    link.click()
+                self.assertEqual(download.value.path().read_bytes(), (SITE / name).read_bytes())
 
     def test_first_attempt_search(self):
         page = self.open_page("examples/lab/教育标.html", 375)
