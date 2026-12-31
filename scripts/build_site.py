@@ -141,6 +141,20 @@ def navigation(current: Path, book_title: str, parts: list[dict], items: list[di
     if current in (OUT / "index.html", OUT / "README.html"):
         output.extend(['<a href="#两册对读">两册对读</a>', '<a href="#微信读者群">微信读者群</a>',
                        '<a href="#qq群">QQ群</a>'])
+    latest = OUT / "book/practice/v216"
+    edition = json.loads((BOOK / "practice/v216/manifest.json").read_text(encoding="utf-8"))
+    if current.parent == latest:
+        output = [f'<a class="nav-home" href="../../../index.html">本体工程系列</a>',
+                  '<a class="volume" href="README.html">02 ｜ 本体驱动智能 · V2.16</a>',
+                  f'<a download href="../../../{edition["pdf"]}">下载 V2.16 PDF · 360 页</a>',
+                  '<a href="../README.html">首发版与对读练习</a>',
+                  f'<a href="{lab}">本体工程实验室</a>']
+        for entry in edition["items"]:
+            target = Path(entry["path"]).with_suffix(".html").name
+            active = ' aria-current="page"' if target == current.name else ""
+            output.append(f'<a href="{target}"{active}>{html.escape(entry["title"])}</a>')
+        return "".join(output)
+    output.append(f'<a class="volume" href="{relative_link(current, latest / "README.html")}">02 新版 · V2.16</a>')
     if practice:
         companion = json.loads((BOOK / "practice/manifest.json").read_text(encoding="utf-8"))
         output.append('<span class="nav-group">02 ｜ 企业进阶篇</span>')
@@ -202,7 +216,7 @@ def validate_guide(source: Path, markup: str, items: list[dict]) -> None:
         required.update([SITE + volume["pdf"], volume["cover"]])
     required.update({NAME, "images/qq-group.webp", "images/wechat-group.jpg", "https://qm.qq.com/q/JslKg0rYEQ"})
     required.update("book/" + Path(item["path"]).with_suffix(".html").as_posix() for item in items)
-    required.update("book/practice/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
+    required.update("book/practice/v216/" + Path(ch["path"]).with_suffix(".html").as_posix() for ch in companion["chapters"])
     missing = required.difference(unquote(href) for href in guide.hrefs)
     if missing:
         raise ValueError(f"{source.name} is missing guide links: {sorted(missing)}")
@@ -243,6 +257,10 @@ def render(source: Path, destination: Path, book_title: str, parts: list[dict], 
     root = relative_link(destination, OUT)
     if source.is_relative_to(BOOK / "practice"):
         description = "《本体驱动智能》V2.13 协作修订稿。请参阅企业进阶篇独立使用说明。"
+        if source.parent.name == "v216":
+            description = "《本体驱动智能》V2.16 交稿版。马金龙、袁梦伟、徐志坚、谢睿编著。"
+            footer = description + ' <a href="../LICENSE.html">使用说明</a>'
+            page_title += " · V2.16"
     if english:
         page_title = f"{title} · English guide"
         description = "English guide to two Chinese volumes on ontology engineering, their chapters and the shared lab."

@@ -1,0 +1,114 @@
+{
+  "version": "V2.16",
+  "authors": [
+    "马金龙",
+    "袁梦伟",
+    "徐志坚",
+    "谢睿"
+  ],
+  "pdf": "books/02-enterprise-v2.16.pdf",
+  "pages": 360,
+  "sha256": "d684d2e66fab9da3d81a2447a347ca0d7506fe2e680e000cbac8ab2819a29aba",
+  "items": [
+    {
+      "path": "00.md",
+      "title": "卷首与前言",
+      "pages": "卷首至 V"
+    },
+    {
+      "path": "01.md",
+      "title": "第1章 从语义孤岛到本体驱动智能",
+      "pages": "1—21"
+    },
+    {
+      "path": "02.md",
+      "title": "第2章 Palantir Ontology 与 AIP",
+      "pages": "22—45"
+    },
+    {
+      "path": "03.md",
+      "title": "第3章 本体论、知识工程与企业知识底座",
+      "pages": "46—67"
+    },
+    {
+      "path": "04.md",
+      "title": "第4章 企业本体建模",
+      "pages": "68—91"
+    },
+    {
+      "path": "05.md",
+      "title": "第5章 对象、状态与生命周期建模",
+      "pages": "92—112"
+    },
+    {
+      "path": "06.md",
+      "title": "第6章 关系、事件、规则与流程建模",
+      "pages": "113—131"
+    },
+    {
+      "path": "07.md",
+      "title": "第7章 可治理Agent的知识工程",
+      "pages": "132—159"
+    },
+    {
+      "path": "08.md",
+      "title": "第8章 本体平台、Agent Runtime与治理运营",
+      "pages": "160—180"
+    },
+    {
+      "path": "09.md",
+      "title": "第9章 本体驱动的Agent执行",
+      "pages": "181—199"
+    },
+    {
+      "path": "10.md",
+      "title": "第10章 行业可治理Agent场景实践",
+      "pages": "200—221"
+    },
+    {
+      "path": "11.md",
+      "title": "第11章 智能办公可治理Agent综合案例",
+      "pages": "222—251"
+    },
+    {
+      "path": "12.md",
+      "title": "第12章 财务会计知识工程综合案例",
+      "pages": "252—275"
+    },
+    {
+      "path": "13.md",
+      "title": "第13章 智能制造知识工程综合案例",
+      "pages": "276—301"
+    },
+    {
+      "path": "14.md",
+      "title": "第14章 本体工程的演化与未来趋势",
+      "pages": "302—323"
+    },
+    {
+      "path": "A.md",
+      "title": "附录A 本体建模检查清单",
+      "pages": "324—328"
+    },
+    {
+      "path": "B.md",
+      "title": "附录B 企业知识工程成熟度评估表",
+      "pages": "329—331"
+    },
+    {
+      "path": "C.md",
+      "title": "附录C 典型行业本体样例",
+      "pages": "332—345"
+    },
+    {
+      "path": "references.md",
+      "title": "参考文献",
+      "pages": "346—349"
+    },
+    {
+      "path": "thanks.md",
+      "title": "致谢",
+      "pages": "350"
+    }
+  ]
+}

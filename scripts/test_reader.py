@@ -70,7 +70,7 @@ class ReaderTest(unittest.TestCase):
         second = json.loads((book / "practice/manifest.json").read_text(encoding="utf-8"))
         volumes = (
             ("book", [item for item in first["items"] if item["kind"] == "chapter"]),
-            ("book/practice", second["chapters"]),
+            ("book/practice/v216", second["chapters"]),
         )
         for path, suffix, title in (("index.html", "", "两本书怎么选"),
                                     ("README.en.html", ".en", "Choosing a volume")):
@@ -207,6 +207,20 @@ class ReaderTest(unittest.TestCase):
         expect(page.locator(".finder select")).not_to_be_visible()
         page.locator('.finder input[type="checkbox"]').check()
         expect(page.locator(".finder li").first).to_be_visible()
+
+    def test_v216_chapter_and_pairing(self):
+        page = self.open_page("book/practice/v216/07.html", 375)
+        expect(page.locator("footer")).to_contain_text("V2.16")
+        expect(page.locator("article img")).to_have_count(10)
+        image = page.locator('img[src$="7-7.jpg"]')
+        image.scroll_into_view_if_needed()
+        page.wait_for_function("img => img.naturalWidth > 0", arg=image.element_handle())
+        image.click()
+        expect(page.locator("dialog.zoom")).to_be_visible()
+        page.keyboard.press("Escape")
+        page.locator('article a[href="../07.html#focus-07"]').click()
+        self.assertTrue(page.url.endswith("/practice/07.html#focus-07"))
+        expect(page.locator("a.case-link")).to_be_visible()
 
     def test_figures_and_cases(self):
         for width in (375, 1366):

@@ -6,7 +6,7 @@
 
 [**双册目录**](#完整目录) · [**实验**](#动手实验) · [**下载**](#下载与版本) · [**读者群**](#读者交流) · [English](README.en.md)
 
-**2 册 53 章** · **775 页** · **18 个案例** · **7 份工作表**
+**2 册 53 章** · **841 页** · **18 个案例** · **7 份工作表**
 
 </div>
 
@@ -112,29 +112,31 @@
 
 从企业已有的系统出发，讨论怎样统一业务概念、管理知识版本、限定智能体的操作权限，并从业务记录中核实执行结果。全书涵盖智能办公、财务会计和智能制造。
 
-[**开始阅读**](https://utopian-yuan.github.io/ontology-book/book/practice/01.html) · [卷首](book/practice/00-卷首.md) · [对读目录](book/practice/README.md) · [下载 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf)
+2026 年 12 月 30 日交稿版收录 72 条参考文献，自序采用文字署名。下表左栏打开新版正文，右栏保留首发版对读题。
+
+[**阅读 V2.16**](book/practice/v216/01.md) · [分章目录](book/practice/v216/README.md) · [下载 360 页 PDF](books/02-enterprise-v2.16.pdf) · [对读练习](book/practice/README.md)
 
 <details>
 <summary>展开企业进阶篇目录 · 14 章及附录</summary>
 
 | 企业进阶篇章节 | 带着问题读 |
 | --- | --- |
-| [01　从语义孤岛到本体驱动智能](book/practice/01.md) | [同一位客户的两项交付，能合起来算一次延期吗？](book/practice/01.md#focus-01) |
-| [02　Palantir Ontology 与 AIP](book/practice/02.md) | [行动已经提交，通知发出了吗？](book/practice/02.md#focus-02) |
-| [03　本体论、知识工程与企业知识底座](book/practice/03.md) | [校验报告没有违规，泵的参数就齐了吗？](book/practice/03.md#focus-03) |
-| [04　企业本体建模](book/practice/04.md) | [六要素怎样落到一次参数更正上？](book/practice/04.md#focus-04) |
-| [05　对象、状态与生命周期建模](book/practice/05.md) | [有编号却查不到，可以退回用别名吗？](book/practice/05.md#focus-05) |
-| [06　关系、事件、规则与流程建模](book/practice/06.md) | [两条记录指向同一台设备吗？](book/practice/06.md#focus-06) |
-| [07　可治理 Agent 的知识工程](book/practice/07.md) | [允许偏差 ±5% 究竟约束哪一项？](book/practice/07.md#focus-07) |
-| [08　本体平台、Agent Runtime 与治理运营](book/practice/08.md) | [看到了最新一条，能证明之前的都到了吗？](book/practice/08.md#focus-08) |
-| [09　本体驱动的 Agent 执行](book/practice/09.md) | [创建请求超时，客户经理为什么仍没收到任务？](book/practice/09.md#focus-09) |
-| [10　行业可治理 Agent 场景实践](book/practice/10.md) | [按时率从 92% 降到 80%，该增派人手吗？](book/practice/10.md#focus-10) |
-| [11　智能办公可治理 Agent 综合案例](book/practice/11.md) | [检索找回五份材料，能说明查得全吗？](book/practice/11.md#focus-11) |
-| [12　财务会计知识工程综合案例](book/practice/12.md) | [十万元的发票，这一次可以送审多少？](book/practice/12.md#focus-12) |
-| [13　智能制造知识工程综合案例](book/practice/13.md) | [复盘时换过刀，怎样还原加工现场？](book/practice/13.md#focus-13) |
-| [14　本体工程的演化与未来趋势](book/practice/14.md) | [试点得了 3.90 分，可以上线吗？](book/practice/14.md#focus-14) |
+| [01　从语义孤岛到本体驱动智能](book/practice/v216/01.md) | [同一位客户的两项交付，能合起来算一次延期吗？](book/practice/01.md#focus-01) |
+| [02　Palantir Ontology 与 AIP](book/practice/v216/02.md) | [行动已经提交，通知发出了吗？](book/practice/02.md#focus-02) |
+| [03　本体论、知识工程与企业知识底座](book/practice/v216/03.md) | [校验报告没有违规，泵的参数就齐了吗？](book/practice/03.md#focus-03) |
+| [04　企业本体建模](book/practice/v216/04.md) | [六要素怎样落到一次参数更正上？](book/practice/04.md#focus-04) |
+| [05　对象、状态与生命周期建模](book/practice/v216/05.md) | [有编号却查不到，可以退回用别名吗？](book/practice/05.md#focus-05) |
+| [06　关系、事件、规则与流程建模](book/practice/v216/06.md) | [两条记录指向同一台设备吗？](book/practice/06.md#focus-06) |
+| [07　可治理 Agent 的知识工程](book/practice/v216/07.md) | [允许偏差 ±5% 究竟约束哪一项？](book/practice/07.md#focus-07) |
+| [08　本体平台、Agent Runtime 与治理运营](book/practice/v216/08.md) | [看到了最新一条，能证明之前的都到了吗？](book/practice/08.md#focus-08) |
+| [09　本体驱动的 Agent 执行](book/practice/v216/09.md) | [创建请求超时，客户经理为什么仍没收到任务？](book/practice/09.md#focus-09) |
+| [10　行业可治理 Agent 场景实践](book/practice/v216/10.md) | [按时率从 92% 降到 80%，该增派人手吗？](book/practice/10.md#focus-10) |
+| [11　智能办公可治理 Agent 综合案例](book/practice/v216/11.md) | [检索找回五份材料，能说明查得全吗？](book/practice/11.md#focus-11) |
+| [12　财务会计知识工程综合案例](book/practice/v216/12.md) | [十万元的发票，这一次可以送审多少？](book/practice/12.md#focus-12) |
+| [13　智能制造知识工程综合案例](book/practice/v216/13.md) | [复盘时换过刀，怎样还原加工现场？](book/practice/13.md#focus-13) |
+| [14　本体工程的演化与未来趋势](book/practice/v216/14.md) | [试点得了 3.90 分，可以上线吗？](book/practice/14.md#focus-14) |
 
-[附录 A—C](book/practice/appendix.md) · [参考文献](book/practice/references.md) · [致谢](book/practice/thanks.md)
+[附录 A—C](book/practice/v216/README.md) · [参考文献](book/practice/v216/references.md) · [致谢](book/practice/v216/thanks.md)
 
 </details>
 
@@ -203,6 +205,7 @@ python3 lab.py case timeout
 
 | 资料 | 下载与阅读 |
 | --- | --- |
+| **本体驱动智能 · V2.16** | [360 页 PDF](books/02-enterprise-v2.16.pdf) · [分章目录](book/practice/v216/README.md) |
 | 本体工程 | [481 页 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [目录](https://utopian-yuan.github.io/ontology-book/book/目录.html) |
 | 本体驱动智能 | [294 页 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [目录](https://utopian-yuan.github.io/ontology-book/book/practice/README.html) |
 | OE-LAB-04 | [下载 ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-04.zip) · [使用说明](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |

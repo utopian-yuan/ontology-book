@@ -97,6 +97,20 @@ def main():
         ids = re.findall(r"\d+", group)
         if ids[0] != first or not set(ids).issubset(anchors):
             raise ValueError(f"Review citation {group}")
+    check_samples(body)
+    latest = VOLUME / "v216"
+    texts = [p.read_text(encoding="utf-8") for p in sorted(latest.glob("*.md")) if p.stem != "README"]
+    if len(texts) != 20 or "signature.png" in "".join(texts):
+        raise ValueError("Review the V2.16 public reading files")
+    refs = (latest / "references.md").read_text(encoding="utf-8")
+    if list(map(int, re.findall(r"^\[(\d+)\]", refs, re.M))) != list(range(1, 73)) or refs.count("](http") != 70:
+        raise ValueError("Review the V2.16 references")
+    check_samples("\n".join(texts))
+    print("V2.13: 14 chapter pairs, 80 figures, 132 tables, 892 rows, 69 references, 45 examples OK")
+    print("V2.16: 20 units, 72 references, 45 examples OK")
+
+
+def check_samples(body):
     blocks = Counter()
     parsers = {"python": ast.parse, "json": json.loads, "yaml": yaml.safe_load,
                "sparql": prepareQuery, "sql": check_sql,
@@ -106,7 +120,7 @@ def main():
         blocks[lang] += 1
     if blocks != Counter(python=21, json=9, yaml=11, turtle=2, sparql=1, sql=1):
         raise ValueError(f"Unexpected code blocks: {blocks}")
-    print("V2.13: 14 chapter pairs, 80 figures, 132 tables, 892 rows, 69 references, 45 examples OK")
+
 
 
 if __name__ == "__main__":
