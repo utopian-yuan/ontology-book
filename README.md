@@ -174,7 +174,7 @@
 <details>
 <summary>在本机复算「任务超时」的结果</summary>
 
-[下载实验包](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip)并解压，在含有 `lab.py` 的目录打开终端。这个实验只读取包内的模拟记录，使用 Python 3.10 或更高版本即可运行。
+[下载实验包](https://utopian-yuan.github.io/ontology-book/OE-LAB-04.zip)并解压，在含有 `lab.py` 的目录打开终端。这个实验只读取包内的模拟记录，使用 Python 3.10 或更高版本即可运行。
 
 ```sh
 python3 lab.py case timeout
@@ -186,18 +186,20 @@ python3 lab.py case timeout
 
 ## 下载与版本
 
-两册 PDF 分开下载，共用一份 **OE-LAB-03** 实验包。
+两册 PDF 分开下载，共用一份 **OE-LAB-04** 实验包。
 
 | 资料 | 下载与阅读 |
 | --- | --- |
 | 本体工程 | [481 页 PDF](https://utopian-yuan.github.io/ontology-book/books/01-本体工程-基础与实战篇.pdf) · [目录](https://utopian-yuan.github.io/ontology-book/book/目录.html) |
 | 本体驱动智能 | [294 页 PDF](https://utopian-yuan.github.io/ontology-book/books/02-本体驱动智能-企业进阶篇.pdf) · [目录](https://utopian-yuan.github.io/ontology-book/book/practice/README.html) |
-| OE-LAB-03 | [下载 ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip) · [使用说明](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |
+| OE-LAB-04 | [下载 ZIP](https://utopian-yuan.github.io/ontology-book/OE-LAB-04.zip) · [使用说明](https://utopian-yuan.github.io/ontology-book/examples/lab/README.html) |
 
 <details>
 <summary>首发版、历史附件与文件校验</summary>
 
 如需复现[双册首发版](https://github.com/utopian-yuan/ontology-book/releases/tag/ontology-series-2026-12-29)（`OE-SERIES-20261229-01`）中的实验，请下载[首发实验包 OE-LAB-02](https://utopian-yuan.github.io/ontology-book/OE-LAB-02.zip)，与当前版本分开解压。[出版清单](books/series.json)和[文件摘要](books/releases.json)可用于核对版本。
+
+复查旧结果可下载 [OE-LAB-03](https://utopian-yuan.github.io/ontology-book/OE-LAB-03.zip)。新版 04 会标出同页冲突的终验日期，并拒绝同一 JSON 对象内重复的字段。
 
 早期单册请按同一行配套使用。
 
@@ -264,7 +266,7 @@ python3 lab.py case timeout
 | [references/](references/research-notes.md) | 文献出处、标准版本与核查边界 |
 | [scripts/](scripts/) | 双册排版、网页构建、书页及历史附件核验 |
 
-[查看实验包文件](OE-LAB-03.zip) · [第一册资料核查记录](references/research-notes.md) · [第二册参考文献](book/practice/references.md)
+[查看实验包文件](OE-LAB-04.zip) · [第一册资料核查记录](references/research-notes.md) · [第二册参考文献](book/practice/references.md)
 
 </details>
 

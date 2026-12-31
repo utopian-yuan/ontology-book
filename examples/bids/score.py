@@ -156,16 +156,25 @@ def cited_ids(contract, report):
 
 
 def final_day(report):
-    m = re.search(r"本合同范围于 (\d{4}-\d{2}-\d{2}) 最终验收通过。", report)
-    if m:
+    """Return a unique valid day and the reason to withhold confirmation, if any."""
+    values = sorted(set(re.findall(r"本合同范围于([^。]*)最终验收通过。", report)))
+    if not values:
+        return None, "缺少终验通过日"
+    days = set()
+    for value in values:
+        day = value.strip()
         try:
-            return date.fromisoformat(m[1]).isoformat()
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                raise ValueError
+            days.add(date.fromisoformat(day).isoformat())
         except ValueError:
-            pass
-    return None
+            return None, f"终验通过日无效（{day or '空白'}）"
+    if len(days) > 1:
+        return None, "终验通过日冲突，" + "、".join(sorted(days))
+    return days.pop(), None
 
 
-def initial_row(title, contract, report, ids, restrict, as_of):
+def initial_row(title, contract, report, ids, restrict, as_of, page):
     """依页上写明的角色和范围核 S01。对照档案是下一次委托。"""
     parties = re.search(r"。签约方为([^。]+?)与([^。]+)。", contract)
     actors = re.findall(r"(委托方|承接方)为([^，。]+)", report)
@@ -185,9 +194,9 @@ def initial_row(title, contract, report, ids, restrict, as_of):
         return "待核", "申报名与报告名称有差异，请核简称"
     if not contract.endswith("。双方签署。") or not report.endswith("。签署页齐全。"):
         return "待核", "合同或终验报告未取得完整签认"
-    when = final_day(report)
+    when, issue = final_day(report)
     if when is None:
-        return "待核", "请补查有效的终验通过日"
+        return "待核", f"第 {page} 页{issue}"
     left, right = WINDOW["Z1"]
     if not left <= when <= right:
         return "退回", "终验日不在本包区间"
@@ -225,7 +234,7 @@ def initial(draft, facts=None):
         elif conflicts:
             status, reason = "待核", "。".join(conflicts)
         else:
-            status, reason = initial_row(title, contract, report, ids, facts.get(k) if facts else None, as_of)
+            status, reason = initial_row(title, contract, report, ids, facts.get(k) if facts else None, as_of, b)
         if status == "确认":
             if pid in accepted:
                 status, reason = "重复", "同一项目只计一次"
@@ -281,8 +290,11 @@ def audit(draft, *, amended=False, facts=None, available=None):
                                           f"委托方为{p['buyer']}，承接方为{FIRM}。"])):
             flag("退回", "报告对象不符，实见" + report.partition("依据合同 ")[2].partition("。")[0])
             continue
-        when = final_day(report)
-        if not when or not report.endswith("。签署页齐全。"):
+        when, issue = final_day(report)
+        if issue:
+            flag("待核", f"第 {b} 页{issue}")
+            continue
+        if not report.endswith("。签署页齐全。"):
             flag("待核", "未取得有效终验通过日或签署")
             continue
         if not left <= when <= right:

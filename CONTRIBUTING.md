@@ -49,7 +49,7 @@ python scripts/print_series.py --proof
 
 ## 双册实验包与阅读站回归
 
-首次双册 PDF 固定配套 OE-LAB-02。阅读站和源码目前推荐 OE-LAB-03。两册 PDF、首发标签、附件名与各版摘要见[发行清单](books/releases.json)。`book/manifest.json` 内的 `online_revision` 仍用于生成当时的 PDF。提交程序前，在新目录解压对应 ZIP，执行 `python lab.py verify`。01 册使用 `python lab.py guide 4`，02 册使用 `python lab.py guide 12 --volume 02`。
+首次双册 PDF 固定配套 OE-LAB-02。阅读站和源码目前推荐 OE-LAB-04。两册 PDF、首发标签、附件名与各版摘要见[发行清单](books/releases.json)。`book/manifest.json` 内的 `online_revision` 仍用于生成当时的 PDF。提交程序前，在新目录解压对应 ZIP，执行 `python lab.py verify`。01 册使用 `python lab.py guide 4`，02 册使用 `python lab.py guide 12 --volume 02`。
 
 更新已发行的练习时，在发行清单中选用新编号 `current_lab`，保留旧版归档和摘要。先将新输入文件加入 Git 索引，运行 `python scripts/build_lab.py`，检查 `dist/` 下的 ZIP。确认后将新包复制到仓库根目录，把脚本输出的 SHA-256 记入清单的 `labs`，同步两份 README 的入口并加入 Git。构建时逐个核对所有归档，再按源码检查当前包的成员。发布后不要重写同名文件。
 
